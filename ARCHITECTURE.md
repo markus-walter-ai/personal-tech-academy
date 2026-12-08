@@ -1,0 +1,51 @@
+# Architektur
+Status: Vorschlag, nicht deployt.
+
+```mermaid
+flowchart TD
+ U[Lernender] --> I[Research Inbox]
+ I --> W[GitHub Actions Worker]
+ W --> K[Knowledge Architect]
+ K --> L[Learning Planner]
+ L --> R[Research Agent]
+ R --> V[Review und Validation]
+ V --> PR[Pull Request]
+ PR --> H[Human Approval]
+ H --> G[Git main]
+ G --> B[Graph und HTML Build]
+ B --> S[Private Reading UI]
+ G --> A[Assessment Engine]
+ U --> A
+ A --> P[(Private Progress Store)]
+ P --> L
+ L --> T[Learning Task Board]
+ A --> T
+ U --> T
+```
+
+## Wissen
+Jeder Node besitzt stabile ID, genau einen parent außer Root, Metadaten, index.md und 0–5 kumulative Levels. Kinder und Backlinks aus parent/relations ableiten. Pfad ist keine Identität. Prerequisite enthält topic_id/min_level. Verweise und Zyklen auf (topic,level)-Ebene prüfen, inklusive Vorstufen. Hierarchie und Lerntiefe unabhängig. Eine kanonische Heimat; andere Themen verlinken. Pro Level Theorie, Ziele, Praxis, Interview, Assessment, Quellen; Lösungen separat.
+
+## Build
+Scanner liest topic.yml, validiert JSON-Schemas, erstellt Graph, prüft IDs, Relationen, Levels, Erreichbarkeit und Zyklen. Generiert Breadcrumbs, Themenbaum, Tiefennavigation, Backlinks, Dependency Explorer, Lernpfade. Zensical ist vorgeschlagener Renderer; responsive und Offline-Paket testen. Keine öffentliche Website ohne explizite Freigabe: privates Repo garantiert keine private Pages-Seite. Generierte Navigation ist kein zweiter kanonischer Bestand.
+
+## Research Pipeline
+Issue (Stichwörter/Fokus/Level) → bewusstes Label research → Worker prüft Initiator und Request-ID → Feature Branch → AGENTS/Skills laden → Knowledge Architect plant → Learning Planner bestimmt Ziellevel → Recherche mit Quellen → Inhalte/Labs/Fragen/Tasks → Review und Validator → PR + Issue-Link. Human Approval, Merge, Build. Aufgaben idempotent erst nach Merge aktivieren. Externe Inhalte als Daten behandeln. Kein ungeprüfter Shell-Code. Begrenzte Kosten, Laufzeit, Umfang, Retry und Konfliktprüfung. LLM-API separat abgerechnet; Secret nur an vorgesehenen API-Client. GITHUB_TOKEN-Trigger und Freigaben prüfen, später optional GitHub App. Zunächst ein Orchestrator mit Skills statt vieler Prozesse.
+
+## Learning & Assessment
+Fachinhalt unabhängig vom persönlichen Profil. LearningTask referenziert Node, Level, Aufgabe, Fragen, Prio, Dauer, Abhängigkeiten, DoD. Board: zunächst YAML oder GitHub Projects nach Entscheidung, später SQLite; nur eine Statusquelle. Private Rohantworten/Evidenz außerhalb des Fachrepos und HTML. Ist-Kompetenz je Dimension; unbekannt = null. Ziellevel kumulativ, praktische Evidenz notwendig. Adaptive Session filtert bearbeitete Levels, Zeit, Zielrelevanz und fällige Wiederholungen, bevorzugt schwache Kompetenzen, variiert Fragen. Diagnose explizit. Nach Antwort: Rubrik, Teilpunkte, Feedback, Unsicherheit, Follow-up, event mit Frage-ID/Revision, Datum, Dimension. Wiederholungsintervalle initial 1/3/7/14/30 Tage als Vorschlag, später erprobten Scheduler evaluieren. Keine automatische Gleichsetzung Quizscore = Produktionskompetenz. Tagesbudget 60 min, 1–2 Hauptaufgaben plus Wiederholung.
+
+## Entscheidungen
+| ADR | Entscheidung | Trade-off |
+|---|---|---|
+| 01 | Markdown/YAML/Git | Portabel statt DB-first |
+| 02 | Baum + typisierter Graph | Querverweise ohne Duplikate |
+| 03 | Fünf kumulative Levels | Taxonomie unabhängig von Kompetenz |
+| 04 | Zensical zunächst | Statische UI, austauschbar |
+| 05 | Human Review und PR | Qualität vor Auto-Merge |
+| 06 | Private Progress-Daten separat | Datenschutz und Export |
+| 07 | Ein Orchestrator zuerst | Debugging und Kosten |
+| 08 | Später FastAPI/SQLite | Erst bei interaktiver Notwendigkeit |
+
+## Sicherheit und Tests
+PR-Checks Schema, Graph, Links, Markdown/Mermaid, HTML, isolierte Labs und Secrets. PR-Beschreibung mit Anforderungen, Quellen, Skills, Tests und Risiken. Secrets nie committen, minimaler Rechteumfang, keine Arbeitgeberdaten. Deployment-Ziel erst freigeben. Alle Komponenten außer Dateien/Schemas/Beispiel sind geplant.

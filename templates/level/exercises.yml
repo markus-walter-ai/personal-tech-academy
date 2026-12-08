@@ -1,0 +1,12 @@
+- id: example-l1-exercise
+  topic_id: example-topic
+  level: 1
+  title: Einordnung
+  competency: theory
+  minutes: 15
+  objective: Konzept einordnen
+  setup: Keine Installation
+  instructions: [Konzept in eigenen Worten erklären]
+  success_criteria: [Problem und Nutzen korrekt benennen]
+  hints: [Anwendungsfall wählen]
+  solution_path: solutions/exercise.md

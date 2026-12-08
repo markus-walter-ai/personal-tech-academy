@@ -1,0 +1,29 @@
+name: Research request
+description: Neues Thema zur Academy hinzufügen
+title: "[Research] "
+body:
+  - type: textarea
+    id: topics
+    attributes:
+      label: Technologien oder Stichwörter
+      description: Ein Thema pro Zeile
+    validations:
+      required: true
+  - type: textarea
+    id: focus
+    attributes:
+      label: Fokus (optional)
+  - type: dropdown
+    id: depth
+    attributes:
+      label: Ziellevel
+      options:
+        - Automatisch bestimmen
+        - "1 – Awareness"
+        - "2 – Understanding"
+        - "3 – Implementation"
+        - "4 – Production"
+        - "5 – Expertise"
+  - type: markdown
+    attributes:
+      value: "Keine vertraulichen Informationen. Der Research Worker ist noch nicht implementiert; Label research erst nach Freigabe verwenden."

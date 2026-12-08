@@ -1,0 +1,8 @@
+id: oauth2
+title: OAuth 2.0
+parent: authorization
+type: standard
+available_levels: [1]
+prerequisites: []
+relations: []
+tags: [security]

@@ -1,0 +1,12 @@
+- id: oauth2-l1-identity
+  topic_id: oauth2
+  level: 1
+  type: quiz
+  competency: theory
+  question: Ist OAuth 2.0 allein ein Benutzer-Authentifizierungsprotokoll?
+  expected_concepts:
+    - {concept: Nein, points: 1}
+    - {concept: OIDC ergänzt Identitätsfunktionen, points: 2}
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
