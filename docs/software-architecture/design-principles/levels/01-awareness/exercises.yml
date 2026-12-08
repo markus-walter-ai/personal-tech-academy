@@ -1,0 +1,28 @@
+[
+  {
+    "id": "architecture-design-principles-l1-exercise-1",
+    "topic_id": "architecture-design-principles",
+    "level": 1,
+    "title": "Repair a failing checkout",
+    "competency": "architecture",
+    "minutes": 15,
+    "objective": "Choose principles for a failing order workflow and explain trade-offs.",
+    "setup": "Paper or Markdown; no installation.",
+    "instructions": [
+      "Draw the Order Service, database and email provider.",
+      "Mark the point where a lost response can cause a duplicate order.",
+      "Propose a design that accepts orders during email outages.",
+      "Name two costs of your design."
+    ],
+    "success_criteria": [
+      "Separate order acceptance from optional email delivery.",
+      "Explain how the same logical request can reuse an idempotency key.",
+      "Identify at least two costs or limits."
+    ],
+    "hints": [
+      "A timeout does not prove that the order was not saved.",
+      "The business permits delayed email."
+    ],
+    "solution_path": "solutions/exercise-1.md"
+  }
+]
