@@ -6,7 +6,7 @@ Architecture principles help you make decisions like this. They are guides, not 
 
 You need only general software development knowledge. Read this chapter in three sessions of about 15 minutes. No software installation is necessary. All systems, numbers and failures in this chapter are fictional.
 
-By the end, you can explain eight principles, identify a problem in a diagram and propose an improvement. You can also name a cost or limit of that improvement.
+By the end, you can explain the core principles, identify a problem in a diagram and propose an improvement. You can also name a cost or limit of that improvement.
 
 ## 1. Start with a simple design
 
@@ -364,9 +364,9 @@ The next planned level will explain concrete mechanisms, including failure bound
 
 ## Sources
 
-Consulted 2026-12-08. These are conceptual sources; no cloud product or API version is required.
+Reference links for verification (2026-12-08; full source retrieval not confirmed). These are conceptual sources; no cloud product or API version is required.
 
-- [Microsoft Azure Architecture Center: Design principles](https://learn.microsoft.com/azure/architecture/guide/design-principles/) — updated 2025-09-26; design for evolution, failure, scale and business needs.
+- [Microsoft Azure Architecture Center: Design principles](https://learn.microsoft.com/azure/architecture/guide/design-principles/) — design for evolution, failure, scale and business needs.
 - [Microsoft Azure Architecture Center: Minimize coordination](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/minimize-coordination) — asynchronous work, state and duplicate handling.
 - [AWS Builders' Library: Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) — caller-provided keys, atomicity and semantic intent.
 
