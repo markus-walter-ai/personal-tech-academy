@@ -17,3 +17,5 @@ Apply WRITING_STANDARD.md and the simplified-technical-english and define-techni
 Apply VISUAL_DESIGN.md and the shared templates. Keep the full chapter visible. Use suitable native cards and reviewed interactive models without adding arbitrary scripts.
 
 Apply DID-26 for architecture principles and patterns. Insert a concrete AWS example immediately after the vendor-neutral explanation using templates/unit/concrete-technology-example.md. Keep the generic explanation self-contained and existing examples intact.
+
+Apply DID-27: use the hybrid diagram format decision and the diagram templates. Preserve technical explanations, captions and accessible alternative text. Do not replace every Mermaid diagram automatically.

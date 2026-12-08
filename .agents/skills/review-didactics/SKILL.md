@@ -17,3 +17,5 @@ Apply DID-20–23 and WRITING_STANDARD.md. Check sentence length, term consisten
 Apply DID-24/25. Check the actual reading flow, diagram clarity, model inputs and results, static fallback, tablet layout and keyboard access. Record which browser checks were performed.
 
 Apply DID-26: check each relevant generic example has an immediately following concrete example or an explicit exception. Check scenario continuity, service definitions, labeled diagrams and whether the reader can explain the mapping without a second tab.
+
+Apply DID-27: check the diagram answers one learning question, actors and directions match the prose, labels remain readable, colors have text equivalents, and comparisons share a visual grammar. Check actual narrow, tablet and desktop rendering; document viewport, overlaps, clipping and unresolved issues.

@@ -6,10 +6,9 @@ Use directly after the generic example. Default provider: AWS for relevant archi
 
 Explain the unchanged business need and scenario. Introduce new service names with native definition boxes. Use the same data and failure conditions as the generic example.
 
-```mermaid
-flowchart TD
-    A[{{introduced_actor}}] -->|{{operation}}| B[{{introduced_service}}]
-```
+{{diagram_using_DID_27_hybrid_format}}
+
+Use templates/unit/diagram-mermaid.md for simple flows, or templates/unit/diagram-svg.md for key explanatory diagrams. Match the generic example's actors, layout and arrow meanings where useful.
 
 Explain each arrow. State the actual action, result and failure behavior.
 

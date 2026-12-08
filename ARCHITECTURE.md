@@ -55,3 +55,6 @@ Guided learning units are ordered Markdown pages inside each level, separate fro
 
 ## ADR 10 – Static presentation and teaching models
 Use native Zensical grids, admonitions and Mermaid. Add one shared CSS file and a small, dependency-free JavaScript file for registered interactive learning models. The knowledge graph, schemas and level content remain independent of the presentation. Models have static fallbacks, use no network or persistent storage, and do not execute infrastructure commands. Unit tests cover model calculations. A built-site smoke check verifies assets and model markup. Browser and learner review remain separate. No framework migration or backend is needed.
+
+## ADR 11 – Hybrid instructional diagrams
+Keep Mermaid for simple and sequence diagrams. Add curated static SVG assets for high-value teaching visuals under the DID-27 contract. Markdown references local SVG files; Zensical copies them as assets. No client-side diagram framework or external rendering dependency is added. A small standard-library validator checks the SVG subset and built image references. Browser visual review remains separate. Trade-off: precise layout and reproducible visuals require manual author/reviewer effort; use Mermaid when sufficient.
