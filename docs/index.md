@@ -4,6 +4,8 @@ Learn how technical systems work. Read a complete chapter, then try the optional
 
 ## Start learning
 
+[Architecture design principles – visual introduction](software-architecture/design-principles/levels/01-awareness/index.md) teaches architecture decisions through the Order Service example.
+
 [Kubernetes Level 1 – How Kubernetes works](cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md) starts a five-level course in simple English, with diagrams and definition boxes.
 
 [Kubernetes practical course](cloud-infrastructure/container-orchestration/kubernetes/index.md) provides an optional way to experiment.
