@@ -1,15 +1,20 @@
 # {{topic}} – Level {{level}}
 
-## Start hier
-Zielgruppe, Lernzeit, Einstieg, Voraussetzungen mit Diagnose und direkten Links.
-## Messbare Lernziele
-## Geführter Lernpfad
-Nummerierte Einheiten mit Zeit und Links. Inhalte in units/ nach templates/unit/index.md; keine eigenen Topic-IDs für Units. Vertiefung separat.
-## Praktische Übungen
-Link auf Aufgaben, Erfolgskriterien und Lösungen nach Versuch.
-## Interviewfragen und Wissensprüfung
-Links auf strukturierte Fragen und lesbare Ansichten. Bestehende IDs beibehalten.
-## Definition of Done
-Nachweise, Wiederholung bei Lücke, Übergang zum nächsten Level.
-## Quellen und Versionsstand
-Primärquellen, Abrufdatum und Grenzen. Fehlende Inhalte sichtbar markieren.
+Begin with a substantive explanation of what the technology is, why it matters and how it works at this level. No course administration before the first useful explanation.
+
+## Das Problem
+Explain a concrete scenario, cause and consequence.
+## Funktionsweise
+Develop the mechanism in successive sections. Define terms, show actual values or small code/config examples, explain diagrams and how components interact.
+## Anwendung und Grenzen
+Show trade-offs, failure scenarios and common misunderstandings.
+## Verständnisfragen
+Include questions and separately revealable answers directly here.
+## Zusammenfassung
+Connect the concepts and state the level's observable outcomes.
+## Optional weiterlernen
+Link practical exercises, interviews, assessment, units for deeper examples and the next level. Preserve stable IDs. Include installation-free reading and practical route where appropriate.
+## Quellen
+Primary sources, retrieval date, version scope and untested examples.
+
+Acceptance: a learner can reach the core level objectives by reading this page without opening another document. A list of links is not a chapter. Units add depth and practice; do not copy the core text verbatim.

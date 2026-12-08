@@ -9,3 +9,5 @@ Read AGENTS.md, architecture, requirements and applicable schemas/templates firs
 3. Check confidentiality, permissions and secrets. PR includes requirement IDs, skills/revision, risks; no merge.
 
 4. For learning content require review-didactics and review-technical-accuracy; document remaining questions and unperformed learner/browser tests.
+
+Distinguish content coverage from structural completeness. Explicitly report whether the entry page itself teaches the required concepts and whether links/build/learner tests were actually verified.

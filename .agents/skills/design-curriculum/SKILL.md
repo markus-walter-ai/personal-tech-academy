@@ -9,3 +9,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 3. Produce unit IDs, sequence, estimated time and objective-to-check coverage; ensure each unit bridges to the next.
 
 4. For experienced developers learning a new tool, evaluate an action-first tutorial before a theory-first route. Use a single entry point, short feedback loops and observable output. Preserve the existing reference hierarchy; link optional theory instead of duplicating it.
+
+For every level plan a self-contained core narrative on index.md before optional units. Map level objectives to sections and in-page checks. Never make a link directory the primary learning material.

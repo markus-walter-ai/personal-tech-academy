@@ -67,3 +67,5 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-15 | Lernfeedback als Qualitätsnachweis | Tatsächlicher Lernender testet Einstieg und erklärt Konzepte ohne Vorlage; Feedback und offene Fragen führen zu Korrektur-PR |
 | DID-16 | Praxisorientierter Einstieg für erfahrene Entwickler | Ein klarer Startlink führt ohne Auswahl einer Lerntiefe zu einem beobachtbaren Ergebnis; Referenzwissen bleibt separat erreichbar |
 | DID-17 | Schrittweises Tutorial | Befehle, erwartete Ausgaben, Erklärung, Fehlerhilfe, sichere Umgebung und Cleanup; optionaler Lesepfad bei fehlender Umgebung |
+| DID-18 | Vollständiger fachlicher Lesepfad pro Level | Die Level-Seite selbst vermittelt Definition, Motivation, Mechanismus, Beispiele, Grenzen und Verständnisprüfung für ihre Lernziele; keine obligatorischen Klicks in Units |
+| DID-19 | Inhalt vor Navigation | Der erste sichtbare Abschnitt enthält eine konkrete fachliche Erklärung; Navigation und optionale Vertiefungen unterstützen sie. Review prüft die Seite isoliert ohne Navigation oder Setup. |

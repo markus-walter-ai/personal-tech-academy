@@ -7,3 +7,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 1. Use templates/unit/index.md and LEARNING_DESIGN.md; stable unit filename and ID.
 2. Link prior unit, course index and next unit; include objective, time, problem, explanation, example, FAQ, check and answer.
 3. Keep each unit readable independently with contextual recap; preserve structured assessment IDs.
+
+Units are optional extensions to a complete level chapter, not a substitute for core teaching. Preserve stable unit IDs and add examples or practice beyond the main narrative.

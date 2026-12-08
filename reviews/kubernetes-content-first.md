@@ -1,0 +1,5 @@
+# Review – Content-first Level 1
+
+Learner feedback: the Level 1 page contained a curriculum and links but little directly readable content. This change replaces that landing page with an original, coherent chapter covering the existing level objectives. Existing unit pages, practical tutorial, question IDs, graph metadata, CI and hosting are unchanged. The core route includes worked examples, progressively introduced diagrams, a complete illustrative Deployment manifest, inline questions and separate optional practice. The chapter uses NGINX only as a stand-in for the conceptual Order Service.
+
+Reviewed official Kubernetes Overview, Pods, Deployments, Services and Controllers documentation on 2026-12-08. Live Pages retrieval failed; current merged Markdown source was inspected. Author self-review only. No cluster execution, browser/Mermaid rendering, independent review or actual learner test performed. Level 2–5 have not been revised in this PR; DID-18/19 and updated templates/skills apply to future changes. Existing task durations refer to the full guided route; the shorter reading estimate refers only to the new core page.
