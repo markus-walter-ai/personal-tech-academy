@@ -56,6 +56,12 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 5
+          },
+          "for_level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "First dependent level requiring this prerequisite; defaults to 1."
           }
         },
         "required": [

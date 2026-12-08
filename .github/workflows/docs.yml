@@ -29,10 +29,18 @@ jobs:
           python-version: "3.12"
       - name: Install documentation dependencies
         run: python -m pip install -r requirements.txt
+      - name: Knowledge engine unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate and generate knowledge pages
+        run: python scripts/knowledge_engine.py
       - name: Build
-        run: zensical build --clean
+        run: zensical build --clean --config-file zensical.generated.toml
       - name: Check output
-        run: test -s site/index.html
+        run: |
+          test -s site/index.html
+          test -s site/_academy/dependencies/index.html
+          test -s site/_academy/graph.json
+          git diff --exit-code -- docs/ zensical.toml
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_DOCS == 'true'
         uses: actions/upload-pages-artifact@v4

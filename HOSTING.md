@@ -1,6 +1,6 @@
 # Hosting: GitHub Pages
 
-Kein lokales Python, kein Server und kein zusätzlicher Hosting-Anbieter notwendig. GitHub Actions installiert Zensical und baut ausschließlich das Verzeichnis docs/ zu site/. GitHub Pages liefert die statischen Dateien aus.
+Kein lokales Python, kein Server und kein zusätzlicher Hosting-Anbieter notwendig. GitHub Actions installiert die Build-Abhängigkeiten, validiert docs/ und generiert eine temporäre Kopie unter build/knowledge-docs/ mit Navigation. Zensical baut diese Kopie zu site/. GitHub Pages liefert die statischen Dateien aus.
 
 ## Einmalige Einrichtung
 1. PR prüfen und mergen. Der Build läuft bereits bei Pull Requests, ohne Deployment.
@@ -19,7 +19,7 @@ Kein lokales Python, kein Server und kein zusätzlicher Hosting-Anbieter notwend
 - Zum Pausieren weiterer Veröffentlichungen Variable löschen oder auf false setzen. Bereits veröffentlichte Seiten bleiben bis zum Unpublish in Pages Settings verfügbar.
 - Deployment-Environment github-pages möglichst auf main beschränken.
 - Zensical-Version ist direkt gepinnt; transitive Abhängigkeiten und Action-SHAs sind noch nicht vollständig gelockt.
-- Graphvalidierung, automatische semantische Navigation, strikte Linkprüfung und Browser-Tests sind spätere Schritte.
+- Knowledge Engine, Unit Tests und semantische Navigation laufen vor dem HTML-Build. Strikte allgemeine Linkprüfung, fachlicher Review und Browser-Tests sind spätere Schritte. Siehe scripts/README.md.
 
 ## Fehleranalyse
 Actions-Tab öffnen, Lauf auswählen und Build/Deploy-Logs prüfen. Bei Pages-Fehlern Source, Variable, Branch und Environment prüfen. Keine API-Schlüssel erforderlich.
