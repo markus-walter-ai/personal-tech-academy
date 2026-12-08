@@ -65,3 +65,5 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-13 | Wiederverwendbare Lernbausteine | YAML/Markdown bleiben portabel; bestehende Topic-/Assessment-IDs erhalten; kanonische Einheiten statt duplizierter Artikel |
 | DID-14 | Standardbibliotheken bevorzugen | Neue technische Abhängigkeiten oder eigene Infrastruktur nur mit begründetem ADR; statische Kursseiten zunächst ohne Engine-Erweiterung |
 | DID-15 | Lernfeedback als Qualitätsnachweis | Tatsächlicher Lernender testet Einstieg und erklärt Konzepte ohne Vorlage; Feedback und offene Fragen führen zu Korrektur-PR |
+| DID-16 | Praxisorientierter Einstieg für erfahrene Entwickler | Ein klarer Startlink führt ohne Auswahl einer Lerntiefe zu einem beobachtbaren Ergebnis; Referenzwissen bleibt separat erreichbar |
+| DID-17 | Schrittweises Tutorial | Befehle, erwartete Ausgaben, Erklärung, Fehlerhilfe, sichere Umgebung und Cleanup; optionaler Lesepfad bei fehlender Umgebung |
