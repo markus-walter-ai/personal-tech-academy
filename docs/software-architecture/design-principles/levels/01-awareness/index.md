@@ -4,6 +4,8 @@ A customer places an order for EUR 40. The Order Service saves order 42. The ema
 
 Architecture principles help you make decisions like this. They are guides, not rules that always apply.
 
+The first session covers simplicity, responsibilities and dependencies. The second covers failures and asynchronous work. The third covers retries, scaling and the combined design.
+
 You need only general software development knowledge. Read this chapter in three sessions of about 15 minutes. No software installation is necessary. All systems, numbers and failures in this chapter are fictional.
 
 By the end, you can explain the core principles, identify a problem in a diagram and propose an improvement. You can also name a cost or limit of that improvement.
@@ -42,6 +44,8 @@ flowchart LR
     A --> P[Price Service]
     A --> D[(Database)]
 ```
+
+A gateway is a component that forwards client requests to an application. In this example, the other services each perform one separate task.
 
 Each extra network call can fail. Each running service also needs deployment and monitoring. The second design can be useful if the requirements justify it. It is not automatically better.
 
@@ -84,7 +88,7 @@ flowchart TD
     end
 ```
 
-The workflow coordinates the task. The order rules contain related business logic. The storage module handles database access. The notification module handles the message.
+The workflow is the sequence of actions needed to process an order. It coordinates the task. The order rules contain related business logic. The storage module handles database access. The notification module handles the message.
 
 A change to the message format now has a clear place. You can test pricing without a working email provider.
 
@@ -171,7 +175,7 @@ flowchart LR
     O -->|Order accepted| C
 ```
 
-A worker is a process that performs background tasks. The application saves the order and pending notification in one database transaction. A transaction makes these database changes succeed or fail together.
+A worker is a process that performs background tasks. A database transaction makes a group of database changes succeed or fail together. The application saves the order and pending notification in one transaction.
 
 The worker can attempt delivery later. It must record progress and handle repeated attempts. It must not consume resources without limit.
 
@@ -204,7 +208,7 @@ flowchart LR
     W -->|Send| E[Email provider]
 ```
 
-The relay reads pending work from the database and publishes it to the queue. The worker receives a notification job and attempts delivery. The queue decouples the time of publishing from the time of processing.
+A relay is a component that forwards work between systems. The relay reads pending work from the database and publishes it to the queue. The worker receives a notification job and attempts delivery. The queue decouples the time of publishing from the time of processing.
 
 Assume that 100 jobs arrive each minute and the worker processes 80. The backlog grows by 20 jobs each minute. After five minutes, 100 extra jobs are waiting.
 
@@ -247,7 +251,7 @@ sequenceDiagram
 
 Without a key, a second request might create order 43. With the key, the service can recognize the original request.
 
-The service must scope the key to the caller and operation. It must store the key and order atomically. Concurrent requests must not create two orders. The service rejects a reused key with different request data.
+The service must scope the key to the caller and operation. It must store the key and order atomically. Atomic changes succeed or fail together. Concurrent requests must not create two orders. The service rejects a reused key with different request data.
 
 **Decision:** Design operations that change important data so that a safe retry is possible.
 
@@ -293,7 +297,7 @@ The arrows from the load balancer show possible request destinations. Both insta
 
 Assume one instance can process 100 requests per second. Three instances may process up to 300 under ideal conditions. If the database supports only 150 requests per second, adding more application instances cannot remove that limit.
 
-**Decision:** Store durable business data and required session state outside replaceable instances. Measure the actual bottleneck before scaling.
+**Decision:** Store durable business data and required session state outside replaceable instances. Measure the actual bottleneck before scaling. A bottleneck is the resource that limits the capacity of the system.
 
 **Limit:** Shared storage adds network latency and can become a failure point. Stateless instances do not guarantee availability. The data store and the network also need a suitable design.
 
