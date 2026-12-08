@@ -1,0 +1,27 @@
+[
+  {
+    "id": "architecture-design-principles-l1-interview-1",
+    "topic_id": "architecture-design-principles",
+    "level": 1,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "Should a small Order Service use a queue and independent notification service? Explain your decision.",
+    "expected_concepts": [
+      {
+        "concept": "Start from the business need and workload",
+        "points": 2
+      },
+      {
+        "concept": "Separate optional notification work when failure isolation is needed",
+        "points": 2
+      },
+      {
+        "concept": "Explain extra operational complexity and delayed delivery",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/interview-1.md"
+  }
+]
