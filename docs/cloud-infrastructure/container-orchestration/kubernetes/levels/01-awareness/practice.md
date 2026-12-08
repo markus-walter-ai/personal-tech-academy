@@ -1,19 +1,15 @@
-# Praktische Übungen
+# Exercise: Choose an orchestration approach
 
-## Orchestrierung entscheiden (15 min)
+**Time:** 15 minutes. You need only paper or Markdown.
 
-**Ziel:** Technologiewahl begründen
+1. Compare a static website, one internal API and 25 independent services.
+2. Choose a simple deployment option for each case. Explain your choice.
 
-**Setup:** Papier oder Markdown
+## Success criteria
 
-1. Vergleiche statische Dokumentationsseite, einzelne interne API und 25 unabhängige Services mit unterschiedlichen Releases.
-2. Wähle für jedes Szenario eine einfache Betriebsoption und begründe sie.
+- Consider cost and operational effort.
+- Do not recommend Kubernetes for every case.
 
-**Erfolgskriterien**
+**Hint:** Additional complexity must provide a clear benefit.
 
-- Kosten und Betriebsaufwand berücksichtigt
-- Keine pauschale Kubernetes-Empfehlung
-
-**Hinweis:** Komplexität muss einen konkreten Nutzen haben.
-
-[Lösung erst nach dem Versuch öffnen](solutions/exercise-1.md)
+[Read the solution after your attempt](solutions/exercise-1.md).

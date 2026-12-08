@@ -1,20 +1,22 @@
 # {{topic}} – Level {{level}}
 
-Begin with a substantive explanation of what the technology is, why it matters and how it works at this level. No course administration before the first useful explanation.
+Use English and WRITING_STANDARD.md. Insert visible definition boxes with templates/unit/definition.md when new technical terms first matter. Keep all explanations needed for the learning goal on this page.
 
-## Das Problem
-Explain a concrete scenario, cause and consequence.
-## Funktionsweise
-Develop the mechanism in successive sections. Define terms, show actual values or small code/config examples, explain diagrams and how components interact.
-## Anwendung und Grenzen
-Show trade-offs, failure scenarios and common misunderstandings.
-## Verständnisfragen
-Include questions and separately revealable answers directly here.
-## Zusammenfassung
-Connect the concepts and state the level's observable outcomes.
-## Optional weiterlernen
-Link practical exercises, interviews, assessment, units for deeper examples and the next level. Preserve stable IDs. Include installation-free reading and practical route where appropriate.
-## Quellen
-Primary sources, retrieval date, version scope and untested examples.
+Start with a useful technical explanation, not a table of links.
 
-Acceptance: a learner can reach the core level objectives by reading this page without opening another document. A list of links is not a chapter. Units add depth and practice; do not copy the core text verbatim.
+## The problem
+Explain the concrete problem in the reference system.
+## How it works
+Explain one idea at a time. Define terms before substantial use. Use small examples, diagrams and clear actors and actions.
+## Example and limits
+Show a worked example, failure cases and common mistakes.
+## Check your understanding
+Give in-page questions and answers that the reader can reveal after a first attempt.
+## Summary
+Connect the concepts and state the observable outcomes.
+## Optional practice and next steps
+Link exercises, interview questions, assessment, deeper units and the next level. Preserve all IDs.
+## Sources
+Primary sources, date, scope and untested examples.
+
+Acceptance: the reader can understand the core material without following a link. Review sentence length and definition coverage.

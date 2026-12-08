@@ -11,3 +11,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 4. Check DID-16/17: time to first useful result, clear entry, command/output alignment, failure recovery, safe context, and optional theory. Record which steps were actually executed and whether a learner tested the path.
 
 Apply DID-18/19: read the actual level index in isolation, ignore generated navigation, and test whether the level goals are explained rather than listed. Fail a link-only or administrative landing page.
+
+Apply DID-20–23 and WRITING_STANDARD.md. Check sentence length, term consistency, definitions at first substantial use and actual rendered boxes. Report exceptions and untested checks.

@@ -1,10 +1,8 @@
-# Musterantwort
+# Example answer
 
-Ein Deployment verwaltet Replikate, ein Service bietet einen stabilen Netzwerkzugriff auf passende Backends.
+A Deployment manages the desired Pods and application updates. Pod identities and addresses can change. A Service gives clients a stable network entry point.
 
-## Bewertungsrubrik
+## Scoring
 
-- Pods können wechseln: 2 Punkte
-- Stabiler Zugriffspunkt: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Pod identities and addresses can change: 2 points
+- Stable network entry point: 2 points

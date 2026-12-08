@@ -3,21 +3,21 @@
     "id": "kubernetes-l1-exercise-1",
     "topic_id": "kubernetes",
     "level": 1,
-    "title": "Orchestrierung entscheiden",
+    "title": "Choose an orchestration approach",
     "competency": "theory",
     "minutes": 15,
-    "objective": "Technologiewahl begründen",
-    "setup": "Papier oder Markdown",
+    "objective": "Explain when Kubernetes is useful.",
+    "setup": "Paper or Markdown",
     "instructions": [
-      "Vergleiche statische Dokumentationsseite, einzelne interne API und 25 unabhängige Services mit unterschiedlichen Releases.",
-      "Wähle für jedes Szenario eine einfache Betriebsoption und begründe sie."
+      "Compare a static website, one internal API and 25 independent services.",
+      "Choose a simple deployment option for each case. Explain your choice."
     ],
     "success_criteria": [
-      "Kosten und Betriebsaufwand berücksichtigt",
-      "Keine pauschale Kubernetes-Empfehlung"
+      "Consider cost and operational effort.",
+      "Do not recommend Kubernetes for every case."
     ],
     "hints": [
-      "Komplexität muss einen konkreten Nutzen haben."
+      "Additional complexity must provide a clear benefit."
     ],
     "solution_path": "solutions/exercise-1.md"
   }

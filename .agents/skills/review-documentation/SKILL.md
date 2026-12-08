@@ -11,3 +11,5 @@ Read AGENTS.md, architecture, requirements and applicable schemas/templates firs
 4. For learning content require review-didactics and review-technical-accuracy; document remaining questions and unperformed learner/browser tests.
 
 Distinguish content coverage from structural completeness. Explicitly report whether the entry page itself teaches the required concepts and whether links/build/learner tests were actually verified.
+
+Review English consistency, definition syntax, renderer config, legacy exceptions and the corresponding skills/templates. Report test evidence; do not claim a visual check without rendering.

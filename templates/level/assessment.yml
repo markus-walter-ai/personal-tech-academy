@@ -3,9 +3,9 @@
   level: 1
   type: quiz
   competency: theory
-  question: Welches Problem löst das Konzept?
+  question: What problem does the concept solve?
   expected_concepts:
-    - {concept: Problem korrekt benennen, points: 2}
+    - {concept: Identify the problem, points: 2}
   follow_up_questions: []
   estimated_minutes: 3
   solution_path: solutions/quiz.md

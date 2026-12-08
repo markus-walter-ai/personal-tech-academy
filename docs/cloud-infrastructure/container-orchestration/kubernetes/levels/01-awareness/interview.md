@@ -1,17 +1,19 @@
-# Interviewfragen
+# Interview questions
 
-## Frage 1
+Answer each question before you open the solution.
 
-Welches Problem löst Kubernetes?
+## Question 1
 
-4 min · 5 Punkte
+What problem does Kubernetes solve?
 
-[Antwort und Bewertung](solutions/interview-1.md)
+4 min · 5 points
 
-## Frage 2
+[Answer and scoring](solutions/interview-1.md)
 
-Warum braucht ein Deployment meist einen Service?
+## Question 2
 
-4 min · 4 Punkte
+Why does an application with a Deployment often need a Service?
 
-[Antwort und Bewertung](solutions/interview-2.md)
+4 min · 4 points
+
+[Answer and scoring](solutions/interview-2.md)

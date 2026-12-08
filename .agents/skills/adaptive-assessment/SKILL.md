@@ -8,3 +8,5 @@ Read AGENTS.md, architecture, requirements and applicable schemas/templates firs
 2. Choose one question at a time from studied levels, weak dimensions, due reviews and role relevance within session budget.
 3. Assess by rubric with partial credit, feedback, uncertainty and follow-ups; keep solutions hidden until attempt. Practical proof separate from quiz score.
 4. Record private assessment events with revision and next review; propose corrective tasks and allow corrections. Never commit personal raw answers.
+
+Use simple English for new questions and feedback by default. Assess technical understanding, not fluency, unless language is itself the learning objective.

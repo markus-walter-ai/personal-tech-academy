@@ -246,9 +246,9 @@ def breadcrumb(k, topic, source):
 
 def level_links(topic, source):
     return [
-        f"- {link(source, topic.level_dir(n) / 'index.md', label_level(topic, n))} (Inhalt vorhanden)"
+        f"- {link(source, topic.level_dir(n) / 'index.md', label_level(topic, n))} (Content available)"
         if n in topic.data["available_levels"]
-        else f"- {label_level(topic, n)} – geplant"
+        else f"- {label_level(topic, n)} – planned"
         for n in LEVELS
     ]
 
@@ -262,42 +262,42 @@ def prerequisites(k, topic, source, level=None):
         target = k.topics[p["topic_id"]]
         present = minimum in target.data["available_levels"]
         page = target.level_dir(minimum) / "index.md" if present else target.page
-        status = "" if present else " (Ziellevel noch geplant)"
-        rows.append(f"- {link(source, page, target.title)} · mindestens Level {minimum} · ab Level {start}{status}")
-    return rows or ["- Keine Voraussetzungen hinterlegt."]
+        status = "" if present else " (Target level is planned)"
+        rows.append(f"- {link(source, page, target.title)} · at least Level {minimum} · from Level {start}{status}")
+    return rows or ["- No prerequisites listed."]
 
 
 def topic_overview(k, topic):
     page = topic.page
-    lines = ["## Navigation und Wissensbeziehungen", "", breadcrumb(k, topic, page),
-             "", "### Lerntiefen", "", *level_links(topic, page),
-             "", "### Voraussetzungen", "", *prerequisites(k, topic, page),
-             "", "### Unterthemen", ""]
+    lines = ["## Navigation and related knowledge", "", breadcrumb(k, topic, page),
+             "", "### Learning levels", "", *level_links(topic, page),
+             "", "### Prerequisites", "", *prerequisites(k, topic, page),
+             "", "### Subtopics", ""]
     lines += [f"- {link(page, k.topics[x].page, k.topics[x].title)}"
-              for x in k.children(topic.id)] or ["- Keine Unterthemen hinterlegt."]
-    lines += ["", "### Verwandte Themen", ""]
+              for x in k.children(topic.id)] or ["- No subtopics listed."]
+    lines += ["", "### Related topics", ""]
     related = sorted((t, d["relation"]) for _, t, d in k.graph.out_edges(topic.id, data=True)
                      if d["relation"] not in {"parent", "prerequisite"})
     lines += [f"- {link(page, k.topics[t].page, k.topics[t].title)} · {r}"
-              for t, r in related] or ["- Keine Querverweise hinterlegt."]
+              for t, r in related] or ["- No related links listed."]
     lines += ["", "### Backlinks", ""]
     incoming = sorted((s, d["relation"]) for s, _, d in k.graph.in_edges(topic.id, data=True)
                       if d["relation"] != "parent")
     lines += [f"- {link(page, k.topics[s].page, k.topics[s].title)} · {r}"
-              for s, r in incoming] or ["- Keine eingehenden Querverweise."]
+              for s, r in incoming] or ["- No incoming links."]
     lines += ["", link(page, Path("_academy/dependencies.md"), "Dependency Explorer")]
     return lines
 
 
 def level_overview(k, topic, level):
     page = topic.level_dir(level) / "index.md"
-    lines = ["## Lernnavigation", "", breadcrumb(k, topic, page), "",
-             *level_links(topic, page), "", "### Lernvoraussetzungen", "",
+    lines = ["## Learning navigation", "", breadcrumb(k, topic, page), "",
+             *level_links(topic, page), "", "### Learning prerequisites", "",
              *prerequisites(k, topic, page, level)]
     if level > 1:
-        lines += ["", link(page, topic.level_dir(level - 1) / "index.md", "Vorheriges Level")]
+        lines += ["", link(page, topic.level_dir(level - 1) / "index.md", "Previous level")]
     if level + 1 in topic.data["available_levels"]:
-        lines += ["", link(page, topic.level_dir(level + 1) / "index.md", "Nächstes Level")]
+        lines += ["", link(page, topic.level_dir(level + 1) / "index.md", "Next level")]
     return lines
 
 
@@ -323,13 +323,13 @@ def build_navigation(k, stage):
         items.extend(section(child) for child in k.children(tid))
         return {topic.title: items}
 
-    nav = [{"Start": "index.md"}, *(section(tid) for tid in k.roots()),
+    nav = [{"Home": "index.md"}, *(section(tid) for tid in k.roots()),
            {"Dependency Explorer": "_academy/dependencies.md"}]
     other = sorted(p.relative_to(stage) for p in stage.rglob("*.md")
                    if p.relative_to(stage) not in included
                    and "solutions" not in p.relative_to(stage).parts)
     if other:
-        nav.append({"Weitere Inhalte": [p.as_posix() for p in other]})
+        nav.append({"More content": [p.as_posix() for p in other]})
     return nav
 
 
@@ -368,7 +368,7 @@ def generate(root, k):
         for level in sorted(topic.data["available_levels"]):
             append_page(stage, topic.level_dir(level) / "index.md", level_overview(k, topic, level))
     home = Path("index.md")
-    lines = ["## Themenlandkarte", ""]
+    lines = ["## Topic map", ""]
     for tid in k.roots():
         lines.extend(tree_lines(k, home, tid))
     lines += ["", link(home, Path("_academy/dependencies.md"), "Dependency Explorer")]
@@ -376,22 +376,22 @@ def generate(root, k):
 
     page = Path("_academy/dependencies.md")
     lines = ["# Dependency Explorer", "",
-             "Fachliche Beziehungen und Lernvoraussetzungen aus den Topic-Metadaten. "
-             "Nicht vorhandene Ziellevel bleiben sichtbar. Kein persönlicher Lernfortschritt.", ""]
+             "Topic relationships and learning prerequisites from the metadata. "
+             "Planned levels remain visible. This does not show personal progress.", ""]
     for tid in k.sorted_ids(k.topics):
         topic = k.topics[tid]
         lines += [f"## {link(page, topic.page, topic.title)}", "",
                   *prerequisites(k, topic, page), ""]
-    lines += ["## Mögliche Lernreihenfolge", "",
-              "Topologisch sortierte vorhandene Levels (keine persönliche Priorisierung). "
-              "Ein Level mit fehlenden Voraussetzungen ist noch nicht lernbereit.", ""]
+    lines += ["## Possible learning order", "",
+              "Available levels in dependency order, without personal priorities. "
+              "A level with missing prerequisites is not ready to study.", ""]
     for tid, level in nx.lexicographical_topological_sort(k.learning):
         topic = k.topics[tid]
         if level not in topic.data["available_levels"]:
             continue
         missing = [(t, n) for t, n in nx.ancestors(k.learning, (tid, level))
                    if n not in k.topics[t].data["available_levels"]]
-        status = " – fehlende Inhalte: " + ", ".join(
+        status = " – missing content: " + ", ".join(
             f"{md(k.topics[t].title)} L{n}" for t, n in sorted(missing)) if missing else ""
         lines.append(f"- {link(page, topic.level_dir(level) / 'index.md', topic.title + ' L' + str(level))}{status}")
     (stage / page).write_text("\n".join(lines) + "\n", encoding="utf-8")

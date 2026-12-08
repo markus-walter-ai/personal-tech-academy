@@ -9,3 +9,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 3. Use diagnostic questions and short remedial routes; never infer verified competence.
 
 Distinguish general developer literacy from topic-specific terms; provide necessary explanations inline on the level page. Optional links must not be required for core comprehension.
+
+Identify the unfamiliar terms, abbreviations and assumptions. Explain essential terms in visible boxes before substantial use.

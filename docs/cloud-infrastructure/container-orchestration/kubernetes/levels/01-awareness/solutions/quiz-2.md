@@ -1,10 +1,8 @@
-# Musterantwort
+# Example answer
 
-Nein. Replikate, Kapazität, Datenhaltung und Fehlerbehandlung müssen zusammenpassen.
+No. A cluster needs suitable resources and failure isolation. The application and its data services must also support availability.
 
-## Bewertungsrubrik
+## Scoring
 
-- Nein: 1 Punkte
-- Anwendung und Infrastruktur müssen geeignet sein: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- No: 1 points
+- Application and infrastructure must support availability: 2 points

@@ -9,3 +9,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 3. Prefer diagrams supporting a question over decorative complexity; check rendering separately.
 
 Put the diagrams needed for core understanding directly on the level page next to their explanations. Build diagrams progressively; no mandatory click-through.
+
+Use short English labels in diagrams. Introduce terms before they appear in diagrams. Explain arrows with clear actors and actions.

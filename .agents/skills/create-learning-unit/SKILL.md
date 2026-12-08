@@ -9,3 +9,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 3. Keep each unit readable independently with contextual recap; preserve structured assessment IDs.
 
 Units are optional extensions to a complete level chapter, not a substitute for core teaching. Preserve stable unit IDs and add examples or practice beyond the main narrative.
+
+Use English and the definition template. Keep terms consistent with the level chapter. A short reminder is acceptable, but do not duplicate large explanations.
