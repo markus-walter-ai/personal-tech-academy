@@ -25,3 +25,7 @@ Link the previous unit, course and next unit.
 Primary sources, date, version and verification status.
 
 Presentation: follow VISUAL_DESIGN.md. Use native cards only for navigation and summaries. Keep the actual explanation visible. Use templates/unit/interactive-example.md for a suitable registered model; always preserve a static example. Do not add arbitrary scripts or external dependencies.
+
+Concrete examples: for relevant architecture principles and patterns, apply DID-26. Insert the generic example first, followed by the AWS mapping using templates/unit/concrete-technology-example.md. Keep the same scenario. Record exceptions explicitly. Include verified sources and limits.
+
+Diagrams (DID-27): choose templates/unit/diagram-mermaid.md for simple flows and sequences or templates/unit/diagram-svg.md for important explanatory figures. Prefer templates/unit/diagram-compare-svg.md for before/after comparisons. Add local SVG assets, alt text, caption and explanatory prose; validate source and built references and review actual rendering.

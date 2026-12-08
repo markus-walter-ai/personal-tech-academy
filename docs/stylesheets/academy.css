@@ -56,3 +56,24 @@
 @media (prefers-reduced-motion: reduce) {
   .md-typeset .academy-widget *, .md-typeset .grid.cards * { transition: none !important; }
 }
+
+/* DID-27: static SVG teaching figures; preserve intrinsic aspect ratio. */
+.md-typeset img.academy-diagram {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  margin: 1.15rem auto .5rem;
+  border-radius: .65rem;
+  background: #fbfcfe;
+}
+.md-typeset .mermaid {
+  padding: clamp(.5rem, 2vw, 1rem);
+  background: var(--academy-surface);
+  text-align: center;
+  overscroll-behavior-inline: contain;
+}
+.md-typeset .mermaid svg { display: block; margin-inline: auto; }
+@media (max-width: 600px) {
+  .md-typeset img.academy-diagram { max-width: 100%; margin-block: .9rem .4rem; }
+}

@@ -10,7 +10,7 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | KNO-05 | Typisierte Beziehungen parent, prerequisite mit Mindestlevel, related, alternative, used_by, implementation, extends | Graph prüft Eltern- und Voraussetzungspfad auf Zyklen |
 | KNO-06 | Automatische Übersichten, Breadcrumbs, Topic Explorer, Dependency Explorer, Backlinks, Level-Wechsel, Lernpfade, Volltextsuche | Neue Nodes ohne manuelle Navigationspflege sichtbar |
 | KNO-07 | English by default; STE-inspired plain language; motivation, architecture, flows, examples, trade-offs, failures and sources | Jede Stufe erfüllt passendes Template; Ausnahmen begründet |
-| KNO-08 | Mermaid/C4-Diagramme, realistische Enterprise-Beispiele | Diagramme rendern, fachlicher Review |
+| KNO-08 | Mermaid/C4 and curated SVG diagrams; realistic enterprise examples | Diagramme rendern, fachlicher Review |
 | KNO-09 | Tablet-taugliche HTML-Oberfläche und Offline-Lesen | Navigation/Suche auf Zielgeräten getestet |
 | RES-01 | Research Inbox für Stichwörter, mehrere Themen, Fokus und optionales Ziellevel | Jeder Auftrag hat ID, Status und Ergebnislink |
 | RES-02 | Hintergrundverarbeitung mit GitHub Actions | Freigegebenes Issue startet Worker unabhängig vom Laptop |
@@ -75,3 +75,5 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-23 | Keep the authoring system aligned | Each change to learning design updates relevant skills, templates and requirements in the same PR; review reports actual changes |
 | DID-24 | Consistent responsive visual learning design | Shared styles, readable diagrams, visible definitions, native course cards; desktop/tablet and keyboard checks documented |
 | DID-25 | Interactive models when pedagogically useful | Model inputs and results are labeled, limitations and static fallback are visible, calculation tests pass, no tracking or external runtime dependency |
+| DID-26 | Connect general architecture concepts to a concrete technology | For each relevant architecture principle, pattern or distributed-system concept, show a generic example first and a concrete AWS example directly after it. Use the same scenario, labeled diagram, service roles, remaining application responsibilities, limitations and verified primary sources. If no useful mapping exists, state why. |
+| DID-27 | High-quality instructional diagrams | Choose a format per teaching goal. Prefer curated SVG for key comparisons and explanatory architectures; retain Mermaid for simple flows and sequences. Use the shared visual grammar, accessible labels, local safe SVG assets, responsive rendering and captions. CI validates SVG structure and built references; document actual visual review and untested viewports. |

@@ -33,6 +33,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Learning model tests
         run: node --test tests/reading_widgets.test.cjs
+      - name: Validate static teaching diagrams
+        run: python scripts/check_diagrams.py
       - name: Validate and generate knowledge pages
         run: python scripts/knowledge_engine.py
       - name: Build
@@ -40,6 +42,7 @@ jobs:
       - name: Check output
         run: |
           python scripts/check_reading_site.py
+          python scripts/check_diagrams.py --site site
           test -s site/index.html
           test -s site/_academy/dependencies/index.html
           test -s site/_academy/graph.json

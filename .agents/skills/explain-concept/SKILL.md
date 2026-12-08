@@ -11,3 +11,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 Use a coherent worked example across the entire level page. Explain what happens, who performs it, why and what changes when it fails; no unexplained mandatory cross-links.
 
 Use short English sentences with one main idea. Name the actor and action. Use one term for one concept. Place a definition and concrete example before substantial use.
+
+Use the same data, request and failure in the generic example and AWS mapping. Explain the service role, actual action and remaining application responsibility. Do not equate buying a managed service with applying a design principle.

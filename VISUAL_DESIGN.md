@@ -7,10 +7,43 @@ The Academy uses a static, content-first website. The visual design supports und
 - Keep the chapter text immediately visible on every level page.
 - Use short paragraphs, clear headings, visible definition boxes and readable tables.
 - Use native Zensical card grids for topic and course landing pages.
-- Use Mermaid for architecture, control flows and sequence diagrams. Explain the arrows in text.
+- Use Mermaid for simple flows and sequence diagrams. Prefer curated SVG for key architecture comparisons and explanatory diagrams with important layout. Explain the arrows in text.
 - Use color as a secondary signal. Always provide a text label for status or meaning.
 - Support narrow screens and keyboard operation. Keep native navigation and search.
 - Keep all assets in the repository. Avoid new external scripts, fonts, trackers or services.
+
+## Hybrid diagram contract (DID-27)
+
+Choose the format by teaching goal:
+- Mermaid: simple flows, sequence diagrams, dependencies, and small graphs with clear automatic layout. Use short labels and explicit arrow operations.
+- Curated SVG: before/after comparisons, fault boundaries, layered systems, generic/AWS comparisons, and diagrams where placement, alignment, or semantic color matters. Prefer this format for the key explanatory diagrams.
+- Interactive model: only for meaningful state or calculation changes, under the existing registered-widget contract.
+
+### Visual grammar
+
+Use rounded rectangles for actors, applications and workers; cylinders for databases. Use thin solid arrows for requests and data, dashed arrows for control/management paths, and explicit labels for failures and success. Do not rely on color alone. Introduce terms before the diagram. Explain direction and result afterwards.
+
+Use this palette on a fixed light diagram surface, also in dark site themes:
+| Role | Fill | Stroke |
+| --- | --- | --- |
+| Application or data | #eaf2ff | #2864b7 |
+| Supporting infrastructure | #f1f5f9 | #64748b |
+| Worker or processing | #fff3df | #a65a0a |
+| External or managed provider | #f4edff | #7544ae |
+| Failure | #fff0ee | #b42318 |
+| Success | #e9f8ef | #18794e |
+
+Use #172b46 for body text, #52637a for normal arrows, #fbfcfe for canvas, #d4dce6 for its border. Use system sans-serif fonts; do not download fonts. A 480-unit canvas, 15-unit node labels, 13-unit edge labels, 20-unit titles, 9-unit corner radii and 1.7–1.8-unit strokes are recommended starting values. Adjust only to avoid overlap and improve reading. Keep a safe margin around all content. Use explicit viewBox, width and height. Target roughly five to seven primary nodes per view; split complex flows into labeled phases when needed. Stack comparisons vertically for tablet and mobile reading. Keep equivalent actors aligned. Avoid crossings; do not route arrows through unrelated nodes or labels. Review at a 360 CSS-pixel narrow viewport as well as tablet and desktop. Prefer readable labels over dense detail.
+
+### Asset workflow
+
+1. Decide the question, actors, edge meanings and intended format.
+2. Use templates/unit/diagram-mermaid.md or templates/unit/diagram-svg.md. For comparisons use templates/unit/diagram-compare-svg.md and templates/diagrams/comparison.svg as a starting point.
+3. Save curated, editable SVG source next to the lesson as diagrams/<stable-kebab-case-name>.svg. Use Markdown image syntax with a meaningful alt description and the academy-diagram class, followed by a visible caption and prose. The SVG must have title and desc.
+4. Use only static SVG geometry and text. Local marker references are allowed. No scripts, event handlers, foreignObject, embedded images, external links, fonts, network resources or CSS imports. No inline HTML SVG in the chapter; reference the local asset.
+5. Apply shared academy.css. Preserve a light SVG canvas in dark mode. Keep SVG width responsive and aspect ratio intact; never stretch.
+6. Run python scripts/check_diagrams.py and after the Zensical build python scripts/check_diagrams.py --site site. Record a rendered visual review with viewport and issues. Structural validation checks safety, metadata, local references and built assets, not artistic quality.
+7. Record the chosen format and why in the review. Migrate legacy Mermaid incrementally, not by blind conversion.
 
 ## Interactive teaching
 
