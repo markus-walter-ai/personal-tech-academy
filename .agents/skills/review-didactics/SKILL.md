@@ -7,3 +7,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 1. Apply DID-01–15 against each changed unit and level; record evidence, failures and concrete revisions.
 2. Check concept order, question coverage, diagram interpretation, objective/check match, example continuity and navigation.
 3. Distinguish independent review, self-review and real learner feedback; do not claim unperformed tests.
+
+4. Check DID-16/17: time to first useful result, clear entry, command/output alignment, failure recovery, safe context, and optional theory. Record which steps were actually executed and whether a learner tested the path.

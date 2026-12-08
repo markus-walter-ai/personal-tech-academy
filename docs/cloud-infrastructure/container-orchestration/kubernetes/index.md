@@ -1,77 +1,23 @@
-# Kubernetes
+# Kubernetes verstehen und anwenden
 
-## Start hier – Kubernetes von Grund auf lernen
+Du kannst bereits Software entwickeln. Jetzt lernst du, wie Kubernetes deine Anwendung ausführt, mehrere Instanzen verwaltet und bei einem Ausfall reagiert.
 
-Wenn du Kubernetes noch nicht sicher erklären kannst, beginne nicht mit der Komponentenübersicht. Lerne anhand einer Python-Bestell-API zuerst, warum wir überhaupt mehrere Instanzen und Orchestrierung benötigen. Danach bauen wir die Architektur Schritt für Schritt auf.
+**[Jetzt starten: Deinen ersten Cluster erreichen →](course/01-cluster.md)**
 
-**[Kurs starten: Level 1, Einheit 1 →](levels/01-awareness/units/01-one-server.md)**
+In den ersten drei Lektionen bringst du einen kleinen HTTP-Dienst zum Laufen, rufst ihn auf und beobachtest, was Kubernetes dabei tut. Du brauchst weder Cloud-Konto noch Kubernetes-Vorkenntnisse. Mit einem Browser-Playground geht es auch ohne Installation.
 
-- [Level 1 – Geführter Einstieg](levels/01-awareness/index.md): 6 Einheiten, ca. 105 min + 35 min Abschluss.
-- [Level 2 – Architektur verstehen](levels/02-understanding/index.md): 9 Einheiten, ca. 195 min + 50 min Abschluss.
-- [Level 3 – Implementieren](levels/03-implementation/index.md): bestehendes Praxislevel; noch nicht auf das neue Kursformat umgestellt.
+## Dein praktischer Einstieg
 
-Keine Installation für Level 1 und 2. Die folgende Übersicht ist zum Nachschlagen gedacht, nicht als Einstieg vorausgesetzt.
-
-## Kurzüberblick
-
-Kubernetes (K8s) verwaltet containerisierte Anwendungen auf einem Cluster. Statt einzelne Container manuell zu starten, definierst du den gewünschten Zustand über eine API. Controller versuchen laufend, den beobachteten Zustand daran anzunähern.
-
-**Referenzkapitel:** fünf kumulative Lerntiefen, Praxis und Prüfungsfragen mit separaten Lösungen. Level 3 ist ein sinnvoller Einstieg in selbstständige Anwendungsbereitstellung; Level 4/5 behandeln Betrieb und Architektur. Die Inhalte sind ein Review-Entwurf, kein Nachweis erworbener Kompetenz.
-
-## Motivation und Einordnung
-
-Ein Unternehmen betreibt beispielsweise eine Bestell-API mit mehreren Replikaten. Deployments, Service Discovery, Rollouts und Ressourcenregeln reduzieren manuellen Betriebsaufwand. Kubernetes löst nicht automatisch Datenbankkonsistenz, Fehler im Anwendungscode, Sicherheit oder eine sinnvolle Service-Aufteilung. Kleine Anwendungen sind oft auf einer VM oder einem Managed Container Service einfacher zu betreiben.
-
-## Architektur und Zusammenhänge
-
-```mermaid
-flowchart TD
-    Git[Git und CI/CD] --> API[Kubernetes API]
-    API --- ETCD[(etcd)]
-    C[Controller] <--> API
-    S[Scheduler] <--> API
-    API <--> K[kubelet]
-    K --> R[Container Runtime]
-    R --> P[Pods]
-    Client[Client] --> Service[Service]
-    Service --> P
-```
-
-Der Steuerungspfad und der Datenpfad sind verschieden: API-Requests verändern Clusterobjekte; fachliche HTTP-Requests erreichen Workloads über Netzwerkkomponenten.
-
-## Voraussetzungen
-
-Container- und Netzwerkgrundlagen ab Level 2. Ab Level 3: YAML, Shell, Git und grundlegendes Linux-Verständnis (noch keine eigenen Academy-Nodes). Übungen verwenden einen Wegwerfcluster, niemals einen produktiven Cluster.
-
-## Unterthemen
-
-- [Workloads](workloads/index.md): Pod, Deployment, StatefulSet, Job.
-- [Cluster Networking](cluster-networking/index.md): Service, DNS, NetworkPolicy.
-- [Production Operations](operations/index.md): Rollout, Observability, Störungen.
-- [Security](security/index.md): RBAC, Isolation und Workload Identity.
-
-Unterthemen sind zunächst fachliche Übersichten; die vollständigen Lernstufen befinden sich hier im Hauptkapitel. Die Navigation wird aus den Topic-Metadaten erzeugt.
-
-## Lernpfad
-
-| Level | Nachweis | Richtwert inkl. Praxis |
+| Schritt | Ergebnis | Zeit |
 |---|---|---:|
-| 1 Awareness | Nutzen und Grenzen erklären | 2 h 20 min |
-| 2 Understanding | API, Scheduler, Controller, Netzwerkfluss erklären | 4 h 5 min |
-| 3 Implementation | Deployment, Service, Skalierung und Rollout im Lab | 3–4 h |
-| 4 Production | Fehler anhand von Evidenz analysieren und beheben | 3–5 h |
-| 5 Expertise | Plattform-ADR und Ausfallkonzept begründen | 2–3 h |
+| [1. Einen Cluster erreichen](course/01-cluster.md) | Du siehst einen betriebsbereiten Rechner | 15–30 min |
+| [2. Eine Anwendung starten](course/02-deploy.md) | Du erhältst eine echte HTTP-Antwort | 20 min |
+| [3. Verstehen, skalieren und Ausfall beobachten](course/03-explore.md) | Du erklärst Deployment, Pod und Sollzustand | 25–30 min |
 
-## Alternativen und verwandte Themen
+Installationszeit kann zusätzlich anfallen. Ein einfaches NGINX-Image dient zunächst als Ersatz für unseren späteren Python Order Service. Du musst noch keinen eigenen Container bauen.
 
-Docker/Podman führen Container aus; Kubernetes orchestriert Workloads. Managed Container Services abstrahieren mehr Infrastruktur. Helm und GitOps können Deployment-Prozesse unterstützen, ersetzen aber nicht die Kubernetes API. [IAM](../../../security/iam/index.md) liefert den allgemeinen Identitäts- und Zugriffskontext.
+## Lieber lesen oder nachschlagen?
 
-[Generischer Lernplan und Golden Sample](reference-guide.md).
+[Wissensbibliothek mit Architektur, fünf Lerntiefen, Übungen und Interviewfragen →](knowledge.md)
 
-## Quellen und Versionsstand
-
-Primärquellen, am 08.12.2026 recherchiert; Beispiele verwenden etablierte Kubernetes APIs (`v1`, `apps/v1`). Kein Anspruch auf eine bestimmte Cluster-Version; Versionskompatibilität und aktuelle Sicherheitshinweise vor Produktion prüfen.
-
-- [Concepts](https://kubernetes.io/docs/concepts/)
-- [Cluster Architecture](https://kubernetes.io/docs/concepts/architecture/)
-- [kind Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start)
+Die folgenden automatisch erzeugten Wissensbeziehungen sind optional. Du brauchst sie nicht, um mit dem Kurs anzufangen.
