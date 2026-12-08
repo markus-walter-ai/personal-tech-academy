@@ -15,3 +15,6 @@ Next: review M0, implement graph validation with invalid fixtures, set up local 
 
 ## Didactic checkpoint before Research Agent
 Review Kubernetes Level 1/2 as guided courses, verify links/rendering, collect actual learner feedback and refine LEARNING_DESIGN.md. Only then scale automated content generation. Levels 3–5 retain their existing content until upgraded. No change to public hosting or personal progress storage.
+
+## Knowledge Creator pilot status
+M3 pilot code supports one new Awareness-level topic per owner-approved issue. The worker, skill loader, source retrieval, review/repair, staging, receipt and PR workflow are implemented in a feature PR. Before scaling: configure opt-in and credentials, run an actual owner-approved pilot issue, review source quality and rendered diagrams with the learner. Extend to existing-topic updates, multiple topics, Levels 2–5, prerequisite planning and private task scheduling only after successful pilot evaluation.

@@ -172,7 +172,7 @@ class Responses:
                                 if isinstance(url, str) and urlsplit(url).scheme == "https":
                                     sources.add(url)
         output = "\n".join(parts)
-        need(bool(output.strip()), "Empty API response")
+        need(bool(output.strip()) and not SENSITIVE.search(output), "Empty API response or possible secret")
         usage = raw.get("usage") or {}
         self.usage.append({"role": role, "input_tokens": usage.get("input_tokens"),
                            "output_tokens": usage.get("output_tokens"),
@@ -372,7 +372,7 @@ def generate(provider, request, catalogue, root):
                     return folder, meta, candidate, checks, round_no, revision_notes, research, plan
         if round_no == MAX_ROUNDS:
             raise Blocked("Repair budget exhausted; no commit")
-        revision_notes.extend(f"Round {round_no}: addressed {x}" for x in problems)
+        revision_notes.extend(f"Round {round_no}: revision requested for {x}" for x in problems)
         raw = provider.call("Content Author repairing draft", task + "\nCorrect ALL listed findings. Return the complete revised candidate.",
                             {**context, "previous_candidate": raw, "findings": problems}, tokens=16000)
     raise Blocked("Unexpected review state")
@@ -429,8 +429,7 @@ def prepare(root, event, provider_factory=Responses):
     run_checks()
     path = folder.relative_to(root).as_posix()
     git("add", "--", path)
-    manifest = json.loads(git("diff", "--cached", "--name-only", "--no-renames", "--")
-                          and subprocess.check_output([sys.executable, "scripts/check_learning_review.py",
+    manifest = json.loads(subprocess.check_output([sys.executable, "scripts/check_learning_review.py",
                             "--staged", "--manifest"], text=True))
     receipt = {"version": 1, "decision": "ready", "reviewer_mode": "separate_reviewer",
                "rounds": rounds, "files": manifest, "checks": checks,
@@ -469,7 +468,7 @@ def main():
         prepare(root, json.loads(read(args.event)))
     except (Blocked, OSError, ValueError, subprocess.SubprocessError, knowledge_engine.KnowledgeError) as exc:
         # Keep diagnostics bounded; model output and issue text are never echoed.
-        print("BLOCKED: " + type(exc).__name__ + ": " + str(exc)[:300], file=sys.stderr)
+        print("BLOCKED: " + type(exc).__name__ + (": " + str(exc)[:250] if isinstance(exc, Blocked) else "; inspect trusted local diagnostics"), file=sys.stderr)
         return 1
     return 0
 

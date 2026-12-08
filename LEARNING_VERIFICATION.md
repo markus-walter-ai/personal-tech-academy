@@ -1,6 +1,6 @@
 # Pre-commit learning verification
 
-DID-28 / RES-10. This is a semantic quality gate followed by a deterministic evidence check. The verifier is a skill, not an already deployed autonomous model service.
+DID-28 / RES-10. This is a semantic quality gate followed by a deterministic evidence check. The verifier is a skill. The Knowledge Creator pilot can invoke it in a separate model request; live activation and human evaluation are still required.
 
 ## Authoring workflow
 
@@ -61,10 +61,10 @@ If you have existing hooks, integrate these checks into them rather than overwri
 
 ### Connector-only and future Research Agent workflow
 
-A remote API does not execute local hooks. The worker must prepare the complete draft, run the semantic verifier, repair and verify, then compute exact Git blob IDs (or create unreferenced Git blobs, without a commit). Prepare the receipt and include it in the same Git tree and commit as the verified files. Verify the final content before updating the branch ref. Do not use a file creation API that commits individual lesson files before semantic verification. Record the base revision, checks and review mode in the PR. A blocked request cannot create or push a learning-content commit. The autonomous worker is planned, not deployed by this change.
+A remote API does not execute local hooks. The worker must prepare the complete draft, run the semantic verifier, repair and verify, then compute exact Git blob IDs (or create unreferenced Git blobs, without a commit). Prepare the receipt and include it in the same Git tree and commit as the verified files. Verify the final content before updating the branch ref. Do not use a file creation API that commits individual lesson files before semantic verification. Record the base revision, checks and review mode in the PR. A blocked request cannot create or push a learning-content commit. The bounded worker is implemented under agents/knowledge_creator.py; activation and live evaluation are separate.
 
 ### CI and limits
 
 CI checks every PR from its merge base to its head, with full Git history available. It rejects missing, stale, malformed or non-ready receipts for changes in docs/ (except review.md). It checks that applicable review dimensions have evidence and that no failed test is declared in a ready receipt. Existing content is not retroactively required to have receipts. Local hooks are convenience guards and can be bypassed; branch protection and human review are separate settings.
 
-No deterministic checker can establish that a paragraph is understandable or that a reported review really happened. A receipt is an attestation tied to file content, not a cryptographic proof of reviewer identity or timing. Do not claim that a build validates the pedagogy. Actual runtime, browser/tablet/mobile and learner tests must be reported separately. Known failures or missing essential evidence block readiness. No automatic LLM calls, cost or publication are introduced here.
+No deterministic checker can establish that a paragraph is understandable or that a reported review really happened. A receipt is an attestation tied to file content, not a cryptographic proof of reviewer identity or timing. Do not claim that a build validates the pedagogy. Actual runtime, browser/tablet/mobile and learner tests must be reported separately. Known failures or missing essential evidence block readiness. The deterministic CI gate makes no LLM calls. The separately opt-in Knowledge Creator workflow uses paid API calls and does not publish automatically.
