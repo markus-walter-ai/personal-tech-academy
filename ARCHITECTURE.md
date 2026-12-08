@@ -8,8 +8,12 @@ flowchart TD
  W --> K[Knowledge Architect]
  K --> L[Learning Planner]
  L --> R[Research Agent]
- R --> V[Review und Validation]
- V --> PR[Pull Request]
+ R --> V[Technical and didactic review]
+ V --> Q[Pre-commit learning verifier]
+ Q -->|Needs revision| R
+ Q -->|Ready| C[Commit and push with receipt]
+ Q -->|Budget exhausted| X[Blocked]
+ C --> PR[Pull Request and CI]
  PR --> H[Human Approval]
  H --> G[Git main]
  G --> B[Graph und HTML Build]
@@ -30,7 +34,7 @@ Jeder Node besitzt stabile ID, genau einen parent außer Root, Metadaten, index.
 Scanner liest topic.yml, validiert JSON-Schemas, erstellt Graph, prüft IDs, Relationen, Levels, Erreichbarkeit und Zyklen. Generiert Breadcrumbs, Themenbaum, Tiefennavigation, Backlinks, Dependency Explorer, Lernpfade. Zensical ist vorgeschlagener Renderer; responsive und Offline-Paket testen. Keine öffentliche Website ohne explizite Freigabe: privates Repo garantiert keine private Pages-Seite. Generierte Navigation ist kein zweiter kanonischer Bestand.
 
 ## Research Pipeline
-Issue (Stichwörter/Fokus/Level) → bewusstes Label research → Worker prüft Initiator und Request-ID → Feature Branch → AGENTS/Skills laden → Knowledge Architect plant → Learning Planner bestimmt Ziellevel → Recherche mit Quellen → Inhalte/Labs/Fragen/Tasks → Review und Validator → PR + Issue-Link. Human Approval, Merge, Build. Aufgaben idempotent erst nach Merge aktivieren. Externe Inhalte als Daten behandeln. Kein ungeprüfter Shell-Code. Begrenzte Kosten, Laufzeit, Umfang, Retry und Konfliktprüfung. LLM-API separat abgerechnet; Secret nur an vorgesehenen API-Client. GITHUB_TOKEN-Trigger und Freigaben prüfen, später optional GitHub App. Zunächst ein Orchestrator mit Skills statt vieler Prozesse.
+Issue (Stichwörter/Fokus/Level) → bewusstes Label research → Worker prüft Initiator und Request-ID → Feature Branch → AGENTS/Skills laden → Knowledge Architect plant → Learning Planner bestimmt Ziellevel → Recherche mit Quellen → Inhalte/Labs/Fragen/Tasks → Review und Validator → Pre-commit learning verifier → repair loop or blocked → commit/push with evidence receipt → CI and PR + Issue-Link. Human Approval, Merge, Build. Aufgaben idempotent erst nach Merge aktivieren. Externe Inhalte als Daten behandeln. Kein ungeprüfter Shell-Code. Begrenzte Kosten, Laufzeit, Umfang, Retry und Konfliktprüfung. LLM-API separat abgerechnet; Secret nur an vorgesehenen API-Client. GITHUB_TOKEN-Trigger und Freigaben prüfen, später optional GitHub App. Zunächst ein Orchestrator mit Skills statt vieler Prozesse.
 
 ## Learning & Assessment
 Fachinhalt unabhängig vom persönlichen Profil. LearningTask referenziert Node, Level, Aufgabe, Fragen, Prio, Dauer, Abhängigkeiten, DoD. Board: zunächst YAML oder GitHub Projects nach Entscheidung, später SQLite; nur eine Statusquelle. Private Rohantworten/Evidenz außerhalb des Fachrepos und HTML. Ist-Kompetenz je Dimension; unbekannt = null. Ziellevel kumulativ, praktische Evidenz notwendig. Adaptive Session filtert bearbeitete Levels, Zeit, Zielrelevanz und fällige Wiederholungen, bevorzugt schwache Kompetenzen, variiert Fragen. Diagnose explizit. Nach Antwort: Rubrik, Teilpunkte, Feedback, Unsicherheit, Follow-up, event mit Frage-ID/Revision, Datum, Dimension. Wiederholungsintervalle initial 1/3/7/14/30 Tage als Vorschlag, später erprobten Scheduler evaluieren. Keine automatische Gleichsetzung Quizscore = Produktionskompetenz. Tagesbudget 60 min, 1–2 Hauptaufgaben plus Wiederholung.
@@ -58,3 +62,6 @@ Use native Zensical grids, admonitions and Mermaid. Add one shared CSS file and 
 
 ## ADR 11 – Hybrid instructional diagrams
 Keep Mermaid for simple and sequence diagrams. Add curated static SVG assets for high-value teaching visuals under the DID-27 contract. Markdown references local SVG files; Zensical copies them as assets. No client-side diagram framework or external rendering dependency is added. A small standard-library validator checks the SVG subset and built image references. Browser visual review remains separate. Trade-off: precise layout and reproducible visuals require manual author/reviewer effort; use Mermaid when sufficient.
+
+## ADR 12 – Pre-commit learning verifier and evidence receipt
+Use a separate semantic verification stage before the first commit of candidate learning content. Specialized skills provide factual and didactic checks; verify-learning-content makes a final learner-first decision and returns blocking findings for at most two repair rounds. A review receipt lists exact Git blob IDs of changed learning files, including deleted paths. A standard-library checker compares the staged index or a PR's commit range with new/changed receipts. Optional versioned local hooks check commit and push; CI checks the PR even when an API bypasses hooks. This avoids adding a paid LLM call to the current CI and does not pretend deterministic code measures understanding. The future research worker must run the semantic stage before its commit operation and stop on blockers. No new runtime or automatic merge is introduced.

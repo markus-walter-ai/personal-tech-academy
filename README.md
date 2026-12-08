@@ -8,6 +8,7 @@ AI-assisted technical knowledge base and adaptive learning platform.
 - [Visual design](VISUAL_DESIGN.md)
 - [Reference system](docs/reference-system/index.md)
 - [Agent rules](AGENTS.md)
+- [Pre-commit learning quality gate](LEARNING_VERIFICATION.md)
 - [Roadmap](ROADMAP.md)
 - [Learning profile](profile/learning-goals.yml)
 - [Knowledge library](docs/index.md)

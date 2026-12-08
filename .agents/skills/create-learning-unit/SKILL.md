@@ -13,3 +13,5 @@ Units are optional extensions to a complete level chapter, not a substitute for 
 Use English and the definition template. Keep terms consistent with the level chapter. A short reminder is acceptable, but do not duplicate large explanations.
 
 Use the shared visual styles and native definition boxes. Use the interactive-example template only where a model supports the unit objective.
+
+Before committing a new or revised unit, use verify-learning-content on the whole unit and its level context. A minimal worked example and a learner answer must follow from the text. Repair and reverify before commit.

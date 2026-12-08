@@ -67,3 +67,5 @@ Automated checks test model calculations and the presence of assets and model ma
 ## References
 
 [Zensical customization](https://zensical.org/docs/customization/), [card grids](https://zensical.org/docs/authoring/grids/), [admonitions](https://zensical.org/docs/authoring/admonitions/), accessed 2026-12-08. Existing pinned renderer remains unchanged.
+
+For DID-28, the final verifier checks whether each important diagram teaches a specific idea, whether a minimal example remains understandable without the visual, and whether the rendered labels, arrows and layout are clear. Record actual viewports or state that rendering was unavailable. Missing essential visuals or known misleading diagrams block commit until repaired. Decorative figures are not a substitute for a worked example.
