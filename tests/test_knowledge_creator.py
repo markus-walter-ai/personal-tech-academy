@@ -120,6 +120,8 @@ class CreatorTests(unittest.TestCase):
         contract = kc.load_contract(root)
         for name in kc.SKILLS:
             self.assertIn(".agents/skills/" + name + "/SKILL.md", contract)
+        for skill_file in (root / ".agents/skills").glob("*/SKILL.md"):
+            self.assertIn(skill_file.relative_to(root).as_posix(), contract)
         self.assertIn("templates/review/learning-verification.json", contract)
         self.assertLess(len(kc.pack(contract).encode()), kc.MAX_INPUT_BYTES)
 
