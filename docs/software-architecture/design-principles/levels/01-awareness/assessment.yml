@@ -1,0 +1,23 @@
+[
+  {
+    "id": "architecture-design-principles-l1-quiz-1",
+    "topic_id": "architecture-design-principles",
+    "level": 1,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "A client retries a create-order request after a timeout. How can the service avoid creating a second order?",
+    "expected_concepts": [
+      {
+        "concept": "Reuse an idempotency key for the same logical request",
+        "points": 2
+      },
+      {
+        "concept": "Store the order and key atomically and protect against concurrent duplicates",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-1.md"
+  }
+]
