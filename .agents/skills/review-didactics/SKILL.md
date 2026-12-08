@@ -19,3 +19,5 @@ Apply DID-24/25. Check the actual reading flow, diagram clarity, model inputs an
 Apply DID-26: check each relevant generic example has an immediately following concrete example or an explicit exception. Check scenario continuity, service definitions, labeled diagrams and whether the reader can explain the mapping without a second tab.
 
 Apply DID-27: check the diagram answers one learning question, actors and directions match the prose, labels remain readable, colors have text equivalents, and comparisons share a visual grammar. Check actual narrow, tablet and desktop rendering; document viewport, overlaps, clipping and unresolved issues.
+
+Provide section-specific learner-first findings to verify-learning-content. Include a teach-back attempt, the smallest worked example, and the transfer check. Treat a missing essential example or incomprehensible causal step as a blocker. Recheck repaired text in context.

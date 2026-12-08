@@ -42,3 +42,5 @@ Consulted 2026-12-08:
 - [tekom presentation about STE](https://jahrestagung.tekom.de/tagungsprogramm/detail/asd-ste100-simplified-technical-english-a-controlled-natural-language-beyond-aerospace-and-defence)
 - [AusSTE summary of writing principles](https://www.ausste.com.au/about-ste/)
 - [Zensical admonitions](https://zensical.org/docs/authoring/admonitions/)
+
+Before committing learning material, use verify-learning-content to read the final lesson in context. Record a concrete comprehension finding or evidence for the language check. Correct blocking ambiguities and reread the revision. The check is not a formal ASD-STE100 certification.

@@ -13,3 +13,5 @@ Check definitions, actor/action statements and limits against authoritative sour
 Check each teaching model against its documented assumptions and numerical examples. Distinguish a simulation from a real system. Validate boundary cases and do not claim a model guarantees production behavior.
 
 For concrete AWS examples, verify service roles and integration behavior from primary sources. Check for false guarantees about availability, idempotency, consistency, delivery, scaling and cost. Distinguish application code from managed service behavior. No claim of deployment without evidence.
+
+Provide source and example evidence to verify-learning-content. Flag unsupported important claims, incorrect outputs, unsafe commands and contradictions as blockers. Distinguish conceptual reasoning from executed tests; never mark an unrun test as passed.

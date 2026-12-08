@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 1,
+  "files": {
+    "docs/REPLACE.md": "REPLACE_WITH_GIT_BLOB_ID"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+    }
+  },
+  "revisions": [],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "REPLACE: actual result or specific limitation"
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "REPLACE: actual result or specific limitation"
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "REPLACE: actual result or specific limitation"
+    },
+    "automated": {
+      "status": "not_run",
+      "evidence": "REPLACE: actual result or specific limitation"
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "REPLACE: actual result or specific limitation"
+    }
+  },
+  "limitations": [
+    "REPLACE: remaining non-blocking limitations, or remove if none"
+  ]
+}

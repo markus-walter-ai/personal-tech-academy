@@ -5,7 +5,7 @@ Each milestone separate PR. Small tasks fitting roughly one hour per day; no gua
 | M0 Foundation | Review requirements, architecture, agents, schemas, templates, profile and seed node |
 | M1 Knowledge Core | Graph scanner/validator, auto-navigation, Zensical local; one topic fully developed through five levels |
 | M2 CI / Reading | PR checks, build artifact, ruleset; explicitly approved protected deployment; offline test |
-| M3 Research | Issue template, label/status, bounded API worker, source retrieval, review, idempotent PR |
+| M3 Research | Issue template, label/status, bounded API worker, source retrieval, mandatory pre-commit verifier/repair loop and evidence receipt, idempotent PR |
 | M4 Planning | Calibrate profile, score, level targets, dependency order, persistent task board |
 | M5 Assessment | Exercises/questions/rubrics, adaptive session, evidence and repetition |
 | M6 Interactive UI | FastAPI/SQLite if required, auth, sync, export/deletion, interview/quiz UI |

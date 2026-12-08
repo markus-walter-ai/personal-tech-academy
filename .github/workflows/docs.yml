@@ -23,6 +23,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
@@ -33,6 +34,12 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Learning model tests
         run: node --test tests/reading_widgets.test.cjs
+      - name: Verify learning review receipt
+        if: github.event_name == 'pull_request'
+        env:
+          REVIEW_BASE: ${{ github.event.pull_request.base.sha }}
+          REVIEW_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/check_learning_review.py --base "$REVIEW_BASE" --head "$REVIEW_HEAD"
       - name: Validate static teaching diagrams
         run: python scripts/check_diagrams.py
       - name: Validate and generate knowledge pages
