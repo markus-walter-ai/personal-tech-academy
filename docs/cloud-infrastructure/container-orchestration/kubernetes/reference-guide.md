@@ -1,22 +1,16 @@
-# Golden Sample: Kubernetes
+# Golden Sample – geführter Kubernetes-Kurs
 
-Dieses Kapitel ist ein Referenzmuster für spätere Research Agents. Jede Lerntiefe enthält Theorie, konkrete Ziele, Übungen, Interviewfragen, Quiz und getrennte Lösungen. Die YAML-Dateien enthalten strukturierte IDs und Bewertungsrubriken; lesbare Markdown-Seiten sind dazugehörige Präsentationen. Bei Änderungen beide Darstellungen konsistent halten, bis eine automatische Generierung implementiert ist.
+Referenz für Research Agents: Die überarbeiteten Levels 1 und 2 zeigen das neue Learning Design. Die übrigen Levels sind vorerst fachliche Referenzkapitel im bisherigen Format. Erst nach tatsächlichem Lernfeedback das neue Muster als vollständig erprobt bewerten.
 
-## Generischer Lernplan (kein persönlicher Fortschritt)
-- 30 min: L1 lesen, Übung und Fragen.
-- 45 min: Container-/Networking-Grundlagen bei Bedarf prüfen.
-- 45 min: L2 Steuerungs- und Datenpfad.
-- 45 min: L2 Diagramm und Interview.
-- 45 min: L3 Manifest verstehen.
-- 45 min: L3 Lab und HTTP-Evidenz.
-- 45 min: L3 Rollout/Rollback und Interview.
-- Optional L4/L5 in 30–60-min-Einheiten; wiederholen nach tatsächlicher Leistung.
+## Lernpfad
+
+- [Level 1](levels/01-awareness/index.md): sechs sequenzielle Einheiten, 105 min plus 35 min für Abschluss.
+- [Level 2](levels/02-understanding/index.md): neun sequenzielle Einheiten, 195 min plus 50 min für Abschluss; Container und Netzwerk bei Bedarf separat wiederholen.
+- [Level 3](levels/03-implementation/index.md): vorhandenes Lab und Abschlussfragen, später didaktisch erweitern.
+- Level 4/5: Betrieb und Architektur, optional nach Zielprofil.
+
+Pro Tag 1–2 Einheiten, inklusive Mini-Checks. Nicht alle Begriffe gleichzeitig lernen; bei Lücken die entsprechende Einheit wiederholen. Die Beispiel-Learning-Tasks im Repository sind generisch, nicht persönlicher Fortschritt.
 
 ## Qualitätskriterien
-- Fachinhalt nicht mit Lernerfortschritt vermischen.
-- Keine erfundenen Quellen oder Testergebnisse.
-- Geplante Levels und Subtopics ausdrücklich kennzeichnen.
-- Jede Frage erhält stabile ID und Rubrik, jede Übung überprüfbare Ergebnisse.
-- Praktischer Kompetenznachweis benötigt tatsächliche Ausführung oder beobachtete Evidenz.
-- Lösungen auf separaten Seiten; keine persönlichen Antworten im öffentlichen Repository.
-- Kubernetes-Beispiele sind bewusst klein; echte Plattformen benötigen zusätzlichen Security- und Betriebsreview.
+
+Jede Unit besitzt stabile ID, Lernziel, Vorwissen, Problem, Erklärung mit Beispiel, FAQ, Selbstcheck, Lösung, Vor/Zurück-Navigation und Quellen. Der Order Service ist ein konsistentes fiktives Beispiel. Fachliche Aussagen und didaktische Annahmen bleiben getrennt. Strukturierte Abschlussfragen und ihre IDs bleiben erhalten. Praktische Kompetenz erfordert tatsächliche Evidenz; keine vertraulichen Daten oder persönlichen Antworten veröffentlichen.

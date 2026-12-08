@@ -45,3 +45,23 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | OPS-05 | Portable Datenformate und austauschbare LLM-Anbieter | Wissensbasis ohne Agenten verwendbar |
 | OPS-06 | Zensical zunächst, später optional FastAPI/SQLite | Statisches Lesen ohne Backend möglich |
 | OPS-07 | Nur allgemeines bzw. zulässiges Wissen | Keine internen Arbeitgeber-Repos, Logs, Schnittstellen oder Kundendaten |
+
+## Didaktische Anforderungen (ab Learning Design v2)
+
+| ID | Anforderung | Akzeptanzkriterium |
+|---|---|---|
+| DID-01 | Geführter Einstieg ohne vorausgesetzte Fachkenntnisse des Themas | Startseite nennt Zielgruppe, Startpunkt, Zeit, Voraussetzungen und erste Lerneinheit |
+| DID-02 | Kleine, geordnete Lerneinheiten je Level | Jede Einheit hat stabile ID, 10–30 Minuten Richtwert, messbares Lernziel, Vorgänger und nächsten Schritt |
+| DID-03 | Problemorientierte Herleitung | Neue Konzepte beantworten eine zuvor formulierte konkrete Frage; Motivation vor Definition |
+| DID-04 | Begriffsklarheit | Fachbegriffe beim ersten Gebrauch erklären; benötigte Grundlagen direkt verlinken; keine unerklärten Abkürzungen |
+| DID-05 | Durchgängiges Referenzsystem | Order-Service-Szenarien konsistent; Abweichungen und illustrative Annahmen ausdrücklich benennen |
+| DID-06 | Visuelle Erklärung | Diagramme nach Einführung ihrer Elemente; Pfeile, Grenzen, Steuerungs- und Datenpfad im Text erklärt |
+| DID-07 | Progressive Disclosure | Essentials im Lernpfad; Vertiefungen als optionale Links; kein Vorgriff als notwendiges Wissen |
+| DID-08 | Aktiver Abruf und Transfer | Jede Einheit enthält mindestens einen Verständnischeck mit Lösung nach eigenem Versuch; jedes Level eine zusammenhängende Übung und Interviewfragen |
+| DID-09 | Verständnisfragen und Fehlerbilder | Naheliegende Warum-/Wie-/Was-wenn-Fragen beantwortet; Grenzen und häufige Fehlannahmen explizit |
+| DID-10 | Abschlussdiagnose | Kriterien pro Level, Aufgaben mit Lösung, prüfbare Evidenz; Wiederholung bei Lücke statt automatischer Behauptung von Kompetenz |
+| DID-11 | Eigenständiger Didactic Review | Review protokolliert Begriffsreihenfolge, Lernziele, Frageabdeckung, Beispielkonsistenz, Quellen, offene Lücken und nicht ausgeführte Tests |
+| DID-12 | Navigation auf Tablet | Geordnete Kursübersicht, Vor/Zurück auf jeder Einheit, keine Installation für Theorie und Denkübungen; Browser-Test als eigener Nachweis |
+| DID-13 | Wiederverwendbare Lernbausteine | YAML/Markdown bleiben portabel; bestehende Topic-/Assessment-IDs erhalten; kanonische Einheiten statt duplizierter Artikel |
+| DID-14 | Standardbibliotheken bevorzugen | Neue technische Abhängigkeiten oder eigene Infrastruktur nur mit begründetem ADR; statische Kursseiten zunächst ohne Engine-Erweiterung |
+| DID-15 | Lernfeedback als Qualitätsnachweis | Tatsächlicher Lernender testet Einstieg und erklärt Konzepte ohne Vorlage; Feedback und offene Fragen führen zu Korrektur-PR |

@@ -1,13 +1,15 @@
 # {{topic}} – Level {{level}}
-## Messbare Lernziele
-## Voraussetzungen
-## Theorie und Motivation
-## Architektur und technische Abläufe
-## Beispiele und Trade-offs
-## Fehlerbilder und Troubleshooting (niveauabhängig)
-## Praktische Übungen
-## Interviewfragen und Wissensprüfung
-## Definition of Done
-## Quellen (URL, Version, Prüfdatum)
 
-Link separate exercises.yml, interview-questions.yml, assessment.yml and solutions. Skip inapplicable sections only with rationale. Do not mark a level complete until required assets exist.
+## Start hier
+Zielgruppe, Lernzeit, Einstieg, Voraussetzungen mit Diagnose und direkten Links.
+## Messbare Lernziele
+## Geführter Lernpfad
+Nummerierte Einheiten mit Zeit und Links. Inhalte in units/ nach templates/unit/index.md; keine eigenen Topic-IDs für Units. Vertiefung separat.
+## Praktische Übungen
+Link auf Aufgaben, Erfolgskriterien und Lösungen nach Versuch.
+## Interviewfragen und Wissensprüfung
+Links auf strukturierte Fragen und lesbare Ansichten. Bestehende IDs beibehalten.
+## Definition of Done
+Nachweise, Wiederholung bei Lücke, Übergang zum nächsten Level.
+## Quellen und Versionsstand
+Primärquellen, Abrufdatum und Grenzen. Fehlende Inhalte sichtbar markieren.

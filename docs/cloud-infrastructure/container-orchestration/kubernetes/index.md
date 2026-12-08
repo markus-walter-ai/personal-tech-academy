@@ -1,5 +1,17 @@
 # Kubernetes
 
+## Start hier – Kubernetes von Grund auf lernen
+
+Wenn du Kubernetes noch nicht sicher erklären kannst, beginne nicht mit der Komponentenübersicht. Lerne anhand einer Python-Bestell-API zuerst, warum wir überhaupt mehrere Instanzen und Orchestrierung benötigen. Danach bauen wir die Architektur Schritt für Schritt auf.
+
+**[Kurs starten: Level 1, Einheit 1 →](levels/01-awareness/units/01-one-server.md)**
+
+- [Level 1 – Geführter Einstieg](levels/01-awareness/index.md): 6 Einheiten, ca. 105 min + 35 min Abschluss.
+- [Level 2 – Architektur verstehen](levels/02-understanding/index.md): 9 Einheiten, ca. 195 min + 50 min Abschluss.
+- [Level 3 – Implementieren](levels/03-implementation/index.md): bestehendes Praxislevel; noch nicht auf das neue Kursformat umgestellt.
+
+Keine Installation für Level 1 und 2. Die folgende Übersicht ist zum Nachschlagen gedacht, nicht als Einstieg vorausgesetzt.
+
 ## Kurzüberblick
 
 Kubernetes (K8s) verwaltet containerisierte Anwendungen auf einem Cluster. Statt einzelne Container manuell zu starten, definierst du den gewünschten Zustand über eine API. Controller versuchen laufend, den beobachteten Zustand daran anzunähern.
@@ -44,8 +56,8 @@ Unterthemen sind zunächst fachliche Übersichten; die vollständigen Lernstufen
 
 | Level | Nachweis | Richtwert inkl. Praxis |
 |---|---|---:|
-| 1 Awareness | Nutzen und Grenzen erklären | 30 min |
-| 2 Understanding | API, Scheduler, Controller, Netzwerkfluss erklären | 90 min |
+| 1 Awareness | Nutzen und Grenzen erklären | 2 h 20 min |
+| 2 Understanding | API, Scheduler, Controller, Netzwerkfluss erklären | 4 h 5 min |
 | 3 Implementation | Deployment, Service, Skalierung und Rollout im Lab | 3–4 h |
 | 4 Production | Fehler anhand von Evidenz analysieren und beheben | 3–5 h |
 | 5 Expertise | Plattform-ADR und Ausfallkonzept begründen | 2–3 h |

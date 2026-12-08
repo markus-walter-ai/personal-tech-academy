@@ -1,0 +1,9 @@
+---
+name: anticipate-questions
+description: anticipate questions for Personal Tech Academy.
+---
+# anticipate-questions
+Read AGENTS.md and LEARNING_DESIGN.md first.
+1. Read as a novice to the topic; list likely why/how/what-if questions and ambiguous terms.
+2. Answer the questions in context, distinguish conceptual model from implementation details.
+3. Link optional deeper material; explicitly flag unanswered or version-dependent questions.

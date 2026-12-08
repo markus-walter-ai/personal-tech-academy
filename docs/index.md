@@ -4,4 +4,6 @@ Erster Entwurf: [Security](security/index.md) → [IAM](security/iam/index.md) �
 
 ## Referenzkapitel
 
-[Kubernetes – alle fünf Lerntiefen](cloud-infrastructure/container-orchestration/kubernetes/index.md) mit Grundlagen, Übungen, Interviewfragen, Quiz und einem optionalen Cloud-Lab. Die Themenlandkarte und Lernnavigation entstehen automatisch beim Build.
+[Kubernetes – geführter Selbstlernkurs](cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md) mit 15 geführten Einheiten in Level 1 und 2, bestehenden Levels 3–5, Grundlagen, Übungen, Interviewfragen, Quiz und optionalem Cloud-Lab. Die Themenlandkarte und Lernnavigation entstehen automatisch beim Build.
+
+[Durchgängiges Enterprise-Referenzsystem: Order Service](reference-system/index.md).
