@@ -1,0 +1,18 @@
+{
+  "id": "order-service-reference",
+  "title": "Enterprise Reference System",
+  "parent": null,
+  "type": "practice",
+  "available_levels": [],
+  "prerequisites": [],
+  "relations": [
+    {
+      "type": "related",
+      "topic_id": "kubernetes"
+    }
+  ],
+  "tags": [
+    "architecture",
+    "reference-system"
+  ]
+}

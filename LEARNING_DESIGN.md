@@ -1,0 +1,39 @@
+# Learning Design v2
+
+## Zweck und Zielgruppe
+Die Academy ist ein Selbstlernkurs, keine bloße Enzyklopädie. Zielgruppe sind technisch erfahrene Menschen, die eine konkrete Technologie noch nicht sicher beherrschen. Allgemeines Programmierwissen ist hilfreich, Fachwissen zum neuen Thema wird nicht unterstellt. Ein Lernender soll verstehen, warum eine Komponente existiert, wie sie funktioniert und wie er eine Aussage überprüft. Vollständige Fragefreiheit ist nicht garantierbar; vorhersehbare Verständnislücken sollen systematisch geschlossen werden.
+
+## Drei getrennte Dimensionen
+- Topic-Hierarchie: fachliche Heimat im Knowledge Graph.
+- Level 1–5: kumulative Tiefe (Awareness, Understanding, Implementation, Production, Expertise).
+- Learning Unit: kleine sequenzielle Unterrichtseinheit innerhalb eines Levels. Eine Unit ist kein neuer Knowledge Node. Sie hat einen stabilen Dateinamen/ID und explizite Navigation. Unit-IDs können später von Aufgaben und Assessments referenziert werden.
+
+## Entwurf vor Recherche
+1. Definiere beobachtbare Fähigkeiten am Ende des Levels. Wähle die Zielgruppe und diagnostiziere Vorwissen, ohne es zu erfinden.
+2. Erstelle eine Begriffs- und Abhängigkeitsliste: Welche Frage entsteht zuerst? Welche Begriffe sind dafür notwendig? Ordne Einheiten so, dass jede Erklärung auf bereits eingeführtem Wissen aufbaut.
+3. Verwende ein konkretes Problem aus dem [Order-Service-Referenzsystem](docs/reference-system/index.md). Neue Technologien kommen erst hinzu, wenn ein Bedarf entstanden ist.
+4. Recherchiere Primärquellen, vermerke URL, Abrufdatum und bei versionsabhängigen Aussagen die Version. Keine unüberprüften Behauptungen als Fakten.
+5. Lege für jedes Ziel mindestens einen Abruf- oder Transfercheck fest. Aufwand realistisch schätzen, Pausen ermöglichen.
+
+## Einheit
+Verwende templates/unit/index.md. In 10–30 Minuten typischerweise ein Hauptkonzept, mit einer klaren Frage. Einstieg: Problem und Ausgangszustand. Danach Intuition, präzise Definition, schrittweiser Ablauf, Beispiel mit konkreten Zahlen/Objekten, Diagramm falls hilfreich, Abgrenzung, typische Fragen und Fehlerbilder. Definiere Begriffe bei erster Verwendung. Kleine Übungen sind auch ohne Rechner möglich; Lösung nach Versuch anzeigen. Beende mit Zusammenfassung, überprüfbarem Lernziel, Vor/Zurück und Überleitung. Keine künstliche Mindestwortzahl. Komplexe Konzepte aufteilen, nicht komprimieren.
+
+## Level-Einstieg
+Ein Level-Index ist ein geführter Kursplan: Start hier, Vorwissen-Check mit Links, Ziele, nummerierte Einheiten und Zeit, Übungen, Interview/Quiz und Definition of Done. Die Wissensübersicht eines Topics bleibt separat. Einheiten liegen als Markdown unter levels/NN-name/units/; die bestehenden YAML-Records für Übungen/Fragen bleiben kanonisch. Kleine formative Checks stehen direkt in der Unit, Abschlussfragen behalten IDs/Rubriken. Für wiederverwendbare strukturierte Fragen künftig eine einzige Quelle und generierte Ansichten; bestehende Parallelseiten konsistent halten.
+
+## Tiefe
+L1: Problem, Nutzen, mentale Modelle, Grenzen, einfache Zuordnung. L2: interne Komponenten, Schnittstellen, konkrete Zustände, Ursache-Wirkung, vollständiger Ablauf. L3: eigenständige Implementierung mit Setup, prüfbarem Ergebnis und Cleanup. L4: Störung, Diagnose, Evidenz, Mitigation und Verifikation. L5: Alternativen, Architekturentscheidung, Risiken, quantitative Annahmen und Tests. Vertiefung nur optional vorziehen.
+
+## Durchgängige Architektur
+Referenzsystem ist ein fiktiver Order Service. Start mit einer HTTP-Anwendung, erweitere schrittweise: Container, Cluster, stabile Erreichbarkeit, Datenhaltung, Identity, Delivery, Telemetrie. Nur aktuell benötigte Bausteine im Diagramm zeigen. Geplante Komponenten und demonstrative Ersatzanwendungen markieren. Keine realen Arbeitgeberdaten. Keine zusätzliche Plattform nötig, um Theorie zu lesen.
+
+## Didactic Quality Gate
+Der Review ist unabhängig von der Autorrolle, soweit möglich; ein Selbstreview ersetzt keinen Lernertest. Prüfe jede Einheit gegen DID-01–15: Terminologie vor Gebrauch, lückenlose Kausalkette, Diagrammtexte, konsistente Beispielwerte, passende Quellen, erreichbare Links, Ziel-Check-Mapping, Lösungen, realistischer Aufwand. Dokumentiere konkrete Fundstellen und Korrekturen, fehlende Prüfungen und offene Fragen. Technische CI validiert Strukturen, nicht Verständnis. Human Review und realer Lernversuch bleiben erforderlich. Kein automatischer Merge.
+
+## Feedback
+Nach jeder Einheit: Was konnte ich erklären? Wo musste ich suchen? Welche Begriffe oder Pfeile waren unklar? Nenne die Unit-ID und konkrete Stelle. Korrektur im Quelltext, nicht bloß mehr Umfang. Persönliche Ergebnisse privat halten. Die Academy misst nachgewiesene Kompetenz getrennt von gelesenen Seiten.
+
+## Referenzen
+- [Kubernetes Level 1](docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md)
+- [Kubernetes Level 2](docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/index.md)
+- [Unit-Template](templates/unit/index.md)

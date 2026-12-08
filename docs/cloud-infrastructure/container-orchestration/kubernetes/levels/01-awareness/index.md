@@ -1,58 +1,40 @@
 # Kubernetes – Level 1: Awareness
 
-## Messbare Lernziele
-- In zwei Minuten erklären, warum Orchestrierung existiert.
-- Cluster, Node, Pod, Deployment und Service unterscheiden.
-- Entscheiden, wann Kubernetes unnötig komplex ist.
+## Start hier
 
-## Voraussetzungen
-Allgemeines Softwareverständnis; keine Installation nötig.
+Du brauchst noch keine Kubernetes-Begriffe zu kennen. Wir beginnen mit einer einzelnen Python-Anwendung und entwickeln die Architektur schrittweise. Keine Installation für diesen Kurs.
 
-## Theorie und Motivation
-Ein einzelner Containerprozess ist leicht zu starten. Bei mehreren Replikaten und Rechnern entstehen Entscheidungen über Platzierung, Neustart, Netzwerk und Änderungen. Kubernetes abstrahiert diese Koordination. Du beschreibst einen Sollzustand und das System überwacht die tatsächliche Ausführung.
+**[Erste Lerneinheit starten →](units/01-one-server.md)**
 
-| Begriff | Aufgabe |
-|---|---|
-| Cluster | Verbund aus Steuerung und Workern |
-| Node | Rechner, auf dem Workloads laufen |
-| Pod | Kleinste planbare Ausführungseinheit; ein oder mehrere Container |
-| Deployment | Verwaltet austauschbare Replikate und Rollouts |
-| Service | Stabile Erreichbarkeit trotz wechselnder Pods |
+**Lernzeit:** ca. 105 Minuten für die Einheiten, zusätzlich 35 Minuten für Abschlussübungen und Fragen. Richtwerte inklusive Mini-Checks. Teile das Lernen in 1–2 Einheiten pro Tag.
 
-## Architektur
-```mermaid
-flowchart LR
-    Client --> Service
-    Service --> P1[Pod 1]
-    Service --> P2[Pod 2]
-    D[Deployment] -. Sollzustand .-> P1
-    D -. Sollzustand .-> P2
-```
+## Vorwissen überprüfen
 
-Die gestrichelten Pfeile beschreiben die Steuerungsbeziehung, nicht den HTTP-Datenpfad.
+Kannst du erklären, was ein laufendes Programm ist? Wenn nicht, kein Problem: Einheit 1 führt Prozess, Server und HTTP ein. 
 
-## Beispiel und Trade-offs
-Eine Bestell-API benötigt drei Replikate. Bei Pod-Ausfall versucht der Controller Ersatz zu schaffen. Der Service-Name bleibt stabil. Das garantiert aber weder sofortige Wiederherstellung noch fehlerfreie Requests. Für eine kleine statische Website reicht beispielsweise statisches Hosting; ein Kubernetes-Cluster wäre unnötig.
+Wir verwenden das fiktive [Order-Service-Referenzsystem](../../../../../reference-system/index.md). Du kannst auch direkt anfangen; die späteren Erweiterungen sind nicht vorausgesetzt.
 
-## Fehlerbilder
-Eine Anwendung mit einem Programmierfehler kann auch in Kubernetes ausfallen. Neustarts und Skalierung ersetzen weder Debugging noch Datenkonsistenz.
+## Geführter Lernpfad
+
+| Nr. | Einheit | Zeit | Lernziel |
+|---|---|---:|---|
+| 1 | [Vom Programm zum laufenden Dienst](units/01-one-server.md) | 15 min | Erkläre den Unterschied zwischen Programm, Prozess und Server anhand einer HTTP-Anfrage. |
+| 2 | [Warum mehrere Instanzen nicht reichen](units/02-many-instances.md) | 20 min | Unterscheide Skalierung, Verfügbarkeit und Lastverteilung; begründe eine Redundanzentscheidung. |
+| 3 | [Warum wir Anwendungen paketieren](units/03-containers.md) | 15 min | Erkläre Image, Container, Registry und Runtime und verfolge den Weg vom Build zur Ausführung. |
+| 4 | [Cluster, Node und Pod](units/04-cluster-pods.md) | 20 min | Ordne Cluster, Node, Pod und Container anhand einer konkreten Verteilung ein. |
+| 5 | [Sollzustand statt manueller Befehlsfolge](units/05-desired-state.md) | 20 min | Erkläre deklarative Konfiguration, Reconciliation und den Unterschied zwischen Deployment und Service. |
+| 6 | [Wann Kubernetes sinnvoll ist – und wann nicht](units/06-choose-platform.md) | 15 min | Bewerte drei Betriebsszenarien anhand von Aufwand, Bedarf und Grenzen. |
+
+Lies die Einheiten in Reihenfolge, mache die Mini-Übung ohne Vorlage und öffne danach die Lösung. Springe nur weiter, wenn du den Merksatz selbst erklären kannst. Fachliche Vertiefung ist optional; die einzelnen Quellen dienen zum Nachschlagen.
+
+## Abschluss
+
+- [Zusammenhängende praktische Übung](practice.md)
+- [Interviewfragen](interview.md)
+- [Wissensprüfung](quiz.md)
 
 ## Definition of Done
-Begriffe ohne Nachlesen erklären und zwei Einsatzfälle sowie einen Nicht-Einsatzfall begründen.
 
-## Praktische Übungen
+Erkläre den Weg vom Code zum Container, die Notwendigkeit mehrerer Instanzen, Pod/Node/Deployment/Service und die Grenzen von Kubernetes. Begründe zwei geeignete und einen ungeeigneten Einsatzfall. Bei Unsicherheit gehe zur entsprechenden Einheit zurück. Lesen allein ist kein Kompetenznachweis.
 
-[Aufgaben](practice.md) – Bearbeite zuerst die Aufgaben; Lösungen sind getrennt.
-
-## Interviewfragen und Wissensprüfung
-
-[Interviewfragen](interview.md) · [Wissensprüfung](quiz.md). Beantworte Fragen ohne Hilfsmittel, vergleiche anschließend mit der Rubrik.
-
-## Quellen und Versionsstand
-
-Primärquellen, am 08.12.2026 recherchiert; Beispiele verwenden etablierte Kubernetes APIs (`v1`, `apps/v1`). Kein Anspruch auf eine bestimmte Cluster-Version; Versionskompatibilität und aktuelle Sicherheitshinweise vor Produktion prüfen.
-
-- [Concepts](https://kubernetes.io/docs/concepts/)
-- [Components](https://kubernetes.io/docs/concepts/overview/components/)
-- [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
-- [Services](https://kubernetes.io/docs/concepts/services-networking/service/)
+[Kubernetes-Übersicht](../../index.md) · [Level 2 – Understanding](../02-understanding/index.md)

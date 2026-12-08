@@ -1,69 +1,43 @@
 # Kubernetes – Level 2: Understanding
 
-## Messbare Lernziele
-- Reconciliation vom API-Request bis zum laufenden Pod erklären.
-- Scheduling, kubelet und Runtime klar trennen.
-- Datenpfad über DNS und Service sowie Workload-Arten einordnen.
+## Start hier
 
-## Voraussetzungen
-Level 1, Container- und Networking-Grundlagen.
+Du kennst nun das Problem, das Kubernetes löst. Jetzt öffnen wir die Black Box: vom API-Objekt bis zur laufenden Anwendung. Keine Installation für diesen Kurs.
 
-## Architektur und technische Abläufe
+**[Erste Lerneinheit starten →](units/01-api-object.md)**
 
-```mermaid
-sequenceDiagram
-    participant U as kubectl
-    participant A as API Server
-    participant E as etcd
-    participant C as Controller
-    participant S as Scheduler
-    participant K as kubelet
-    U->>A: apply Deployment
-    A->>E: API Zustand persistieren
-    C->>A: ReplicaSet und Pod Objekte abgleichen
-    S->>A: Pod einem Node zuweisen
-    K->>A: PodSpec beobachten
-    K->>K: Container Runtime starten
-    K->>A: Status berichten
-```
+**Lernzeit:** ca. 195 Minuten für die Einheiten, zusätzlich 50 Minuten für Abschlussübungen und Fragen. Richtwerte inklusive Mini-Checks. Teile das Lernen in 1–2 Einheiten pro Tag.
 
-Das Diagramm abstrahiert mehrere Watch- und Reconciliation-Schleifen. Der API Server prüft Authentifizierung, Autorisierung und Admission; etcd hält API-Zustand. Der Scheduler weist ungebundene Pods Nodes zu. Der kubelet startet und überwacht die zugewiesenen Workloads über die Runtime. Controller beobachten Objekte und gleichen Soll- und Istzustand ab. Reconciliation ist wiederholbar; ein einzelner erfolgreicher API-Request bedeutet nicht, dass die App bereits verfügbar ist.
+## Vorwissen überprüfen
 
-## Workload- und Datenebene
-Deployment für austauschbare langlebige Replikate, StatefulSet für Workloads mit stabiler Identität, Job für endliche Arbeit, DaemonSet für passende Nodes. Ein Namespace organisiert namespaced Ressourcen. Labels beschreiben Objekte; Selectors verbinden passende Objekte. Ein Service mit Selector wird über EndpointSlices mit Backends verknüpft.
+Kannst du Image und Container unterscheiden, und DNS von HTTP abgrenzen? Kannst du Sollzustand, Pod, Deployment und Service in eigenen Worten erklären? Falls nicht, wiederhole [Container-Grundlagen](../../../../containers/levels/01-awareness/index.md), [Networking-Grundlagen](../../../../networking/levels/01-awareness/index.md) und [Level 1](../01-awareness/index.md). 
 
-```mermaid
-flowchart LR
-    A[Client Pod] --> DNS[Cluster DNS]
-    DNS -. Service IP .-> A
-    A --> S[Service Datenebene]
-    S --> P1[Ready Pod A]
-    S --> P2[Ready Pod B]
-```
+Wir verwenden das fiktive [Order-Service-Referenzsystem](../../../../../reference-system/index.md). Du kannst auch direkt anfangen; die späteren Erweiterungen sind nicht vorausgesetzt.
 
-Service-IP und DNS bleiben normalerweise stabil, Pod-Adressen nicht. Die konkrete Weiterleitung hängt von der Netzwerkimplementierung ab. Ingress oder Gateway plus passende Implementierung kann externen HTTP-Verkehr vermitteln. PersistentVolume und PersistentVolumeClaim abstrahieren Speicher, nicht Datenbankreplikation.
+## Geführter Lernpfad
 
-## Trade-offs und Fehlerbilder
-Pending kann auf nicht erfüllbare Scheduling-Bedingungen oder andere Startprobleme hinweisen; Events liefern Evidenz. Running heißt nicht Ready. Ein nicht passender Selector kann einen Service ohne verwendbare Backends hinterlassen.
+| Nr. | Einheit | Zeit | Lernziel |
+|---|---|---:|---|
+| 1 | [Wie wir dem Cluster einen Auftrag geben](units/01-api-object.md) | 20 min | Lies apiVersion, kind, metadata, spec und status und unterscheide Git-Datei von API-Objekt. |
+| 2 | [API Server und etcd: Wo lebt der Zustand?](units/02-api-server-etcd.md) | 20 min | Erkläre die Rolle des API Servers und von etcd, ohne diese mit der Anwendungsdatenbank zu verwechseln. |
+| 3 | [Controller: Wer erzeugt die gewünschten Pods?](units/03-controller.md) | 25 min | Verfolge Deployment → ReplicaSet → Pod und erkläre, warum mehrere Regelkreise nötig sind. |
+| 4 | [Scheduler: Auf welchem Rechner läuft der Pod?](units/04-scheduler.md) | 20 min | Erkläre Scheduling mit Resource Requests und unterscheide Pending von einem gestarteten Container. |
+| 5 | [kubelet und Runtime: Wie der Container startet](units/05-kubelet.md) | 20 min | Erkläre Start, Statusmeldung und Unterschied zwischen Container-Neustart und Ersatz-Pod. |
+| 6 | [Deployment, StatefulSet, Job und DaemonSet](units/06-workload-types.md) | 20 min | Wähle die passende Workload-Art und erkläre den Unterschied zwischen stabiler Identität und Datensicherung. |
+| 7 | [Vom Pod zum stabilen Netzwerkzugriff](units/07-service-networking.md) | 25 min | Verfolge einen HTTP-Aufruf über DNS, Service und EndpointSlices und erkläre Labels, Selector und Ports. |
+| 8 | [Running ist nicht Ready](units/08-probes.md) | 20 min | Erkläre die drei Probe-Typen und entscheide, wann Traffic entfernt oder ein Container neugestartet wird. |
+| 9 | [Der vollständige Weg von Git zur HTTP-Antwort](units/09-complete-flow.md) | 25 min | Zeichne die gesamte Steuerungs- und Datenkette aus dem Gedächtnis und trenne Ursache, Aktion und Nachweis. |
+
+Lies die Einheiten in Reihenfolge, mache die Mini-Übung ohne Vorlage und öffne danach die Lösung. Springe nur weiter, wenn du den Merksatz selbst erklären kannst. Fachliche Vertiefung ist optional; die einzelnen Quellen dienen zum Nachschlagen.
+
+## Abschluss
+
+- [Zusammenhängende praktische Übung](practice.md)
+- [Interviewfragen](interview.md)
+- [Wissensprüfung](quiz.md)
 
 ## Definition of Done
-Zeichne Steuerungs- und Datenpfad getrennt, ordne jede Komponente richtig zu und erkläre drei Workload-Typen.
 
-## Praktische Übungen
+Zeichne Steuerungs- und Datenpfad getrennt, ordne API Server, etcd, Controller, Scheduler, kubelet und Runtime zu. Erkläre Deployment/ReplicaSet, Workload-Typen, Service/EndpointSlices sowie Running/Ready. Diagnostiziere zwei hypothetische Fehler anhand des erlernten Modells. Bei Unsicherheit gehe zur entsprechenden Einheit zurück. Lesen allein ist kein Kompetenznachweis.
 
-[Aufgaben](practice.md) – Bearbeite zuerst die Aufgaben; Lösungen sind getrennt.
-
-## Interviewfragen und Wissensprüfung
-
-[Interviewfragen](interview.md) · [Wissensprüfung](quiz.md). Beantworte Fragen ohne Hilfsmittel, vergleiche anschließend mit der Rubrik.
-
-## Quellen und Versionsstand
-
-Primärquellen, am 08.12.2026 recherchiert; Beispiele verwenden etablierte Kubernetes APIs (`v1`, `apps/v1`). Kein Anspruch auf eine bestimmte Cluster-Version; Versionskompatibilität und aktuelle Sicherheitshinweise vor Produktion prüfen.
-
-- [Cluster Architecture](https://kubernetes.io/docs/concepts/architecture/)
-- [Components](https://kubernetes.io/docs/concepts/overview/components/)
-- [Services](https://kubernetes.io/docs/concepts/services-networking/service/)
-- [DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
-- [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
-- [Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)
+[Level 1 – Awareness](../01-awareness/index.md) · [Level 3 – Implementation](../03-implementation/index.md)

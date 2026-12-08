@@ -49,3 +49,6 @@ Fachinhalt unabhängig vom persönlichen Profil. LearningTask referenziert Node,
 
 ## Sicherheit und Tests
 PR-Checks Schema, Graph, Links, Markdown/Mermaid, HTML, isolierte Labs und Secrets. PR-Beschreibung mit Anforderungen, Quellen, Skills, Tests und Risiken. Secrets nie committen, minimaler Rechteumfang, keine Arbeitgeberdaten. Deployment-Ziel erst freigeben. Alle Komponenten außer Dateien/Schemas/Beispiel sind geplant.
+
+## Learning Design v2 (ADR 09)
+Guided learning units are ordered Markdown pages inside each level, separate from the topic graph. Explicit course-index and previous/next links enable reading without new infrastructure. Existing schema and assessment IDs are unchanged. Static per-unit formative checks complement structured level assessment. The [didactic contract](LEARNING_DESIGN.md) and [reference system](docs/reference-system/index.md) are mandatory inputs for generation. Research, curriculum design and technical/didactic review are distinct roles, not necessarily separate processes. Learner feedback precedes automated scaling. Prefer existing libraries; no engine rewrite required for this milestone.

@@ -40,13 +40,113 @@
     "rationale": "Generischer Beispiel-Lernpfad bis Level 3; Priorität vorläufig, keine individuelle Kompetenzbewertung."
   },
   {
+    "id": "kubernetes-l1-01-one-server-plan",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "title": "Prozess, Server und API unterscheiden",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 15,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/01-one-server.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [],
+    "definition_of_done": "Prozess, Server und API unterscheiden; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l1-02-many-instances-plan",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "title": "Skalierung und Verfügbarkeit begründen",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 20,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/02-many-instances.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l1-01-one-server-plan"
+    ],
+    "definition_of_done": "Skalierung und Verfügbarkeit begründen; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l1-03-containers-plan",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "title": "Image und Runtime unterscheiden",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 15,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/03-containers.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l1-02-many-instances-plan"
+    ],
+    "definition_of_done": "Image und Runtime unterscheiden; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l1-04-cluster-pods-plan",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "title": "Cluster, Node, Pod und Container zuordnen",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 20,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/04-cluster-pods.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l1-03-containers-plan"
+    ],
+    "definition_of_done": "Cluster, Node, Pod und Container zuordnen; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l1-05-desired-state-plan",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "title": "Soll-Ist-Abgleich und Service erklären",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 20,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/05-desired-state.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l1-04-cluster-pods-plan"
+    ],
+    "definition_of_done": "Soll-Ist-Abgleich und Service erklären; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l1-06-choose-platform-plan",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "title": "Technologiewahl begründen",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 15,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/06-choose-platform.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l1-05-desired-state-plan"
+    ],
+    "definition_of_done": "Technologiewahl begründen; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
     "id": "kubernetes-l1-plan",
     "topic_id": "kubernetes",
     "level": 1,
-    "title": "Kubernetes einordnen",
+    "title": "Level 1 Abschluss und Interview",
     "priority": "P1",
     "status": "backlog",
-    "minutes": 30,
+    "minutes": 35,
     "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md",
     "exercise_ids": [
       "kubernetes-l1-exercise-1"
@@ -55,18 +155,175 @@
       "kubernetes-l1-interview-1",
       "kubernetes-l1-quiz-1"
     ],
-    "depends_on": [],
+    "depends_on": [
+      "kubernetes-l1-06-choose-platform-plan"
+    ],
     "definition_of_done": "Orchestrierung und Grenzen erklären",
     "rationale": "Generischer Beispiel-Lernpfad bis Level 3; Priorität vorläufig, keine individuelle Kompetenzbewertung."
+  },
+  {
+    "id": "kubernetes-l2-01-api-object-plan",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "title": "API-Objekt und Manifest lesen",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 20,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/01-api-object.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l1-plan",
+      "containers-l1-plan",
+      "networking-l1-plan"
+    ],
+    "definition_of_done": "API-Objekt und Manifest lesen; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l2-02-api-server-etcd-plan",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "title": "API Server und etcd erklären",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 20,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/02-api-server-etcd.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l2-01-api-object-plan"
+    ],
+    "definition_of_done": "API Server und etcd erklären; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l2-03-controller-plan",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "title": "Deployment und ReplicaSet modellieren",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 25,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/03-controller.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l2-02-api-server-etcd-plan"
+    ],
+    "definition_of_done": "Deployment und ReplicaSet modellieren; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l2-04-scheduler-plan",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "title": "Scheduling erklären",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 20,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/04-scheduler.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l2-03-controller-plan"
+    ],
+    "definition_of_done": "Scheduling erklären; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l2-05-kubelet-plan",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "title": "Containerstart und Pod-Lifecycle erklären",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 20,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/05-kubelet.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l2-04-scheduler-plan"
+    ],
+    "definition_of_done": "Containerstart und Pod-Lifecycle erklären; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l2-06-workload-types-plan",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "title": "Workload-Typen auswählen",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 20,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/06-workload-types.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l2-05-kubelet-plan"
+    ],
+    "definition_of_done": "Workload-Typen auswählen; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l2-07-service-networking-plan",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "title": "Service-Datenpfad erklären",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 25,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/07-service-networking.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l2-06-workload-types-plan"
+    ],
+    "definition_of_done": "Service-Datenpfad erklären; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l2-08-probes-plan",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "title": "Gesundheitsprüfungen unterscheiden",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 20,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/08-probes.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l2-07-service-networking-plan"
+    ],
+    "definition_of_done": "Gesundheitsprüfungen unterscheiden; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
+  },
+  {
+    "id": "kubernetes-l2-09-complete-flow-plan",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "title": "Steuerung und Datenpfad verbinden",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 25,
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/09-complete-flow.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "kubernetes-l2-08-probes-plan"
+    ],
+    "definition_of_done": "Steuerung und Datenpfad verbinden; Mini-Check der Unit ohne Vorlage beantworten.",
+    "rationale": "Generischer geführter Lernpfad; formative Mini-Checks sind direkt in der Unit, keine persönlichen Leistungsdaten."
   },
   {
     "id": "kubernetes-l2-plan",
     "topic_id": "kubernetes",
     "level": 2,
-    "title": "Steuerungs- und Datenpfad modellieren",
+    "title": "Level 2 Abschluss und Interview",
     "priority": "P1",
     "status": "backlog",
-    "minutes": 60,
+    "minutes": 50,
     "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/index.md",
     "exercise_ids": [
       "kubernetes-l2-exercise-1"
@@ -76,9 +333,7 @@
       "kubernetes-l2-interview-2"
     ],
     "depends_on": [
-      "containers-l1-plan",
-      "networking-l1-plan",
-      "kubernetes-l1-plan"
+      "kubernetes-l2-09-complete-flow-plan"
     ],
     "definition_of_done": "API, Controller, Scheduler, kubelet und Service korrekt darstellen",
     "rationale": "Generischer Beispiel-Lernpfad bis Level 3; Priorität vorläufig, keine individuelle Kompetenzbewertung."

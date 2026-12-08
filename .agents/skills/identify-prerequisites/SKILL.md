@@ -1,0 +1,9 @@
+---
+name: identify-prerequisites
+description: identify prerequisites for Personal Tech Academy.
+---
+# identify-prerequisites
+Read AGENTS.md and LEARNING_DESIGN.md first.
+1. List terms and abilities required before each unit; distinguish assumed general software literacy from domain knowledge.
+2. Introduce necessary terms before use, link existing canonical foundations and mark optional missing topics.
+3. Use diagnostic questions and short remedial routes; never infer verified competence.
