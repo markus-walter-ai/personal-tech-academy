@@ -1,13 +1,13 @@
-# Wissensbibliothek
-Geplante Domänen: Architecture, Backend, Security & IAM, Cloud & Infrastructure, DevOps, Operations & SRE, AI Engineering, Data Engineering.
-Erster Entwurf: [Security](security/index.md) → [IAM](security/iam/index.md) → [Authorization](security/iam/authorization/index.md) → [OAuth 2.0](security/iam/authorization/oauth2/index.md). Bei OAuth 2.0 ist Level 1 als Entwurf enthalten; weitere Levels sind geplant.
+# Personal Tech Academy
 
-## Lernen – direkt anfangen
+Learn how technical systems work. Read a complete chapter, then try the optional exercises.
 
-[Kubernetes: praktischer Einstieg in drei Lektionen](cloud-infrastructure/container-orchestration/kubernetes/index.md). Starte hier, wenn du Kubernetes noch nicht selbst ausprobiert hast.
+## Start learning
 
-## Wissensbibliothek – Referenzkapitel
+[Kubernetes Level 1 – How Kubernetes works](cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md) uses simple English, diagrams and definition boxes.
 
-[Kubernetes – theoretische Grundlagen](cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md) mit 15 geführten Einheiten in Level 1 und 2, bestehenden Levels 3–5, Grundlagen, Übungen, Interviewfragen, Quiz und optionalem Cloud-Lab. Die Themenlandkarte und Lernnavigation entstehen automatisch beim Build.
+[Kubernetes practical course](cloud-infrastructure/container-orchestration/kubernetes/index.md) provides an optional way to experiment.
 
-[Durchgängiges Enterprise-Referenzsystem: Order Service](reference-system/index.md).
+## Reference library
+
+[Order Service reference system](reference-system/index.md) and [Security and IAM](security/index.md) are available. English is the default for new and revised material. Legacy German pages remain available during migration.

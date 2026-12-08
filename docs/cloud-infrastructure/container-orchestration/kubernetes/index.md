@@ -1,23 +1,15 @@
-# Kubernetes verstehen und anwenden
+# Kubernetes: Learn and use
 
-Du kannst bereits Software entwickeln. Jetzt lernst du, wie Kubernetes deine Anwendung ausführt, mehrere Instanzen verwaltet und bei einem Ausfall reagiert.
+Kubernetes manages applications on a group of computers. It can start multiple copies of an application and replace a missing copy.
 
-**[Jetzt starten: Deinen ersten Cluster erreichen →](course/01-cluster.md)**
+**[Start reading: Level 1 – How Kubernetes works](levels/01-awareness/index.md)**
 
-In den ersten drei Lektionen bringst du einen kleinen HTTP-Dienst zum Laufen, rufst ihn auf und beobachtest, was Kubernetes dabei tut. Du brauchst weder Cloud-Konto noch Kubernetes-Vorkenntnisse. Mit einem Browser-Playground geht es auch ohne Installation.
+Learn the main concepts in simple English. Each important new term has a definition box. You do not need a cluster to read the chapter.
 
-## Dein praktischer Einstieg
+## Optional practical course
 
-| Schritt | Ergebnis | Zeit |
-|---|---|---:|
-| [1. Einen Cluster erreichen](course/01-cluster.md) | Du siehst einen betriebsbereiten Rechner | 15–30 min |
-| [2. Eine Anwendung starten](course/02-deploy.md) | Du erhältst eine echte HTTP-Antwort | 20 min |
-| [3. Verstehen, skalieren und Ausfall beobachten](course/03-explore.md) | Du erklärst Deployment, Pod und Sollzustand | 25–30 min |
+[Reach a test cluster](course/01-cluster.md), [run an application](course/02-deploy.md) and [scale it](course/03-explore.md). The practical course is still in German.
 
-Installationszeit kann zusätzlich anfallen. Ein einfaches NGINX-Image dient zunächst als Ersatz für unseren späteren Python Order Service. Du musst noch keinen eigenen Container bauen.
+## Reference library
 
-## Lieber lesen oder nachschlagen?
-
-[Wissensbibliothek mit Architektur, fünf Lerntiefen, Übungen und Interviewfragen →](knowledge.md)
-
-Die folgenden automatisch erzeugten Wissensbeziehungen sind optional. Du brauchst sie nicht, um mit dem Kurs anzufangen.
+[All five levels and the architecture overview](knowledge.md). Existing German pages will move to English in later revisions. The generated navigation below is optional.

@@ -9,3 +9,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 3. Link optional deeper material; explicitly flag unanswered or version-dependent questions.
 
 Answer predictable questions inline on the core page at the point they arise, including common confusions and limits. Check if a reader can continue without another tab.
+
+Check every unfamiliar term and ambiguous phrase. Answer likely questions in simple English. Do not require external lookup.

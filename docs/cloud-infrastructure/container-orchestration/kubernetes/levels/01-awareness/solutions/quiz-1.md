@@ -1,10 +1,8 @@
-# Musterantwort
+# Example answer
 
-Nein. Ein Pod ist eine planbare Einheit und kann mehrere eng gekoppelte Container enthalten.
+No. Kubernetes assigns a Pod to a Node. A Pod can contain one or more related containers.
 
-## Bewertungsrubrik
+## Scoring
 
-- Nein: 1 Punkte
-- Pod kann mehrere Container enthalten: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- No: 1 points
+- A Pod can contain more than one container: 2 points

@@ -5,18 +5,18 @@
     "level": 1,
     "type": "interview",
     "competency": "theory",
-    "question": "Welches Problem löst Kubernetes?",
+    "question": "What problem does Kubernetes solve?",
     "expected_concepts": [
       {
-        "concept": "Deklarative Orchestrierung",
+        "concept": "Declarative orchestration",
         "points": 2
       },
       {
-        "concept": "Lifecycle und Platzierung",
+        "concept": "Lifecycle and placement",
         "points": 2
       },
       {
-        "concept": "Grenzen benannt",
+        "concept": "Limits of Kubernetes",
         "points": 1
       }
     ],
@@ -32,14 +32,14 @@
     "level": 1,
     "type": "interview",
     "competency": "architecture",
-    "question": "Warum braucht ein Deployment meist einen Service?",
+    "question": "Why does an application with a Deployment often need a Service?",
     "expected_concepts": [
       {
-        "concept": "Pods können wechseln",
+        "concept": "Pod identities and addresses can change",
         "points": 2
       },
       {
-        "concept": "Stabiler Zugriffspunkt",
+        "concept": "Stable network entry point",
         "points": 2
       }
     ],

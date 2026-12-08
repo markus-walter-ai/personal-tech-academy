@@ -1,18 +1,16 @@
 # {{lesson_title}}
 
-Zeit und stabile Unit-ID. Link zurück und nächster Schritt.
+Use English and WRITING_STANDARD.md. Insert visible definition boxes with templates/unit/definition.md when new technical terms first matter. Keep all explanations needed for the learning goal on this page.
 
-## Ziel
-Ein beobachtbares Ergebnis, keine lange Begriffsliste.
-## Ausgangslage
-Welche Umgebung und welches Vorwissen sind nötig? Optionaler Lesepfad.
-## Schritt 1
-Befehl, Erklärung seiner Parameter, gekennzeichnete Beispielausgabe, Erfolgskriterium und Fehlerhilfe. Weitere Schritte analog, jeweils nur eine neue Idee.
-## Was ist gerade passiert?
-Konkrete Beobachtung mit mentalem Modell und bei Bedarf Diagramm erklären.
-## Mini-Check
-Frage nach Ursache und Wirkung; Lösung erst nach eigenem Versuch.
-## Nächster Schritt und Cleanup
-Ein primärer Weiter-Link; Ressourcen behalten oder sicher entfernen. Vertiefung separat verlinken.
-## Quellen
-Primärquellen, Prüfdatum, Versionsgrenzen und Ausführungsstatus.
+## Goal
+State the result and the required safe environment.
+## Steps
+Give one action per instruction. Explain commands and parameters. Show labeled sample output, success criteria and recovery steps.
+## What happened?
+Explain the result, the new terms and the relevant components.
+## Check your understanding
+Ask a question before showing the answer.
+## Next step and cleanup
+Link the next step. Explain how to remove only the lab resources.
+## Sources
+Primary sources, date and test status.

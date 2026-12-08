@@ -1,17 +1,19 @@
-# Wissensprüfung
+# Quiz
 
-## Frage 1
+Answer each question before you open the solution.
 
-Ist ein Pod dasselbe wie ein Container?
+## Question 1
 
-4 min · 3 Punkte
+Is a Pod the same as a container?
 
-[Antwort und Bewertung](solutions/quiz-1.md)
+4 min · 3 points
 
-## Frage 2
+[Answer and scoring](solutions/quiz-1.md)
 
-Garantiert Kubernetes hochverfügbare Anwendungen?
+## Question 2
 
-4 min · 3 Punkte
+Does Kubernetes guarantee high availability?
 
-[Antwort und Bewertung](solutions/quiz-2.md)
+4 min · 3 points
+
+[Answer and scoring](solutions/quiz-2.md)

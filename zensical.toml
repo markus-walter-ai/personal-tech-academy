@@ -1,6 +1,6 @@
 [project]
 site_name = "Personal Tech Academy"
-site_description = "Technische Wissensbibliothek – Architektur, Backend, Security, Cloud und AI"
+site_description = "Technical learning library – architecture, backend, security, cloud and AI"
 site_url = "https://markus-walter-ai.github.io/personal-tech-academy/"
 docs_dir = "docs"
 site_dir = "site"
@@ -8,10 +8,12 @@ site_dir = "site"
 # Navigation follows the existing directory structure. A semantic graph-based
 # navigation generator is a separate milestone.
 [project.theme]
-language = "de"
+language = "en"
 features = ["navigation.indexes", "navigation.top", "content.code.copy"]
 
 [project.markdown_extensions]
+admonition = {}
+pymdownx.details = {}
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]

@@ -9,7 +9,7 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | KNO-04 | Eine kanonische Heimat pro Konzept, Querverweise statt Kopien | IDs eindeutig, alle Referenzen auflösbar |
 | KNO-05 | Typisierte Beziehungen parent, prerequisite mit Mindestlevel, related, alternative, used_by, implementation, extends | Graph prüft Eltern- und Voraussetzungspfad auf Zyklen |
 | KNO-06 | Automatische Übersichten, Breadcrumbs, Topic Explorer, Dependency Explorer, Backlinks, Level-Wechsel, Lernpfade, Volltextsuche | Neue Nodes ohne manuelle Navigationspflege sichtbar |
-| KNO-07 | Deutsch, englische Fachbegriffe, Motivation, Architektur, Abläufe, Beispiele, Trade-offs, Fehlerbilder, Quellen | Jede Stufe erfüllt passendes Template; Ausnahmen begründet |
+| KNO-07 | English by default; STE-inspired plain language; motivation, architecture, flows, examples, trade-offs, failures and sources | Jede Stufe erfüllt passendes Template; Ausnahmen begründet |
 | KNO-08 | Mermaid/C4-Diagramme, realistische Enterprise-Beispiele | Diagramme rendern, fachlicher Review |
 | KNO-09 | Tablet-taugliche HTML-Oberfläche und Offline-Lesen | Navigation/Suche auf Zielgeräten getestet |
 | RES-01 | Research Inbox für Stichwörter, mehrere Themen, Fokus und optionales Ziellevel | Jeder Auftrag hat ID, Status und Ergebnislink |
@@ -69,3 +69,7 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-17 | Schrittweises Tutorial | Befehle, erwartete Ausgaben, Erklärung, Fehlerhilfe, sichere Umgebung und Cleanup; optionaler Lesepfad bei fehlender Umgebung |
 | DID-18 | Vollständiger fachlicher Lesepfad pro Level | Die Level-Seite selbst vermittelt Definition, Motivation, Mechanismus, Beispiele, Grenzen und Verständnisprüfung für ihre Lernziele; keine obligatorischen Klicks in Units |
 | DID-19 | Inhalt vor Navigation | Der erste sichtbare Abschnitt enthält eine konkrete fachliche Erklärung; Navigation und optionale Vertiefungen unterstützen sie. Review prüft die Seite isoliert ohne Navigation oder Setup. |
+| DID-20 | English is the default learning language | New and revised lessons, diagrams, exercises, questions, solutions and learning tasks use English; legacy migration is explicit |
+| DID-21 | STE-inspired clear technical language | One idea per sentence, active voice, consistent terms; target 20 words per instruction and 25 per descriptive sentence; exceptions reviewed |
+| DID-22 | Visible definitions for new technical terms | A definition box explains each new core term at first substantial use; examples and boundaries where useful; rendering checked |
+| DID-23 | Keep the authoring system aligned | Each change to learning design updates relevant skills, templates and requirements in the same PR; review reports actual changes |

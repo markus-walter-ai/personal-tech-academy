@@ -79,7 +79,7 @@ class KnowledgeEngineTest(unittest.TestCase):
         self.assertIn("Original content.", alpha)
         self.assertIn("Backlinks", alpha)
         self.assertIn("[BETA](../beta/index.md)", alpha)
-        self.assertIn("Level 5 – Expertise – geplant", alpha)
+        self.assertIn("Level 5 – Expertise – planned", alpha)
         beta = (stage / "beta/index.md").read_text(encoding="utf-8")
         self.assertIn("../elsewhere/levels/02-understanding/index.md", beta)
         level = (stage / "elsewhere/levels/02-understanding/index.md").read_text(encoding="utf-8")
@@ -149,8 +149,8 @@ class KnowledgeEngineTest(unittest.TestCase):
         self.topic("one")
         self.topic("two", levels=(1,), prerequisites=[{"topic_id": "one", "min_level": 2}])
         stage = generate(self.root, self.scan())
-        self.assertIn("Ziellevel noch geplant", (stage / "two/index.md").read_text(encoding="utf-8"))
-        self.assertIn("fehlende Inhalte", (stage / "_academy/dependencies.md").read_text(encoding="utf-8"))
+        self.assertIn("Target level is planned", (stage / "two/index.md").read_text(encoding="utf-8"))
+        self.assertIn("missing content", (stage / "_academy/dependencies.md").read_text(encoding="utf-8"))
 
     def test_non_cumulative_levels(self):
         self.topic("one", levels=(2,))

@@ -1,11 +1,9 @@
-# Musterantwort
+# Example answer
 
-Kubernetes koordiniert Workload-Ausführung und Sollzustand über mehrere Rechner. Es ersetzt nicht Anwendungscode, Datenkonsistenz oder Betriebsverantwortung.
+Kubernetes coordinates the placement and execution of applications. You describe the desired state. Controllers request changes to reach that state. Kubernetes does not repair application code or guarantee availability.
 
-## Bewertungsrubrik
+## Scoring
 
-- Deklarative Orchestrierung: 2 Punkte
-- Lifecycle und Platzierung: 2 Punkte
-- Grenzen benannt: 1 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Declarative orchestration: 2 points
+- Lifecycle and placement: 2 points
+- Limits of Kubernetes: 1 points

@@ -1,33 +1,25 @@
 # {{unit_title}}
 
-**Unit-ID:** {{stable_id}} · **Zeit:** {{minutes}} min
+**Unit ID:** {{stable_id}} · **Time:** {{minutes}} min
 
-## Lernziel und Vorwissen
-Ein beobachtbares Ziel. Vorherige Einheit und ggf. Grundlagen verlinken.
+Use English and WRITING_STANDARD.md. Insert visible definition boxes with templates/unit/definition.md when new technical terms first matter. Keep all explanations needed for the learning goal on this page.
 
-## Ausgangssituation und Problem
-Konkrete Frage aus dem Order Service. Keine unerklärten Begriffe voraussetzen.
+## Goal and prior knowledge
+One observable goal. Link prior units only as optional reminders.
+## The problem
+Use the Order Service example.
+## Explanation and example
+Explain cause, action and result in short sentences. Explain the diagram and all new terms.
+## Common questions and limits
+Answer likely questions and correct common mistakes.
+## Check your understanding
+Ask a clear question before showing the answer.
 
-## Intuition und technische Erklärung
-Konzept in eigenen Worten herleiten; Begriff und Abkürzung bei erster Verwendung erklären. Zeige Ursache → Aktion → beobachtbares Ergebnis.
+??? question "Show the answer"
 
-## Beispiel und Visualisierung
-Konsistentes Szenario mit konkreten Werten. Diagramm nur mit eingeführten Elementen; Pfeile im Text erklären. Optionale Tiefe verlinken.
+    {{solution}}
 
-## Typische Verständnisfragen und Grenzen
-Warum, wie, was wenn? Fehlannahme und Gegenbeispiel.
-
-## Mini-Übung und Selbstcheck
-Konkrete Aufgabe. Erst selbst beantworten, dann separate oder aufklappbare Lösung lesen.
-<details>
-<summary>Lösung anzeigen</summary>
-
-{{solution}}
-
-</details>
-
-## Merksatz und nächster Schritt
-Erfolgskriterium. Vorherige Einheit / Kursübersicht / nächste Einheit verlinken.
-
-## Quellen
-Primärquellen, Abrufdatum, Versionsgrenzen und offene Unsicherheiten.
+## Next step
+Link the previous unit, course and next unit.
+## Sources
+Primary sources, date, version and verification status.

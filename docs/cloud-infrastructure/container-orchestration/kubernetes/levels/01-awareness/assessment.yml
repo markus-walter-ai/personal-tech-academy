@@ -5,14 +5,14 @@
     "level": 1,
     "type": "quiz",
     "competency": "theory",
-    "question": "Ist ein Pod dasselbe wie ein Container?",
+    "question": "Is a Pod the same as a container?",
     "expected_concepts": [
       {
-        "concept": "Nein",
+        "concept": "No",
         "points": 1
       },
       {
-        "concept": "Pod kann mehrere Container enthalten",
+        "concept": "A Pod can contain more than one container",
         "points": 2
       }
     ],
@@ -26,14 +26,14 @@
     "level": 1,
     "type": "quiz",
     "competency": "theory",
-    "question": "Garantiert Kubernetes hochverfügbare Anwendungen?",
+    "question": "Does Kubernetes guarantee high availability?",
     "expected_concepts": [
       {
-        "concept": "Nein",
+        "concept": "No",
         "points": 1
       },
       {
-        "concept": "Anwendung und Infrastruktur müssen geeignet sein",
+        "concept": "Application and infrastructure must support availability",
         "points": 2
       }
     ],
