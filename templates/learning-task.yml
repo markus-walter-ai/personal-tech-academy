@@ -1,0 +1,13 @@
+id: example-l1-task
+topic_id: example-topic
+level: 1
+title: Grundlagen erarbeiten
+priority: P1
+status: backlog
+minutes: 30
+content_path: docs/example/levels/01-awareness/index.md
+exercise_ids: [example-l1-exercise]
+question_ids: [example-l1-interview]
+depends_on: []
+definition_of_done: Lernziele in eigenen Worten erklären
+rationale: Beispiel für einen priorisierten Lernauftrag

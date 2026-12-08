@@ -1,0 +1,8 @@
+id: iam
+title: Identity & Access Management
+parent: security
+type: domain
+available_levels: []
+prerequisites: []
+relations: []
+tags: [security]

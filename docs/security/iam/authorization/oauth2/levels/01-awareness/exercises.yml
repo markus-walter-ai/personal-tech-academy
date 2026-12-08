@@ -1,0 +1,12 @@
+- id: oauth2-l1-classify
+  topic_id: oauth2
+  level: 1
+  title: Zugriff und Identität unterscheiden
+  competency: theory
+  minutes: 15
+  objective: Zugriff und Identität unterscheiden
+  setup: Keine Installation
+  instructions: [Ordne API-Zugriff und Benutzeranmeldung ein, Begründe den Unterschied]
+  success_criteria: [OAuth und OIDC korrekt unterscheiden]
+  hints: [Zugriffsrecht ist nicht Identitätsnachweis]
+  solution_path: solutions/exercise.md

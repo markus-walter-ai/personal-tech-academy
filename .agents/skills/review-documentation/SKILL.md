@@ -1,0 +1,9 @@
+---
+name: review-documentation
+description: review documentation for Personal Tech Academy.
+---
+# review-documentation
+Read AGENTS.md, architecture, requirements and applicable schemas/templates first.
+1. Check source support, accuracy, level appropriateness, clarity and redundancy; verify references, IDs and prerequisite graph.
+2. Validate schemas, links, builds and runnable examples where available; report exact commands, results and unrun checks.
+3. Check confidentiality, permissions and secrets. PR includes requirement IDs, skills/revision, risks; no merge.

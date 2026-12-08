@@ -1,0 +1,13 @@
+version: 1
+scale: {min: 0, max: 5}
+weights:
+  role_relevance: 30
+  skill_gap: 25
+  long_term_relevance: 15
+  current_learning_opportunity: 15
+  prerequisite_value: 10
+  interest: 5
+# score = sum(weight * rating / 5); unknown ratings => provisional priority with rationale
+thresholds: {P0: 80, P1: 60, P2: 35, P3: 0}
+manual_override: true
+prerequisites_first: true
