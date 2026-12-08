@@ -15,3 +15,5 @@ Write actual technical content in each level index using the content-first templ
 Apply WRITING_STANDARD.md and the simplified-technical-english and define-technical-terms skills. Use English templates. Keep the chapter substantive and self-contained.
 
 Apply VISUAL_DESIGN.md and the shared templates. Keep the full chapter visible. Use suitable native cards and reviewed interactive models without adding arbitrary scripts.
+
+Apply DID-26 for architecture principles and patterns. Insert a concrete AWS example immediately after the vendor-neutral explanation using templates/unit/concrete-technology-example.md. Keep the generic explanation self-contained and existing examples intact.

@@ -15,3 +15,5 @@ Apply DID-18/19: read the actual level index in isolation, ignore generated navi
 Apply DID-20–23 and WRITING_STANDARD.md. Check sentence length, term consistency, definitions at first substantial use and actual rendered boxes. Report exceptions and untested checks.
 
 Apply DID-24/25. Check the actual reading flow, diagram clarity, model inputs and results, static fallback, tablet layout and keyboard access. Record which browser checks were performed.
+
+Apply DID-26: check each relevant generic example has an immediately following concrete example or an explicit exception. Check scenario continuity, service definitions, labeled diagrams and whether the reader can explain the mapping without a second tab.

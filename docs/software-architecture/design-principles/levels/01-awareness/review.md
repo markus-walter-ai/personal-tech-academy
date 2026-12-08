@@ -23,3 +23,15 @@ Read the repository requirements, architecture, roadmap, learning design, writin
 ## Checks not run
 
 No local schema validator, graph validator, link checker, Zensical build, Mermaid rendering, tablet browser test, executable lab or independent learner test was run. No independent reviewer has approved this material. Review the draft before merge. No deployment or auto-merge was requested.
+
+## AWS mapping revision — 2026-12-08
+
+Base: cd46fe84680c1f5c2c3061e002f30dbca393b047. Scope: DID-26 and KNO-07/08, RES-04/07, DID-03–09/18–25. Existing Level 1 content and assessment IDs preserved. Added one AWS example after each of seven concept sections and the combined design. Eight additional Mermaid diagrams. The same order 42, key K123, cart 7 and example throughput values are retained. The generic reading path remains complete.
+
+Loaded current repository rules, design documents, profile, reference system, applicable skills and templates. Aligned AGENTS.md, REQUIREMENTS.md, LEARNING_DESIGN.md, six skills, level and unit templates, and a new concrete-technology-example template. No changes to the knowledge engine, infrastructure, or existing service configuration.
+
+Primary sources consulted: ECS/Fargate and scaling documentation, RDS overview, SES API and sending process, SQS standard queues and visibility timeout, AWS Prescriptive Guidance transactional outbox, Well-Architected loosely coupled dependencies and reliability principles, PostgreSQL unique constraints, AWS Builders' Library retries. Official source links appear inline. Examples use stable service concepts without a pinned runtime version. The general chapter's earlier unverified-source note is retained for its original sources.
+
+Technical self-review: no claim that SQS and RDS writes are atomic across services; outbox used for reliable handoff. No exactly-once email claim. RDS uniqueness and transaction protect business writes only if application implements the key contract. ECS scaling cannot fix database bottlenecks. SES acceptance is not final delivery. No deployed architecture or cost estimate.
+
+Didactic self-review: AWS examples follow generic examples, reuse one scenario, define new services, explain diagrams, tie the design to the principle, and identify costs and application responsibilities. New transfer check covers SQS limitations. Independent technical review, CI for this revision, browser rendering, tablet/keyboard checks, AWS deployment and learner validation remain unverified at authoring time.

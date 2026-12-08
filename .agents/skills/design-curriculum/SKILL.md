@@ -15,3 +15,5 @@ For every level plan a self-contained core narrative on index.md before optional
 Plan a self-contained English reading path. List new core terms in their teaching order; place a definition box where each first matters.
 
 Choose visual explanations or interactive models based on the learning goal, not decoration. Keep the reading path complete without the model.
+
+For architecture principles and patterns, map each generic example to a concrete AWS example per DID-26. Plan service introductions in dependency order. Use the same scenario and observable result. Record exceptions.

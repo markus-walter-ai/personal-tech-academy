@@ -75,3 +75,5 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-23 | Keep the authoring system aligned | Each change to learning design updates relevant skills, templates and requirements in the same PR; review reports actual changes |
 | DID-24 | Consistent responsive visual learning design | Shared styles, readable diagrams, visible definitions, native course cards; desktop/tablet and keyboard checks documented |
 | DID-25 | Interactive models when pedagogically useful | Model inputs and results are labeled, limitations and static fallback are visible, calculation tests pass, no tracking or external runtime dependency |
+
+| DID-26 | Connect general architecture concepts to a concrete technology | For each relevant architecture principle or pattern, show a generic example first and a concrete AWS example directly after it. Use the same scenario, labeled diagram, service roles, remaining application responsibilities, limitations and verified primary sources. If no useful mapping exists, state why. |
