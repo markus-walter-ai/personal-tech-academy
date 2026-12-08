@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kubernetes-l4-exercise-1",
+    "topic_id": "kubernetes",
+    "level": 4,
+    "title": "Incident 503 nach Rollout",
+    "competency": "troubleshooting",
+    "minutes": 40,
+    "objective": "Evidenzbasierte Mitigation auswählen",
+    "setup": "Fiktives Szenario; kein Produktionszugriff",
+    "instructions": [
+      "Nach einem Release steigt HTTP 503 von 0,1 auf 20 Prozent; Pods Running, Ready 0/3.",
+      "Erstelle eine Diagnose-Reihenfolge mit konkreten kubectl-Befehlen und erwarteter Evidenz.",
+      "Schlage Mitigation, Verifikation und RCA vor."
+    ],
+    "success_criteria": [
+      "Readiness und EndpointSlices geprüft",
+      "Rollback nur bei begründetem Zusammenhang",
+      "Nutzerwirkung nach Mitigation überprüft"
+    ],
+    "hints": [
+      "Running ist nicht Ready."
+    ],
+    "solution_path": "solutions/exercise-1.md"
+  },
+  {
+    "id": "kubernetes-l4-exercise-2",
+    "topic_id": "kubernetes",
+    "level": 4,
+    "title": "Kapazitätsrechnung und PDB",
+    "competency": "production",
+    "minutes": 25,
+    "objective": "Autoscaling und Rollout-Budget bewerten",
+    "setup": "Papier; vereinfachtes Rechenbeispiel",
+    "instructions": [
+      "Sechs Pods mit CPU-Request 200m nutzen im Mittel 150m. HPA-Ziel 50 Prozent; idealisierte Rechnung ohne Stabilisierung.",
+      "Berechne gewünschte Replikate. Prüfe zusätzlich maxSurge 1 und freie Node-Kapazität.",
+      "Erkläre die Grenzen eines PDB minAvailable 4."
+    ],
+    "success_criteria": [
+      "Rechnerisches HPA-Ziel 9",
+      "Node-Kapazität separat geprüft",
+      "PDB nicht als Schutz vor jedem Ausfall dargestellt"
+    ],
+    "hints": [
+      "desired = ceil(current * currentMetric / targetMetric)"
+    ],
+    "solution_path": "solutions/exercise-2.md"
+  }
+]

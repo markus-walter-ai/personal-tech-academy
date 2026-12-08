@@ -1,0 +1,54 @@
+[
+  {
+    "id": "kubernetes-l2-interview-1",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "Was passiert nach kubectl apply?",
+    "expected_concepts": [
+      {
+        "concept": "API und Persistenz",
+        "points": 2
+      },
+      {
+        "concept": "Controller und Scheduling",
+        "points": 2
+      },
+      {
+        "concept": "kubelet und Status",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [
+      "kubernetes-l3-interview-1"
+    ],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-1.md"
+  },
+  {
+    "id": "kubernetes-l2-interview-2",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "Wie unterscheiden sich Deployment und StatefulSet?",
+    "expected_concepts": [
+      {
+        "concept": "Austauschbare Replikate",
+        "points": 2
+      },
+      {
+        "concept": "Stabile Identität",
+        "points": 2
+      },
+      {
+        "concept": "Keine automatische Datenreplikation",
+        "points": 1
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-2.md"
+  }
+]

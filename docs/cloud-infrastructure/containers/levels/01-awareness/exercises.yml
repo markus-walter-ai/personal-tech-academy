@@ -1,0 +1,22 @@
+[
+  {
+    "id": "containers-l1-exercise-1",
+    "topic_id": "containers",
+    "level": 1,
+    "title": "Artefakte einordnen",
+    "competency": "theory",
+    "minutes": 10,
+    "objective": "Image, Container und Registry unterscheiden",
+    "setup": "Papier",
+    "instructions": [
+      "Ordne Registry, Image, laufenden Prozess und persistente Daten ein."
+    ],
+    "success_criteria": [
+      "Vier Begriffe getrennt erklärt"
+    ],
+    "hints": [
+      "Build ist nicht Runtime."
+    ],
+    "solution_path": "solutions/exercise-1.md"
+  }
+]

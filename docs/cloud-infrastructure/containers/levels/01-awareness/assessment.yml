@@ -1,0 +1,19 @@
+[
+  {
+    "id": "containers-l1-quiz-1",
+    "topic_id": "containers",
+    "level": 1,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Warum ist ein Digest nützlich?",
+    "expected_concepts": [
+      {
+        "concept": "Inhaltsidentität",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-1.md"
+  }
+]

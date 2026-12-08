@@ -1,0 +1,23 @@
+[
+  {
+    "id": "containers-l1-interview-1",
+    "topic_id": "containers",
+    "level": 1,
+    "type": "interview",
+    "competency": "theory",
+    "question": "Warum sind Container keine VMs?",
+    "expected_concepts": [
+      {
+        "concept": "Gemeinsamer Hostkernel",
+        "points": 2
+      },
+      {
+        "concept": "Isolation",
+        "points": 1
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-1.md"
+  }
+]

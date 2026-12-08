@@ -1,0 +1,44 @@
+[
+  {
+    "id": "kubernetes-l1-quiz-1",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Ist ein Pod dasselbe wie ein Container?",
+    "expected_concepts": [
+      {
+        "concept": "Nein",
+        "points": 1
+      },
+      {
+        "concept": "Pod kann mehrere Container enthalten",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-1.md"
+  },
+  {
+    "id": "kubernetes-l1-quiz-2",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Garantiert Kubernetes hochverfügbare Anwendungen?",
+    "expected_concepts": [
+      {
+        "concept": "Nein",
+        "points": 1
+      },
+      {
+        "concept": "Anwendung und Infrastruktur müssen geeignet sein",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-2.md"
+  }
+]

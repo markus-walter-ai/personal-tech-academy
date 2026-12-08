@@ -1,0 +1,44 @@
+[
+  {
+    "id": "kubernetes-l5-quiz-1",
+    "topic_id": "kubernetes",
+    "level": 5,
+    "type": "quiz",
+    "competency": "production",
+    "question": "Warum ist ein etcd-Backup allein nicht genug?",
+    "expected_concepts": [
+      {
+        "concept": "API-Zustand",
+        "points": 1
+      },
+      {
+        "concept": "Anwendungsdaten separat",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-1.md"
+  },
+  {
+    "id": "kubernetes-l5-quiz-2",
+    "topic_id": "kubernetes",
+    "level": 5,
+    "type": "quiz",
+    "competency": "architecture",
+    "question": "Welche Metrik zeigt, ob eine Plattformarchitektur besser geworden ist?",
+    "expected_concepts": [
+      {
+        "concept": "Messbares Ziel",
+        "points": 2
+      },
+      {
+        "concept": "Trade-offs und Baseline",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-2.md"
+  }
+]

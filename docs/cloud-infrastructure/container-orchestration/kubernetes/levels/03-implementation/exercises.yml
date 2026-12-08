@@ -1,0 +1,49 @@
+[
+  {
+    "id": "kubernetes-l3-exercise-1",
+    "topic_id": "kubernetes",
+    "level": 3,
+    "title": "HTTP-Dienst deployen und skalieren",
+    "competency": "implementation",
+    "minutes": 45,
+    "objective": "Deployment und Service mit Evidenz betreiben",
+    "setup": "Isolierter kind Cluster; siehe ../../lab/README.md",
+    "instructions": [
+      "Lies das Manifest und sage den Sollzustand voraus.",
+      "Führe das Lab-Prüfskript aus; untersuche Deployment und EndpointSlices.",
+      "Erkläre die beobachtete HTTP-Antwort und Skalierung."
+    ],
+    "success_criteria": [
+      "HTTP 200 mit erwartetem Inhalt",
+      "Zwei und anschließend drei bereite Replikate und Wiederherstellung nachvollzogen"
+    ],
+    "hints": [
+      "Prüfe Selector und Labels getrennt."
+    ],
+    "solution_path": "solutions/exercise-1.md"
+  },
+  {
+    "id": "kubernetes-l3-exercise-2",
+    "topic_id": "kubernetes",
+    "level": 3,
+    "title": "Rollout und Rollback planen",
+    "competency": "implementation",
+    "minutes": 30,
+    "objective": "Eine fehlerhafte Version erkennen und zurücknehmen",
+    "setup": "Wegwerfcluster oder gedankliche Simulation",
+    "instructions": [
+      "Erkläre maxSurge und maxUnavailable.",
+      "Plane ein Update mit einer absichtlich nicht existierenden Image-Referenz im Lab und beobachte rollout status.",
+      "Erkläre, wie rollout undo und anschließende Readiness-Prüfung funktionieren."
+    ],
+    "success_criteria": [
+      "Kein Eingriff in Produktion",
+      "Fehler anhand von Events und Rolloutstatus erkannt",
+      "Rollback und Verifikation korrekt"
+    ],
+    "hints": [
+      "Ein Rollback ändert die Deployment-Revision, nicht eine bereits migrierte Datenbank."
+    ],
+    "solution_path": "solutions/exercise-2.md"
+  }
+]

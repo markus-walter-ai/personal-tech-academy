@@ -1,0 +1,15 @@
+{
+  "id": "containers",
+  "title": "Container-Grundlagen",
+  "parent": "cloud-infrastructure",
+  "type": "concept",
+  "available_levels": [
+    1
+  ],
+  "prerequisites": [],
+  "relations": [],
+  "tags": [
+    "containers",
+    "infrastructure"
+  ]
+}

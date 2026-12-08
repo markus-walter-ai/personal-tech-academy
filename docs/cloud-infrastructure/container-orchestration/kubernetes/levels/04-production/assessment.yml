@@ -1,0 +1,44 @@
+[
+  {
+    "id": "kubernetes-l4-quiz-1",
+    "topic_id": "kubernetes",
+    "level": 4,
+    "type": "quiz",
+    "competency": "production",
+    "question": "Warum kann HPA trotz hoher CPU nicht skalieren?",
+    "expected_concepts": [
+      {
+        "concept": "Metriken oder Requests fehlen",
+        "points": 2
+      },
+      {
+        "concept": "Maximalzahl oder Scheduling-Kapazität",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-1.md"
+  },
+  {
+    "id": "kubernetes-l4-quiz-2",
+    "topic_id": "kubernetes",
+    "level": 4,
+    "type": "quiz",
+    "competency": "production",
+    "question": "Eine NetworkPolicy existiert. Ist sie immer wirksam?",
+    "expected_concepts": [
+      {
+        "concept": "Nein",
+        "points": 1
+      },
+      {
+        "concept": "Unterstützende Netzwerkimplementierung",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-2.md"
+  }
+]

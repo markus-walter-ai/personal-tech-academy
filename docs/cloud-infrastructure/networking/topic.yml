@@ -1,0 +1,15 @@
+{
+  "id": "networking",
+  "title": "Networking-Grundlagen",
+  "parent": "cloud-infrastructure",
+  "type": "concept",
+  "available_levels": [
+    1
+  ],
+  "prerequisites": [],
+  "relations": [],
+  "tags": [
+    "networking",
+    "infrastructure"
+  ]
+}

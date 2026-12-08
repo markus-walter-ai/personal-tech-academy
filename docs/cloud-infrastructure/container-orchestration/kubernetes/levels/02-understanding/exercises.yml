@@ -1,0 +1,25 @@
+[
+  {
+    "id": "kubernetes-l2-exercise-1",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "title": "Reconciliation modellieren",
+    "competency": "architecture",
+    "minutes": 30,
+    "objective": "Steuerungspfad korrekt darstellen",
+    "setup": "Mermaid oder Papier",
+    "instructions": [
+      "Zeichne den Ablauf eines Deployments mit zwei Replikaten.",
+      "Markiere Persistenz, Scheduling, Start und Status.",
+      "Zeichne einen separaten HTTP-Datenpfad."
+    ],
+    "success_criteria": [
+      "API, Controller, Scheduler und kubelet korrekt",
+      "Kein fachlicher HTTP-Traffic über etcd"
+    ],
+    "hints": [
+      "Controller erstellen Objekte; Scheduler platziert Pods."
+    ],
+    "solution_path": "solutions/exercise-1.md"
+  }
+]

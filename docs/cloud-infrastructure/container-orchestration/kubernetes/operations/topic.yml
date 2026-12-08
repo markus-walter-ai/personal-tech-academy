@@ -1,0 +1,18 @@
+{
+  "id": "kubernetes-operations",
+  "title": "Production Operations",
+  "parent": "kubernetes",
+  "type": "concept",
+  "available_levels": [],
+  "prerequisites": [],
+  "relations": [
+    {
+      "type": "related",
+      "topic_id": "kubernetes"
+    }
+  ],
+  "tags": [
+    "cloud",
+    "kubernetes"
+  ]
+}

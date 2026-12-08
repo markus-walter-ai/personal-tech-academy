@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kubernetes-l1-interview-1",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "type": "interview",
+    "competency": "theory",
+    "question": "Welches Problem löst Kubernetes?",
+    "expected_concepts": [
+      {
+        "concept": "Deklarative Orchestrierung",
+        "points": 2
+      },
+      {
+        "concept": "Lifecycle und Platzierung",
+        "points": 2
+      },
+      {
+        "concept": "Grenzen benannt",
+        "points": 1
+      }
+    ],
+    "follow_up_questions": [
+      "kubernetes-l2-interview-1"
+    ],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-1.md"
+  },
+  {
+    "id": "kubernetes-l1-interview-2",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "Warum braucht ein Deployment meist einen Service?",
+    "expected_concepts": [
+      {
+        "concept": "Pods können wechseln",
+        "points": 2
+      },
+      {
+        "concept": "Stabiler Zugriffspunkt",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-2.md"
+  }
+]

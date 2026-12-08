@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kubernetes-l4-interview-1",
+    "topic_id": "kubernetes",
+    "level": 4,
+    "type": "interview",
+    "competency": "troubleshooting",
+    "question": "Wie gehst du bei CrashLoopBackOff vor?",
+    "expected_concepts": [
+      {
+        "concept": "Events und Status",
+        "points": 2
+      },
+      {
+        "concept": "logs --previous",
+        "points": 2
+      },
+      {
+        "concept": "Ursache statt Restart-Schleife",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [
+      "kubernetes-l5-interview-1"
+    ],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-1.md"
+  },
+  {
+    "id": "kubernetes-l4-interview-2",
+    "topic_id": "kubernetes",
+    "level": 4,
+    "type": "interview",
+    "competency": "production",
+    "question": "Was garantiert ein PodDisruptionBudget?",
+    "expected_concepts": [
+      {
+        "concept": "Freiwillige Evictions",
+        "points": 2
+      },
+      {
+        "concept": "Keine generelle Verfügbarkeit",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-2.md"
+  }
+]

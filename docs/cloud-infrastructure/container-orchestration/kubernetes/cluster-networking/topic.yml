@@ -1,0 +1,18 @@
+{
+  "id": "kubernetes-networking",
+  "title": "Cluster Networking",
+  "parent": "kubernetes",
+  "type": "concept",
+  "available_levels": [],
+  "prerequisites": [],
+  "relations": [
+    {
+      "type": "related",
+      "topic_id": "networking"
+    }
+  ],
+  "tags": [
+    "cloud",
+    "kubernetes"
+  ]
+}

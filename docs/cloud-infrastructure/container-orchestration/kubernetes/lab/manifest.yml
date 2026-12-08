@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: academy-lab
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: academy-web
+  namespace: academy-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: academy-web
+  template:
+    metadata:
+      labels:
+        app: academy-web
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: nginx:1.28.0-alpine
+          ports:
+            - name: http
+              containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: academy-web
+  namespace: academy-lab
+spec:
+  selector:
+    app: academy-web
+  ports:
+    - port: 80
+      targetPort: http
+  type: ClusterIP

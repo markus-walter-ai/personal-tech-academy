@@ -1,0 +1,13 @@
+{
+  "id": "container-orchestration",
+  "title": "Container Orchestration",
+  "parent": "cloud-infrastructure",
+  "type": "concept",
+  "available_levels": [],
+  "prerequisites": [],
+  "relations": [],
+  "tags": [
+    "cloud",
+    "kubernetes"
+  ]
+}
