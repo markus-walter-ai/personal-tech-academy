@@ -12,3 +12,5 @@ Explain alternatives and limits.
 Link available levels, prerequisites and related topics.
 ## Sources
 Primary sources, retrieval date and version limits.
+
+Presentation: follow VISUAL_DESIGN.md. Use native cards only for navigation and summaries. Keep the actual explanation visible. Use templates/unit/interactive-example.md for a suitable registered model; always preserve a static example. Do not add arbitrary scripts or external dependencies.

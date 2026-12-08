@@ -13,3 +13,5 @@ Read AGENTS.md, architecture, requirements and applicable schemas/templates firs
 Distinguish content coverage from structural completeness. Explicitly report whether the entry page itself teaches the required concepts and whether links/build/learner tests were actually verified.
 
 Review English consistency, definition syntax, renderer config, legacy exceptions and the corresponding skills/templates. Report test evidence; do not claim a visual check without rendering.
+
+Read VISUAL_DESIGN.md. Check shared assets, model tests, built HTML, native navigation and the corresponding skills/templates. Report missing browser and learner evidence.

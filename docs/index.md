@@ -1,13 +1,49 @@
 # Personal Tech Academy
 
-Learn how technical systems work. Read a complete chapter, then try the optional exercises.
+Learn how technical systems work. Read a complete chapter, explore a diagram and try a practical exercise.
 
-## Start learning
+<div class="academy-start" markdown>
 
-[Kubernetes Level 1 – How Kubernetes works](cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md) starts a five-level course in simple English, with diagrams and definition boxes.
+<span class="academy-kicker">Featured learning path</span>
 
-[Kubernetes practical course](cloud-infrastructure/container-orchestration/kubernetes/index.md) provides an optional way to experiment.
+**Kubernetes**
 
-## Reference library
+Understand container orchestration from the first Pod to an enterprise platform. Learn in simple English, with clear definitions and interactive examples.
 
-[Order Service reference system](reference-system/index.md) and [Security and IAM](security/index.md) are available. English is the default for new and revised material. The Kubernetes course is in English. Legacy German pages in other topics remain available during migration.
+[Start learning Kubernetes](cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md){ .md-button .md-button--primary }
+
+[Explore all five levels](cloud-infrastructure/container-orchestration/kubernetes/index.md)
+
+</div>
+
+## Learning library
+
+<div class="grid cards" markdown>
+
+- **Kubernetes**
+
+    Five complete levels. Learn the architecture, deploy a workload, diagnose failures and design a platform.
+
+    [Open the course](cloud-infrastructure/container-orchestration/kubernetes/index.md)
+
+- **Practical Kubernetes**
+
+    Connect to a test cluster. Run an application and observe its recovery.
+
+    [Start the lab course](cloud-infrastructure/container-orchestration/kubernetes/course/01-cluster.md)
+
+- **Security and IAM**
+
+    Explore identity, access management and the OAuth 2.0 foundation.
+
+    [Open security](security/index.md)
+
+- **Reference system**
+
+    Follow the fictional Order Service as it grows into an enterprise system.
+
+    [Open the example](reference-system/index.md)
+
+</div>
+
+English is the default for new and revised material. Legacy German pages in other topics remain available during migration.

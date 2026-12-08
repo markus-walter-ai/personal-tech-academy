@@ -217,6 +217,14 @@ An HPA can request nine Pods. It cannot provide nine suitable execution slots by
 
 Also check database capacity. Nine Order Pods can send more requests to the same database. Extra Pods do not fix every bottleneck.
 
+
+<div class="academy-widget" data-academy-widget="hpa">
+  <h3>Try it: HPA calculation</h3>
+  <p>Change the replica count, current CPU utilization and target utilization.</p>
+  <p class="academy-fallback">Example: ceil(6 × 75 / 50) = 9. Actual HPA behavior also depends on replica limits, metrics and scaling rules.</p>
+  <p class="academy-caption">Simplified learning model. No real cluster operation.</p>
+</div>
+
 ## 6. Plan for maintenance and failure
 
 !!! note "Definition: Failure domain"

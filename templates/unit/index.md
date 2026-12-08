@@ -23,3 +23,5 @@ Ask a clear question before showing the answer.
 Link the previous unit, course and next unit.
 ## Sources
 Primary sources, date, version and verification status.
+
+Presentation: follow VISUAL_DESIGN.md. Use native cards only for navigation and summaries. Keep the actual explanation visible. Use templates/unit/interactive-example.md for a suitable registered model; always preserve a static example. Do not add arbitrary scripts or external dependencies.
