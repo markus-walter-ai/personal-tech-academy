@@ -1,0 +1,35 @@
+{
+  "id": "kubernetes",
+  "title": "Kubernetes",
+  "parent": "container-orchestration",
+  "type": "technology",
+  "available_levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "prerequisites": [
+    {
+      "topic_id": "containers",
+      "min_level": 1,
+      "for_level": 2
+    },
+    {
+      "topic_id": "networking",
+      "min_level": 1,
+      "for_level": 2
+    }
+  ],
+  "relations": [
+    {
+      "type": "related",
+      "topic_id": "iam"
+    }
+  ],
+  "tags": [
+    "cloud",
+    "kubernetes"
+  ]
+}

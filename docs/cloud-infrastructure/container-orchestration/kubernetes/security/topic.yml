@@ -1,0 +1,18 @@
+{
+  "id": "kubernetes-security",
+  "title": "Kubernetes Security",
+  "parent": "kubernetes",
+  "type": "concept",
+  "available_levels": [],
+  "prerequisites": [],
+  "relations": [
+    {
+      "type": "related",
+      "topic_id": "iam"
+    }
+  ],
+  "tags": [
+    "cloud",
+    "kubernetes"
+  ]
+}

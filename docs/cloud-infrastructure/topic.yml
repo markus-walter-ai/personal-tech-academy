@@ -1,0 +1,13 @@
+{
+  "id": "cloud-infrastructure",
+  "title": "Cloud & Infrastructure",
+  "parent": null,
+  "type": "domain",
+  "available_levels": [],
+  "prerequisites": [],
+  "relations": [],
+  "tags": [
+    "cloud",
+    "infrastructure"
+  ]
+}

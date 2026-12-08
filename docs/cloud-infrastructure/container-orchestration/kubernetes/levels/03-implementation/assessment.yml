@@ -1,0 +1,44 @@
+[
+  {
+    "id": "kubernetes-l3-quiz-1",
+    "topic_id": "kubernetes",
+    "level": 3,
+    "type": "quiz",
+    "competency": "implementation",
+    "question": "Welche Probe entscheidet, ob ein Pod Traffic erhalten soll?",
+    "expected_concepts": [
+      {
+        "concept": "Readiness",
+        "points": 2
+      },
+      {
+        "concept": "Liveness hat andere Aufgabe",
+        "points": 1
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-1.md"
+  },
+  {
+    "id": "kubernetes-l3-quiz-2",
+    "topic_id": "kubernetes",
+    "level": 3,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Warum darf ein Secret nicht einfach Base64-kodiert ins Git?",
+    "expected_concepts": [
+      {
+        "concept": "Base64 reversibel",
+        "points": 2
+      },
+      {
+        "concept": "Secret-Verwaltung erforderlich",
+        "points": 1
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-2.md"
+  }
+]

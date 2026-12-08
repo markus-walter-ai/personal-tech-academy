@@ -1,0 +1,24 @@
+[
+  {
+    "id": "kubernetes-l1-exercise-1",
+    "topic_id": "kubernetes",
+    "level": 1,
+    "title": "Orchestrierung entscheiden",
+    "competency": "theory",
+    "minutes": 15,
+    "objective": "Technologiewahl begründen",
+    "setup": "Papier oder Markdown",
+    "instructions": [
+      "Vergleiche statische Dokumentationsseite, einzelne interne API und 25 unabhängige Services mit unterschiedlichen Releases.",
+      "Wähle für jedes Szenario eine einfache Betriebsoption und begründe sie."
+    ],
+    "success_criteria": [
+      "Kosten und Betriebsaufwand berücksichtigt",
+      "Keine pauschale Kubernetes-Empfehlung"
+    ],
+    "hints": [
+      "Komplexität muss einen konkreten Nutzen haben."
+    ],
+    "solution_path": "solutions/exercise-1.md"
+  }
+]

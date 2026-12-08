@@ -1,0 +1,32 @@
+name: Kubernetes reference lab
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - name: Install kind
+        run: |
+          go install sigs.k8s.io/kind@v0.33.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Check tooling
+        run: |
+          kind version
+          kubectl version --client
+          docker version
+      - name: Run disposable lab
+        run: bash docs/cloud-infrastructure/container-orchestration/kubernetes/lab/run.sh

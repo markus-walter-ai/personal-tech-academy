@@ -1,0 +1,23 @@
+[
+  {
+    "id": "networking-l1-interview-1",
+    "topic_id": "networking",
+    "level": 1,
+    "type": "interview",
+    "competency": "theory",
+    "question": "Was macht DNS?",
+    "expected_concepts": [
+      {
+        "concept": "Namensauflösung",
+        "points": 2
+      },
+      {
+        "concept": "Kein Beweis für Dienstgesundheit",
+        "points": 1
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-1.md"
+  }
+]

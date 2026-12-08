@@ -1,0 +1,23 @@
+[
+  {
+    "id": "networking-l1-quiz-1",
+    "topic_id": "networking",
+    "level": 1,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Beweist HTTP 503 einen DNS-Fehler?",
+    "expected_concepts": [
+      {
+        "concept": "Nein",
+        "points": 1
+      },
+      {
+        "concept": "HTTP-Antwort erhalten",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-1.md"
+  }
+]

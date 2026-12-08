@@ -1,0 +1,40 @@
+[
+  {
+    "id": "kubernetes-l2-quiz-1",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Welche Komponente wählt den Node?",
+    "expected_concepts": [
+      {
+        "concept": "Scheduler",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-1.md"
+  },
+  {
+    "id": "kubernetes-l2-quiz-2",
+    "topic_id": "kubernetes",
+    "level": 2,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Ein Pod ist Running, aber nicht Ready. Was bedeutet das?",
+    "expected_concepts": [
+      {
+        "concept": "Prozess kann laufen",
+        "points": 1
+      },
+      {
+        "concept": "Noch nicht für normalen Service-Traffic bereit",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-2.md"
+  }
+]
