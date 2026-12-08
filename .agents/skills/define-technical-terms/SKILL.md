@@ -10,3 +10,5 @@ Read WRITING_STANDARD.md and templates/unit/definition.md.
 3. Give an example from the reference system if useful. Explain a common confusion or limit.
 4. Use the same terms in prose, diagrams and questions. Expand unfamiliar abbreviations.
 5. Review the rendered result. A separate glossary does not replace a necessary inline explanation.
+
+Use the native definition box and shared CSS. Definitions must remain visible and understandable without JavaScript.

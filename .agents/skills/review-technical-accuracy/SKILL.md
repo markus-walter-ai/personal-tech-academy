@@ -9,3 +9,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 3. Separate conceptual teaching simplifications from real implementation behavior.
 
 Check definitions, actor/action statements and limits against authoritative sources. Do not trade accuracy for simplicity. Do not claim formal ASD-STE100 compliance.
+
+Check each teaching model against its documented assumptions and numerical examples. Distinguish a simulation from a real system. Validate boundary cases and do not claim a model guarantees production behavior.

@@ -11,3 +11,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 Units are optional extensions to a complete level chapter, not a substitute for core teaching. Preserve stable unit IDs and add examples or practice beyond the main narrative.
 
 Use English and the definition template. Keep terms consistent with the level chapter. A short reminder is acceptable, but do not duplicate large explanations.
+
+Use the shared visual styles and native definition boxes. Use the interactive-example template only where a model supports the unit objective.

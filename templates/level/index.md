@@ -20,3 +20,5 @@ Link exercises, interview questions, assessment, deeper units and the next level
 Primary sources, date, scope and untested examples.
 
 Acceptance: the reader can understand the core material without following a link. Review sentence length and definition coverage.
+
+Presentation: follow VISUAL_DESIGN.md. Use native cards only for navigation and summaries. Keep the actual explanation visible. Use templates/unit/interactive-example.md for a suitable registered model; always preserve a static example. Do not add arbitrary scripts or external dependencies.
