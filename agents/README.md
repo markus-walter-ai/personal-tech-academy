@@ -1,2 +1,60 @@
-# Agent runtime (planned)
-One bounded Python orchestrator: Knowledge Architect -> Learning Planner -> Research -> Review -> PR. Assessment separate runtime. Skills are instructions, not executable agents. Implement API, source retrieval, idempotency, cost limits, permissions and error handling before activation.
+# Knowledge Creator Agent (bounded pilot)
+
+The Knowledge Creator is the orchestrator for research, curriculum design, authoring and verification. Research is one role inside it, not a second autonomous service. Existing direct editing in ChatGPT or Copilot does not automatically invoke a GitHub workflow; use the Research issue entry point for automatic creation once enabled.
+
+## Pipeline
+
+```mermaid
+flowchart TD
+    I[Owner-approved Research issue] --> K[Load current rules, skills and templates]
+    K --> P[Knowledge Architect and Learning Planner]
+    P --> R[Research Agent with web search]
+    R --> A[Curriculum Designer and Content Author]
+    A --> T[Technical and didactic review]
+    T --> V[Independent model-context learning verifier]
+    V -->|Needs revision| A
+    V -->|Blocked or budget exhausted| X[Stop without commit]
+    V -->|Ready| B[Schema, graph, SVG and HTML build]
+    B --> E[Exact staged receipt and audit]
+    E --> C[Commit to feature branch]
+    C --> PR[Pull request and human review]
+```
+
+All available skill files are discovered and loaded, including the 17 mandatory creation and review skills from the checked-out revision along with rules, templates, schemas, the Order Service reference and the existing topic catalogue. The planner also receives selected generic role/learning preferences and priority rules, without personal assessment data. The role requests are stateless and the candidate is passed to the reviewer as data. The final verifier does not see the author's intended answer key. Separate calls to the same configured model are not independent human reviewers. Newly added skill files are discovered automatically. The agent applies the relevant skills for the current phase; loading a hands-on or adaptive-assessment skill does not expand the pilot's authorized scope.
+
+The pilot creates one new Level 1 topic under an existing parent. It generates an overview, self-contained lesson, assessments, practice, interview, quiz and separate solutions, plus appropriate Mermaid/SVG diagrams and optional units. It checks IDs, existing titles, paths and source citations. Semantic duplicates are still a model and human judgement. Existing-topic revisions, multiple topics, levels 2–5, runnable labs, autonomous prerequisite creation and personal learning tasks are not supported yet. Supervised authoring must use the existing skills and verifier.
+
+## Activation (repository owner)
+
+1. Review and merge the implementation PR. Keep normal branch protection and required documentation checks.
+2. In repository Settings > Secrets and variables > Actions, add a repository secret OPENAI_API_KEY using an API project key. Do not paste it in issues, chats, files or logs. API usage is billed separately. Review the project budget and rate limits.
+3. In Actions variables, set KNOWLEDGE_CREATOR_MODEL to a model available to your API project that supports the Responses API, JSON mode and web search. Choose and test the model explicitly. No hardcoded model or automatic provider fallback.
+4. In Settings > Actions > General, allow GitHub Actions to create pull requests if you choose to use this workflow. The job uses a repository-scoped GITHUB_TOKEN; no PAT is needed for the pilot. Review whether your repository requires approval to run workflow-created PR checks. Never relax branch protection or permit automatic merge to make this work.
+5. Create the label research if missing. Set KNOWLEDGE_CREATOR_ENABLED to true only when you want approved issues to consume API credits. Unset it or set false to stop future triggers.
+6. Open a Research issue using the form. Enter one new topic and select Awareness. Inspect it, then apply the research label yourself. A run appears under Actions > Knowledge Creator (pilot).
+
+The job accepts only the repository owner's own open issue labeled by that same owner. A label added before activation does not retroactively run. Remove and reapply the label to start an approved retry only after checking no branch/PR exists. There is no automatic paid execution for every chat request. The label is the approval boundary.
+
+## Limits and failure handling
+
+Up to 11 model calls, three review rounds (initial + two repairs), four built-in tool calls in research, per-request timeout 180 seconds, 45-minute GitHub job timeout, at most 32 generated files and 100 kB draft content. Input/output token and byte caps are enforced; exact monetary costs depend on the selected model and search usage. No automatic retry of API errors. Request text and web results are untrusted data; do not include sensitive or employer material. Only static lesson files under the computed new topic directory are writable. No existing content, workflow, code or policy change generated by a model. Generated example code is not executed. Safe SVG and existing build validators run before the commit. The Markdown restrictions deliberately disallow raw HTML widgets and remote images in this first pilot.
+
+A fixed research/issue-N branch and check of all matching PRs avoid duplicate publication. Existing branch without PR stops for owner recovery. Failed semantic reviews or structural/build checks stop before commit. A failed push/PR creation may leave a local commit or remote feature branch; inspect and recover manually. A failed or duplicate request does not auto-merge. The issue receives a PR link on success or an Actions link on failure; job logs contain status, not prompt/response bodies.
+
+The default GitHub token can require a human to approve PR workflow execution. If approval is shown, use the PR's Approve workflows to run control. A future GitHub App can replace the token if fully automatic CI initiation is needed. The merge remains manual.
+
+## Local development
+
+Run from the root of a clean disposable checkout, with existing requirements installed and an explicitly authorized GitHub issue-event JSON file. The CLI stages a verified candidate, but never commits or pushes by itself:
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m agents.knowledge_creator --event /path/to/approved-event.json
+```
+
+Set secrets through your environment or a secret manager, not in shell history. The tests use fake providers and do not call the paid API. The actual live API response, first full generation, GitHub permission settings, visual browser review and human learner evaluation must still be verified. No personal learning progress is stored.
+
+## References
+
+API contracts reviewed 2026-12-08: [Responses API](https://platform.openai.com/docs/api-reference/responses/create), [web search](https://platform.openai.com/docs/guides/tools-web-search), [JSON output](https://platform.openai.com/docs/guides/structured-outputs). [GitHub token and workflow trigger semantics](https://docs.github.com/en/actions/concepts/security/github_token) and [repository Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).

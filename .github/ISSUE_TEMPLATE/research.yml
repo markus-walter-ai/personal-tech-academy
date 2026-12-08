@@ -1,29 +1,28 @@
 name: Research request
-description: Neues Thema zur Academy hinzufügen
+description: Add one new topic to the Academy (Knowledge Creator pilot)
 title: "[Research] "
 body:
-  - type: textarea
+  - type: input
     id: topics
     attributes:
-      label: Technologien oder Stichwörter
-      description: Ein Thema pro Zeile
+      label: Topic
+      description: One new technology or concept. No confidential information.
     validations:
       required: true
   - type: textarea
     id: focus
     attributes:
-      label: Fokus (optional)
+      label: Focus
+      description: Optional learning focus. Public technical information only.
   - type: dropdown
     id: depth
     attributes:
-      label: Ziellevel
+      label: Target level
       options:
-        - Automatisch bestimmen
+        - Automatically determine
         - "1 – Awareness"
-        - "2 – Understanding"
-        - "3 – Implementation"
-        - "4 – Production"
-        - "5 – Expertise"
+    validations:
+      required: true
   - type: markdown
     attributes:
-      value: "Keine vertraulichen Informationen. Der Research Worker ist noch nicht implementiert; Label research erst nach Freigabe verwenden."
+      value: "The pilot supports one new Level 1 topic. Label research only when the owner approves paid API usage and the workflow is enabled. Existing-topic changes and higher levels require supervised authoring. No confidential data."
