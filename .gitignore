@@ -10,3 +10,5 @@ site/
 *.db
 private-progress/
 .pytest_cache/
+build/knowledge-docs/
+zensical.generated.toml

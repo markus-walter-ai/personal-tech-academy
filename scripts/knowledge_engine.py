@@ -1,0 +1,437 @@
+"""Deterministic knowledge graph, validation and static-site staging."""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import os
+import re
+import shutil
+import sys
+import tomllib
+from urllib.parse import quote
+
+import networkx as nx
+import yaml
+from jsonschema import Draft202012Validator
+
+LEVELS = {1: "Awareness", 2: "Understanding", 3: "Implementation",
+          4: "Production", 5: "Expertise"}
+ASSETS = {"exercises.yml": "exercise", "interview-questions.yml": "question",
+          "assessment.yml": "question"}
+
+
+class KnowledgeError(ValueError):
+    """Invalid source data; never publish an invalid graph."""
+
+
+class UniqueLoader(yaml.SafeLoader):
+    """Fail on duplicate mapping keys instead of silently losing data."""
+
+
+def unique_mapping(loader, node):
+    loader.flatten_mapping(node)
+    result = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node)
+        if not isinstance(key, (str, int, float, bool, type(None))):
+            raise KnowledgeError("Unsupported YAML mapping key")
+        if key in result:
+            raise KnowledgeError(f"Duplicate YAML key: {key}")
+        result[key] = loader.construct_object(value_node)
+    return result
+
+
+UniqueLoader.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, unique_mapping
+)
+
+
+def read_yaml(path):
+    try:
+        return yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueLoader)
+    except (OSError, yaml.YAMLError, KnowledgeError) as exc:
+        raise KnowledgeError(f"{path}: {exc}") from exc
+
+
+def validate_record(validator, record, path):
+    errors = sorted(validator.iter_errors(record), key=lambda e: str(e.json_path))
+    if errors:
+        raise KnowledgeError(f"{path}: " + "; ".join(
+            f"{e.json_path}: {e.message}" for e in errors
+        ))
+
+
+def require_file(path):
+    if not path.is_file() or path.is_symlink() or not path.stat().st_size:
+        raise KnowledgeError(f"Missing or empty file: {path}")
+
+
+@dataclass(frozen=True)
+class Topic:
+    data: dict
+    directory: Path  # Relative to docs/
+
+    @property
+    def id(self):
+        return self.data["id"]
+
+    @property
+    def title(self):
+        return self.data["title"]
+
+    @property
+    def page(self):
+        return self.directory / "index.md"
+
+    def level_dir(self, level):
+        return self.directory / "levels" / f"{level:02d}-{LEVELS[level].lower()}"
+
+
+@dataclass
+class Knowledge:
+    topics: dict[str, Topic]
+    graph: nx.MultiDiGraph
+    hierarchy: nx.DiGraph
+    learning: nx.DiGraph
+
+    def sorted_ids(self, ids):
+        return sorted(ids, key=lambda x: (self.topics[x].title.casefold(), x))
+
+    def children(self, topic_id):
+        return self.sorted_ids(self.hierarchy.successors(topic_id))
+
+    def roots(self):
+        return self.sorted_ids(n for n, degree in self.hierarchy.in_degree() if degree == 0)
+
+
+def scan(docs, schemas):
+    """Scan only docs/, validate records, then validate cross-record semantics."""
+    require_file(docs / "index.md")
+    if docs.is_symlink() or any(p.is_symlink() for p in docs.rglob("*")):
+        raise KnowledgeError("Symlinks are not allowed in docs/")
+    if (docs / "_academy").exists():
+        raise KnowledgeError("docs/_academy is reserved for generated pages")
+    validators = {}
+    for kind in ("topic", "exercise", "question"):
+        schema = json.loads((schemas / f"{kind}.schema.json").read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        validators[kind] = Draft202012Validator(schema)
+    topics = {}
+    records = {}
+    questions = {}
+    for path in sorted(docs.rglob("topic.yml")):
+        data = read_yaml(path)
+        validate_record(validators["topic"], data, path)
+        topic = Topic(data, path.parent.relative_to(docs))
+        if topic.directory == Path("."):
+            raise KnowledgeError("docs/index.md is the synthetic root; no root topic.yml")
+        if topic.id in topics:
+            raise KnowledgeError(f"Duplicate topic ID: {topic.id}")
+        require_file(docs / topic.page)
+        levels = data["available_levels"]
+        if sorted(levels) != list(range(1, len(levels) + 1)):
+            raise KnowledgeError(f"{topic.id}: available levels must be cumulative from 1")
+        topics[topic.id] = topic
+        level_root = docs / topic.directory / "levels"
+        declared = {topic.level_dir(n).name for n in levels}
+        actual = {p.name for p in level_root.iterdir() if p.is_dir()} if level_root.is_dir() else set()
+        if actual != declared:
+            raise KnowledgeError(f"{topic.id}: level directories mismatch: expected {sorted(declared)}, got {sorted(actual)}")
+        for level in sorted(levels):
+            folder = docs / topic.level_dir(level)
+            require_file(folder / "index.md")
+            for filename, kind in ASSETS.items():
+                source = folder / filename
+                require_file(source)
+                items = read_yaml(source)
+                if not isinstance(items, list) or not items:
+                    raise KnowledgeError(f"{source}: expected nonempty record list")
+                for record in items:
+                    validate_record(validators[kind], record, source)
+                    rid = record["id"]
+                    if rid in records:
+                        raise KnowledgeError(f"Duplicate exercise/question ID: {rid}")
+                    if (record["topic_id"], record["level"]) != (topic.id, level):
+                        raise KnowledgeError(f"{source}: {rid} has incorrect topic or level")
+                    if filename == "interview-questions.yml" and record["type"] != "interview":
+                        raise KnowledgeError(f"{source}: expected interview question")
+                    if kind == "question":
+                        questions[rid] = record
+                    solution = (folder / record["solution_path"]).resolve()
+                    if not solution.is_relative_to((folder / "solutions").resolve()):
+                        raise KnowledgeError(f"{source}: solution must stay in level/solutions")
+                    require_file(solution)
+                    records[rid] = record
+    if not topics:
+        raise KnowledgeError("No topic.yml found")
+    for rid, record in questions.items():
+        for target in record["follow_up_questions"]:
+            if target not in questions:
+                raise KnowledgeError(f"{rid}: missing follow-up question {target}")
+    return build_graph(topics)
+
+
+def build_graph(topics):
+    """All typed edges are source -> target; learning edges are prerequisite -> dependent."""
+    graph = nx.MultiDiGraph()
+    hierarchy = nx.DiGraph()
+    learning = nx.DiGraph()
+    for tid, topic in sorted(topics.items()):
+        graph.add_node(tid)
+        hierarchy.add_node(tid)
+        for level in LEVELS:
+            learning.add_node((tid, level))
+            if level > 1:
+                learning.add_edge((tid, level - 1), (tid, level))
+
+    def edge(source, target, relation, **attrs):
+        if target not in topics:
+            raise KnowledgeError(f"{source}: missing {relation} target {target}")
+        if source == target:
+            raise KnowledgeError(f"{source}: self-reference ({relation})")
+        for old in graph.get_edge_data(source, target, default={}).values():
+            if old == dict(relation=relation, **attrs):
+                raise KnowledgeError(f"{source}: duplicate {relation} edge to {target}")
+        graph.add_edge(source, target, relation=relation, **attrs)
+
+    for tid, topic in sorted(topics.items()):
+        d = topic.data
+        parent = d["parent"]
+        if parent is not None:
+            edge(tid, parent, "parent")
+            hierarchy.add_edge(parent, tid)
+        for prereq in d["prerequisites"]:
+            target = prereq["topic_id"]
+            minimum = prereq["min_level"]
+            start = prereq.get("for_level", 1)
+            edge(tid, target, "prerequisite", min_level=minimum, for_level=start)
+            learning.add_edge((target, minimum), (tid, start))
+        for relation in d["relations"]:
+            edge(tid, relation["topic_id"], relation["type"])
+    for name, g in (("parent", hierarchy), ("learning prerequisite", learning)):
+        if not nx.is_directed_acyclic_graph(g):
+            raise KnowledgeError(f"Cyclic {name} graph: {nx.find_cycle(g)}")
+    return Knowledge(topics, graph, hierarchy, learning)
+
+
+def md(text):
+    """Render metadata as text rather than markup."""
+    return re.sub(r"([\\\[\]<>*_#])", r"\\\1", str(text).replace("\n", " "))
+
+
+def link(source, target, title):
+    relative = os.path.relpath(target, source.parent).replace(os.sep, "/")
+    return f"[{md(title)}]({quote(relative, safe='/.-_')})"
+
+
+def append_page(stage, page, lines):
+    with (stage / page).open("a", encoding="utf-8") as handle:
+        handle.write("\n\n---\n\n" + "\n".join(lines) + "\n")
+
+
+def label_level(topic, level):
+    return f"Level {level} – {LEVELS[level]}"
+
+
+def breadcrumb(k, topic, source):
+    chain = [topic.id]
+    while k.topics[chain[-1]].data["parent"] is not None:
+        chain.append(k.topics[chain[-1]].data["parent"])
+    return " / ".join([link(source, Path("index.md"), "Academy")] + [
+        link(source, k.topics[tid].page, k.topics[tid].title) for tid in reversed(chain)
+    ])
+
+
+def level_links(topic, source):
+    return [
+        f"- {link(source, topic.level_dir(n) / 'index.md', label_level(topic, n))} (Inhalt vorhanden)"
+        if n in topic.data["available_levels"]
+        else f"- {label_level(topic, n)} – geplant"
+        for n in LEVELS
+    ]
+
+
+def prerequisites(k, topic, source, level=None):
+    rows = []
+    for p in sorted(topic.data["prerequisites"], key=lambda p: (p.get("for_level", 1), p["topic_id"], p["min_level"])):
+        start, minimum = p.get("for_level", 1), p["min_level"]
+        if level is not None and start > level:
+            continue
+        target = k.topics[p["topic_id"]]
+        present = minimum in target.data["available_levels"]
+        page = target.level_dir(minimum) / "index.md" if present else target.page
+        status = "" if present else " (Ziellevel noch geplant)"
+        rows.append(f"- {link(source, page, target.title)} · mindestens Level {minimum} · ab Level {start}{status}")
+    return rows or ["- Keine Voraussetzungen hinterlegt."]
+
+
+def topic_overview(k, topic):
+    page = topic.page
+    lines = ["## Navigation und Wissensbeziehungen", "", breadcrumb(k, topic, page),
+             "", "### Lerntiefen", "", *level_links(topic, page),
+             "", "### Voraussetzungen", "", *prerequisites(k, topic, page),
+             "", "### Unterthemen", ""]
+    lines += [f"- {link(page, k.topics[x].page, k.topics[x].title)}"
+              for x in k.children(topic.id)] or ["- Keine Unterthemen hinterlegt."]
+    lines += ["", "### Verwandte Themen", ""]
+    related = sorted((t, d["relation"]) for _, t, d in k.graph.out_edges(topic.id, data=True)
+                     if d["relation"] not in {"parent", "prerequisite"})
+    lines += [f"- {link(page, k.topics[t].page, k.topics[t].title)} · {r}"
+              for t, r in related] or ["- Keine Querverweise hinterlegt."]
+    lines += ["", "### Backlinks", ""]
+    incoming = sorted((s, d["relation"]) for s, _, d in k.graph.in_edges(topic.id, data=True)
+                      if d["relation"] != "parent")
+    lines += [f"- {link(page, k.topics[s].page, k.topics[s].title)} · {r}"
+              for s, r in incoming] or ["- Keine eingehenden Querverweise."]
+    lines += ["", link(page, Path("_academy/dependencies.md"), "Dependency Explorer")]
+    return lines
+
+
+def level_overview(k, topic, level):
+    page = topic.level_dir(level) / "index.md"
+    lines = ["## Lernnavigation", "", breadcrumb(k, topic, page), "",
+             *level_links(topic, page), "", "### Lernvoraussetzungen", "",
+             *prerequisites(k, topic, page, level)]
+    if level > 1:
+        lines += ["", link(page, topic.level_dir(level - 1) / "index.md", "Vorheriges Level")]
+    if level + 1 in topic.data["available_levels"]:
+        lines += ["", link(page, topic.level_dir(level + 1) / "index.md", "Nächstes Level")]
+    return lines
+
+
+def tree_lines(k, source, tid, depth=0):
+    topic = k.topics[tid]
+    yield "    " * depth + f"- {link(source, topic.page, topic.title)}"
+    for child in k.children(tid):
+        yield from tree_lines(k, source, child, depth + 1)
+
+
+def build_navigation(k, stage):
+    """Explicit semantic sidebar; physical location is not the hierarchy."""
+    included = {Path("index.md"), Path("_academy/dependencies.md")}
+
+    def section(tid):
+        topic = k.topics[tid]
+        included.add(topic.page)
+        items = [topic.page.as_posix()]
+        for level in sorted(topic.data["available_levels"]):
+            page = topic.level_dir(level) / "index.md"
+            included.add(page)
+            items.append({label_level(topic, level): page.as_posix()})
+        items.extend(section(child) for child in k.children(tid))
+        return {topic.title: items}
+
+    nav = [{"Start": "index.md"}, *(section(tid) for tid in k.roots()),
+           {"Dependency Explorer": "_academy/dependencies.md"}]
+    other = sorted(p.relative_to(stage) for p in stage.rglob("*.md")
+                   if p.relative_to(stage) not in included
+                   and "solutions" not in p.relative_to(stage).parts)
+    if other:
+        nav.append({"Weitere Inhalte": [p.as_posix() for p in other]})
+    return nav
+
+
+def toml_value(value):
+    """Encode the simple nav structure as TOML inline arrays and tables."""
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, list):
+        return "[" + ", ".join(toml_value(x) for x in value) + "]"
+    if isinstance(value, dict):
+        return "{ " + ", ".join(toml_value(k) + " = " + toml_value(v)
+                                 for k, v in value.items()) + " }"
+    raise TypeError(type(value))
+
+
+def generate(root, k):
+    """Create disposable staged docs and config; never modify docs/ or base TOML."""
+    docs = root / "docs"
+    build = root / "build"
+    stage = build / "knowledge-docs"
+    config_path = root / "zensical.generated.toml"
+    if build.is_symlink() or stage.is_symlink() or config_path.is_symlink():
+        raise KnowledgeError("Generated output paths must not be symlinks")
+    base = (root / "zensical.toml").read_text(encoding="utf-8")
+    project = tomllib.loads(base)["project"]
+    if project.get("docs_dir") != "docs" or "nav" in project:
+        raise KnowledgeError("Base config must use docs_dir=docs and omit explicit nav")
+    if stage.exists():
+        shutil.rmtree(stage)
+    shutil.copytree(docs, stage)
+    generated = stage / "_academy"
+    generated.mkdir()
+    for tid in k.sorted_ids(k.topics):
+        topic = k.topics[tid]
+        append_page(stage, topic.page, topic_overview(k, topic))
+        for level in sorted(topic.data["available_levels"]):
+            append_page(stage, topic.level_dir(level) / "index.md", level_overview(k, topic, level))
+    home = Path("index.md")
+    lines = ["## Themenlandkarte", ""]
+    for tid in k.roots():
+        lines.extend(tree_lines(k, home, tid))
+    lines += ["", link(home, Path("_academy/dependencies.md"), "Dependency Explorer")]
+    append_page(stage, home, lines)
+
+    page = Path("_academy/dependencies.md")
+    lines = ["# Dependency Explorer", "",
+             "Fachliche Beziehungen und Lernvoraussetzungen aus den Topic-Metadaten. "
+             "Nicht vorhandene Ziellevel bleiben sichtbar. Kein persönlicher Lernfortschritt.", ""]
+    for tid in k.sorted_ids(k.topics):
+        topic = k.topics[tid]
+        lines += [f"## {link(page, topic.page, topic.title)}", "",
+                  *prerequisites(k, topic, page), ""]
+    lines += ["## Mögliche Lernreihenfolge", "",
+              "Topologisch sortierte vorhandene Levels (keine persönliche Priorisierung). "
+              "Ein Level mit fehlenden Voraussetzungen ist noch nicht lernbereit.", ""]
+    for tid, level in nx.lexicographical_topological_sort(k.learning):
+        topic = k.topics[tid]
+        if level not in topic.data["available_levels"]:
+            continue
+        missing = [(t, n) for t, n in nx.ancestors(k.learning, (tid, level))
+                   if n not in k.topics[t].data["available_levels"]]
+        status = " – fehlende Inhalte: " + ", ".join(
+            f"{md(k.topics[t].title)} L{n}" for t, n in sorted(missing)) if missing else ""
+        lines.append(f"- {link(page, topic.level_dir(level) / 'index.md', topic.title + ' L' + str(level))}{status}")
+    (stage / page).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    payload = {
+        "version": 1,
+        "nodes": [{"id": t.id, "title": t.title, "path": t.page.as_posix(),
+                   "available_levels": sorted(t.data["available_levels"])}
+                  for t in (k.topics[x] for x in sorted(k.topics))],
+        "edges": sorted([dict(source=s, target=t, **d)
+                         for s, t, d in k.graph.edges(data=True)],
+                        key=lambda e: json.dumps(e, sort_keys=True)),
+        "learning_edges": [{"prerequisite": list(s), "dependent": list(t)}
+                           for s, t in sorted(k.learning.edges())],
+    }
+    (generated / "graph.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+                                          encoding="utf-8")
+    config = re.sub(r'(?m)^docs_dir\s*=\s*"docs"\s*$', 'docs_dir = "build/knowledge-docs"', base, count=1)
+    config = config.replace("[project]\n", "[project]\nnav = " + toml_value(build_navigation(k, stage)) + "\n", 1)
+    parsed = tomllib.loads(config)["project"]
+    if parsed.get("docs_dir") != "build/knowledge-docs" or not parsed.get("nav"):
+        raise KnowledgeError("Failed to generate Zensical config")
+    config_path.write_text(config, encoding="utf-8")
+    return stage
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--validate-only", action="store_true")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    try:
+        knowledge = scan(root / "docs", root / "schemas")
+        if not args.validate_only:
+            generate(root, knowledge)
+    except (KnowledgeError, OSError, ValueError) as exc:
+        print(f"Knowledge engine failed: {exc}", file=sys.stderr)
+        return 1
+    print(f"Validated {len(knowledge.topics)} topics, {knowledge.graph.number_of_edges()} typed edges")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

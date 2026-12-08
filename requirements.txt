@@ -1,2 +1,6 @@
 # Documentation build; direct dependency pinned.
 zensical==0.1.5
+# Knowledge engine; direct dependencies pinned.
+PyYAML==6.0.2
+jsonschema==4.23.0
+networkx==3.4.2
