@@ -15,6 +15,8 @@ import urllib.request
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit, unquote
 
+import yaml
+
 from scripts import knowledge_engine
 from scripts.check_learning_review import DIMENSIONS, verify_receipt
 
@@ -75,9 +77,13 @@ def load_contract(root):
     paths += sorted((root / "schemas").glob("*.schema.json"))
     paths += [root / "docs/reference-system/index.md"]
     # Fail closed if required templates/schemas are not present.
-    for p in ("templates/level/index.md", "templates/topic/topic.yml",
-              "templates/unit/concrete-technology-example.md",
-              "templates/unit/diagram-svg.md", "templates/review/learning-verification.json",
+    for p in ("templates/level/index.md", "templates/level/exercises.yml",
+              "templates/level/assessment.yml", "templates/level/interview-questions.yml",
+              "templates/topic/index.md", "templates/topic/topic.yml", "templates/unit/index.md",
+              "templates/unit/definition.md", "templates/unit/concrete-technology-example.md",
+              "templates/unit/diagram-svg.md", "templates/unit/diagram-mermaid.md",
+              "templates/unit/diagram-compare-svg.md", "templates/diagrams/flow.svg",
+              "templates/diagrams/comparison.svg", "templates/review/learning-verification.json",
               "schemas/topic.schema.json", "schemas/question.schema.json",
               "schemas/exercise.schema.json"):
         need(root / p in paths, "Missing contract input: " + p)
@@ -303,12 +309,12 @@ def verify_checks(review):
     return checks
 
 
-def generate(provider, request, catalogue, root):
+def generate(provider, request, catalogue, root, learner=None):
     plan = provider.call("Knowledge Architect and Learning Planner",
         "Return JSON {decision:create|blocked,id,title,parent,type,rationale}. "
         "Check all existing topic IDs/titles and semantic overlap; block duplicates, ambiguous placement, "
         "and requests that are not a single new Level 1 topic. Choose an existing parent. "
-        "Explain why this placement and level fit. Do not invent prerequisites.", {"request": request, "catalogue": catalogue})
+        "Explain why this placement and level fit. Do not invent prerequisites.", {"request": request, "catalogue": catalogue, "learner": learner or {}})
     folder, meta = plan_topic(plan, catalogue, root)
     research = provider.call("Research Agent",
         "Use web search to retrieve and cite official primary technical documentation. "
@@ -318,7 +324,7 @@ def generate(provider, request, catalogue, root):
         search=True, tokens=4500)
     need(isinstance(research.get("sources"), list) and len(research["sources"]) >= 2,
          "No sufficient source evidence")
-    context = {"request": request, "topic_metadata": meta, "plan": plan,
+    context = {"request": request, "topic_metadata": meta, "plan": plan, "learner": learner or {},
                "research": research, "catalogue": catalogue,
                "parent_overview": read(root / "docs" / catalogue[meta["parent"]]["directory"] / "index.md")}
     task = (
@@ -419,12 +425,23 @@ def write_candidate(root, folder, meta, files, research):
 def prepare(root, event, provider_factory=Responses):
     need(not git("status", "--porcelain"), "Require a clean checkout")
     request = request_from_event(event)
+    for existing in (root / "reviews" / ("research-issue-" + str(request["issue"]) + ".json"),
+                     root / "reviews" / "learning-verification" / ("research-issue-" + str(request["issue"]) + ".json")):
+        need(not existing.exists(), "Issue has an existing audit/receipt")
     contract = load_contract(root)
+    # Use only generic learner role/preferences, not personal history or assessment data.
+    profile = yaml.safe_load(read(root / "profile/learning-goals.yml"))
+    priority = yaml.safe_load(read(root / "profile/priority-rules.yml"))
+    learner = {"target_roles": profile.get("target_roles", []),
+               "preferences": {k: profile.get("preferences", {}).get(k) for k in
+                               ("language", "daily_minutes", "task_duration_minutes", "enterprise_context")},
+               "priority_rules": priority}
+    need(not SENSITIVE.search(pack(learner)), "Possible secret in learner preferences")
     graph = knowledge_engine.scan(root / "docs", root / "schemas")
     catalogue = {tid: {**node.data, "directory": node.directory.as_posix()}
                  for tid, node in graph.topics.items()}
     provider = provider_factory(os.getenv("KNOWLEDGE_CREATOR_MODEL"), os.getenv("OPENAI_API_KEY"), contract)
-    folder, meta, files, checks, rounds, revisions, research, plan = generate(provider, request, catalogue, root)
+    folder, meta, files, checks, rounds, revisions, research, plan = generate(provider, request, catalogue, root, learner)
     write_candidate(root, folder, meta, files, research)
     run_checks()
     path = folder.relative_to(root).as_posix()
@@ -442,6 +459,7 @@ def prepare(root, event, provider_factory=Responses):
                    "human_learner": {"status": "not_run", "evidence": "Human learning validation remains pending."}},
                "limitations": ["Separate model calls are not independent human reviewers.",
                                "No browser or runtime testing. Owner review remains required."]}
+    need(not SENSITIVE.search(pack(receipt)), "Possible secret in verification receipt")
     verify_receipt(receipt, "generated receipt")
     report = root / "reviews" / "learning-verification" / ("research-issue-" + str(request["issue"]) + ".json")
     need(not report.exists(), "Issue receipt already exists; do not overwrite")
@@ -451,6 +469,7 @@ def prepare(root, event, provider_factory=Responses):
     need(not audit.exists(), "Issue audit already exists")
     audit.write_text(json.dumps({"issue": request["issue"], "base": git("rev-parse", "HEAD"),
         "model": provider.model, "skills": list(SKILLS), "contract_files": sorted(contract),
+        "planning_inputs": ["profile/learning-goals.yml (selected generic fields)", "profile/priority-rules.yml"],
         "plan": plan, "sources": research["sources"], "retrieved": research["retrieved"],
         "usage": provider.usage, "rounds": rounds, "status": "ready_for_pr"}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")

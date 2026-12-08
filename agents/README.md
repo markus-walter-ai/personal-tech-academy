@@ -20,7 +20,7 @@ flowchart TD
     C --> PR[Pull request and human review]
 ```
 
-All required creation and review skills are loaded from the checked-out revision along with rules, templates, schemas, the Order Service reference and the existing topic catalogue. The role requests are stateless and the candidate is passed to the reviewer as data. The final verifier does not see the author's intended answer key. Separate calls to the same configured model are not independent human reviewers.
+All 17 applicable creation and review skills are loaded from the checked-out revision along with rules, templates, schemas, the Order Service reference and the existing topic catalogue. The planner also receives selected generic role/learning preferences and priority rules, without personal assessment data. The role requests are stateless and the candidate is passed to the reviewer as data. The final verifier does not see the author's intended answer key. Separate calls to the same configured model are not independent human reviewers.
 
 The pilot creates one new Level 1 topic under an existing parent. It generates an overview, self-contained lesson, assessments, practice, interview, quiz and separate solutions, plus appropriate Mermaid/SVG diagrams and optional units. It checks IDs, existing titles, paths and source citations. Semantic duplicates are still a model and human judgement. Existing-topic revisions, multiple topics, levels 2–5, runnable labs, autonomous prerequisite creation and personal learning tasks are not supported yet. Supervised authoring must use the existing skills and verifier.
 

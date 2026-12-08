@@ -123,6 +123,32 @@ class CreatorTests(unittest.TestCase):
         self.assertIn("templates/review/learning-verification.json", contract)
         self.assertLess(len(kc.pack(contract).encode()), kc.MAX_INPUT_BYTES)
 
+    def test_adapter_payload_and_citations(self):
+        import json
+        class Response:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self, size):
+                return json.dumps({"status": "completed", "id": "test", "output": [
+                    {"type": "web_search_call"},
+                    {"type": "message", "content": [{"type": "output_text",
+                       "text": "Test research", "annotations": [
+                           {"type": "url_citation", "url": url} for url in SOURCES
+                       ]}]}
+                ]}).encode()
+        with patch("agents.knowledge_creator.urllib.request.urlopen", return_value=Response()) as urlopen:
+            p = kc.Responses("fixture-model", "fixture-key", {"AGENTS.md": "rules"})
+            out = p.call("Research", "Search", {"topic": "Fixture"}, search=True)
+            self.assertEqual(out["sources"], SOURCES)
+            request = urlopen.call_args.args[0]
+            payload = json.loads(request.data)
+            self.assertEqual(payload["max_tool_calls"], 4)
+            self.assertFalse(payload["store"])
+            self.assertNotIn("fixture-key", request.data.decode())
+            self.assertEqual(payload["tools"], [{"type": "web_search"}])
+
 
 if __name__ == "__main__":
     unittest.main()
