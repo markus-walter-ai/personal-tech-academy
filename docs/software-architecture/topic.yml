@@ -1,0 +1,12 @@
+{
+  "id": "software-architecture",
+  "title": "Software Architecture",
+  "parent": null,
+  "type": "domain",
+  "available_levels": [],
+  "prerequisites": [],
+  "relations": [],
+  "tags": [
+    "architecture"
+  ]
+}

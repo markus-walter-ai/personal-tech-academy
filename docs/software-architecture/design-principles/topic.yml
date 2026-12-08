@@ -1,0 +1,21 @@
+{
+  "id": "architecture-design-principles",
+  "title": "Architecture Design Principles",
+  "parent": "software-architecture",
+  "type": "concept",
+  "available_levels": [
+    1
+  ],
+  "prerequisites": [],
+  "relations": [
+    {
+      "type": "related",
+      "topic_id": "kubernetes"
+    }
+  ],
+  "tags": [
+    "architecture",
+    "backend",
+    "design"
+  ]
+}

@@ -32,6 +32,12 @@ Understand container orchestration from the first Pod to an enterprise platform.
 
     [Start the lab course](cloud-infrastructure/container-orchestration/kubernetes/course/01-cluster.md)
 
+- **Architecture Design Principles**
+
+    Learn design principles through practical Order Service examples, ten diagrams and comprehension checks.
+
+    [Start the visual introduction](software-architecture/design-principles/levels/01-awareness/index.md)
+
 - **Security and IAM**
 
     Explore identity, access management and the OAuth 2.0 foundation.
