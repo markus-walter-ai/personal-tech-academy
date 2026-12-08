@@ -155,6 +155,14 @@ Binding records the choice in the API. It does not start a process. The schedule
 
 Look at the Pod events to find the reason. Do not assume that Pending always means a scheduling failure.
 
+
+<div class="academy-widget" data-academy-widget="scheduler">
+  <h3>Try it: Resource requests</h3>
+  <p>Change the CPU and memory request. See which Nodes can fit the Pod.</p>
+  <p class="academy-fallback">Example: A request of 250m CPU and 128Mi memory fits Node B (700m and 512Mi) but not Node A (300m and 64Mi).</p>
+  <p class="academy-caption">Simplified learning model. No real cluster operation.</p>
+</div>
+
 ## 5. Who starts the container?
 
 !!! note "Definition: kubelet"

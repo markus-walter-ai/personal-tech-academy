@@ -5,6 +5,7 @@ AI-assisted technical knowledge base and adaptive learning platform.
 - [Architecture](ARCHITECTURE.md)
 - [Learning Design](LEARNING_DESIGN.md)
 - [Writing standard](WRITING_STANDARD.md)
+- [Visual design](VISUAL_DESIGN.md)
 - [Reference system](docs/reference-system/index.md)
 - [Agent rules](AGENTS.md)
 - [Roadmap](ROADMAP.md)

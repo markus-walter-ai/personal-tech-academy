@@ -13,3 +13,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 For every level plan a self-contained core narrative on index.md before optional units. Map level objectives to sections and in-page checks. Never make a link directory the primary learning material.
 
 Plan a self-contained English reading path. List new core terms in their teaching order; place a definition box where each first matters.
+
+Choose visual explanations or interactive models based on the learning goal, not decoration. Keep the reading path complete without the model.

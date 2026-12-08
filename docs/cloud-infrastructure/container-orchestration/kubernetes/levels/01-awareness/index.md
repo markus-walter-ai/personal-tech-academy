@@ -196,6 +196,14 @@ The arrows show management relationships. The Deployment manages the ReplicaSet.
 
 If a Pod disappears, the desired number stays at three. The controller can create a replacement Pod. If no suitable Node has free resources, the Pod cannot start.
 
+
+<div class="academy-widget" data-academy-widget="reconciliation">
+  <h3>Try it: Reconciliation</h3>
+  <p>Change the desired number of Pods. Simulate a missing Pod and then a replacement.</p>
+  <p class="academy-fallback">Example: The desired count is 3. If 1 Pod disappears, the current count is 2. A controller can request a replacement.</p>
+  <p class="academy-caption">Simplified learning model. No real cluster operation.</p>
+</div>
+
 ## 5. How do I tell Kubernetes what I want?
 
 Kubernetes has an API for management requests.

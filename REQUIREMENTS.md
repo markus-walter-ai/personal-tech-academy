@@ -73,3 +73,5 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-21 | STE-inspired clear technical language | One idea per sentence, active voice, consistent terms; target 20 words per instruction and 25 per descriptive sentence; exceptions reviewed |
 | DID-22 | Visible definitions for new technical terms | A definition box explains each new core term at first substantial use; examples and boundaries where useful; rendering checked |
 | DID-23 | Keep the authoring system aligned | Each change to learning design updates relevant skills, templates and requirements in the same PR; review reports actual changes |
+| DID-24 | Consistent responsive visual learning design | Shared styles, readable diagrams, visible definitions, native course cards; desktop/tablet and keyboard checks documented |
+| DID-25 | Interactive models when pedagogically useful | Model inputs and results are labeled, limitations and static fallback are visible, calculation tests pass, no tracking or external runtime dependency |

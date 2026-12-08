@@ -13,3 +13,5 @@ Read AGENTS.md, architecture, requirements and applicable schemas/templates firs
 Write actual technical content in each level index using the content-first template: problem, mechanism, concrete examples, boundaries and self-checks. A curriculum overview or link list does not satisfy the requirement.
 
 Apply WRITING_STANDARD.md and the simplified-technical-english and define-technical-terms skills. Use English templates. Keep the chapter substantive and self-contained.
+
+Apply VISUAL_DESIGN.md and the shared templates. Keep the full chapter visible. Use suitable native cards and reviewed interactive models without adding arbitrary scripts.

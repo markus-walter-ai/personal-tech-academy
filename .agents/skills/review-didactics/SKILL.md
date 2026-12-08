@@ -13,3 +13,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 Apply DID-18/19: read the actual level index in isolation, ignore generated navigation, and test whether the level goals are explained rather than listed. Fail a link-only or administrative landing page.
 
 Apply DID-20–23 and WRITING_STANDARD.md. Check sentence length, term consistency, definitions at first substantial use and actual rendered boxes. Report exceptions and untested checks.
+
+Apply DID-24/25. Check the actual reading flow, diagram clarity, model inputs and results, static fallback, tablet layout and keyboard access. Record which browser checks were performed.
