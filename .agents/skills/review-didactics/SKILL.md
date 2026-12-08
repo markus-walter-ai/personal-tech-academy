@@ -9,3 +9,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 3. Distinguish independent review, self-review and real learner feedback; do not claim unperformed tests.
 
 4. Check DID-16/17: time to first useful result, clear entry, command/output alignment, failure recovery, safe context, and optional theory. Record which steps were actually executed and whether a learner tested the path.
+
+Apply DID-18/19: read the actual level index in isolation, ignore generated navigation, and test whether the level goals are explained rather than listed. Fail a link-only or administrative landing page.

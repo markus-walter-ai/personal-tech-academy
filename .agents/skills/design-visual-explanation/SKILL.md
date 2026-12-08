@@ -7,3 +7,5 @@ Read AGENTS.md and LEARNING_DESIGN.md first.
 1. Show only already introduced components, add one layer at a time.
 2. Use Mermaid; label arrows, distinguish control/data paths, explain boundaries and direction in prose.
 3. Prefer diagrams supporting a question over decorative complexity; check rendering separately.
+
+Put the diagrams needed for core understanding directly on the level page next to their explanations. Build diagrams progressively; no mandatory click-through.

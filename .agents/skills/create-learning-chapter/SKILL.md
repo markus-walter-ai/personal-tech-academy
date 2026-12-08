@@ -9,3 +9,5 @@ Read AGENTS.md, architecture, requirements and applicable schemas/templates firs
 3. Link prerequisites, alternatives, related topics and sources. Keep solutions separate; available levels reflect complete assets only.
 
 4. Apply the guided course pattern in LEARNING_DESIGN.md and templates/unit/index.md. Use the curriculum, prerequisite, explanation, visualization and didactic review skills before publishing.
+
+Write actual technical content in each level index using the content-first template: problem, mechanism, concrete examples, boundaries and self-checks. A curriculum overview or link list does not satisfy the requirement.
