@@ -6,7 +6,7 @@ Architecture principles help you make decisions like this. They are guides, not 
 
 The first session covers simplicity, responsibilities and dependencies. The second covers failures and asynchronous work. The third covers retries, scaling and the combined design.
 
-You need only general software development knowledge. Read the generic examples in three sessions of about 15 minutes. Read the AWS examples in additional short sessions. No software installation is necessary. All systems, numbers and failures in this chapter are fictional. AWS examples show one possible implementation of the same design. No AWS account or deployment is required.
+You need only general software development knowledge. Read the generic examples in three sessions of about 15 minutes. Read the AWS examples in additional short sessions. No software installation is necessary. All systems, numbers and failures in this chapter are fictional. Amazon Web Services (AWS) examples show one possible implementation of the same design. No AWS account or deployment is required.
 
 By the end, you can explain the core principles, identify a problem in a diagram and propose an improvement. You can also name a cost or limit of that improvement.
 
@@ -75,6 +75,8 @@ flowchart TD
 The application validates the request and stores order 42 in PostgreSQL. All business functions remain in one application.
 
 **Why this fits:** One application is easier to manage than several unnecessary services. AWS manages parts of the underlying infrastructure.
+
+**Application responsibility:** Implement the order rules and database writes. Configure application access to RDS and the load balancer.
 
 **Limit:** Fargate, the load balancer and RDS incur costs. For a very small system, simpler hosting may be sufficient. Network and security configuration are not shown.
 
@@ -147,6 +149,8 @@ The storage module accesses RDS. The notification module calls SES. The pricing 
 
 **Why this fits:** The pricing rules have a clear purpose. You can test them without AWS credentials or an email provider. The module boundaries exist in your code, not in ECS.
 
+**Application responsibility:** Define and test the module interfaces. Keep pricing logic independent of storage and email clients.
+
 **Limit:** The modules still share a running process and a deployment. They cannot scale independently. An accepted SES request does not guarantee delivery to the recipient.
 
 **Read more:** [How SES sends email](https://docs.aws.amazon.com/ses/latest/dg/send-email-concepts-process.html).
@@ -204,6 +208,8 @@ The workflow passes the order identifier and the recipient. The adapter creates 
 In a test, replace the SES adapter with an adapter that records the request in memory. The test can check the recipient and order identifier without sending a real email.
 
 **Why this fits:** You can replace an external provider or test the workflow independently. The provider-specific code stays behind one boundary.
+
+**Application responsibility:** Implement the adapter and interface. Configure permissions and map provider errors to the interface contract.
 
 **Limit:** The interface still defines a contract. It cannot hide differences in delivery guarantees or provider limits. The application must configure permissions and handle SES errors.
 
@@ -284,6 +290,8 @@ If SES is unavailable, the worker can retry later. The order remains accepted. T
 
 **Why this fits:** Email work has a separate execution boundary. A slow email request does not occupy an order request handler.
 
+**Application responsibility:** Implement the outbox transaction, worker recovery and retry policy. Limit worker resources to protect order processing.
+
 **Limit:** Both ECS services still use RDS. Too many worker database requests can affect order acceptance. Limit worker concurrency and database connections. Email delivery can also be ambiguous when a response is lost.
 
 **Read more:** [AWS Prescriptive Guidance: transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html).
@@ -347,6 +355,8 @@ The worker receives a message. SQS temporarily hides that message from other con
 With 100 new jobs and 80 completed jobs per minute, the queue grows by 20 jobs per minute. Adding workers may help if SES and RDS have enough capacity.
 
 **Why this fits:** The order workflow and notification processing do not need to run at the same time. A queue absorbs short bursts.
+
+**Application responsibility:** Implement the relay and consumer. Handle repeated jobs, monitor backlog and track work that cannot complete.
 
 **Limit:** SQS does not make the database write and the message publication atomic. The outbox addresses that gap. Duplicate and out-of-order messages remain possible. A lost response from SES can still cause duplicate email.
 
@@ -420,6 +430,8 @@ sequenceDiagram
 The second request can reach a different ECS task. Both tasks use the same database. The unique constraint protects against two concurrent inserts for the same key. The application must resolve a conflicting insert and read the committed result.
 
 **Why this fits:** The idempotency record and the order share one database transaction. A lost response does not require the original ECS task to remain available.
+
+**Application responsibility:** Define the key scope and request comparison. Handle conflicting inserts and return the committed order.
 
 **Limit:** RDS does not implement business idempotency for you. The application defines the key scope, validates repeated request data and sets a retention policy. External effects need separate protection.
 
@@ -506,6 +518,8 @@ If three tasks each support 100 requests per second, the theoretical application
 
 **Why this fits:** Any healthy task can process a later cart request. ECS can add or remove tasks without losing cart data stored in RDS.
 
+**Application responsibility:** Store session data outside tasks. Configure scaling limits, health checks and suitable metrics.
+
 **Limit:** Scaling takes time and does not guarantee availability. More tasks increase database load and cost. Choose metrics from real measurements.
 
 **Read more:** [ECS service scaling](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html) · [Choosing scaling metrics](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-autoscaling-best-practice.html).
@@ -576,7 +590,11 @@ The top path accepts orders. The bottom path sends confirmation email later. The
 | Send email | SES | Adapter and delivery failure handling |
 | Scale the application | ALB and ECS Service Auto Scaling | Shared state, capacity and metrics |
 
-This is a conceptual reference, not a production-ready deployment. Production also requires identity and access control, network boundaries, monitoring, recovery, backups and cost management.
+**Why this fits:** Each added component solves a specific problem from the generic example.
+
+**Application responsibility:** Implement the business logic, secure the resources and monitor failures. Test the order and notification paths separately.
+
+**Limit:** This is a conceptual reference, not a production-ready deployment. Production also requires identity and access control, network boundaries, monitoring, recovery, backups and cost management.
 
 ??? question "AWS transfer check: Does SQS alone guarantee that every saved order produces exactly one confirmation email?"
 

@@ -15,3 +15,5 @@ Distinguish content coverage from structural completeness. Explicitly report whe
 Review English consistency, definition syntax, renderer config, legacy exceptions and the corresponding skills/templates. Report test evidence; do not claim a visual check without rendering.
 
 Read VISUAL_DESIGN.md. Check shared assets, model tests, built HTML, native navigation and the corresponding skills/templates. Report missing browser and learner evidence.
+
+For DID-26, review every relevant principle for a paired AWS example or an explicit exception. Check the concrete-technology-example template, sources, application responsibilities, limitations, and authoring contract alignment. Document per-section coverage and unverified checks in the PR.
