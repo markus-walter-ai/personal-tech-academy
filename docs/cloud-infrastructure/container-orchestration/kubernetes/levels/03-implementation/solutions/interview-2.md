@@ -1,11 +1,9 @@
-# Musterantwort
+# Example answer
 
-Requests sind wichtig für Scheduling. CPU-Limits können Drosselung verursachen, Speicherlimits können zu OOM-Kills führen. Werte müssen gemessen und begründet werden.
+Requests describe resources for scheduling and allocation. CPU limits can cause throttling. Memory limits can cause the kernel to kill a process.
 
-## Bewertungsrubrik
+## Scoring
 
-- Scheduling anhand Requests: 2 Punkte
-- CPU Throttling: 1 Punkte
-- Memory Limit und OOM: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Scheduling uses requests: 2 points
+- CPU throttling: 1 points
+- Memory limit and OOM: 2 points

@@ -1,17 +1,19 @@
-# Wissensprüfung
+# Quiz
 
-## Frage 1
+Answer each question before opening the solution.
 
-Warum kann HPA trotz hoher CPU nicht skalieren?
+## Question 1
 
-4 min · 4 Punkte
+Why can an HPA fail to increase useful capacity when CPU use is high?
 
-[Antwort und Bewertung](solutions/quiz-1.md)
+4 min · 4 points
 
-## Frage 2
+[Answer and scoring](solutions/quiz-1.md)
 
-Eine NetworkPolicy existiert. Ist sie immer wirksam?
+## Question 2
 
-4 min · 3 Punkte
+Does a NetworkPolicy always enforce traffic restrictions?
 
-[Antwort und Bewertung](solutions/quiz-2.md)
+4 min · 3 points
+
+[Answer and scoring](solutions/quiz-2.md)

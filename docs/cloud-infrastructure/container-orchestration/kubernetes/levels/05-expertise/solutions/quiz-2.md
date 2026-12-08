@@ -1,10 +1,8 @@
-# Musterantwort
+# Example answer
 
-Beispielsweise kürzere Wiederherstellungszeit bei gleicher SLO-Erfüllung und Kosten; vorherige Baseline und Nebenwirkungen vergleichen.
+Choose a metric that reflects a requirement. Compare it with the previous baseline. For example, measure recovery time while checking availability and cost.
 
-## Bewertungsrubrik
+## Scoring
 
-- Messbares Ziel: 2 Punkte
-- Trade-offs und Baseline: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Measurable objective: 2 points
+- Trade-offs and baseline: 2 points

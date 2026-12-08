@@ -1,3 +1,3 @@
-# Lösung: Enterprise-Plattform entwerfen
+# Solution: Design an enterprise platform
 
-Beispiel: getrennte Prod- und Nonprod-Cluster, zusätzlich dedizierte Cluster für untrusted/high-risk Workloads. Managed Control Plane nach Kosten/Compliance prüfen. OIDC und rollenbasierte Zugriffe; pro Workload Identitäten, NetworkPolicy mit geeignetem CNI, signierte Images, GitOps-Freigaben. Beispiel-SLO 99,9 %, RTO 60 min, RPO 15 min ausschließlich als zu validierende Anforderungen. Teste Zone-Ausfall, Restore und fehlerhaften Rollout. Plattformteam betreibt Basissystem, Service-Team Anwendung und SLO.
+One possible design uses separate production and non-production clusters, with additional dedicated environments for incompatible trust levels. Consider managed control planes and a managed database. Use limited identities, approved delivery and observability. Assume 99.9% availability, a 60-minute RTO and a 15-minute RPO only for this exercise. Test a zone failure, a database restore and a failed release. Assign ownership and compare cost and complexity with a shared cluster.

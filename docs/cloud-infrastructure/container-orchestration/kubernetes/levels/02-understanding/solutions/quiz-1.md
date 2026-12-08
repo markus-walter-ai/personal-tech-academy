@@ -1,9 +1,7 @@
-# Musterantwort
+# Example answer
 
-Der Scheduler; kubelet führt den zugewiesenen Pod aus.
+The scheduler selects a suitable Node. It does not start the container.
 
-## Bewertungsrubrik
+## Scoring
 
-- Scheduler: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Scheduler: 2 points

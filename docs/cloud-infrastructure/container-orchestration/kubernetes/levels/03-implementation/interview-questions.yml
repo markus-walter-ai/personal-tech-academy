@@ -5,10 +5,10 @@
     "level": 3,
     "type": "interview",
     "competency": "implementation",
-    "question": "Wie hängt ein Service mit den Pods zusammen?",
+    "question": "How does a Service find its Pods?",
     "expected_concepts": [
       {
-        "concept": "Label Selector",
+        "concept": "Label selector",
         "points": 2
       },
       {
@@ -32,18 +32,18 @@
     "level": 3,
     "type": "interview",
     "competency": "implementation",
-    "question": "Was ist der Unterschied zwischen Requests und Limits?",
+    "question": "What is the difference between resource requests and limits?",
     "expected_concepts": [
       {
-        "concept": "Scheduling anhand Requests",
+        "concept": "Scheduling uses requests",
         "points": 2
       },
       {
-        "concept": "CPU Throttling",
+        "concept": "CPU throttling",
         "points": 1
       },
       {
-        "concept": "Memory Limit und OOM",
+        "concept": "Memory limit and OOM",
         "points": 2
       }
     ],

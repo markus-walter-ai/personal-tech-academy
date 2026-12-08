@@ -3,23 +3,23 @@
     "id": "kubernetes-l5-exercise-1",
     "topic_id": "kubernetes",
     "level": 5,
-    "title": "Enterprise-Plattform entwerfen",
+    "title": "Design an enterprise platform",
     "competency": "architecture",
     "minutes": 45,
-    "objective": "Architekturentscheidung begründen",
-    "setup": "Fiktive Organisation: zehn Teams, 40 Services, drei Schutzklassen",
+    "objective": "Explain and justify an architecture decision.",
+    "setup": "Fictional company: ten teams, 40 services and three trust levels",
     "instructions": [
-      "Entwirf eine Plattform für Dev/Test/Prod und begründe Clustergrenzen.",
-      "Definiere Identity, Deployment, Policy, Observability, Backup und Ownership.",
-      "Formuliere SLO, RTO/RPO als Annahmen und drei überprüfbare Ausfallszenarien."
+      "Design development, test and production environments. Explain cluster boundaries.",
+      "Define identity, delivery, policy, observability, recovery and ownership.",
+      "State assumptions for SLO, RTO and RPO. Design three failure tests."
     ],
     "success_criteria": [
-      "Mindestens zwei Alternativen bewertet",
-      "Trust Boundaries und Verantwortlichkeiten explizit",
-      "Restore- und Ausfalltests definiert"
+      "Compare at least two alternatives.",
+      "Explain trust boundaries and responsibilities.",
+      "Define measurable restore and failure tests."
     ],
     "hints": [
-      "Namespaces sind keine universelle harte Mandantengrenze."
+      "A namespace alone is not a strong security boundary."
     ],
     "solution_path": "solutions/exercise-1.md"
   }

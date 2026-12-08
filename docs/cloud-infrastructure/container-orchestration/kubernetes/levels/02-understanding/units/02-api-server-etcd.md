@@ -1,75 +1,47 @@
-# API Server und etcd: Wo lebt der Zustand?
+# Separate cluster data from application data
 
-**Unit-ID:** kubernetes-l2-02-api-server-etcd · **Zeit:** 20 min
+**Unit ID:** kubernetes-l2-02-api-server-etcd · **Time:** 20 min
 
-[← Wie wir dem Cluster einen Auftrag geben](01-api-object.md) · [Kursübersicht](../index.md) · [Controller: Wer erzeugt die gewünschten Pods? →](03-controller.md)
+[Previous: Send an object to the cluster](01-api-object.md) · [Main chapter](../index.md) · [Next: Follow a controller's work](03-controller.md)
 
-## Lernziel und Vorwissen
+## Goal
 
-Erkläre die Rolle des API Servers und von etcd, ohne diese mit der Anwendungsdatenbank zu verwechseln.
+Explain the roles of the API server and etcd.
 
-Vorwissen: [Wie wir dem Cluster einen Auftrag geben](01-api-object.md).
+This optional unit gives you a focused example. The main chapter introduces the required concepts. You do not need a cluster.
 
-## Ausgangssituation
+## Explanation
 
-Mehrere Clusterkomponenten müssen denselben Auftrag sehen. Wie verhindern wir, dass jede ihre eigene widersprüchliche Kopie der Wahrheit besitzt?
+!!! note "Definition: etcd"
 
-## Gemeinsamer Zustandszugriff
+    etcd is a distributed key-value database that stores Kubernetes API data.
 
-Der **API Server** (kube-apiserver) nimmt Kubernetes-API-Aufrufe entgegen. Vereinfacht prüft er, wer anfragt (**Authentifizierung**), ob die Aktion erlaubt ist (**Autorisierung**), und ob die Anfrage durch weitere Regeln zugelassen wird (**Admission**). Er validiert Objekte und stellt die API bereit.
-
-**etcd** ist ein verteilter Key-Value Store, also eine Datenbank für Schlüssel und Werte, in der der API Server den Kubernetes-Objektzustand speichert. Andere normale Clusterkomponenten verwenden die API statt direkt auf etcd zuzugreifen.
+Your Deployment says that three Order Pods should run. That record belongs to Kubernetes. The actual orders belong to the Order Service database. The API server reads and writes cluster records in etcd. Application code normally sends order queries to its own database instead. A backup of etcd can help recover cluster state. It cannot recover an external database's contents.
 
 ```mermaid
 flowchart LR
-    K[kubectl] -->|API Aufruf| A[API Server]
-    A <-->|API Zustand| E[(etcd)]
-    C[Controller] <-->|API| A
-    S[Scheduler] <-->|API| A
+    K[kubectl] --> A[API server]
+    A <--> E[(etcd)]
+    Client --> Order[Order Service]
+    Order <--> DB[(Order database)]
 ```
 
-Pfeile zeigen den Zugriff auf API-Objekte, nicht Bestellverkehr. Controller (die Soll-Ist-Regelkreise aus Level 1) und Scheduler (die Komponente für die Platzierung von Pods) werden in den nächsten Einheiten einzeln untersucht. Der API Server koordiniert Zugriffe; er führt nicht die Python-Anwendung aus.
+The upper path manages Kubernetes. The lower path handles application data. The two databases have different purposes.
 
-## Zwei völlig unterschiedliche Datenarten
+## Check your understanding
 
-Im etcd-Zustand steht z. B. dass order-service drei Replikate haben soll. Eine Bestellung mit der Nummer 42 gehört in die Anwendungsdatenbank, sobald echte Persistenz eingeführt wird. Ein etcd-Backup ersetzt daher kein Backup der Bestellungen.
+If etcd is restored, are all customer orders automatically restored?
 
-Ein Ausfall des API-Zugriffs kann neue Änderungen und Wiederherstellung behindern, während bereits laufende Prozesse je nach Zustand weiterarbeiten. Das ist keine Garantie für störungsfreien Datenverkehr.
+??? question "Show the answer"
 
-## Typische Verständnisfragen
+    No. Protect the Order Service database separately.
 
-**Ist der API Server der HTTP-Endpunkt unseres Order Service?**
+## Next step
 
-Nein. Er dient zur Verwaltung des Clusters; die Anwendung hat ihre eigene HTTP-Schnittstelle.
+Explain the example in your own words. Draw the diagram without looking at it.
 
-**Warum ist etcd nicht einfach PostgreSQL für die App?**
+[Next: Follow a controller's work](03-controller.md)
 
-Es speichert den Zustand der Kubernetes API. Anwendungsdaten und deren Lebenszyklus sind davon unabhängig.
+## Source
 
-**Muss ich etcd als Entwickler direkt administrieren?**
-
-Normalerweise nicht. Die Plattform betreibt die Control Plane; Verantwortlichkeiten hängen vom Betriebsmodell ab.
-
-## Mini-Übung und Selbstcheck
-
-Ordne replicas: 3, Bestellung 42 und einen kubectl-API-Aufruf den richtigen Schichten zu.
-
-<details>
-<summary>Lösung nach eigenem Versuch anzeigen</summary>
-
-replicas: 3 gehört zum API-Objektzustand, Bestellung 42 zur Anwendung bzw. ihrer Datenbank, kubectl spricht den API Server an.
-
-</details>
-
-## Merksatz und nächster Schritt
-
-Erkläre die Rolle des API Servers und von etcd, ohne diese mit der Anwendungsdatenbank zu verwechseln. Wenn du die Aufgabe noch nicht erklären kannst, lies die betreffende Erklärung nochmals und versuche es mit eigenen Worten. Als Nächstes: Controller: Wer erzeugt die gewünschten Pods?.
-
-[← Wie wir dem Cluster einen Auftrag geben](01-api-object.md) · [Kursübersicht](../index.md) · [Controller: Wer erzeugt die gewünschten Pods? →](03-controller.md)
-
-## Quellen und Versionsstand
-
-Offizielle Kubernetes-Dokumentation, geprüft am 08.12.2026 für die grundlegenden Konzepte; keine bestimmte Cluster-Version vorausgesetzt. Beispielwerte sind fiktiv.
-
-- [Kubernetes: concepts/overview/components](https://kubernetes.io/docs/concepts/overview/components/)
-- [Kubernetes: concepts/architecture](https://kubernetes.io/docs/concepts/architecture/)
+[Kubernetes documentation](https://kubernetes.io/docs/concepts/overview/components/), accessed 2026-12-08. All scenario values are illustrative.

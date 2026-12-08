@@ -1,72 +1,46 @@
-# Vom Programm zum laufenden Dienst
+# From source code to a running service
 
-**Unit-ID:** kubernetes-l1-01-one-server · **Zeit:** 15 min
+**Unit ID:** kubernetes-l1-01-one-server · **Time:** 15 min
 
-[← Kursübersicht](../index.md) · [Kursübersicht](../index.md) · [Warum mehrere Instanzen nicht reichen →](02-many-instances.md)
+[Main chapter](../index.md) · [Main chapter](../index.md) · [Next: Why several instances are not enough](02-many-instances.md)
 
-## Lernziel und Vorwissen
+## Goal
 
-Erkläre den Unterschied zwischen Programm, Prozess und Server anhand einer HTTP-Anfrage.
+Explain the difference between a program, a process and a server.
 
-Allgemeines Softwareverständnis; kein Kubernetes-Wissen, keine Installation.
+This optional unit gives you a focused example. The main chapter introduces the required concepts. You do not need a cluster.
 
-## Ausgangssituation
+## Explanation
 
-Du hast einen Python Order Service geschrieben. Der Code liegt im Git-Repository. Warum kann ein Kunde noch keine Bestellung abrufen?
+!!! note "Definition: Program and process"
 
-## Vom Code zur Antwort
+    A program is code that describes instructions. A process is a running instance of a program.
 
-Code ist eine Beschreibung von Verhalten. Erst wenn ein Interpreter (hier Python) den Code ausführt, entsteht ein **Prozess**: ein laufendes Programm mit Arbeitsspeicher und CPU-Zeit. Ein **Server** ist hier ein Rechner, auf dem dieser Prozess dauerhaft läuft. Er kann physisch oder virtuell sein.
-
-Unser Prozess lauscht auf Port 8000. Ein **Port** ist eine nummerierte Kommunikationsadresse innerhalb eines Rechners bzw. Netzwerk-Namensraums. Ein Client (z. B. eine Web-App) sendet eine HTTP-Anfrage. HTTP definiert die Struktur von Anfragen und Antworten. Die **API** ist die vereinbarte Schnittstelle unserer Anwendung. GET /orders/42 könnte die fiktive Bestellung 42 zurückgeben.
+You have a Python Order Service in Git. That code cannot answer HTTP requests until a process runs it. The process listens on port 8000. A server provides CPU time, memory and networking for the process. A service manager can start it after a reboot. If the server itself fails, a local service manager cannot provide a second server.
 
 ```mermaid
 flowchart LR
-    A[Client] -->|GET /orders/42| B[Order Prozess auf Server A]
-    B -->|HTTP 200 und JSON| A
+    Git[Source code] -->|Start application| P[Process on server]
+    C[Client] -->|HTTP port 8000| P
+    P -->|Response| C
 ```
 
-Der obere Pfeil steht für die Anfrage, der untere für die Antwort. JSON ist ein Textformat für strukturierte Daten; HTTP 200 signalisiert hier Erfolg. Die folgenden Beispiele verwenden denselben Order Service. Am Anfang gibt es keine echte Datenbank; die Antwort ist fest vorgegeben.
+The first arrow shows application startup. The other arrows show a request and its response.
 
-**Gedankenexperiment:** Wir starten den Prozess, beenden unser Terminal und verlieren den Prozess, wenn er daran gebunden ist. Ein echter Betrieb benötigt einen Mechanismus, der den Prozess unabhängig von einer Benutzeranmeldung am Leben hält. Ein Dienstmanager auf dem Server könnte das übernehmen. Kubernetes ist hierfür noch nicht erforderlich.
+## Check your understanding
 
-## Grenzen
+Does the source code in Git make the API available?
 
-Wenn der Server Strom verliert, hilft ein lokaler Neustartmechanismus auf genau diesem Server nicht. Auch ein zweiter Prozess auf demselben ausgefallenen Rechner wäre nicht erreichbar.
+??? question "Show the answer"
 
-## Typische Verständnisfragen
+    No. A server needs to run the application process. Clients also need network access to the listening port.
 
-**Ist ein Server ein Prozess?**
+## Next step
 
-Nein. Ein Server kann mehrere Prozesse ausführen. In anderen Zusammenhängen bezeichnet Server auch ein antwortendes Programm; hier meinen wir den Rechner.
+Explain the example in your own words. Draw the diagram without looking at it.
 
-**Ist eine API dasselbe wie HTTP?**
+[Next: Why several instances are not enough](02-many-instances.md)
 
-Nein. HTTP ist ein Kommunikationsprotokoll. Die API beschreibt, welche Aufrufe und Antworten die Anwendung anbietet.
+## Source
 
-**Warum 8000?**
-
-Der Port ist eine illustrative Konvention. Er ist nicht von Kubernetes vorgegeben.
-
-## Mini-Übung und Selbstcheck
-
-Zeichne Client, Server und Prozess. Markiere Port 8000 und erkläre, was passiert, wenn der Prozess beendet wird.
-
-<details>
-<summary>Lösung nach eigenem Versuch anzeigen</summary>
-
-Der Client sendet HTTP an die Adresse des Servers und den Port 8000. Ohne einen erreichbaren lauschenden Prozess erhält er keine erfolgreiche Antwort. Ein unabhängiger Neustartmechanismus könnte den Prozess erneut starten, sofern der Rechner funktioniert.
-
-</details>
-
-## Merksatz und nächster Schritt
-
-Erkläre den Unterschied zwischen Programm, Prozess und Server anhand einer HTTP-Anfrage. Wenn du die Aufgabe noch nicht erklären kannst, lies die betreffende Erklärung nochmals und versuche es mit eigenen Worten. Als Nächstes: Warum mehrere Instanzen nicht reichen.
-
-[← Kursübersicht](../index.md) · [Kursübersicht](../index.md) · [Warum mehrere Instanzen nicht reichen →](02-many-instances.md)
-
-## Quellen und Versionsstand
-
-Offizielle Kubernetes-Dokumentation, geprüft am 08.12.2026 für die grundlegenden Konzepte; keine bestimmte Cluster-Version vorausgesetzt. Beispielwerte sind fiktiv.
-
-- [Kubernetes: concepts/overview](https://kubernetes.io/docs/concepts/overview/)
+[Kubernetes documentation](https://kubernetes.io/docs/concepts/overview/), accessed 2026-12-08. All scenario values are illustrative.

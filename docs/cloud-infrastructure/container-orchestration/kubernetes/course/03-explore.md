@@ -1,12 +1,12 @@
-# 3. Verstehen, skalieren und einen Ausfall beobachten
+# 3. Scale the application and observe recovery
 
-**Zeit:** 25–30 min · **Unit-ID:** kubernetes-starter-03
+**Time:** 25–30 minutes · **Unit ID:** kubernetes-starter-03
 
-[← Anwendung starten](02-deploy.md) · [Kursstart](../index.md)
+[Previous: Run an application](02-deploy.md) · [Course home](../index.md)
 
-Du hast eine HTTP-Antwort aus deinem Kubernetes-Cluster erhalten. Jetzt schauen wir hinter die Kulissen. Wir wollen nicht bloß Befehle lernen, sondern nachvollziehen, wer für welchen Schritt verantwortlich ist.
+Use the learning context from Lesson 1 and the order-demo Deployment from Lesson 2. You will inspect its objects, increase the replica count and observe a replacement Pod.
 
-## Schritt 1 – Untersuche das Ergebnis
+## Step 1 – Inspect the objects
 
 ```bash
 k -n academy-intro get deployment,replicaset,pod
@@ -14,48 +14,33 @@ k -n academy-intro describe deployment order-demo
 k -n academy-intro logs deployment/order-demo --tail=20
 ```
 
-Beispiel (gekürzt):
+Sample output:
 
 ```text
-deployment.apps/order-demo             1/1
-replicaset.apps/order-demo-7d8f6c4b9f    1
-pod/order-demo-7d8f6c4b9f-x2abc         1/1 Running
+deployment.apps/order-demo        1/1
+replicaset.apps/order-demo-abc    1
+pod/order-demo-abc-x2abc          1/1 Running
 ```
 
-Warum gibt es drei verschiedene Objekte?
+!!! note "Definition: ReplicaSet"
 
-- Deployment: beschreibt die gewünschte Anzahl und Anwendungsversion.
-- ReplicaSet: hält die gewünschte Anzahl passender Pods. Das Deployment verwaltet es.
-- Pod: die konkrete planbare Ausführungseinheit, hier mit einem Container.
+    A ReplicaSet maintains the desired number of matching Pods. A Deployment manages its ReplicaSets.
 
 ```mermaid
 flowchart TD
-    D[Deployment: 1 Instanz] --> R[ReplicaSet: 1 Pod]
-    R --> P[Pod mit Container]
+    D[Deployment] --> R[ReplicaSet]
+    R --> P[Pod]
 ```
 
-Die Pfeile bedeuten Verwaltungsbeziehungen, keinen HTTP-Datenverkehr. Logs sind die Ausgaben eines ausgewählten Containers; describe fasst Objektinformationen und Events zusammen.
+The arrows show management. The Deployment manages the ReplicaSet. The ReplicaSet controller maintains the Pods.
 
-## Schritt 2 – Wer hat die Arbeit erledigt?
+The API server receives management requests. etcd stores API data. The scheduler selects a Node. The kubelet and container runtime start containers. See [Level 2](../levels/02-understanding/index.md) for the full explanation.
 
-Als du create deployment ausgeführt hast, hat kubectl den Wunsch an die Kubernetes API gesendet. Der **API Server** verarbeitet Verwaltungsanfragen; **etcd** speichert Kubernetes-Objektzustand. Ein **Controller** beobachtet diesen Zustand und gleicht ihn mit dem gewünschten Zustand ab. Der Deployment Controller verwaltet ein ReplicaSet, dessen Controller passende Pods anlegt. Der **Scheduler** wählt einen geeigneten Node für einen ungebundenen Pod. Der **kubelet**, ein Agent auf diesem Node, veranlasst den Containerstart über eine Container Runtime (die Software, die Container ausführt).
+## Step 2 – Change the desired state
 
-```mermaid
-flowchart TD
-    K[kubectl] -->|Wunsch| A[API Server]
-    A <--> E[(etcd)]
-    A <--> C[Controller]
-    A <--> S[Scheduler]
-    A <--> N[kubelet auf Node]
-    N --> R[Runtime]
-    R --> P[Container im Pod]
-```
+!!! note "Definition: Reconciliation"
 
-Die Pfeile zeigen einen vereinfachten Verwaltungsfluss. Controller, Scheduler und kubelet arbeiten über die API; sie bilden keine synchrone Funktionsaufrufkette. Fachliche HTTP-Anfragen an die Anwendung sind davon unabhängig.
-
-## Schritt 3 – Ändere den gewünschten Zustand
-
-Wir wollen drei statt einer Instanz.
+    Reconciliation is the repeated process of checking the current state against the desired state. A controller acts on a difference.
 
 ```bash
 k -n academy-intro scale deployment order-demo --replicas=3
@@ -63,68 +48,59 @@ k -n academy-intro rollout status deployment/order-demo --timeout=120s
 k -n academy-intro get pods -o wide
 ```
 
-Erwartet: drei Pods, normalerweise jeweils Running und 1/1. Du hast keinen Befehl geschrieben, der drei Prozesse direkt startet. Du hast eine Zahl im gewünschten Zustand verändert.
+Expect three ready Pods. The scale command changes the desired replica count. Controllers request two additional Pods.
 
 ```mermaid
 flowchart LR
-    D[Soll: 3 Pods] --> C[Controller vergleicht]
-    I[Ist: 1 Pod] --> C
-    C --> N[2 weitere Pod Objekte]
+    D[Desired: 3] --> C[Controller]
+    I[Current: 1] --> C
+    C -->|Create 2 Pod objects| P[New Pods]
 ```
 
-Dieser wiederholte Soll-Ist-Abgleich heißt **Reconciliation**. Wenn keine ausreichenden Ressourcen vorhanden sind, können neue Pods Pending bleiben. Drei Pods auf einem einzigen Minikube-Node sind keine Absicherung gegen den Ausfall dieses Rechners.
+This shows the change in the required count. Other components assign and start the Pods.
 
-## Schritt 4 – Beobachte die Wiederherstellung
+## Step 3 – Observe a replacement
 
-Ausschließlich in deinem Lerncluster: Wähle genau einen der gerade angezeigten Pods aus und ersetze POD_NAME im folgenden Befehl durch dessen tatsächlichen Namen. Keine anderen Pods oder Namespaces löschen.
+Select one of your three order-demo Pods. Replace POD_NAME with its actual name. Do this only in your own temporary cluster.
 
 ```bash
 k -n academy-intro delete pod POD_NAME
 k -n academy-intro get pods -w
 ```
 
-Beobachte, wie ein neuer Pod mit anderem Namen auftaucht. -w bedeutet watch: Änderungen werden fortlaufend angezeigt. Sobald wieder drei Pods bereit sind, beende die Anzeige mit Strg+C. Falls die Ausgabe nicht nach kurzer Zeit den Sollzustand zeigt, untersuche Events und Pod-Status.
+Observe the new Pod name. Stop the watch with Ctrl+C when three Pods are ready.
 
 ```mermaid
 flowchart LR
-    A[Soll 3 / Ist 3] -->|Ein Pod wird geloescht| B[Soll 3 / Ist 2]
-    B -->|Controller fordert Ersatz| C[Neuer Pod]
-    C --> D[Soll 3 / Ist 3]
+    A[Desired 3, current 3] -->|Delete one Pod| B[Desired 3, current 2]
+    B --> C[Replacement Pod requested]
+    C --> D[Three ready Pods if successful]
 ```
 
-Das ist keine garantierte sofortige Wiederherstellung. Es zeigt, wie ein Controller Abweichungen korrigiert, wenn Kapazität und andere Voraussetzungen stimmen. Der neue Pod ist ein neues Objekt, nicht derselbe alte Container. Einzelne abgestürzte Container können dagegen innerhalb desselben Pods vom kubelet neu gestartet werden.
+The desired count remains three. A controller requests a replacement. A suitable Node and image must be available. The new Pod has its own identity.
 
-## Mini-Check und Interview
+Three Pods on one Node do not protect the application from a Node failure.
 
-Beantworte ohne Nachlesen:
+??? question "Who selects a Node and who starts the container?"
 
-1. Wer legt den Ersatz-Pod an, wer wählt den Node, wer startet den Container?
-2. Warum ist kubectl scale ein Sollzustandswechsel und kein Startskript?
-3. Sind drei Instanzen im Single-Node-Cluster hochverfügbar?
+    The scheduler selects a suitable Node. The kubelet and its container runtime start the container on that Node.
 
-<details>
-<summary>Musterantwort anzeigen</summary>
+## Step 4 – Continue or clean up
 
-Der ReplicaSet Controller gleicht die Pod-Anzahl ab, der Scheduler bindet ungebundene Pods an geeignete Nodes, kubelet und Runtime starten Container. Scale ändert die gewünschte Replikatszahl; mehrere Regelkreise stellen den Zustand her. Auf einem einzigen Node teilen alle Pods dessen Ausfallrisiko. Kapazität, Verteilung und Anwendung müssen gesondert geplant werden.
+The next problem is stable network access. Follow [Level 3](../levels/03-implementation/index.md) to create a Service, test it from a client Pod and perform an update.
 
-</details>
-
-## Dein nächster Schritt
-
-Jetzt kennst du die Ausführung. Eine offene Frage bleibt: Wie erreicht ein anderer Dienst die drei wechselnden Pods, ohne deren Namen kennen zu müssen?
-
-[Service und stabiles Netzwerk verstehen](../levels/02-understanding/units/07-service-networking.md) ist die nächste fachliche Vertiefung. Danach kannst du [das bestehende Implementierungs-Lab](../levels/03-implementation/index.md) zu Services, Ressourcen und Rollouts durcharbeiten. Ein eigener durchgängiger Praxis-Schritt 4 ist noch geplant. Die [Wissensbibliothek](../knowledge.md) enthält alle fünf Tiefen und Interviewfragen.
-
-## Aufräumen oder später fortsetzen
-
-Wenn du direkt weiterlernen möchtest, lasse die Ressourcen bestehen. Um nur den Demo-Dienst zu entfernen:
+If you are finished with this starter application:
 
 ```bash
 k -n academy-intro delete deployment order-demo
 ```
 
-Wenn du Minikube pausieren möchtest, nutze minikube stop -p academy-k8s. Um den gesamten ausschließlich für diesen Kurs angelegten Cluster samt Inhalt bewusst zu entfernen, nutze minikube delete -p academy-k8s. Im Browser-Playground endet die Umgebung mit der Sitzung. Keine anderen Profile löschen.
+Keep the learning namespace if you want to continue with Level 3.
 
-**Erfolg:** Du kannst die drei Objekte und die wichtigsten Rollen erklären, hast die Skalierung beobachtet und kannst einen Ersatz-Pod anhand seines Namens erkennen.
+To pause your dedicated Minikube cluster, run minikube stop -p academy-k8s. To remove it completely, run minikube delete -p academy-k8s. Confirm that the profile belongs to this course. Do not delete other profiles.
 
-Quellen (geprüft 08.12.2026): [Kubernetes Basics: Explore](https://kubernetes.io/docs/tutorials/kubernetes-basics/explore/explore-intro/), [Kubernetes Basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/), [kubectl Referenz](https://kubernetes.io/docs/reference/kubectl/).
+**Success:** You can explain the three objects and have observed the replica count change and a Pod replacement.
+
+## Sources
+
+[Kubernetes Basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/), [Controllers](https://kubernetes.io/docs/concepts/architecture/controller/) and [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), accessed 2026-12-08. Actual lab execution remains to be verified.

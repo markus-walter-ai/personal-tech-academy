@@ -1,80 +1,47 @@
-# Wann Kubernetes sinnvoll ist – und wann nicht
+# Choose the simplest suitable platform
 
-**Unit-ID:** kubernetes-l1-06-choose-platform · **Zeit:** 15 min
+**Unit ID:** kubernetes-l1-06-choose-platform · **Time:** 15 min
 
-[← Sollzustand statt manueller Befehlsfolge](05-desired-state.md) · [Kursübersicht](../index.md) · [Abschlussübungen →](../practice.md)
+[Previous: Describe the required result](05-desired-state.md) · [Main chapter](../index.md) · [Exercises](../practice.md)
 
-## Lernziel und Vorwissen
+## Goal
 
-Bewerte drei Betriebsszenarien anhand von Aufwand, Bedarf und Grenzen.
+Compare hosting options for three situations.
 
-Vorwissen: [Sollzustand statt manueller Befehlsfolge](05-desired-state.md).
+This optional unit gives you a focused example. The main chapter introduces the required concepts. You do not need a cluster.
 
-## Ausgangssituation
+## Explanation
 
-Wir wissen jetzt, was Kubernetes koordiniert. Sollte jedes Softwareprojekt einen Cluster verwenden?
+!!! note "Definition: Operational overhead"
 
-## Eine Entscheidung statt eines Dogmas
+    Operational overhead is the work needed to maintain and operate a system.
 
-Kubernetes bietet gemeinsame Mechanismen für Ausführung, Platzierung, Erreichbarkeit und Änderungen vieler Anwendungen. Es bringt aber auch Betriebsaufwand: Cluster-Updates, Netzwerk, Zugriffsrechte, Ressourcenplanung und Fehlersuche. Ein Managed Kubernetes übernimmt einige Infrastrukturaufgaben, nicht die Verantwortung für Anwendung und Daten.
-
-| Szenario | Einfachere Option | Wann Kubernetes interessant wird |
-|---|---|---|
-| Statische Tech-Doku | GitHub Pages | Meist gar nicht |
-| Einzelne interne API | VM mit Dienstmanager oder Managed Container Service | Gemeinsame Plattformanforderung, vorhandene Cluster-Infrastruktur |
-| Viele unabhängige Dienste | Managed Container Platform oder Kubernetes | Einheitliche Ausführung, Deployments und Plattformstandards |
-
-Ein **Rollout** ist die kontrollierte Einführung einer neuen Softwareversion, ein **Rollback** die Rücknahme einer Änderung. Kubernetes kann den Austausch von Pods steuern. Es garantiert nicht, dass die neue Software korrekt ist, dass Datenbankänderungen rückgängig werden oder dass Nutzer nie einen Fehler erleben.
-
-## Gesamtbild
+A static website needs a place to serve files. One small internal API can run on a virtual machine or a managed container service. Twenty-five applications may benefit from shared deployment and monitoring functions. Kubernetes is one way to provide these functions. It also introduces cluster upgrades, network configuration, permissions and incident response. Compare the benefits with the extra work. A platform is useful only when it solves a real problem.
 
 ```mermaid
-flowchart TD
-    Git[Code] --> Img[Container Image]
-    Img --> Pods[Pods auf Nodes]
-    Intent[Deployment Sollzustand] -. Controller .-> Pods
-    Client --> Service
-    Service --> Pods
+flowchart LR
+    R[Application requirements] --> C[Compare options]
+    C --> S[Static hosting]
+    C --> V[Virtual machine or managed container service]
+    C --> K[Kubernetes]
 ```
 
-Code wird paketiert, Pods führen das Image aus, das Deployment beschreibt die Absicht, der Service bietet Zugang. Die Grafik ist bewusst noch ohne interne Control-Plane-Komponenten; sie kommen im nächsten Level.
+The arrows show alternative choices, not a required progression.
 
-**Transfer:** Unser statischer Academy-Renderer braucht kein Kubernetes. Das ist selbst ein gutes Architekturbeispiel.
+## Check your understanding
 
-## Typische Verständnisfragen
+Does a team need Kubernetes because it uses Docker images?
 
-**Ersetzt Kubernetes CI/CD?**
+??? question "Show the answer"
 
-Nein. Continuous Integration/Delivery baut, testet und liefert Software; Kubernetes führt bereitgestellte Workloads aus.
+    No. Many platforms can run containers. Choose based on application and operational requirements.
 
-**Macht Kubernetes eine Anwendung automatisch sicher?**
+## Next step
 
-Nein. Anwendungscode, Berechtigungen, Netzwerkregeln, Image-Sicherheit und Betrieb müssen separat gestaltet werden.
+Explain the example in your own words. Draw the diagram without looking at it.
 
-**Muss ich für Level 1 einen Cluster haben?**
+[Exercises](../practice.md)
 
-Nein. Es genügt, das Modell erklären und anwenden zu können.
+## Source
 
-## Mini-Übung und Selbstcheck
-
-Erkläre in 90 Sekunden, warum der Order Service auf Kubernetes laufen könnte und warum deine Tech Academy es nicht benötigt.
-
-<details>
-<summary>Lösung nach eigenem Versuch anzeigen</summary>
-
-Der Order Service benötigt möglicherweise mehrere Instanzen, automatischen Soll-Ist-Abgleich und stabile Erreichbarkeit; ein bestehender Cluster kann das standardisieren. Statische HTML-Dateien benötigen nur Hosting. Aufwand und Anforderungen entscheiden.
-
-</details>
-
-## Merksatz und nächster Schritt
-
-Bewerte drei Betriebsszenarien anhand von Aufwand, Bedarf und Grenzen. Wenn du die Aufgabe noch nicht erklären kannst, lies die betreffende Erklärung nochmals und versuche es mit eigenen Worten. Jetzt folgt die zusammenhängende Abschlussübung.
-
-[← Sollzustand statt manueller Befehlsfolge](05-desired-state.md) · [Kursübersicht](../index.md) · [Abschlussübungen →](../practice.md)
-
-## Quellen und Versionsstand
-
-Offizielle Kubernetes-Dokumentation, geprüft am 08.12.2026 für die grundlegenden Konzepte; keine bestimmte Cluster-Version vorausgesetzt. Beispielwerte sind fiktiv.
-
-- [Kubernetes: concepts/overview](https://kubernetes.io/docs/concepts/overview/)
-- [Kubernetes: concepts/architecture/controller](https://kubernetes.io/docs/concepts/architecture/controller/)
+[Kubernetes documentation](https://kubernetes.io/docs/setup/production-environment/), accessed 2026-12-08. All scenario values are illustrative.

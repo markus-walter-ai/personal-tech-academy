@@ -1,17 +1,19 @@
-# Interviewfragen
+# Interview questions
 
-## Frage 1
+Answer each question before opening the solution.
 
-Was passiert nach kubectl apply?
+## Question 1
 
-4 min · 6 Punkte
+What happens after kubectl apply?
 
-[Antwort und Bewertung](solutions/interview-1.md)
+4 min · 6 points
 
-## Frage 2
+[Answer and scoring](solutions/interview-1.md)
 
-Wie unterscheiden sich Deployment und StatefulSet?
+## Question 2
 
-4 min · 5 Punkte
+How does a StatefulSet differ from a Deployment?
 
-[Antwort und Bewertung](solutions/interview-2.md)
+4 min · 5 points
+
+[Answer and scoring](solutions/interview-2.md)

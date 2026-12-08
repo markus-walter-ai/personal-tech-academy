@@ -1,10 +1,8 @@
-# Musterantwort
+# Example answer
 
-Ein PDB beschränkt bestimmte freiwillige Evictions über die Eviction API, schützt aber nicht vor allen Ausfällen oder direkten Löschungen.
+It limits certain voluntary evictions through the Eviction API. It does not protect against a sudden Node failure, direct deletion or every application failure.
 
-## Bewertungsrubrik
+## Scoring
 
-- Freiwillige Evictions: 2 Punkte
-- Keine generelle Verfügbarkeit: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Voluntary evictions: 2 points
+- No general availability guarantee: 2 points

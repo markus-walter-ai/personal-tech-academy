@@ -1,11 +1,9 @@
-# Musterantwort
+# Example answer
 
-Ein Service selektiert passende Pods; die EndpointSlice-Information bildet Backends ab. Nicht bereite Pods werden normalerweise nicht für regulären Traffic verwendet.
+The Service selector matches Pod labels. A controller updates EndpointSlices. The service network uses the endpoint information, normally including ready endpoints.
 
-## Bewertungsrubrik
+## Scoring
 
-- Label Selector: 2 Punkte
-- EndpointSlices: 2 Punkte
-- Readiness: 1 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Label selector: 2 points
+- EndpointSlices: 2 points
+- Readiness: 1 points

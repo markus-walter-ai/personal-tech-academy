@@ -5,10 +5,10 @@
     "level": 4,
     "type": "interview",
     "competency": "troubleshooting",
-    "question": "Wie gehst du bei CrashLoopBackOff vor?",
+    "question": "How do you investigate CrashLoopBackOff?",
     "expected_concepts": [
       {
-        "concept": "Events und Status",
+        "concept": "Events and status",
         "points": 2
       },
       {
@@ -16,7 +16,7 @@
         "points": 2
       },
       {
-        "concept": "Ursache statt Restart-Schleife",
+        "concept": "Find the cause instead of repeated restarts",
         "points": 2
       }
     ],
@@ -32,14 +32,14 @@
     "level": 4,
     "type": "interview",
     "competency": "production",
-    "question": "Was garantiert ein PodDisruptionBudget?",
+    "question": "What does a PodDisruptionBudget protect against?",
     "expected_concepts": [
       {
-        "concept": "Freiwillige Evictions",
+        "concept": "Voluntary evictions",
         "points": 2
       },
       {
-        "concept": "Keine generelle Verfügbarkeit",
+        "concept": "No general availability guarantee",
         "points": 2
       }
     ],

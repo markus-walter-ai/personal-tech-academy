@@ -3,22 +3,22 @@
     "id": "kubernetes-l3-exercise-1",
     "topic_id": "kubernetes",
     "level": 3,
-    "title": "HTTP-Dienst deployen und skalieren",
+    "title": "Deploy and scale an HTTP application",
     "competency": "implementation",
     "minutes": 45,
-    "objective": "Deployment und Service mit Evidenz betreiben",
-    "setup": "Isolierter kind Cluster; siehe ../../lab/README.md",
+    "objective": "Deploy a Service and verify its operation.",
+    "setup": "Dedicated learning cluster; see ../../lab/README.md",
     "instructions": [
-      "Lies das Manifest und sage den Sollzustand voraus.",
-      "Führe das Lab-Prüfskript aus; untersuche Deployment und EndpointSlices.",
-      "Erkläre die beobachtete HTTP-Antwort und Skalierung."
+      "Read the manifest and predict the result.",
+      "Run the lab or perform the manual steps in Level 3.",
+      "Verify the HTTP response, replica count and Pod replacement."
     ],
     "success_criteria": [
-      "HTTP 200 mit erwartetem Inhalt",
-      "Zwei und anschließend drei bereite Replikate und Wiederherstellung nachvollzogen"
+      "HTTP check succeeds with the expected content.",
+      "Observe two ready replicas, then three, then a replacement Pod."
     ],
     "hints": [
-      "Prüfe Selector und Labels getrennt."
+      "Check the Service selector and Pod labels separately."
     ],
     "solution_path": "solutions/exercise-1.md"
   },
@@ -26,23 +26,23 @@
     "id": "kubernetes-l3-exercise-2",
     "topic_id": "kubernetes",
     "level": 3,
-    "title": "Rollout und Rollback planen",
+    "title": "Recover from a failed rollout",
     "competency": "implementation",
     "minutes": 30,
-    "objective": "Eine fehlerhafte Version erkennen und zurücknehmen",
-    "setup": "Wegwerfcluster oder gedankliche Simulation",
+    "objective": "Recognize a failed image update and restore a working version.",
+    "setup": "Disposable cluster or paper simulation",
     "instructions": [
-      "Erkläre maxSurge und maxUnavailable.",
-      "Plane ein Update mit einer absichtlich nicht existierenden Image-Referenz im Lab und beobachte rollout status.",
-      "Erkläre, wie rollout undo und anschließende Readiness-Prüfung funktionieren."
+      "Explain maxSurge and maxUnavailable.",
+      "In the lab, change the image to an intentionally invalid tag and inspect rollout status and events.",
+      "Undo the rollout and verify readiness and HTTP response."
     ],
     "success_criteria": [
-      "Kein Eingriff in Produktion",
-      "Fehler anhand von Events und Rolloutstatus erkannt",
-      "Rollback und Verifikation korrekt"
+      "No production change.",
+      "Identify the failure from events and rollout status.",
+      "Restore and verify the working version."
     ],
     "hints": [
-      "Ein Rollback ändert die Deployment-Revision, nicht eine bereits migrierte Datenbank."
+      "Rollback does not reverse database changes."
     ],
     "solution_path": "solutions/exercise-2.md"
   }

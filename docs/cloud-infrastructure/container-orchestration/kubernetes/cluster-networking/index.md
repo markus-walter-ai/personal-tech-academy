@@ -1,15 +1,32 @@
-# Cluster Networking
+# Cluster networking
 
-Services bieten einen stabilen Zugriffspunkt auf wechselnde Endpunkte. DNS dient der Namensauflösung. Das CNI-Netzwerk und die Service-Datenebene realisieren die Kommunikation. NetworkPolicy ist nur wirksam, wenn die Netzwerkimplementierung sie unterstützt.
+Each Pod has a network address. A replacement Pod can have a different address. A Service gives clients a stable entry point.
 
-## Lernstatus
+!!! note "Definition: Service"
 
-Übersicht vorhanden; eigene Levels 1–5 sind geplant. Die zugehörigen Grundlagen, Praxis und Prüfung befinden sich im [Kubernetes-Referenzkapitel](../index.md).
+    A Service provides a network entry point for suitable application endpoints.
 
-## Quellen und Versionsstand
+!!! note "Definition: EndpointSlice"
 
-Primärquellen, am 08.12.2026 recherchiert; Beispiele verwenden etablierte Kubernetes APIs (`v1`, `apps/v1`). Kein Anspruch auf eine bestimmte Cluster-Version; Versionskompatibilität und aktuelle Sicherheitshinweise vor Produktion prüfen.
+    An EndpointSlice contains endpoint addresses, ports and conditions for a Service.
 
-- [Services](https://kubernetes.io/docs/concepts/services-networking/service/)
-- [DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
-- [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+In the Order Service example, the client resolves order-service through DNS (Domain Name System). DNS returns the Service address. The service network then routes a connection to a suitable Pod.
+
+```mermaid
+flowchart LR
+    C[Client Pod] --> DNS[DNS]
+    C --> S[Service network]
+    S --> A[Order Pod A]
+    S --> B[Order Pod B]
+    E[EndpointSlices] -. Endpoint information .-> S
+```
+
+DNS and application traffic are separate. The endpoint records describe possible destinations. They do not forward packets.
+
+A NetworkPolicy restricts selected network communication. A supporting network implementation must enforce it. A policy object alone does not prove that the restriction works.
+
+Read [Level 2](../levels/02-understanding/index.md) for the full request path and [Level 3](../levels/03-implementation/index.md) for a Service test.
+
+This subtopic is an overview. Its separate five-level curriculum is not yet available.
+
+Sources: [Services](https://kubernetes.io/docs/concepts/services-networking/service/), [DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) and [Network policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), accessed 2026-12-08.

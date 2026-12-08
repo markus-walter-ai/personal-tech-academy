@@ -1,17 +1,19 @@
-# Interviewfragen
+# Interview questions
 
-## Frage 1
+Answer each question before opening the solution.
 
-Wann würdest du mehrere Cluster statt vieler Namespaces einsetzen?
+## Question 1
 
-4 min · 6 Punkte
+When would you use multiple clusters instead of namespaces?
 
-[Antwort und Bewertung](solutions/interview-1.md)
+4 min · 6 points
 
-## Frage 2
+[Answer and scoring](solutions/interview-1.md)
 
-Wie würdest du Disaster Recovery für einen Kubernetes-Dienst entwerfen?
+## Question 2
 
-4 min · 6 Punkte
+How would you design disaster recovery for a Kubernetes application?
 
-[Antwort und Bewertung](solutions/interview-2.md)
+4 min · 6 points
+
+[Answer and scoring](solutions/interview-2.md)

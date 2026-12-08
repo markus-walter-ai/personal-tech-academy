@@ -5,14 +5,14 @@
     "level": 5,
     "type": "quiz",
     "competency": "production",
-    "question": "Warum ist ein etcd-Backup allein nicht genug?",
+    "question": "Why is an etcd backup alone insufficient?",
     "expected_concepts": [
       {
-        "concept": "API-Zustand",
+        "concept": "API state",
         "points": 1
       },
       {
-        "concept": "Anwendungsdaten separat",
+        "concept": "Application data needs separate protection",
         "points": 2
       }
     ],
@@ -26,14 +26,14 @@
     "level": 5,
     "type": "quiz",
     "competency": "architecture",
-    "question": "Welche Metrik zeigt, ob eine Plattformarchitektur besser geworden ist?",
+    "question": "Which metric can show whether a platform architecture improved?",
     "expected_concepts": [
       {
-        "concept": "Messbares Ziel",
+        "concept": "Measurable objective",
         "points": 2
       },
       {
-        "concept": "Trade-offs und Baseline",
+        "concept": "Trade-offs and baseline",
         "points": 2
       }
     ],

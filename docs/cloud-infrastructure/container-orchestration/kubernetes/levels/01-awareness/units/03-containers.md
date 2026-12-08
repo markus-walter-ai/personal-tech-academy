@@ -1,72 +1,47 @@
-# Warum wir Anwendungen paketieren
+# Package the application
 
-**Unit-ID:** kubernetes-l1-03-containers · **Zeit:** 15 min
+**Unit ID:** kubernetes-l1-03-containers · **Time:** 15 min
 
-[← Warum mehrere Instanzen nicht reichen](02-many-instances.md) · [Kursübersicht](../index.md) · [Cluster, Node und Pod →](04-cluster-pods.md)
+[Previous: Why several instances are not enough](02-many-instances.md) · [Main chapter](../index.md) · [Next: Cluster, Node and Pod](04-cluster-pods.md)
 
-## Lernziel und Vorwissen
+## Goal
 
-Erkläre Image, Container, Registry und Runtime und verfolge den Weg vom Build zur Ausführung.
+Follow an image from build to execution.
 
-Vorwissen: [Warum mehrere Instanzen nicht reichen](02-many-instances.md).
+This optional unit gives you a focused example. The main chapter introduces the required concepts. You do not need a cluster.
 
-## Ausgangssituation
+## Explanation
 
-Server 1 nutzt eine andere Python-Version als Server 2. Wie stellen wir dieselbe Anwendungsversion reproduzierbar bereit?
+!!! note "Definition: Container image"
 
-## Paket statt Installationsanleitung
+    A container image contains application files and the information needed to start the application.
 
-Ein **Image** ist ein Paket mit dem Dateisystem und Metadaten, die für die Ausführung der Anwendung benötigt werden. Es enthält etwa Python, Bibliotheken und unseren Code. Ein **Container** ist eine Instanz dieses Images, deren Prozesse in einer isolierten Umgebung laufen. Eine **Container Runtime** ist die Software, die Container tatsächlich erzeugt, startet und beendet.
-
-Eine **Registry** speichert Images. Der Build erzeugt das Image; der Start verwendet es. Diese Aufgaben müssen nicht auf derselben Maschine stattfinden.
+Imagine that two servers have different Python versions. The Order Service may behave differently on each. Build one image with the required Python version, code and libraries. Publish it to a registry, which stores images. The container runtime on a Node downloads the image when necessary. It then starts a container. A tag such as v1 is a name for an image version. A tag can change. A digest identifies particular image content.
 
 ```mermaid
 flowchart LR
-    Git[Code] --> Build[Image Build]
-    Build --> Registry[Registry]
-    Registry --> Runtime[Container Runtime]
-    Runtime --> Proc[Order Container]
+    S[Code and dependencies] -->|Build| I[Image]
+    I -->|Publish| R[Registry]
+    R -->|Pull| T[Container runtime]
+    T -->|Start| C[Container]
 ```
 
-Der erste Pfeil steht für Paketierung, der zweite für Upload, der dritte für Download und der letzte für Ausführung. Ein Tag wie order-service:v1 ist ein Name für eine Image-Version; ein **Digest** ist eine Inhaltskennung, die einen konkreten Inhalt festlegt.
+The arrows show separate operations. Building an image does not start a container.
 
-Container teilen typischerweise den Kernel des Hosts, also den zentralen Teil des Betriebssystems. Eine virtuelle Maschine besitzt hingegen einen eigenen Gastkernel. Container sind nicht automatisch sichere Mandantengrenzen. Sie lösen auch nicht die Platzierung auf mehreren Rechnern.
+## Check your understanding
 
-Mehr dazu: [Container-Grundlagen](../../../../../containers/levels/01-awareness/index.md).
+Does Kubernetes build the Python image when you create a Deployment?
 
-## Typische Verständnisfragen
+??? question "Show the answer"
 
-**Ist Docker dasselbe wie Kubernetes?**
+    No. A build tool must produce the image first. Kubernetes uses an available image to run containers.
 
-Nein. Docker kann Images bauen und Container ausführen. Kubernetes koordiniert Workloads; es verwendet eine kompatible Runtime.
+## Next step
 
-**Wird das Image bei jedem Start neu gebaut?**
+Explain the example in your own words. Draw the diagram without looking at it.
 
-Nein. Die Runtime verwendet ein vorhandenes Image, das gegebenenfalls aus der Registry geholt wird.
+[Next: Cluster, Node and Pod](04-cluster-pods.md)
 
-**Speichert ein Image meine Bestellungen?**
+## Source
 
-Nicht laufend veränderte Bestelldaten. Persistenz benötigt einen eigenen Lebenszyklus.
-
-## Mini-Übung und Selbstcheck
-
-Ordne Build, Registry, Image, Runtime und Container in die richtige Reihenfolge ein. Warum reicht ein Image allein nicht?
-
-<details>
-<summary>Lösung nach eigenem Versuch anzeigen</summary>
-
-Build erzeugt Image, Registry speichert es, Runtime startet einen Container daraus. Ein Image ist noch kein laufender Prozess und entscheidet nicht, auf welchem Rechner er laufen soll.
-
-</details>
-
-## Merksatz und nächster Schritt
-
-Erkläre Image, Container, Registry und Runtime und verfolge den Weg vom Build zur Ausführung. Wenn du die Aufgabe noch nicht erklären kannst, lies die betreffende Erklärung nochmals und versuche es mit eigenen Worten. Als Nächstes: Cluster, Node und Pod.
-
-[← Warum mehrere Instanzen nicht reichen](02-many-instances.md) · [Kursübersicht](../index.md) · [Cluster, Node und Pod →](04-cluster-pods.md)
-
-## Quellen und Versionsstand
-
-Offizielle Kubernetes-Dokumentation, geprüft am 08.12.2026 für die grundlegenden Konzepte; keine bestimmte Cluster-Version vorausgesetzt. Beispielwerte sind fiktiv.
-
-- [Kubernetes: concepts](https://kubernetes.io/docs/concepts/)
+[Kubernetes documentation](https://kubernetes.io/docs/concepts/containers/images/), accessed 2026-12-08. All scenario values are illustrative.

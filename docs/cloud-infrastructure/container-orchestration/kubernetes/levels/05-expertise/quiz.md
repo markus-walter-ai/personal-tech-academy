@@ -1,17 +1,19 @@
-# Wissensprüfung
+# Quiz
 
-## Frage 1
+Answer each question before opening the solution.
 
-Warum ist ein etcd-Backup allein nicht genug?
+## Question 1
 
-4 min · 3 Punkte
+Why is an etcd backup alone insufficient?
 
-[Antwort und Bewertung](solutions/quiz-1.md)
+4 min · 3 points
 
-## Frage 2
+[Answer and scoring](solutions/quiz-1.md)
 
-Welche Metrik zeigt, ob eine Plattformarchitektur besser geworden ist?
+## Question 2
 
-4 min · 4 Punkte
+Which metric can show whether a platform architecture improved?
 
-[Antwort und Bewertung](solutions/quiz-2.md)
+4 min · 4 points
+
+[Answer and scoring](solutions/quiz-2.md)

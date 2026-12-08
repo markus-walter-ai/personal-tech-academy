@@ -1,10 +1,8 @@
-# Musterantwort
+# Example answer
 
-etcd enthält API-Zustand; Anwendungsdaten befinden sich etwa in Volumes oder externen Datenbanken und brauchen eigene Sicherung.
+etcd stores Kubernetes API data. It does not contain the contents of an external application database. Protect and restore that data separately.
 
-## Bewertungsrubrik
+## Scoring
 
-- API-Zustand: 1 Punkte
-- Anwendungsdaten separat: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- API state: 1 points
+- Application data needs separate protection: 2 points

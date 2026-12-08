@@ -1,10 +1,8 @@
-# Musterantwort
+# Example answer
 
-Base64 ist Kodierung. Verwende freigegebene Secret-Verwaltung und minimale Berechtigungen.
+Base64 is encoding, not encryption. Use an approved secret-management process.
 
-## Bewertungsrubrik
+## Scoring
 
-- Base64 reversibel: 2 Punkte
-- Secret-Verwaltung erforderlich: 1 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Base64 is reversible: 2 points
+- Secret management is necessary: 1 points

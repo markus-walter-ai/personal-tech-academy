@@ -5,18 +5,18 @@
     "level": 5,
     "type": "interview",
     "competency": "architecture",
-    "question": "Wann würdest du mehrere Cluster statt vieler Namespaces einsetzen?",
+    "question": "When would you use multiple clusters instead of namespaces?",
     "expected_concepts": [
       {
-        "concept": "Trust Boundary und Blast Radius",
+        "concept": "Trust boundary and blast radius",
         "points": 2
       },
       {
-        "concept": "Kosten/Komplexität",
+        "concept": "Cost and complexity",
         "points": 2
       },
       {
-        "concept": "Begründete Entscheidung",
+        "concept": "Justified decision",
         "points": 2
       }
     ],
@@ -30,18 +30,18 @@
     "level": 5,
     "type": "interview",
     "competency": "architecture",
-    "question": "Wie würdest du Disaster Recovery für einen Kubernetes-Dienst entwerfen?",
+    "question": "How would you design disaster recovery for a Kubernetes application?",
     "expected_concepts": [
       {
-        "concept": "RTO/RPO",
+        "concept": "RTO and RPO",
         "points": 2
       },
       {
-        "concept": "Clusterzustand und Anwendungsdaten",
+        "concept": "Cluster state and application data",
         "points": 2
       },
       {
-        "concept": "Restore-Tests",
+        "concept": "Restore tests",
         "points": 2
       }
     ],

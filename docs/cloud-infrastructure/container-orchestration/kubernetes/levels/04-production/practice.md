@@ -1,41 +1,45 @@
-# Praktische Übungen
+# Exercises
 
-## Incident 503 nach Rollout (40 min)
+## Investigate HTTP 503 after a rollout
 
-**Ziel:** Evidenzbasierte Mitigation auswählen
+**Time:** 40 minutes
 
-**Setup:** Fiktives Szenario; kein Produktionszugriff
+**Goal:** Select a mitigation based on evidence.
 
-1. Nach einem Release steigt HTTP 503 von 0,1 auf 20 Prozent; Pods Running, Ready 0/3.
-2. Erstelle eine Diagnose-Reihenfolge mit konkreten kubectl-Befehlen und erwarteter Evidenz.
-3. Schlage Mitigation, Verifikation und RCA vor.
+**Setup:** Fictional incident; no production access
 
-**Erfolgskriterien**
+1. HTTP 503 increases from 0.1% to 20% after a release. The Pods are Running but none are Ready.
+2. Write a diagnostic sequence with kubectl commands and expected evidence.
+3. Propose a mitigation, verification and root cause analysis.
 
-- Readiness und EndpointSlices geprüft
-- Rollback nur bei begründetem Zusammenhang
-- Nutzerwirkung nach Mitigation überprüft
+**Success criteria**
 
-**Hinweis:** Running ist nicht Ready.
+- Check readiness and EndpointSlices.
+- Recommend rollback only if evidence supports it.
+- Verify customer impact after mitigation.
 
-[Lösung erst nach dem Versuch öffnen](solutions/exercise-1.md)
+**Hint:** Running does not mean Ready.
 
-## Kapazitätsrechnung und PDB (25 min)
+[Read the solution after your attempt](solutions/exercise-1.md).
 
-**Ziel:** Autoscaling und Rollout-Budget bewerten
+## Calculate capacity and a disruption budget
 
-**Setup:** Papier; vereinfachtes Rechenbeispiel
+**Time:** 25 minutes
 
-1. Sechs Pods mit CPU-Request 200m nutzen im Mittel 150m. HPA-Ziel 50 Prozent; idealisierte Rechnung ohne Stabilisierung.
-2. Berechne gewünschte Replikate. Prüfe zusätzlich maxSurge 1 und freie Node-Kapazität.
-3. Erkläre die Grenzen eines PDB minAvailable 4.
+**Goal:** Evaluate scaling and maintenance capacity.
 
-**Erfolgskriterien**
+**Setup:** Paper; simplified calculation
 
-- Rechnerisches HPA-Ziel 9
-- Node-Kapazität separat geprüft
-- PDB nicht als Schutz vor jedem Ausfall dargestellt
+1. Six Pods request 200m CPU each and use 150m each. The HPA target is 50%. Calculate the desired replica count.
+2. Check the Node capacity and one extra Pod for maxSurge: 1.
+3. Explain the limits of a PDB with minAvailable: 4.
 
-**Hinweis:** desired = ceil(current * currentMetric / targetMetric)
+**Success criteria**
 
-[Lösung erst nach dem Versuch öffnen](solutions/exercise-2.md)
+- Calculate nine desired replicas.
+- Evaluate Node capacity separately.
+- Explain that a PDB does not prevent every failure.
+
+**Hint:** desired = ceil(current replicas * current utilization / target utilization)
+
+[Read the solution after your attempt](solutions/exercise-2.md).

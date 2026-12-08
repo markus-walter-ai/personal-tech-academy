@@ -1,40 +1,44 @@
-# Praktische Übungen
+# Exercises
 
-## HTTP-Dienst deployen und skalieren (45 min)
+## Deploy and scale an HTTP application
 
-**Ziel:** Deployment und Service mit Evidenz betreiben
+**Time:** 45 minutes
 
-**Setup:** Isolierter kind Cluster; siehe ../../lab/README.md
+**Goal:** Deploy a Service and verify its operation.
 
-1. Lies das Manifest und sage den Sollzustand voraus.
-2. Führe das Lab-Prüfskript aus; untersuche Deployment und EndpointSlices.
-3. Erkläre die beobachtete HTTP-Antwort und Skalierung.
+**Setup:** Dedicated learning cluster; see ../../lab/README.md
 
-**Erfolgskriterien**
+1. Read the manifest and predict the result.
+2. Run the lab or perform the manual steps in Level 3.
+3. Verify the HTTP response, replica count and Pod replacement.
 
-- HTTP 200 mit erwartetem Inhalt
-- Zwei und anschließend drei bereite Replikate und Wiederherstellung nachvollzogen
+**Success criteria**
 
-**Hinweis:** Prüfe Selector und Labels getrennt.
+- HTTP check succeeds with the expected content.
+- Observe two ready replicas, then three, then a replacement Pod.
 
-[Lösung erst nach dem Versuch öffnen](solutions/exercise-1.md)
+**Hint:** Check the Service selector and Pod labels separately.
 
-## Rollout und Rollback planen (30 min)
+[Read the solution after your attempt](solutions/exercise-1.md).
 
-**Ziel:** Eine fehlerhafte Version erkennen und zurücknehmen
+## Recover from a failed rollout
 
-**Setup:** Wegwerfcluster oder gedankliche Simulation
+**Time:** 30 minutes
 
-1. Erkläre maxSurge und maxUnavailable.
-2. Plane ein Update mit einer absichtlich nicht existierenden Image-Referenz im Lab und beobachte rollout status.
-3. Erkläre, wie rollout undo und anschließende Readiness-Prüfung funktionieren.
+**Goal:** Recognize a failed image update and restore a working version.
 
-**Erfolgskriterien**
+**Setup:** Disposable cluster or paper simulation
 
-- Kein Eingriff in Produktion
-- Fehler anhand von Events und Rolloutstatus erkannt
-- Rollback und Verifikation korrekt
+1. Explain maxSurge and maxUnavailable.
+2. In the lab, change the image to an intentionally invalid tag and inspect rollout status and events.
+3. Undo the rollout and verify readiness and HTTP response.
 
-**Hinweis:** Ein Rollback ändert die Deployment-Revision, nicht eine bereits migrierte Datenbank.
+**Success criteria**
 
-[Lösung erst nach dem Versuch öffnen](solutions/exercise-2.md)
+- No production change.
+- Identify the failure from events and rollout status.
+- Restore and verify the working version.
+
+**Hint:** Rollback does not reverse database changes.
+
+[Read the solution after your attempt](solutions/exercise-2.md).

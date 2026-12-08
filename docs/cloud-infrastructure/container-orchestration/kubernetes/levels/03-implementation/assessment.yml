@@ -5,14 +5,14 @@
     "level": 3,
     "type": "quiz",
     "competency": "implementation",
-    "question": "Welche Probe entscheidet, ob ein Pod Traffic erhalten soll?",
+    "question": "Which probe controls readiness for normal Service traffic?",
     "expected_concepts": [
       {
         "concept": "Readiness",
         "points": 2
       },
       {
-        "concept": "Liveness hat andere Aufgabe",
+        "concept": "Liveness has a different purpose",
         "points": 1
       }
     ],
@@ -26,14 +26,14 @@
     "level": 3,
     "type": "quiz",
     "competency": "theory",
-    "question": "Warum darf ein Secret nicht einfach Base64-kodiert ins Git?",
+    "question": "Why must you not commit a Base64-encoded real Secret to Git?",
     "expected_concepts": [
       {
-        "concept": "Base64 reversibel",
+        "concept": "Base64 is reversible",
         "points": 2
       },
       {
-        "concept": "Secret-Verwaltung erforderlich",
+        "concept": "Secret management is necessary",
         "points": 1
       }
     ],

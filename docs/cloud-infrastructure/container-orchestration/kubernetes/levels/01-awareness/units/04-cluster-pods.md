@@ -1,78 +1,50 @@
-# Cluster, Node und Pod
+# Cluster, Node and Pod
 
-**Unit-ID:** kubernetes-l1-04-cluster-pods · **Zeit:** 20 min
+**Unit ID:** kubernetes-l1-04-cluster-pods · **Time:** 20 min
 
-[← Warum wir Anwendungen paketieren](03-containers.md) · [Kursübersicht](../index.md) · [Sollzustand statt manueller Befehlsfolge →](05-desired-state.md)
+[Previous: Package the application](03-containers.md) · [Main chapter](../index.md) · [Next: Describe the required result](05-desired-state.md)
 
-## Lernziel und Vorwissen
+## Goal
 
-Ordne Cluster, Node, Pod und Container anhand einer konkreten Verteilung ein.
+Count Nodes, Pods and containers in a concrete example.
 
-Vorwissen: [Warum wir Anwendungen paketieren](03-containers.md).
+This optional unit gives you a focused example. The main chapter introduces the required concepts. You do not need a cluster.
 
-## Ausgangssituation
+## Explanation
 
-Wir können den Order Service als Container starten. Wie kann ein System die Ausführung auf mehreren Rechnern beschreiben?
+!!! note "Definition: Pod"
 
-## Eine gemeinsame Verwaltungsgrenze
+    A Pod is a unit that Kubernetes assigns to one Node. It contains one or more related containers.
 
-Ein **Cluster** ist hier eine Kubernetes-Umgebung aus Rechnern und einer Steuerung. Ein **Node** ist ein registrierter Rechner (häufig eine virtuelle Maschine), der Ressourcen zur Ausführung bereitstellt. **Control Plane** bezeichnet die Steuerung des Clusters; **Worker Nodes** führen vor allem Anwendungen aus. Die Rollen können in kleinen Testclustern auf demselben Rechner liegen.
-
-Kubernetes platziert normalerweise nicht einzelne Container unabhängig voneinander, sondern **Pods**. Ein Pod ist die kleinste planbare Ausführungseinheit und enthält einen oder mehrere eng zusammengehörige Container. Container desselben Pods teilen einen Netzwerk-Namensraum (eine gemeinsame Sicht auf Netzwerkadressen und Ports); sie können über localhost kommunizieren und gemeinsame Volumes nutzen. Ein Volume ist bereitgestellter Speicher.
+Suppose Node A runs two Order Pods. One Pod also has a helper container. Node B runs another Order Pod. You have two worker Nodes, three Pods and four containers. Kubernetes assigns all containers of one Pod to the same Node. The containers share the Pod's network environment. The two containers in the first Pod can communicate through localhost. If they need to scale independently, separate Pods are usually a better choice.
 
 ```mermaid
 flowchart TD
-    CP[Control Plane] -. verwaltet .-> N1
-    CP -. verwaltet .-> N2
-    subgraph N1[Worker Node 1]
-      P1[Pod A mit Order Container]
-      P2[Pod B mit Order Container]
+    subgraph A[Node A]
+      P1[Pod 1: Order and helper]
+      P2[Pod 2: Order]
     end
-    subgraph N2[Worker Node 2]
-      P3[Pod C mit Order Container]
+    subgraph B[Node B]
+      P3[Pod 3: Order]
     end
 ```
 
-Kästen zeigen Zugehörigkeit; gestrichelte Pfeile stehen für Verwaltung. Drei Pods entsprechen hier drei Order-Service-Instanzen. Ein Pod wird einem Node zugeordnet. Wird ein Pod ersetzt, entsteht ein neues Objekt, nicht einfach derselbe Pod auf einem anderen Rechner.
+The outer boxes represent computers. The inner boxes represent Pods. The control plane is not shown.
 
-Warum mehrere Container in einem Pod? Manchmal benötigt ein Dienst einen eng gekoppelten Hilfsprozess, der mit ihm Netzwerk oder Dateien teilt. Für unabhängig skalierbare Anwendungen verwenden wir getrennte Pods.
+## Check your understanding
 
-**Merke:** Ein Pod ist keine VM, kein Container-Image und kein Load Balancer.
+Can the helper container in Pod 1 run on Node B while its Order container stays on Node A?
 
-## Typische Verständnisfragen
+??? question "Show the answer"
 
-**Muss jeder Pod genau einen Container enthalten?**
+    No. A Pod has one Node assignment. Its containers run together on that Node.
 
-Nein. Ein Container ist häufig; mehrere eng zusammengehörige Container sind möglich.
+## Next step
 
-**Hat jeder Container im Pod seine eigene IP?**
+Explain the example in your own words. Draw the diagram without looking at it.
 
-Normalerweise teilen die Container im Pod dieselbe Pod-IP und denselben Portbereich.
+[Next: Describe the required result](05-desired-state.md)
 
-**Kann ein Pod über zwei Nodes verteilt werden?**
+## Source
 
-Nein. Seine Container laufen auf demselben zugewiesenen Node.
-
-## Mini-Übung und Selbstcheck
-
-Zeichne zwei Nodes mit drei Pods. Ein Pod soll einen zusätzlichen Hilfscontainer enthalten. Wie viele Pods und Container sind es?
-
-<details>
-<summary>Lösung nach eigenem Versuch anzeigen</summary>
-
-Drei Pods und vier Container. Der zusätzliche Container gehört zum selben Pod wie eine Order-Instanz; die beiden werden zusammen platziert.
-
-</details>
-
-## Merksatz und nächster Schritt
-
-Ordne Cluster, Node, Pod und Container anhand einer konkreten Verteilung ein. Wenn du die Aufgabe noch nicht erklären kannst, lies die betreffende Erklärung nochmals und versuche es mit eigenen Worten. Als Nächstes: Sollzustand statt manueller Befehlsfolge.
-
-[← Warum wir Anwendungen paketieren](03-containers.md) · [Kursübersicht](../index.md) · [Sollzustand statt manueller Befehlsfolge →](05-desired-state.md)
-
-## Quellen und Versionsstand
-
-Offizielle Kubernetes-Dokumentation, geprüft am 08.12.2026 für die grundlegenden Konzepte; keine bestimmte Cluster-Version vorausgesetzt. Beispielwerte sind fiktiv.
-
-- [Kubernetes: concepts/architecture](https://kubernetes.io/docs/concepts/architecture/)
-- [Kubernetes: concepts/workloads/pods](https://kubernetes.io/docs/concepts/workloads/pods/)
+[Kubernetes documentation](https://kubernetes.io/docs/concepts/workloads/pods/), accessed 2026-12-08. All scenario values are illustrative.

@@ -1,14 +1,20 @@
-# 2. Deine erste Anwendung starten
+# 2. Run your first application
 
-**Zeit:** 20 min · **Unit-ID:** kubernetes-starter-02
+**Time:** 20 minutes · **Unit ID:** kubernetes-starter-02
 
-[← Cluster erreichen](01-cluster.md) · [Kursstart](../index.md)
+[Previous: Connect to a cluster](01-cluster.md) · [Course home](../index.md)
 
-Du hast einen betriebsbereiten Lerncluster und den Namespace academy-intro. Jetzt soll eine Anwendung tatsächlich antworten. Wir nehmen einen fertigen NGINX-Webserver als kleinen Ersatz für den späteren Order Service. Der Webserver liefert zunächst nur HTML; wir lernen den Betrieb, nicht die Fachlogik.
+Use the verified learning context and the shell function k from Lesson 1. You will run NGINX as a small example application. It stands in for the future Order Service.
 
-## Schritt 1 – Starte eine Instanz
+## Step 1 – Create a Deployment
 
-Benutze dieselbe Shell und die Funktion k aus Lektion 1. Prüfe deinen Lerncluster, bevor du schreibende Befehle ausführst.
+!!! note "Definition: Deployment"
+
+    A Deployment describes the desired version and number of application Pods.
+
+!!! note "Definition: Image"
+
+    An image contains application files and the information needed to start the application.
 
 ```bash
 k get nodes
@@ -16,11 +22,15 @@ k get namespace academy-intro
 k -n academy-intro create deployment order-demo --image=nginx:1.28.0-alpine
 ```
 
-Der Name order-demo ist frei gewählt. Das **Image** ist das bereits gepackte Programm mit Laufzeitabhängigkeiten; es wird bei Bedarf aus einer Registry (einem Image-Speicher) geladen. Ein **Deployment** ist die Beschreibung der gewünschten laufenden Instanzen. Wir haben keine konkrete Maschine ausgewählt und keinen Prozess manuell gestartet.
+The option -n selects the learning namespace. The name order-demo is your choice. The --image option selects an existing image. Kubernetes does not build it. The version tag is illustrative, not a production security recommendation.
 
--n academy-intro begrenzt den Befehl auf unseren Lernbereich. Wenn das Deployment bereits aus deinem Versuch existiert, überspringe create und prüfe es. Der Beispieltag ist bewusst konkret, aber kein unveränderlicher Digest oder Produktions-Sicherheitsempfehlung.
+If the Deployment already exists from your earlier attempt, inspect it instead of creating it again.
 
-## Schritt 2 – Schau nach, was entstanden ist
+## Step 2 – Inspect the result
+
+!!! note "Definition: Pod"
+
+    A Pod is a unit that Kubernetes assigns to one Node. It contains one or more related containers.
 
 ```bash
 k -n academy-intro rollout status deployment/order-demo --timeout=120s
@@ -28,79 +38,76 @@ k -n academy-intro get deployments
 k -n academy-intro get pods -o wide
 ```
 
-Beispielausgaben, Namen, IP und Zeiten variieren:
+Sample output, with illustrative names and addresses:
 
 ```text
-NAME         READY   UP-TO-DATE   AVAILABLE   AGE
-order-demo   1/1     1            1           30s
+NAME         READY   UP-TO-DATE   AVAILABLE
+order-demo   1/1     1            1
 
-NAME                          READY   STATUS    RESTARTS   AGE   IP           NODE
-order-demo-7d8f6c4b9f-x2abc   1/1     Running   0          30s   10.244.0.5   academy-k8s
+NAME                     READY   STATUS    RESTARTS   NODE
+order-demo-abc-x2abc     1/1     Running   0          academy-k8s
 ```
 
-Das Deployment meldet eine bereite von einer gewünschten Instanz. Der **Pod** ist die kleinste von Kubernetes platzierte Ausführungseinheit. Hier enthält er einen Container, der NGINX ausführt. READY 1/1 beim Pod zählt bereite Container; die NODE-Spalte verrät, wo der Pod platziert wurde.
+The Deployment has one ready replica. The Pod contains one ready container. The NODE column shows its assigned computer.
 
 ```mermaid
 flowchart TD
-    D[Deployment order-demo: 1 Instanz] -. verwaltet indirekt .-> P
+    D[Deployment: 1 replica] -. manages indirectly .-> P
     subgraph N[Node]
-        P[Pod mit NGINX Container]
+      P[Pod with NGINX container]
     end
 ```
 
-Das Deployment ist kein laufender Container. Es beschreibt, was laufen soll. Der Pod repräsentiert die konkrete Ausführung. Die gestrichelte Linie abstrahiert die Controller-Kette; diese erklären wir in Lektion 3.
+The dotted arrow shows management. The Deployment is not the container.
 
-Wenn der Start scheitert, lies die Details:
+If the rollout fails, inspect the events:
 
 ```bash
 k -n academy-intro describe pods -l app=order-demo
 ```
 
-Suche im Abschnitt Events nach Ursachen. Bei ImagePullBackOff kann das Image nicht geladen werden; überprüfe Netzwerk, Registry oder Tag. Bei Pending können Ressourcen fehlen. Warte nicht endlos und lösche nicht blind Objekte.
+ImagePullBackOff can indicate an image download problem. Pending can indicate a scheduling or startup problem. Read the actual events before you change the configuration.
 
-## Schritt 3 – Rufe die Anwendung wirklich auf
+## Step 3 – Request the web page
 
-Der Pod läuft in einem internen Netzwerk. Zum ersten Test öffnen wir bewusst keinen öffentlichen Zugang. Stattdessen richten wir eine temporäre Weiterleitung zu einem Pod ein.
+!!! note "Definition: Port forwarding"
 
-Terminal A:
+    Port forwarding creates a temporary connection from a local port to a port of a selected Pod.
+
+In terminal A, run:
 
 ```bash
 k -n academy-intro port-forward --address 127.0.0.1 deployment/order-demo 8080:80
 ```
 
-Erwartet: Forwarding from 127.0.0.1:8080 -> 80. Der Prozess bleibt im Vordergrund; das ist normal.
+Sample output: Forwarding from 127.0.0.1:8080 -> 80.
 
-Terminal B auf demselben Rechner bzw. im selben Playground:
+Keep terminal A open. In a second terminal on the same host, run:
 
 ```bash
 curl -i http://127.0.0.1:8080/
 ```
 
-Beispiel: HTTP/1.1 200 OK und die HTML-Seite mit Welcome to nginx!. Lokal kannst du auch http://127.0.0.1:8080/ im Browser öffnen. Im Remote-Playground ist 127.0.0.1 der Sandbox-Rechner, nicht dein eigener Laptop; deshalb curl dort ausführen. Falls 8080 belegt ist, wähle z. B. 18080 in beiden Befehlen.
+Expect HTTP 200 and a page with the text Welcome to nginx!. On a remote playground, use curl in the playground, not on your laptop. If port 8080 is in use, select another local port in both commands.
 
 ```mermaid
 flowchart LR
-    C[curl Port 8080] --> F[kubectl port-forward]
-    F -->|Port 80| P[NGINX im Pod]
+    C[curl on port 8080] --> F[Port forward]
+    F -->|Port 80| P[NGINX Pod]
 ```
 
-Port-forward verwendet den Kubernetes-Zugriffspfad und wählt einen Pod des Deployments aus. Es ist kein Load Balancer und kein Produktionszugang. Wenn dieser Pod endet, kann auch die Weiterleitung enden. Ein dauerhafter Kubernetes Service wird später behandelt.
+The forward selects a Pod through the Kubernetes access path. It is not a normal Service network path or a production load balancer. The forward can stop when the selected Pod disappears.
 
-Beende nur die Weiterleitung in Terminal A mit Strg+C. Das Deployment läuft weiter.
+Stop the forward with Ctrl+C. The application remains running.
 
-## Mini-Check
+??? question "Does stopping port forwarding stop the Deployment?"
 
-Was bleibt erhalten, wenn du port-forward beendest? Was bedeutet HTTP 200 im Gegensatz zu Running?
+    No. It only closes the temporary connection. The Deployment continues to manage its Pods.
 
-<details>
-<summary>Antwort anzeigen</summary>
+**Success:** You have observed a running Pod and received an HTTP response. Keep the cluster and Deployment for the next lesson.
 
-Deployment und Pod laufen weiter; nur die temporäre Weiterleitung endet. Running beschreibt einen Ausführungszustand, HTTP 200 ist ein beobachteter erfolgreicher Request. Beides sind unterschiedliche Nachweise. Eine erfolgreiche Antwort beweist noch keine fachlich korrekte Anwendung.
+**[Next: Scale and observe recovery](03-explore.md)**
 
-</details>
+## Sources
 
-**Erfolg:** Du hast einen Pod gesehen und eine echte HTTP-Antwort erhalten. Behalte Cluster und Namespace für die nächste Lektion.
-
-**[Weiter: Verstehen, skalieren und Ausfall beobachten →](03-explore.md)**
-
-Quellen (geprüft 08.12.2026): [Kubernetes Basics: Deployment](https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/), [Hello Minikube](https://kubernetes.io/docs/tutorials/hello-minikube/), [kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/).
+[Kubernetes Basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/), [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) and [Port forwarding](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/), accessed 2026-12-08. Output is illustrative. This lesson was not executed in this revision.

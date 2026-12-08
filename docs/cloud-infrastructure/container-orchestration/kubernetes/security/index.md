@@ -1,14 +1,32 @@
-# Kubernetes Security
+# Kubernetes security
 
-RBAC kontrolliert API-Berechtigungen; NetworkPolicy kontrolliert unterstützten Netzwerkverkehr. Workload-Identitäten, Secret-Verwaltung, Admission und Isolation müssen separat entworfen werden. Namespaces allein bilden keine harte Mandantengrenze.
+Applications need only the permissions and network access necessary for their tasks. Kubernetes provides several controls. Each control solves a different problem.
 
-## Lernstatus
+!!! note "Definition: RBAC"
 
-Übersicht vorhanden; eigene Levels 1–5 sind geplant. Die zugehörigen Grundlagen, Praxis und Prüfung befinden sich im [Kubernetes-Referenzkapitel](../index.md).
+    Role-Based Access Control (RBAC) controls permissions to use the Kubernetes API through roles and bindings.
 
-## Quellen und Versionsstand
+!!! note "Definition: NetworkPolicy"
 
-Primärquellen, am 08.12.2026 recherchiert; Beispiele verwenden etablierte Kubernetes APIs (`v1`, `apps/v1`). Kein Anspruch auf eine bestimmte Cluster-Version; Versionskompatibilität und aktuelle Sicherheitshinweise vor Produktion prüfen.
+    A NetworkPolicy controls selected connections to or from Pods. It requires a network implementation that supports the policy.
 
-- [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
-- [Multi-tenancy](https://kubernetes.io/docs/concepts/security/multi-tenancy/)
+!!! note "Definition: ServiceAccount"
+
+    A ServiceAccount provides an identity for processes that run in Pods and need to access the Kubernetes API.
+
+The Order Service does not need cluster administration rights. Give it only the access it needs. Restrict its network access to required destinations. Use a separate mechanism to authorize access to the application database.
+
+```mermaid
+flowchart TD
+    I[Identity] -->|API permissions| A[Kubernetes API]
+    P[Order Pod] -->|Allowed network connection| D[(Database)]
+    N[Network policy] -. Restricts network .-> P
+```
+
+The top arrow shows management access. The lower path shows application access. A namespace separates object names. It does not create a complete security boundary.
+
+Read [Level 4](../levels/04-production/index.md) for operational controls and [Level 5](../levels/05-expertise/index.md) for trust boundaries.
+
+This subtopic is an overview. Its separate five-level curriculum is not yet available.
+
+Sources: [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), [Service accounts](https://kubernetes.io/docs/concepts/security/service-accounts/), [Network policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/) and [Multi-tenancy](https://kubernetes.io/docs/concepts/security/multi-tenancy/), accessed 2026-12-08.

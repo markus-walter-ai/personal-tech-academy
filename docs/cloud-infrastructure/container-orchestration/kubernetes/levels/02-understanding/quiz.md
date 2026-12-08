@@ -1,17 +1,19 @@
-# Wissensprüfung
+# Quiz
 
-## Frage 1
+Answer each question before opening the solution.
 
-Welche Komponente wählt den Node?
+## Question 1
 
-4 min · 2 Punkte
+Which component selects a Node for a Pod?
 
-[Antwort und Bewertung](solutions/quiz-1.md)
+4 min · 2 points
 
-## Frage 2
+[Answer and scoring](solutions/quiz-1.md)
 
-Ein Pod ist Running, aber nicht Ready. Was bedeutet das?
+## Question 2
 
-4 min · 3 Punkte
+A Pod is Running but not Ready. What does this mean?
 
-[Antwort und Bewertung](solutions/quiz-2.md)
+4 min · 3 points
+
+[Answer and scoring](solutions/quiz-2.md)

@@ -1,16 +1,15 @@
-# Golden Sample – geführter Kubernetes-Kurs
+# Golden sample – Kubernetes
 
-Referenz für Research Agents: Die überarbeiteten Levels 1 und 2 zeigen das neue Learning Design. Die übrigen Levels sind vorerst fachliche Referenzkapitel im bisherigen Format. Erst nach tatsächlichem Lernfeedback das neue Muster als vollständig erprobt bewerten.
+This is the reference course for the Academy's English writing standard. All five main levels include a complete reading chapter. The chapters use short sentences, examples and visible definition boxes. The reader does not need to follow links to understand the core material.
 
-## Lernpfad
+Use the fictional Order Service throughout the course. NGINX is a small temporary substitute in the implementation lab. Do not describe the fictional Python application as a running production service.
 
-- [Level 1](levels/01-awareness/index.md): sechs sequenzielle Einheiten, 105 min plus 35 min für Abschluss.
-- [Level 2](levels/02-understanding/index.md): neun sequenzielle Einheiten, 195 min plus 50 min für Abschluss; Container und Netzwerk bei Bedarf separat wiederholen.
-- [Level 3](levels/03-implementation/index.md): vorhandenes Lab und Abschlussfragen, später didaktisch erweitern.
-- Level 4/5: Betrieb und Architektur, optional nach Zielprofil.
+## Learning path
 
-Pro Tag 1–2 Einheiten, inklusive Mini-Checks. Nicht alle Begriffe gleichzeitig lernen; bei Lücken die entsprechende Einheit wiederholen. Die Beispiel-Learning-Tasks im Repository sind generisch, nicht persönlicher Fortschritt.
+Read [Level 1](levels/01-awareness/index.md) first. Then study [Level 2](levels/02-understanding/index.md) for the management and network paths. Use [Level 3](levels/03-implementation/index.md) to deploy and verify a workload. Study [Level 4](levels/04-production/index.md) for incident response. Use [Level 5](levels/05-expertise/index.md) for design decisions.
 
-## Qualitätskriterien
+Choose one or two sections per day. Use the optional units and assessment questions to check understanding. Use the practical starter course and lab when you have a safe test environment.
 
-Jede Unit besitzt stabile ID, Lernziel, Vorwissen, Problem, Erklärung mit Beispiel, FAQ, Selbstcheck, Lösung, Vor/Zurück-Navigation und Quellen. Der Order Service ist ein konsistentes fiktives Beispiel. Fachliche Aussagen und didaktische Annahmen bleiben getrennt. Strukturierte Abschlussfragen und ihre IDs bleiben erhalten. Praktische Kompetenz erfordert tatsächliche Evidenz; keine vertraulichen Daten oder persönlichen Antworten veröffentlichen.
+## Quality criteria
+
+Follow WRITING_STANDARD.md and LEARNING_DESIGN.md. Use official terms and explain them before substantial use. Keep the level chapter self-contained. Preserve unit and assessment IDs. Review the rendered result and record actual test evidence. Do not claim production skill from reading alone.

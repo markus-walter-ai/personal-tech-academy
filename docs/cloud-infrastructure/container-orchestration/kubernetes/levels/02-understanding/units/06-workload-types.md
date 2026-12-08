@@ -1,84 +1,48 @@
-# Deployment, StatefulSet, Job und DaemonSet
+# Choose a workload object
 
-**Unit-ID:** kubernetes-l2-06-workload-types · **Zeit:** 20 min
+**Unit ID:** kubernetes-l2-06-workload-types · **Time:** 20 min
 
-[← kubelet und Runtime: Wie der Container startet](05-kubelet.md) · [Kursübersicht](../index.md) · [Vom Pod zum stabilen Netzwerkzugriff →](07-service-networking.md)
+[Previous: Start and restart a container](05-kubelet.md) · [Main chapter](../index.md) · [Next: Follow a request to the Order Service](07-service-networking.md)
 
-## Lernziel und Vorwissen
+## Goal
 
-Wähle die passende Workload-Art und erkläre den Unterschied zwischen stabiler Identität und Datensicherung.
+Select the right object for long-running services and finite jobs.
 
-Vorwissen: [kubelet und Runtime: Wie der Container startet](05-kubelet.md).
+This optional unit gives you a focused example. The main chapter introduces the required concepts. You do not need a cluster.
 
-## Ausgangssituation
+## Explanation
 
-Unser Order-Service läuft dauerhaft. Was ist mit Datenbanken, einmaligen Importen und einem Überwachungsagenten pro Node?
+!!! note "Definition: Workload"
 
-## Die Absicht entscheidet
+    A workload is an application or task that runs in the cluster.
 
-Ein **Workload** ist eine auszuführende Anwendung oder Arbeitslast. Kubernetes bietet unterschiedliche Objektarten, weil nicht alle Prozesse denselben Lebenszyklus haben.
-
-| Objekt | Typischer Zweck | Beispiel |
-|---|---|---|
-| Deployment | Austauschbare langfristige Replikate | Order HTTP API |
-| StatefulSet | Stabile Pod-Identitäten, geordnete Operationen, ggf. zugeordnete Volumes | Zustandsbehafteter Datenbankknoten |
-| Job | Endliche Arbeit mit erfolgreichem Abschluss | Einmaliger Datenimport |
-| CronJob | Wiederkehrende zeitgesteuerte Jobs | Nächtlicher Bericht |
-| DaemonSet | Pod auf ausgewählten Nodes | Node-Telemetrie-Agent |
+The Order API should remain available. A database member may need a stable name and storage. A data import should finish once. A daily report should run on a schedule. A node log collector should run on eligible Nodes. Select a Deployment, StatefulSet, Job, CronJob and DaemonSet for those requirements. A StatefulSet can give database members stable identities and storage claims. It does not implement database replication or backups.
 
 ```mermaid
 flowchart LR
-    D[Deployment] --> A[Order Pods]
-    J[Job] --> B[Import bis Abschluss]
-    S[StatefulSet] --> C[Stabile Identitaeten]
-    DS[DaemonSet] --> E[Node Agent]
+    A[Continuous API] --> D[Deployment]
+    B[Stable database member] --> S[StatefulSet]
+    C[Finite import] --> J[Job]
+    E[Daily report] --> CJ[CronJob]
+    F[Node collector] --> DS[DaemonSet]
 ```
 
-Die Pfeile stehen für den jeweils verwalteten Ausführungstyp, nicht für Kommunikation zwischen Anwendungen.
+Each arrow shows a typical workload choice. It does not imply a relationship between the workload objects.
 
-**Stateless** bedeutet hier, dass eine Instanz keine unverzichtbaren, nur lokal gespeicherten Zustände für weitere Requests benötigt. **Stateful** bezeichnet Anwendungen, deren Instanzen oder Daten einen wichtigen persistenten Zustand haben. Ein PersistentVolume (PV) repräsentiert Speicher, ein PersistentVolumeClaim (PVC) fordert Speicher an. Ein StatefulSet kann PVCs pro Replikat verwalten. Es repliziert aber nicht automatisch Daten und ersetzt kein Datenbank-Backup.
+## Check your understanding
 
-Für das spätere Referenzsystem kann eine externe Managed Database einfacher als eine selbstbetriebene Datenbank im Cluster sein.
+Which object runs a one-time migration to completion?
 
-## Typische Verständnisfragen
+??? question "Show the answer"
 
-**Muss jede Datenbank in einem StatefulSet laufen?**
+    A Job is a suitable choice. The application still needs safe migration and retry behavior.
 
-Nein. Externe oder Managed Databases sind häufig sinnvolle Alternativen.
+## Next step
 
-**Was passiert, wenn ein Job erfolgreich endet?**
+Explain the example in your own words. Draw the diagram without looking at it.
 
-Das ist sein gewünschter Abschluss, kein Grund, den Prozess dauerhaft laufen zu lassen.
+[Next: Follow a request to the Order Service](07-service-networking.md)
 
-**Läuft ein DaemonSet auf jedem Node?**
+## Source
 
-Auf den dafür geeigneten Nodes; Auswahlregeln und Tolerations können die Menge begrenzen.
-
-## Mini-Übung und Selbstcheck
-
-Wähle Objektarten für Order API, einmalige Migration und Node-Logagent. Was muss bei einer Datenbank zusätzlich geklärt werden?
-
-<details>
-<summary>Lösung nach eigenem Versuch anzeigen</summary>
-
-Deployment, Job, DaemonSet. Datenbank: dauerhafte Speicherung, Replikation, Backups, Restore und Betriebsverantwortung separat klären; ggf. StatefulSet oder externer Dienst.
-
-</details>
-
-## Merksatz und nächster Schritt
-
-Wähle die passende Workload-Art und erkläre den Unterschied zwischen stabiler Identität und Datensicherung. Wenn du die Aufgabe noch nicht erklären kannst, lies die betreffende Erklärung nochmals und versuche es mit eigenen Worten. Als Nächstes: Vom Pod zum stabilen Netzwerkzugriff.
-
-[← kubelet und Runtime: Wie der Container startet](05-kubelet.md) · [Kursübersicht](../index.md) · [Vom Pod zum stabilen Netzwerkzugriff →](07-service-networking.md)
-
-## Quellen und Versionsstand
-
-Offizielle Kubernetes-Dokumentation, geprüft am 08.12.2026 für die grundlegenden Konzepte; keine bestimmte Cluster-Version vorausgesetzt. Beispielwerte sind fiktiv.
-
-- [Kubernetes: concepts](https://kubernetes.io/docs/concepts/)
-- [Kubernetes: concepts/workloads/controllers/deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
-
-- [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)
-- [Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/)
-- [DaemonSets](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)
-- [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+[Kubernetes documentation](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), accessed 2026-12-08. All scenario values are illustrative.

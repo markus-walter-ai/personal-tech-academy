@@ -5,7 +5,7 @@
     "level": 2,
     "type": "quiz",
     "competency": "theory",
-    "question": "Welche Komponente wählt den Node?",
+    "question": "Which component selects a Node for a Pod?",
     "expected_concepts": [
       {
         "concept": "Scheduler",
@@ -22,14 +22,14 @@
     "level": 2,
     "type": "quiz",
     "competency": "theory",
-    "question": "Ein Pod ist Running, aber nicht Ready. Was bedeutet das?",
+    "question": "A Pod is Running but not Ready. What does this mean?",
     "expected_concepts": [
       {
-        "concept": "Prozess kann laufen",
+        "concept": "The process can run",
         "points": 1
       },
       {
-        "concept": "Noch nicht für normalen Service-Traffic bereit",
+        "concept": "Not ready for normal Service traffic",
         "points": 2
       }
     ],
