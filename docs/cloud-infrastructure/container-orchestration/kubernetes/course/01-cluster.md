@@ -1,22 +1,30 @@
-# 1. Deinen ersten Kubernetes-Cluster erreichen
+# 1. Connect to your first Kubernetes cluster
 
-**Zeit:** 15–30 min, ggf. zusätzliche Installationszeit · **Unit-ID:** kubernetes-starter-01
+**Time:** 15–30 minutes, plus installation time if necessary · **Unit ID:** kubernetes-starter-01
 
-[← Kursstart](../index.md)
+[Course home](../index.md)
 
-Du hast eine Backend-Anwendung, die später auf mehreren Rechnern laufen soll. Kubernetes übernimmt einen Teil der Koordination. Heute brauchst du zunächst nur einen funktionierenden Zugang zu Kubernetes. Danach wirst du einen echten Dienst starten.
+First, get access to a working Kubernetes cluster. Then you can start an application and observe its behavior.
 
-## Schritt 1 – Wähle eine Umgebung
+!!! note "Definition: Cluster"
 
-**Ohne Installation:** Öffne den [Kubernetes Playground von Killercoda](https://killercoda.com/playgrounds/scenario/kubernetes). Dort läuft bereits ein isolierter Testcluster. Keine Unternehmenszugänge oder echte Daten verwenden. Sitzungen sind zeitlich begrenzt; halte für alle drei Lektionen dieselbe Sitzung offen. Falls sie abläuft, starte neu und wiederhole die Einrichtung.
+    A cluster is a group of computers and the components that manage them.
 
-**Lokal unter Linux:** Wenn du selbst einen Cluster betreiben möchtest, nutze Minikube. Minikube erstellt eine kleine Kubernetes-Umgebung auf deinem Rechner. Es braucht darunter einen Container- oder VM-Treiber; Minikube allein reicht nicht.
+!!! note "Definition: Node"
 
-Falls du die Browser-Variante nutzt, springe direkt zu Schritt 3.
+    A Node is a computer in a cluster. It provides resources for applications.
 
-## Schritt 2 – Lokale Einrichtung (nur Minikube)
+## Step 1 – Choose a learning environment
 
-Prüfe zunächst, was bereits installiert ist:
+**Without installation:** Open the [Kubernetes playground](https://killercoda.com/playgrounds/scenario/kubernetes). Use only a temporary learning cluster. Do not enter company credentials or customer data. Sessions are limited. Keep the same session for all three starter lessons. If it expires, start again.
+
+**On your Linux computer:** Use Minikube. It creates a small Kubernetes environment for learning. Minikube needs a compatible container or virtual-machine driver.
+
+If you use the browser playground, go to Step 3.
+
+## Step 2 – Start Minikube
+
+Check your existing tools:
 
 ```bash
 uname -m
@@ -24,9 +32,9 @@ minikube version
 docker version
 ```
 
-Auf einem x86-64-Linux-System kannst du fehlendes Minikube nach der [offiziellen Installationsanleitung](https://minikube.sigs.k8s.io/docs/start/) installieren. Wähle dort die richtige Architektur; ein bestehendes Minikube musst du nicht neu installieren.
+If Minikube is missing, follow its [installation instructions](https://minikube.sigs.k8s.io/docs/start/). Select the correct architecture.
 
-Docker muss ebenfalls installiert und der Daemon erreichbar sein. Auf Debian-/Ubuntu-basierten Lernrechnern ist das Distributionspaket docker.io eine mögliche Option, sofern nicht bereits eine andere Docker-Installation besteht:
+If Docker is not installed, use the installation instructions for your distribution. On a private Debian- or Ubuntu-based learning machine, the distribution's docker.io package is one possible option:
 
 ```bash
 sudo apt update
@@ -34,18 +42,16 @@ sudo apt install docker.io
 sudo systemctl start docker
 ```
 
-Nur auf deinem privaten Lernsystem ausführen. Docker nicht parallel in verschiedenen Paketvarianten installieren. Wenn die Distribution das Paket nicht anbietet, nutze die passende Installationsanleitung der Distribution.
+Do not install conflicting Docker packages. If Docker runs but your account cannot access it, read the [Docker Linux instructions](https://docs.docker.com/engine/install/linux-postinstall/). Membership in the Docker group gives root-level access. Make that decision carefully. Alternatively, use a browser playground. Do not run Minikube as root.
 
-Wenn Docker läuft, aber dein Nutzer keine Berechtigung besitzt, prüfe die [Docker-Hinweise für Linux](https://docs.docker.com/engine/install/linux-postinstall/). Die Docker-Gruppe gewährt praktisch Root-Rechte; eine dauerhafte Mitgliedschaft ist eine bewusste Sicherheitsentscheidung. Alternativ nutze den Browser-Playground. Minikube nicht als root starten.
-
-Starte ein eigenes Lernprofil (kein bestehendes Projekt überschreiben):
+Create a new learning profile. Do not reuse a profile that belongs to another project.
 
 ```bash
 minikube start -p academy-k8s --driver=docker
 minikube status -p academy-k8s
 ```
 
-Beispielausgabe nach erfolgreichem Start:
+Sample output:
 
 ```text
 academy-k8s
@@ -56,33 +62,37 @@ apiserver: Running
 kubeconfig: Configured
 ```
 
-Die Namen können je nach Version abweichen. Die wichtigen Komponenten müssen bereit sein.
+The exact output can vary.
 
-**Wenn etwas nicht klappt**
+| Problem | What to check |
+|---|---|
+| DRV_NOT_DETECTED | Install or configure a supported driver. |
+| Cannot connect to the Docker daemon | Check the Docker service and context. |
+| Permission denied on the Docker socket | Check the Docker access instructions. |
+| dpkg was interrupted | On your own machine, run sudo dpkg --configure -a. Stop if it reports an error. |
+| Not enough memory or CPU | Check available resources or use a playground. |
 
-| Meldung | Was bedeutet das? | Nächster Schritt |
-|---|---|---|
-| DRV_NOT_DETECTED | Kein verwendbarer Treiber gefunden | Docker installieren und Erreichbarkeit mit docker version prüfen |
-| Cannot connect to the Docker daemon | Dienst gestoppt oder falscher Docker-Kontext | systemctl status docker; Docker-Kontext prüfen |
-| Permission denied am Docker-Socket | Fehlende Berechtigung | Offizielle Linux-Postinstall-Anleitung prüfen, nicht sudo minikube verwenden |
-| dpkg was interrupted | Paketinstallation wurde unterbrochen | Auf dem eigenen Rechner sudo dpkg --configure -a ausführen; bei Fehler stoppen und Ausgabe prüfen |
-| Zu wenig RAM/CPU | Rechner kann Cluster nicht ausreichend versorgen | Ressourcen prüfen oder Playground verwenden |
+## Step 3 – Send a request to Kubernetes
 
-Du musst Installationsprobleme nicht erst lösen, um Kubernetes zu lernen. Wechsle bei Bedarf zum Playground.
+!!! note "Definition: kubectl"
 
-## Schritt 3 – Sprich mit Kubernetes
+    kubectl is a command-line client. It sends management requests to the Kubernetes API.
 
-Das Programm **kubectl** ist dein Kommandozeilenclient. Es schickt Verwaltungsanfragen an die Kubernetes API. Damit alle folgenden Befehle ausdrücklich nur deinen Lerncluster ansprechen, richten wir eine kurze Shell-Funktion namens k ein. Sie gilt nur im aktuellen Terminal.
+!!! note "Definition: Context"
 
-Für Minikube:
+    A context selects the cluster and identity that kubectl uses.
+
+Define a short shell function named k. It restricts the following commands to your learning context. Do not use a production context.
+
+For Minikube:
 
 ```bash
 k() { minikube -p academy-k8s kubectl -- --context=academy-k8s "$@"; }
 ```
 
-Minikube kann dabei die passende kubectl-Version beziehen; du brauchst nicht zusätzlich kubectl zu installieren.
+Minikube can download a compatible kubectl version.
 
-Für den Browser-Playground (ausschließlich im Terminal der neu gestarteten Sandbox):
+For a new browser playground only:
 
 ```bash
 kubectl config current-context
@@ -90,59 +100,52 @@ LAB_CONTEXT="$(kubectl config current-context)"
 k() { kubectl --context="$LAB_CONTEXT" "$@"; }
 ```
 
-Führe nun in derselben Shell aus:
+Check that the context belongs to the temporary playground. Stop if it does not.
+
+Now use the same terminal:
 
 ```bash
 k get nodes
 ```
 
-Beispielausgabe für Minikube:
+Sample output:
 
 ```text
 NAME          STATUS   ROLES           AGE   VERSION
 academy-k8s   Ready    control-plane   2m    v1.xx.x
 ```
 
-Ein Playground kann mehrere Nodes anzeigen. VERSION und AGE unterscheiden sich. Entscheidend ist Ready. Wenn der Befehl fehlschlägt oder du keinen bereiten Node siehst, noch keine Anwendung erstellen.
-
-## Was hast du gerade gesehen?
-
-Ein **Cluster** ist die gesamte Kubernetes-Umgebung. Ein **Node** ist ein Rechner, den diese Umgebung kennt und auf dem sie Workloads (Anwendungen oder andere Prozesse) ausführen kann. **Control Plane** bezeichnet die Steuerung. Im lokalen Minikube-Lab liegen Steuerung und Workload-Ausführung typischerweise auf einem Node; in Firmen sind sie oft getrennt.
+Ready means that the Node reports readiness. A playground can show more Nodes. If no Node is ready, do not start an application yet.
 
 ```mermaid
 flowchart LR
-    T[Dein Terminal] -->|kubectl Anfrage| A[Kubernetes API]
-    A -. verwalteter Rechner .-> N[Node]
+    T[Terminal] -->|kubectl request| A[API server]
+    A -. Node information .-> N[Node]
 ```
 
-Der durchgezogene Pfeil bedeutet eine Verwaltungsanfrage. Die gestrichelte Verbindung zeigt, dass die API Informationen über den Rechner bereitstellt; kubectl meldet sich nicht per SSH am Node an.
+The terminal sends a management request to the API server. It does not open an SSH connection to the Node.
 
-## Schritt 4 – Schaffe einen eigenen Arbeitsbereich
+## Step 4 – Create a learning namespace
 
-Ein **Namespace** ist ein logischer Namensbereich für viele Kubernetes-Objekte, kein eigener Rechner und keine vollständige Sicherheitsgrenze.
+!!! note "Definition: Namespace"
+
+    A namespace is a name scope for many API objects. It is not a computer or a complete security boundary.
 
 ```bash
 k create namespace academy-intro
 k get namespace academy-intro
 ```
 
-Erwartet: academy-intro mit Status Active. Falls der Namespace bereits existiert, nur weiterverwenden, wenn er sicher aus deinem eigenen früheren Versuch stammt; andernfalls einen frischen Lerncluster verwenden.
+Expect the namespace to show Active. If it already exists, use it only if it belongs to your own earlier learning session.
 
-## Mini-Check
+??? question "What is the difference between Minikube and kubectl?"
 
-Was unterscheidet Minikube, kubectl und Kubernetes? Warum zeigt der Cluster möglicherweise nur einen Node?
+    Minikube creates a learning cluster. kubectl sends management requests to a cluster.
 
-<details>
-<summary>Antwort anzeigen</summary>
+**Success:** At least one Node is Ready and academy-intro is Active. Keep the terminal open. Define k again if you open a new shell for management commands.
 
-Minikube richtet eine Lernumgebung ein. kubectl ist der Client für Verwaltungsanfragen. Kubernetes ist das System, das die Anwendungen verwaltet. Ein einzelner Node reicht, um die Grundmechanismen zu lernen, simuliert aber keine echte Verteilung über mehrere Rechner.
+**[Next: Run your first application](02-deploy.md)**
 
-</details>
+## Sources
 
-**Erfolg:** k get nodes zeigt einen bereiten Node, academy-intro ist Active. Behalte das Terminal offen. In einer neuen Shell musst du die Funktion k erneut definieren.
-
-**[Weiter: Deine erste Anwendung starten →](02-deploy.md)**
-
-Vertiefung bei Bedarf: [Cluster, Node und Pod](../levels/01-awareness/units/04-cluster-pods.md).
-
-Quellen (geprüft 08.12.2026): [Kubernetes Basics: Cluster](https://kubernetes.io/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro/), [Minikube Start](https://minikube.sigs.k8s.io/docs/start/), [Docker-Treiber](https://minikube.sigs.k8s.io/docs/drivers/docker/), [Kubernetes Learning Environments](https://kubernetes.io/docs/setup/learning-environment/).
+[Learning environments](https://kubernetes.io/docs/setup/learning-environment/), [Minikube](https://minikube.sigs.k8s.io/docs/start/), [Docker driver](https://minikube.sigs.k8s.io/docs/drivers/docker/) and [Docker access](https://docs.docker.com/engine/install/linux-postinstall/), accessed 2026-12-08. The external playground requires JavaScript. Its interactive session was not tested.

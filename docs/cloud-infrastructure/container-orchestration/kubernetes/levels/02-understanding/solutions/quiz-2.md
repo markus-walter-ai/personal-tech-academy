@@ -1,10 +1,8 @@
-# Musterantwort
+# Example answer
 
-Running beschreibt den Pod-Status, Readiness die Bereitschaft für normalen Service-Verkehr.
+The process can run without being ready to receive normal traffic. Check readiness conditions and probe results.
 
-## Bewertungsrubrik
+## Scoring
 
-- Prozess kann laufen: 1 Punkte
-- Noch nicht für normalen Service-Traffic bereit: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- The process can run: 1 points
+- Not ready for normal Service traffic: 2 points

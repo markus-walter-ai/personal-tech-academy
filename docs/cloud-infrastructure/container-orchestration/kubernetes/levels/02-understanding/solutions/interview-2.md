@@ -1,11 +1,9 @@
-# Musterantwort
+# Example answer
 
-Deployments eignen sich für austauschbare Pods; StatefulSets bieten stabile Identitäten und geordnete Operationen. Die Anwendung bleibt für ihre Datenreplikation verantwortlich.
+A Deployment manages replaceable Pods. A StatefulSet provides stable Pod identities and can provide storage claims. The database must still manage replication and backup.
 
-## Bewertungsrubrik
+## Scoring
 
-- Austauschbare Replikate: 2 Punkte
-- Stabile Identität: 2 Punkte
-- Keine automatische Datenreplikation: 1 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Replaceable replicas: 2 points
+- Stable identities: 2 points
+- No automatic database replication: 1 points

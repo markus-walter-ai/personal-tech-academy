@@ -1,17 +1,19 @@
-# Wissensprüfung
+# Quiz
 
-## Frage 1
+Answer each question before opening the solution.
 
-Welche Probe entscheidet, ob ein Pod Traffic erhalten soll?
+## Question 1
 
-4 min · 3 Punkte
+Which probe controls readiness for normal Service traffic?
 
-[Antwort und Bewertung](solutions/quiz-1.md)
+4 min · 3 points
 
-## Frage 2
+[Answer and scoring](solutions/quiz-1.md)
 
-Warum darf ein Secret nicht einfach Base64-kodiert ins Git?
+## Question 2
 
-4 min · 3 Punkte
+Why must you not commit a Base64-encoded real Secret to Git?
 
-[Antwort und Bewertung](solutions/quiz-2.md)
+4 min · 3 points
+
+[Answer and scoring](solutions/quiz-2.md)

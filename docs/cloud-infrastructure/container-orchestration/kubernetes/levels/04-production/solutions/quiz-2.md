@@ -1,10 +1,8 @@
-# Musterantwort
+# Example answer
 
-Nein. Die Netzwerkimplementierung muss NetworkPolicy durchsetzen; Funktion mit erlaubten und verbotenen Verbindungen testen.
+No. The network implementation must support the policy. Test allowed and denied connections.
 
-## Bewertungsrubrik
+## Scoring
 
-- Nein: 1 Punkte
-- Unterstützende Netzwerkimplementierung: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- No: 1 points
+- Supporting network implementation: 2 points

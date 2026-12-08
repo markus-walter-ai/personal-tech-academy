@@ -5,18 +5,18 @@
     "level": 2,
     "type": "interview",
     "competency": "architecture",
-    "question": "Was passiert nach kubectl apply?",
+    "question": "What happens after kubectl apply?",
     "expected_concepts": [
       {
-        "concept": "API und Persistenz",
+        "concept": "API request and storage",
         "points": 2
       },
       {
-        "concept": "Controller und Scheduling",
+        "concept": "Controllers and scheduling",
         "points": 2
       },
       {
-        "concept": "kubelet und Status",
+        "concept": "kubelet and status",
         "points": 2
       }
     ],
@@ -32,18 +32,18 @@
     "level": 2,
     "type": "interview",
     "competency": "architecture",
-    "question": "Wie unterscheiden sich Deployment und StatefulSet?",
+    "question": "How does a StatefulSet differ from a Deployment?",
     "expected_concepts": [
       {
-        "concept": "Austauschbare Replikate",
+        "concept": "Replaceable replicas",
         "points": 2
       },
       {
-        "concept": "Stabile Identität",
+        "concept": "Stable identities",
         "points": 2
       },
       {
-        "concept": "Keine automatische Datenreplikation",
+        "concept": "No automatic database replication",
         "points": 1
       }
     ],

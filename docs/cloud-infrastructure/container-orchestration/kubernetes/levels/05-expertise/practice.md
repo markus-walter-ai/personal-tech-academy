@@ -1,21 +1,23 @@
-# Praktische Übungen
+# Exercises
 
-## Enterprise-Plattform entwerfen (45 min)
+## Design an enterprise platform
 
-**Ziel:** Architekturentscheidung begründen
+**Time:** 45 minutes
 
-**Setup:** Fiktive Organisation: zehn Teams, 40 Services, drei Schutzklassen
+**Goal:** Explain and justify an architecture decision.
 
-1. Entwirf eine Plattform für Dev/Test/Prod und begründe Clustergrenzen.
-2. Definiere Identity, Deployment, Policy, Observability, Backup und Ownership.
-3. Formuliere SLO, RTO/RPO als Annahmen und drei überprüfbare Ausfallszenarien.
+**Setup:** Fictional company: ten teams, 40 services and three trust levels
 
-**Erfolgskriterien**
+1. Design development, test and production environments. Explain cluster boundaries.
+2. Define identity, delivery, policy, observability, recovery and ownership.
+3. State assumptions for SLO, RTO and RPO. Design three failure tests.
 
-- Mindestens zwei Alternativen bewertet
-- Trust Boundaries und Verantwortlichkeiten explizit
-- Restore- und Ausfalltests definiert
+**Success criteria**
 
-**Hinweis:** Namespaces sind keine universelle harte Mandantengrenze.
+- Compare at least two alternatives.
+- Explain trust boundaries and responsibilities.
+- Define measurable restore and failure tests.
 
-[Lösung erst nach dem Versuch öffnen](solutions/exercise-1.md)
+**Hint:** A namespace alone is not a strong security boundary.
+
+[Read the solution after your attempt](solutions/exercise-1.md).

@@ -1,81 +1,48 @@
-# Running ist nicht Ready
+# Running does not mean Ready
 
-**Unit-ID:** kubernetes-l2-08-probes · **Zeit:** 20 min
+**Unit ID:** kubernetes-l2-08-probes · **Time:** 20 min
 
-[← Vom Pod zum stabilen Netzwerkzugriff](07-service-networking.md) · [Kursübersicht](../index.md) · [Der vollständige Weg von Git zur HTTP-Antwort →](09-complete-flow.md)
+[Previous: Follow a request to the Order Service](07-service-networking.md) · [Main chapter](../index.md) · [Next: Trace the complete lifecycle](09-complete-flow.md)
 
-## Lernziel und Vorwissen
+## Goal
 
-Erkläre die drei Probe-Typen und entscheide, wann Traffic entfernt oder ein Container neugestartet wird.
+Choose health checks with different purposes.
 
-Vorwissen: [Vom Pod zum stabilen Netzwerkzugriff](07-service-networking.md).
+This optional unit gives you a focused example. The main chapter introduces the required concepts. You do not need a cluster.
 
-## Ausgangssituation
+## Explanation
 
-Ein Order-Pod wurde gestartet, braucht aber 15 Sekunden zur Initialisierung. Wenn der Service schon Requests sendet, erhalten Nutzer Fehler.
+!!! note "Definition: Probe"
 
-## Drei verschiedene Fragen
+    A probe is a health check that the kubelet performs on a container.
 
-Eine **Probe** ist eine konfigurierte Gesundheitsprüfung, die der kubelet ausführt. Zum Beispiel fragt er einen HTTP-Pfad ab.
-
-| Probe | Frage | Reaktion bei ausreichend vielen Fehlern |
-|---|---|---|
-| Readiness | Kann die Anwendung reguläre Anfragen annehmen? | Nicht bereit; normalerweise kein neuer regulärer Service-Traffic |
-| Liveness | Muss ein nicht mehr funktionierender Container neu gestartet werden? | Container wird beendet, Restart Policy greift |
-| Startup | Ist der Start abgeschlossen? | Verzögert Liveness und Readiness bis zum Erfolg; bei dauerhaftem Fehler Neustart |
+Imagine that the Order Service needs 45 seconds to start. A startup probe can delay readiness and liveness checks until startup succeeds. A readiness probe checks whether it can accept normal traffic. A liveness probe checks whether a restart is necessary. A temporary database failure may prevent the service from accepting requests. If a restart cannot fix the database failure, do not make that failure cause unnecessary restarts.
 
 ```mermaid
 flowchart TD
-    Start[Prozess startet] --> SP{Startup falls konfiguriert}
-    SP -->|Erfolg| R{Readiness}
-    SP -->|Fehlerschwelle| Restart[Neustart gemaess Policy]
-    R -->|bereit| Traffic[Regulaerer Service Traffic]
-    R -->|nicht bereit| Wait[Weiter pruefen]
-    Wait --> R
-    SP -->|Erfolg| L{Liveness prueft separat}
-    L -->|Fehlerschwelle| Restart
+    A[Application starts] --> S[Startup check]
+    S --> R[Readiness checks]
+    S --> L[Liveness checks]
+    R -->|Ready| T[Normal traffic]
+    L -->|Failure threshold| C[Restart container]
 ```
 
-Die Grafik zeigt logische Entscheidungen, keinen garantierten Zeitablauf. Liveness wartet nicht auf eine erfolgreiche Readiness, sofern keine Startup Probe sie verzögert.
+After a successful startup check, readiness and liveness have separate purposes.
 
-Im Order Service könnten /health/live die Prozessgesundheit und /health/ready die Fähigkeit zur Annahme von Anfragen abbilden. Die bestehenden Endpunkte des fiktiven Systems sind noch kein implementiertes Probe-Design. Eine vorübergehend langsame Datenbank sollte nicht blind einen Neustart aller Order-Container auslösen: Das kann die Störung verstärken.
+## Check your understanding
 
-**Running** ist eine Pod-Phase; **Ready** ist eine Condition (Zustandsbedingung). Ein Pod kann Running sein, obwohl seine Readiness fehlschlägt. Auch eine erfolgreiche Probe beweist nicht, dass alle fachlichen Bestellvorgänge korrekt sind.
+Which check should remove a temporarily unavailable application from normal traffic without requiring a restart?
 
-## Typische Verständnisfragen
+??? question "Show the answer"
 
-**Ist Readiness ein Neustartbefehl?**
+    Readiness. Liveness is for failures that need a container restart.
 
-Nein. Der Container kann weiterlaufen; regulärer Traffic wird normalerweise nicht zu ihm geleitet.
+## Next step
 
-**Soll Liveness jede externe Abhängigkeit prüfen?**
+Explain the example in your own words. Draw the diagram without looking at it.
 
-Nicht unkritisch. Ein externes Problem, das ein Restart nicht beheben kann, kann sonst Neustartstürme verursachen.
+[Next: Trace the complete lifecycle](09-complete-flow.md)
 
-**Sind laufende Requests bei Readiness-Verlust automatisch geschützt?**
+## Source
 
-Nein. Bestehende Verbindungen und geordnete Beendigung benötigen eigene Behandlung.
-
-## Mini-Übung und Selbstcheck
-
-Eine App startet langsam, antwortet danach korrekt. Welche Probe verhindert zu frühe Liveness-Fehler, welche steuert die Erreichbarkeit?
-
-<details>
-<summary>Lösung nach eigenem Versuch anzeigen</summary>
-
-Startup Probe gibt dem Start Zeit; Readiness entscheidet über Bereitschaft für normalen Traffic. Liveness prüft unabhängig, ob ein Neustart erforderlich ist.
-
-</details>
-
-## Merksatz und nächster Schritt
-
-Erkläre die drei Probe-Typen und entscheide, wann Traffic entfernt oder ein Container neugestartet wird. Wenn du die Aufgabe noch nicht erklären kannst, lies die betreffende Erklärung nochmals und versuche es mit eigenen Worten. Als Nächstes: Der vollständige Weg von Git zur HTTP-Antwort.
-
-[← Vom Pod zum stabilen Netzwerkzugriff](07-service-networking.md) · [Kursübersicht](../index.md) · [Der vollständige Weg von Git zur HTTP-Antwort →](09-complete-flow.md)
-
-## Quellen und Versionsstand
-
-Offizielle Kubernetes-Dokumentation, geprüft am 08.12.2026 für die grundlegenden Konzepte; keine bestimmte Cluster-Version vorausgesetzt. Beispielwerte sind fiktiv.
-
-- [Kubernetes: concepts/workloads/pods/probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
-- [Kubernetes: concepts/services-networking/service](https://kubernetes.io/docs/concepts/services-networking/service/)
+[Kubernetes documentation](https://kubernetes.io/docs/concepts/workloads/pods/probes/), accessed 2026-12-08. All scenario values are illustrative.

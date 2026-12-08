@@ -1,10 +1,8 @@
-# Musterantwort
+# Example answer
 
-Readiness. Liveness prüft, ob ein Neustart erforderlich ist.
+The readiness probe. A liveness probe checks whether a container needs a restart.
 
-## Bewertungsrubrik
+## Scoring
 
-- Readiness: 2 Punkte
-- Liveness hat andere Aufgabe: 1 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Readiness: 2 points
+- Liveness has a different purpose: 1 points

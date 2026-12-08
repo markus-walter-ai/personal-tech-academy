@@ -1,11 +1,9 @@
-# Musterantwort
+# Example answer
 
-RTO/RPO definieren, deklarative Konfiguration und relevante Control-Plane-Daten sichern, Anwendungsdaten separat sichern/replizieren, Wiederanlauf und Abhängigkeiten regelmäßig testen.
+Define recovery targets. Protect configuration, images, identities, cluster state and application data as appropriate. Test restoration and measure recovery against the targets.
 
-## Bewertungsrubrik
+## Scoring
 
-- RTO/RPO: 2 Punkte
-- Clusterzustand und Anwendungsdaten: 2 Punkte
-- Restore-Tests: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- RTO and RPO: 2 points
+- Cluster state and application data: 2 points
+- Restore tests: 2 points

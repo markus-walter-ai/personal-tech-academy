@@ -1,17 +1,19 @@
-# Interviewfragen
+# Interview questions
 
-## Frage 1
+Answer each question before opening the solution.
 
-Wie hängt ein Service mit den Pods zusammen?
+## Question 1
 
-4 min · 5 Punkte
+How does a Service find its Pods?
 
-[Antwort und Bewertung](solutions/interview-1.md)
+4 min · 5 points
 
-## Frage 2
+[Answer and scoring](solutions/interview-1.md)
 
-Was ist der Unterschied zwischen Requests und Limits?
+## Question 2
 
-4 min · 5 Punkte
+What is the difference between resource requests and limits?
 
-[Antwort und Bewertung](solutions/interview-2.md)
+4 min · 5 points
+
+[Answer and scoring](solutions/interview-2.md)

@@ -1,20 +1,22 @@
-# Praktische Übungen
+# Exercises
 
-## Reconciliation modellieren (30 min)
+## Draw the reconciliation flow
 
-**Ziel:** Steuerungspfad korrekt darstellen
+**Time:** 30 minutes
 
-**Setup:** Mermaid oder Papier
+**Goal:** Explain the management and application paths.
 
-1. Zeichne den Ablauf eines Deployments mit zwei Replikaten.
-2. Markiere Persistenz, Scheduling, Start und Status.
-3. Zeichne einen separaten HTTP-Datenpfad.
+**Setup:** Paper or Mermaid
 
-**Erfolgskriterien**
+1. Draw the creation of a Deployment with two replicas.
+2. Mark the storage of API data, Node assignment, container startup and status updates.
+3. Draw the HTTP path separately.
 
-- API, Controller, Scheduler und kubelet korrekt
-- Kein fachlicher HTTP-Traffic über etcd
+**Success criteria**
 
-**Hinweis:** Controller erstellen Objekte; Scheduler platziert Pods.
+- Correct roles for the API server, controllers, scheduler and kubelet.
+- Application HTTP traffic does not pass through etcd.
 
-[Lösung erst nach dem Versuch öffnen](solutions/exercise-1.md)
+**Hint:** Controllers create objects. The scheduler assigns Pods.
+
+[Read the solution after your attempt](solutions/exercise-1.md).

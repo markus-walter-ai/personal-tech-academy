@@ -1,11 +1,9 @@
-# Musterantwort
+# Example answer
 
-Die API akzeptiert und speichert das Objekt. Controller erzeugen abhängige Objekte, Scheduler platziert Pods, kubelet führt sie aus und meldet Status. Das geschieht asynchron.
+The API server checks the request and stores the object. Controllers create and update related objects. The scheduler assigns Pods to Nodes. The kubelet starts containers through the runtime and reports status.
 
-## Bewertungsrubrik
+## Scoring
 
-- API und Persistenz: 2 Punkte
-- Controller und Scheduling: 2 Punkte
-- kubelet und Status: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- API request and storage: 2 points
+- Controllers and scheduling: 2 points
+- kubelet and status: 2 points

@@ -1,3 +1,3 @@
-# Lösung: Rollout und Rollback planen
+# Solution: Recover from a failed rollout
 
-Im isolierten Lab mit explizitem Kontext: kubectl --context kind-academy-k8s -n academy-lab set image deploy/academy-web web=nginx:does-not-exist; rollout status mit Timeout; describe pod; rollout undo deploy/academy-web; rollout status erneut. Das automatische Lab räumt seinen Cluster bereits am Ende auf; für diese Zusatzübung einen eigenen Wegwerfcluster erstellen.
+Use the isolated academy-intro context from Level 3. Set maxSurge to 1 and maxUnavailable to 0. Change the image to the invalid tag. Check the image pull event and rollout timeout. Run rollout undo for academy-web. Verify the image, available replica count and HTTP response. A paper simulation does not count as executed practice.

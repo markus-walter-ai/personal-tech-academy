@@ -1,3 +1,3 @@
-# Lösung: HTTP-Dienst deployen und skalieren
+# Solution: Deploy and scale an HTTP application
 
-Das Skript unter ../../lab/run.sh erstellt einen Wegwerfcluster, prüft den Service von innen, skaliert auf drei und löscht einen Pod; der Controller stellt die gewünschte Anzahl wieder her. Erfolgsnachweise: Log-Ausgabe und Exit-Code 0.
+Follow the Level 3 instructions or the automated kind lab. The manifest creates a Deployment and a ClusterIP Service. The HTTP client Pod must succeed. Scale the Deployment to three replicas. Delete one selected lab Pod and check that three Pods become ready again. Record actual output, not the sample output.

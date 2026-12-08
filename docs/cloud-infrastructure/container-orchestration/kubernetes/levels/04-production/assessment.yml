@@ -5,14 +5,14 @@
     "level": 4,
     "type": "quiz",
     "competency": "production",
-    "question": "Warum kann HPA trotz hoher CPU nicht skalieren?",
+    "question": "Why can an HPA fail to increase useful capacity when CPU use is high?",
     "expected_concepts": [
       {
-        "concept": "Metriken oder Requests fehlen",
+        "concept": "Missing metrics or requests",
         "points": 2
       },
       {
-        "concept": "Maximalzahl oder Scheduling-Kapazität",
+        "concept": "Replica limit or scheduling capacity",
         "points": 2
       }
     ],
@@ -26,14 +26,14 @@
     "level": 4,
     "type": "quiz",
     "competency": "production",
-    "question": "Eine NetworkPolicy existiert. Ist sie immer wirksam?",
+    "question": "Does a NetworkPolicy always enforce traffic restrictions?",
     "expected_concepts": [
       {
-        "concept": "Nein",
+        "concept": "No",
         "points": 1
       },
       {
-        "concept": "Unterstützende Netzwerkimplementierung",
+        "concept": "Supporting network implementation",
         "points": 2
       }
     ],

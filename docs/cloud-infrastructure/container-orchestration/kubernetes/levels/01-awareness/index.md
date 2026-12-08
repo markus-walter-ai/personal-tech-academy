@@ -399,10 +399,10 @@ You can complete Level 1 when you can explain these concepts and choose a suitab
 
 ## Optional practice and further reading
 
-- [Start a test cluster and run an application](../../course/01-cluster.md) (legacy German course)
+- [Start a test cluster and run an application](../../course/01-cluster.md)
 - [Exercise](practice.md) · [Interview questions](interview.md) · [Quiz](quiz.md)
-- [Level 2: Internal architecture](../02-understanding/index.md) (legacy German chapter)
-- Optional German units: [processes](units/01-one-server.md), [instances](units/02-many-instances.md), [containers](units/03-containers.md), [Pods](units/04-cluster-pods.md), [desired state](units/05-desired-state.md), [platform choice](units/06-choose-platform.md).
+- [Level 2: Internal architecture](../02-understanding/index.md)
+- Optional units: [processes](units/01-one-server.md), [instances](units/02-many-instances.md), [containers](units/03-containers.md), [Pods](units/04-cluster-pods.md), [desired state](units/05-desired-state.md), [platform choice](units/06-choose-platform.md).
 
 ## Sources
 

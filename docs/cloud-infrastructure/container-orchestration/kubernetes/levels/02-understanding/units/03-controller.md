@@ -1,79 +1,47 @@
-# Controller: Wer erzeugt die gewünschten Pods?
+# Follow a controller's work
 
-**Unit-ID:** kubernetes-l2-03-controller · **Zeit:** 25 min
+**Unit ID:** kubernetes-l2-03-controller · **Time:** 25 min
 
-[← API Server und etcd: Wo lebt der Zustand?](02-api-server-etcd.md) · [Kursübersicht](../index.md) · [Scheduler: Auf welchem Rechner läuft der Pod? →](04-scheduler.md)
+[Previous: Separate cluster data from application data](02-api-server-etcd.md) · [Main chapter](../index.md) · [Next: Find a suitable Node](04-scheduler.md)
 
-## Lernziel und Vorwissen
+## Goal
 
-Verfolge Deployment → ReplicaSet → Pod und erkläre, warum mehrere Regelkreise nötig sind.
+Explain why a Deployment manages a ReplicaSet instead of starting containers itself.
 
-Vorwissen: [API Server und etcd: Wo lebt der Zustand?](02-api-server-etcd.md).
+This optional unit gives you a focused example. The main chapter introduces the required concepts. You do not need a cluster.
 
-## Ausgangssituation
+## Explanation
 
-Ein API-Objekt enthält drei Replikate. Die Datenbank speichert es. Wie wird daraus eine tatsächliche Änderung?
+!!! note "Definition: Controller"
 
-## Regelkreis in kleinen Schritten
+    A controller observes API objects and requests changes to reach a desired state.
 
-Der Controller beobachtet API-Objekte, vergleicht gewünschten und beobachteten Zustand und fordert Änderungen an. Beobachtung erfolgt typischerweise über API-Listen und Watches (Benachrichtigungen über Änderungen), ergänzt durch erneute Abgleiche. Er muss mit Verzögerung, Wiederholung und zwischenzeitlichen Fehlern umgehen.
-
-Für unseren Order Service arbeitet eine Kette:
-1. Der Deployment Controller verwaltet ein **ReplicaSet**: ein Objekt für eine gewünschte Anzahl passender Pods.
-2. Der ReplicaSet Controller erzeugt oder entfernt Pod-Objekte, um die Anzahl anzugleichen.
-3. Neue Pod-Objekte müssen anschließend platziert und ausgeführt werden.
+Suppose version v1 has three Pods. A new Deployment template specifies version v2. The Deployment controller can create a new ReplicaSet. During a rolling update, old and new ReplicaSets can exist together. Each ReplicaSet manages its own matching Pods. If a v2 Pod disappears, its ReplicaSet controller can replace it. The scheduler chooses a Node for a new Pod, and the kubelet starts it.
 
 ```mermaid
 flowchart TD
-    D[Deployment 3 und Vorlage v1] -->|Deployment Controller| R[ReplicaSet 3]
-    R -->|ReplicaSet Controller| P1[Pod Objekt A]
-    R --> P2[Pod Objekt B]
-    R --> P3[Pod Objekt C]
+    D[Deployment] --> R1[ReplicaSet v1]
+    D --> R2[ReplicaSet v2]
+    R1 --> P1[Old Pods]
+    R2 --> P2[New Pods]
 ```
 
-Die Pfeile stehen für Verwaltungsbeziehungen und API-Änderungen. Sie zeigen noch keine laufenden Prozesse. Ein ReplicaSet zählt passende Pods anhand von Auswahlregeln; diese werden mit Labels im Networking-Teil konkret.
+The arrows show management. A rolling update changes replica counts over time.
 
-Bei einem Versionswechsel kann das Deployment ein neues ReplicaSet aufbauen und das alte kontrolliert herunterfahren. So können während eines Rolling Updates alte und neue Pods zeitweise gleichzeitig existieren.
+## Check your understanding
 
-## Soll-Ist-Beispiel
+Does the Deployment controller directly start the NGINX process?
 
-Gewünscht: 3; beobachtet: 2 passende Pods. Der zuständige Regelkreis erzeugt einen neuen Pod-Datensatz. Wenn er erneut denselben Zustand beobachtet, muss er Änderungen so koordinieren, dass nicht unbegrenzt Duplikate entstehen. API-Zustand ist die Grundlage, nicht ein einmaliger Shell-Workflow.
+??? question "Show the answer"
 
-## Typische Verständnisfragen
+    No. Controllers update API objects. The scheduler and node components handle placement and execution.
 
-**Startet der Deployment Controller den Python-Prozess?**
+## Next step
 
-Nein. Er verwaltet Objekte. kubelet und Runtime übernehmen später die Ausführung.
+Explain the example in your own words. Draw the diagram without looking at it.
 
-**Warum zwei Controller?**
+[Next: Find a suitable Node](04-scheduler.md)
 
-Das Deployment steuert Revisions- und Rollout-Verhalten; das ReplicaSet hält die gewünschte Anzahl passender Pods.
+## Source
 
-**Kann ich nur einen Pod definieren?**
-
-Ja. Ohne passenden übergeordneten Controller wird aber kein neuer Ersatz-Pod als Replikat garantiert.
-
-## Mini-Übung und Selbstcheck
-
-Zeichne Deployment, ReplicaSet und drei Pod-Objekte. Streiche eines der Objekte. Wer legt den Ersatz an?
-
-<details>
-<summary>Lösung nach eigenem Versuch anzeigen</summary>
-
-Der ReplicaSet Controller gleicht seine Sollanzahl ab und fordert über die API einen neuen Pod an. Die Deployment-Ebene verwaltet das ReplicaSet. Der neue Pod ist noch nicht zwangsläufig gestartet.
-
-</details>
-
-## Merksatz und nächster Schritt
-
-Verfolge Deployment → ReplicaSet → Pod und erkläre, warum mehrere Regelkreise nötig sind. Wenn du die Aufgabe noch nicht erklären kannst, lies die betreffende Erklärung nochmals und versuche es mit eigenen Worten. Als Nächstes: Scheduler: Auf welchem Rechner läuft der Pod?.
-
-[← API Server und etcd: Wo lebt der Zustand?](02-api-server-etcd.md) · [Kursübersicht](../index.md) · [Scheduler: Auf welchem Rechner läuft der Pod? →](04-scheduler.md)
-
-## Quellen und Versionsstand
-
-Offizielle Kubernetes-Dokumentation, geprüft am 08.12.2026 für die grundlegenden Konzepte; keine bestimmte Cluster-Version vorausgesetzt. Beispielwerte sind fiktiv.
-
-- [Kubernetes: concepts/architecture/controller](https://kubernetes.io/docs/concepts/architecture/controller/)
-- [Kubernetes: concepts/workloads/controllers/deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
-- [Kubernetes: concepts/overview/working-with-objects](https://kubernetes.io/docs/concepts/overview/working-with-objects/)
+[Kubernetes documentation](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), accessed 2026-12-08. All scenario values are illustrative.

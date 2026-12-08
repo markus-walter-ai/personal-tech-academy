@@ -1,17 +1,19 @@
-# Interviewfragen
+# Interview questions
 
-## Frage 1
+Answer each question before opening the solution.
 
-Wie gehst du bei CrashLoopBackOff vor?
+## Question 1
 
-4 min · 6 Punkte
+How do you investigate CrashLoopBackOff?
 
-[Antwort und Bewertung](solutions/interview-1.md)
+4 min · 6 points
 
-## Frage 2
+[Answer and scoring](solutions/interview-1.md)
 
-Was garantiert ein PodDisruptionBudget?
+## Question 2
 
-4 min · 4 Punkte
+What does a PodDisruptionBudget protect against?
 
-[Antwort und Bewertung](solutions/interview-2.md)
+4 min · 4 points
+
+[Answer and scoring](solutions/interview-2.md)

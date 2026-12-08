@@ -1,14 +1,32 @@
 # Workloads
 
-Pods sind die Ausführungseinheit. Deployment/ReplicaSet steuern austauschbare Replikate; StatefulSets unterstützen stabile Identitäten und geordnete Abläufe; Jobs bilden endliche Arbeit ab. Eine persistente Datenbank braucht dennoch Backup und anwendungsspezifische Replikation.
+A workload is an application or task that runs in Kubernetes. Choose its management object according to the required lifecycle.
 
-## Lernstatus
+!!! note "Definition: Lifecycle"
 
-Übersicht vorhanden; eigene Levels 1–5 sind geplant. Die zugehörigen Grundlagen, Praxis und Prüfung befinden sich im [Kubernetes-Referenzkapitel](../index.md).
+    The lifecycle describes how a workload starts, runs, changes and stops.
 
-## Quellen und Versionsstand
+The Order API should run continuously. A Deployment maintains replaceable Pods. A data import should finish after processing its input. A Job is suitable for that task. A StatefulSet is useful when Pods need stable names or storage claims. It does not provide application-level database replication or backup by itself.
 
-Primärquellen, am 08.12.2026 recherchiert; Beispiele verwenden etablierte Kubernetes APIs (`v1`, `apps/v1`). Kein Anspruch auf eine bestimmte Cluster-Version; Versionskompatibilität und aktuelle Sicherheitshinweise vor Produktion prüfen.
+| Object | Typical example |
+|---|---|
+| Deployment | Order API |
+| StatefulSet | Database members |
+| Job | One-time data import |
+| CronJob | Scheduled report |
+| DaemonSet | Log collector on eligible Nodes |
 
-- [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
-- [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+```mermaid
+flowchart LR
+    A[Long-running API] --> D[Deployment]
+    B[Stable identity] --> S[StatefulSet]
+    C[Finite task] --> J[Job]
+```
+
+The arrows represent workload choices, not communication.
+
+Read the detailed explanation in [Level 2](../levels/02-understanding/index.md) and apply a Deployment in [Level 3](../levels/03-implementation/index.md).
+
+This subtopic is an overview. Its separate five-level curriculum is not yet available.
+
+Sources: [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) and [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), accessed 2026-12-08.

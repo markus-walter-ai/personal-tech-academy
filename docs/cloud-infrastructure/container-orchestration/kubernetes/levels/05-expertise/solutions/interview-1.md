@@ -1,11 +1,9 @@
-# Musterantwort
+# Example answer
 
-Bei unterschiedlichen Vertrauens- oder Compliance-Grenzen oder wenn gemeinsame Ausfallwirkungen unzulässig sind. Mehr Cluster kosten Kapazität, Upgrades und Governance; Anforderungen entscheiden.
+Use separate clusters when security requirements or shared failure risks justify separation. Compare the added cost, upgrades and operations. Namespaces can still be useful inside a trust boundary.
 
-## Bewertungsrubrik
+## Scoring
 
-- Trust Boundary und Blast Radius: 2 Punkte
-- Kosten/Komplexität: 2 Punkte
-- Begründete Entscheidung: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+- Trust boundary and blast radius: 2 points
+- Cost and complexity: 2 points
+- Justified decision: 2 points
