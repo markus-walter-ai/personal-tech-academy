@@ -101,22 +101,9 @@ Imagine that one function validates an order, calculates its price, saves it and
 
 Compare the designs inside a single application. An arrow means that one part calls another part.
 
-```mermaid
-flowchart TD
-    subgraph Before[Mixed responsibilities]
-        F[One large order function]
-        F --> V[Validate]
-        F --> P[Calculate price]
-        F --> D[Save]
-        F --> E[Send email]
-    end
-    subgraph After[Separate responsibilities]
-        O[Order workflow]
-        O --> R[Order rules and pricing]
-        O --> S[Order storage]
-        O --> N[Notification module]
-    end
-```
+![Before: one function handles validation, pricing, storage and email. After: a workflow calls three cohesive modules in the same application.](diagrams/responsibility-comparison.svg){ .academy-diagram }
+
+*Separate responsibilities.*
 
 The workflow is the sequence of actions needed to process an order. It coordinates the task. The order rules contain related business logic. The storage module handles database access. The notification module handles the message.
 
@@ -172,17 +159,9 @@ The Order Service uses an email provider. In the first design, the workflow crea
 
     A component hides internal details behind an interface. An interface describes the operations that another component can use.
 
-```mermaid
-flowchart LR
-    subgraph Before[Provider details in workflow]
-        A[Order workflow] -->|Provider-specific request| E[Email provider A]
-    end
-    subgraph After[Provider details in adapter]
-        B[Order workflow] -->|send confirmation| I[Notification interface]
-        I --> AD[Provider adapter]
-        AD -->|Provider-specific request| P[Email provider A]
-    end
-```
+![Before: the workflow calls provider A directly. After: the workflow calls a notification interface, which is implemented by an adapter that calls provider A.](diagrams/coupling-comparison.svg){ .academy-diagram }
+
+*Hide provider-specific details.*
 
 An adapter translates the internal notification request into a provider-specific request. The workflow depends on the notification interface. The adapter contains the provider details.
 
@@ -250,14 +229,9 @@ Solid arrows show requests. Dashed arrows show results. The order exists even th
 
 Suppose confirmation email is not required for order acceptance. The business permits the email to arrive later. The order can succeed independently of the notification.
 
-```mermaid
-flowchart LR
-    C[Client] --> O[Order Service]
-    O -->|Save order and pending notification| D[(Database)]
-    D -->|Read pending work| W[Notification worker]
-    W -->|Attempt delivery| E[Unavailable email provider]
-    O -->|Order accepted| C
-```
+![The client creates order 42. The order service commits the order and pending notification together and confirms acceptance. A separate worker reads the pending work; the email provider fails. Acceptance is not undone.](diagrams/fault-isolation.svg){ .academy-diagram }
+
+*Keep the accepted order.*
 
 A worker is a process that performs background tasks. A database transaction makes a group of database changes succeed or fail together. The application saves the order and pending notification in one transaction.
 
@@ -275,14 +249,9 @@ Run a separate notification worker as another ECS service on Fargate. Give the w
 
     A transactional outbox stores a pending event or job in the same database transaction as the business change.
 
-```mermaid
-flowchart TD
-    C[Client] -->|Create order 42| O[Order ECS service]
-    O -->|One transaction| D[(RDS PostgreSQL: order and outbox)]
-    D -->|Read pending email job| W[Notification ECS service]
-    W -->|Send email fails| S[Amazon SES]
-    O -->|Order accepted| C
-```
+![The client creates order 42. The order service commits the order and pending notification together and confirms acceptance. A separate worker reads the pending work; the email provider fails. Acceptance is not undone.](diagrams/aws-fault-isolation.svg){ .academy-diagram }
+
+*AWS · Isolate email failure.*
 
 The Order Service commits the order and the outbox row together. It returns success after the commit. The worker reads pending jobs and tries to send them.
 
@@ -340,15 +309,9 @@ A queue absorbs short bursts. It does not create unlimited capacity. The system 
 
 Add SQS when the notification worker needs a separate buffer. Keep the outbox in RDS. A relay publishes committed outbox entries to SQS.
 
-```mermaid
-flowchart TD
-    O[Order ECS service] -->|Order and outbox in one transaction| D[(RDS PostgreSQL)]
-    D -->|Read committed job| R[Relay]
-    R -->|SendMessage| Q[Amazon SQS standard queue]
-    Q -->|ReceiveMessage| W[Notification ECS service]
-    W -->|Send email| S[Amazon SES]
-    W -->|DeleteMessage after processing| Q
-```
+![Order and outbox are committed in RDS. A relay publishes to SQS. A notification ECS worker receives a job, sends through SES and deletes the message after successful processing.](diagrams/aws-sqs-flow.svg){ .academy-diagram }
+
+*AWS · Buffer notification jobs.*
 
 The worker receives a message. SQS temporarily hides that message from other consumers. The worker deletes it after successful processing. If the worker fails before deletion, SQS can deliver it again.
 
@@ -458,21 +421,9 @@ The application initially stores temporary shopping carts inside its own memory.
 
     A load balancer distributes requests or connections across available instances.
 
-```mermaid
-flowchart TD
-    subgraph Before[Local session state]
-        C[Client] --> L[Load balancer]
-        L --> A[Instance A: cart 7]
-        L --> B[Instance B: no cart]
-    end
-    subgraph After[Shared session state]
-        C2[Client] --> L2[Load balancer]
-        L2 --> A2[Instance A]
-        L2 --> B2[Instance B]
-        A2 --> D[(Shared data store)]
-        B2 --> D
-    end
-```
+![Before: instance A contains cart 7, while B has no cart. After: both instances can read cart 7 from shared storage.](diagrams/stateless-comparison.svg){ .academy-diagram }
+
+*Move session state outside instances.*
 
 The arrows from the load balancer show possible request destinations. Both instances in the second design can read cart 7 from shared storage.
 
@@ -498,19 +449,9 @@ Assume one instance can process 100 requests per second. Three instances may pro
 
 Store cart 7 in shared RDS storage, not only in the memory of one ECS task. Configure the Application Load Balancer to distribute traffic to healthy tasks.
 
-```mermaid
-flowchart TD
-    C[Client] --> L[Application Load Balancer]
-    L --> A[ECS Fargate task A]
-    L --> B[ECS Fargate task B]
-    L --> E[ECS Fargate task C]
-    A --> D[(RDS PostgreSQL)]
-    B --> D
-    E --> D
-    M[CloudWatch metric] -.-> S[Service Auto Scaling]
-    S -.->|Change desired task count| F[ECS service]
-    F -.->|Manage tasks| E
-```
+![The load balancer sends requests to healthy ECS Fargate tasks that access shared RDS storage. CloudWatch metrics inform Service Auto Scaling, which changes the desired task count of the ECS service.](diagrams/aws-ecs-scaling.svg){ .academy-diagram }
+
+*AWS · Scale replaceable tasks.*
 
 Solid arrows show requests and database access. Dashed arrows show scaling and management actions. Configure a scaling policy with a suitable metric and minimum and maximum task counts.
 
@@ -533,18 +474,9 @@ If three tasks each support 100 requests per second, the theoretical application
 
 The example has grown from one application to two main roles: accepting orders and delivering notifications. The notification worker can run separately. The Order Service can run as several instances.
 
-```mermaid
-flowchart TD
-    C[Client] --> L[Load balancer]
-    L --> A[Order instance A]
-    L --> B[Order instance B]
-    A -->|Order and key| D[(Database)]
-    B -->|Order and key| D
-    D -->|Pending work| R[Relay]
-    R --> Q[Queue]
-    Q --> W[Notification worker]
-    W --> E[Email provider]
-```
+![The client uses a load balancer and two order instances. Both write orders, keys and pending work to one database. A relay sends jobs to a queue, and a worker sends confirmation email.](diagrams/combined-order-service.svg){ .academy-diagram }
+
+*Combined Order Service.*
 
 Requests travel from the client through the load balancer to one order instance. The database holds orders, keys and pending work. The lower path handles notifications separately.
 
@@ -566,18 +498,9 @@ This is one possible design, not a required target. The original small applicati
 
 The examples describe one possible evolution of the same AWS system. The diagram does not require all components for a small workload.
 
-```mermaid
-flowchart TD
-    C[Client] --> L[Application Load Balancer]
-    L --> A[Order ECS task A]
-    L --> B[Order ECS task B]
-    A --> D[(RDS: orders, keys, outbox)]
-    B --> D
-    D --> R[Outbox relay]
-    R --> Q[Amazon SQS]
-    Q --> W[Notification ECS worker]
-    W --> E[Amazon SES]
-```
+![The client uses a load balancer and two order instances. Both write orders, keys and pending work to one database. A relay sends jobs to a queue, and a worker sends confirmation email.](diagrams/aws-combined-order-service.svg){ .academy-diagram }
+
+*AWS · Combined Order Service.*
 
 The top path accepts orders. The bottom path sends confirmation email later. The database protects the order and key in one transaction. The queue buffers work. Each service solves a specific problem.
 
