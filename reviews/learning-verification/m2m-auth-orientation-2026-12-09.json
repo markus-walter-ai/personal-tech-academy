@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/security/iam/m2m-auth/index.md": "6a52f99a6960cf4544719b7f272ccd3c19bc8480",
+    "docs/security/iam/m2m-auth/levels/01-awareness/index.md": "f0093b75feccc026a4923976a5810d13edca82aa",
+    "docs/security/iam/m2m-auth/levels/02-understanding/index.md": "3559ccdd0ca01f75af50eea1417240db2296ccdd",
+    "docs/security/iam/m2m-auth/levels/02-understanding/units/authentication-catalogue.md": "46fb1b9c9d13c6f8ede78e7629c13234dfad748c",
+    "docs/security/iam/m2m-auth/levels/03-implementation/index.md": "7ca98f3a8fb05a3efadb6d7943043221cdfa23fc",
+    "docs/security/iam/m2m-auth/levels/03-implementation/units/keycloak-integration.md": "eb4904586a84c3d373e6edb9374a4713a01f2af3"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Prefix-only self-review of each topic/level before the example: topic What it is answers software identity without human sign-in and why private APIs need caller permissions; Overview maps four overlapping families and explicitly directs a newcomer to Level 1. L1 defines authentication, authorization and credentials, explains the four families, and gives a 15–25-minute path from direct secrets to access tokens and alternatives. L2 defines token validation and separates purpose, format, presentation and issuance, then directs the reader to validation and stronger proof. L3 states receiver-side protected Python API, simulated test issuer, no deployment, and three observable steps. Full-page teach-back: client authenticates to issuer, receives limited token; protected API validates it and enforces scope. Catalogue and Keycloak units label lookup/optional scope."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Topic explicitly labels the fictional reporting application and read-only access. L1 labels two fictional services and introduces caller, API and authorization server before its sequence; concrete orders.read token, 300-second expiry, GET /orders/42 success and DELETE denial. L2 labels the same example, shows signed claims, expiry and wrong audience, and opaque introspection contrast. L3 labels the lab and explicitly names simulated issuer, Python test caller and protected Order Service; existing eight-test scenario retained. Keycloak extension identifies real issuer and local disposable setup. No lab rerun claimed."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Source review: L1 overview flow shows application request, receiver trust decision, return/reject; OAuth sequence and optional AWS diagrams name introduced actors. L2 JWT versus opaque and proof-of-possession sequences label verification and direction. L3 diagram distinguishes fixture signing key, public key, caller and API. Retained Mermaid flows for simple sequences. No browser rendering or tablet checks performed."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "All six changed pages begin with direct concept/build goal and overview before examples. Topic has a separate learning-path table with direct Level 1 start. Core L1, L2, L3 contain their own explanation, outcomes and checks. L2 detailed protocol catalogue and L3 optional Keycloak integration are separate units with back-links. Old L1/L2/L3 index URLs, topic.yml, assessment/exercise IDs, solutions and lab files unchanged. Relative links checked against final tree; no deletion."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "New English intro paragraphs define identity and permission in plain terms; example names explicitly fictional. Overview labels names for recognition, explains category overlaps, expands JWT and states which details are optional. L3 describes simulated vs actual issuer before commands. Technical wording and acronyms retained in advanced lookup when appropriate. STE-inspired, no formal certification."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Rechecked the core OAuth grant, bearer-token semantics, DPoP, introspection and AWS task-role/API Gateway validation using RFC 6749, 6750, 9449, 7662 and official AWS documentation in this revision. Generic examples use placeholders, read scope, limited lifetime and no real credentials. Retained detailed legacy and Keycloak text with previous sources and explicit untested integration limits; not a new independent audit of every historical source. No executable lab code/dependency changed."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "L1 quick checks distinguish identity and permissions and which receiver gets client secret versus token; end checks include bearer/JWT, deletion and AWS task roles. L2 checks compare local verification/introspection, wrong audience, bound token and Kerberos/ECS scenarios. L3 existing negative tests and scope mutation exercise remain in core, and core describes real provider integration sufficiently for interview concepts. All assessment and solution files unchanged and answers follow from core; optional references provide extra detail."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Six changed Markdown pages under the canonical m2m-auth topic, no stable IDs or existing files deleted. Topic overview links Levels 1–3, two optional units and canonical OAuth topic. Core references preserve fictional order 42 where already used; actual user feedback concerned original reading experience, not a test of revised content. Agent rules, templates and skills update in same change. The new automated prefix-only reviewer is not invoked for this supervised revision."
+    }
+  },
+  "revisions": [
+    "Round 1 identified example-first openings, dense L2 catalogue and optional Keycloak setup in the core. Reordered entry to what/why/overview, labeled examples and separated lookup units.",
+    "Round 2 repaired missing explicit actor in L3, added topic direct reading step, short fictional example, JWT expansion and L1 token response/quick checks. Inspected final six paths, headings, fences, source claims and links. Added explicit limitation that prior lab execution was not repeated."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Reopened RFC 6749, 6750, 9449, 7662 and official ECS task role and API Gateway JWT authorizer docs on 2026-12-09; existing detailed reference sources retained, not all re-retrieved."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "Lab code, direct dependency file and all assessments/solutions have unchanged blob IDs; previous eight-test result is retained as historical evidence only. No Keycloak/AWS integration or new runtime lab test."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "No Zensical site build or rendered desktop/tablet/mobile inspection in this session."
+    },
+    "automated": {
+      "status": "not_run",
+      "evidence": "Connector diff verified six exact docs file identities, all relative Markdown links in those pages, opening heading order, paired fences and unchanged lab/assessment blobs. Nine isolated Python assertions passed for copied orientation guard/evidence logic (one valid prefix, six invalid prefixes, two evidence cases). Full repository tests and build were unavailable: local GitHub DNS resolution failed. Added offline regression tests in repo; CI required."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Distinct self-review, not the new live prefix-only model reviewer and not a learner test of the revised pages. Original learner feedback informs the redesign."
+    }
+  },
+  "limitations": [
+    "Main reading path is shorter and reference detail retained, but readability for the learner is not yet demonstrated.",
+    "Existing agent API budget of eleven calls is unchanged; extra prefix review may exhaust it sooner. No paid live agent execution in this change.",
+    "Full CI/build and rendered review remain required before manual merge."
+  ]
+}

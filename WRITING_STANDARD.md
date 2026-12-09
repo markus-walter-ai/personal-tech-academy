@@ -9,7 +9,7 @@ This is an Academy style based on ASD-STE100 Issue 9 (January 2025). It is not a
 1. Prefer familiar, precise words. Use the same term for the same concept.
 2. Use one main idea per sentence. Target at most 25 words for descriptions and 20 words for instructions. Treat longer sentences as review findings. Keep exact commands, identifiers and quotations intact.
 3. Prefer active voice. Name the component that performs the action.
-4. Use short paragraphs. Start with the problem or the concrete result. Explain cause and effect in separate sentences.
+4. Use short paragraphs. At topic and level entry, start with the general concept and why it matters. At a labeled example or lab step, start with the problem or concrete result. Explain cause and effect in separate sentences.
 5. Give one action per instruction. State its condition before the action, when necessary.
 6. Explain technical terms when they first matter. Do not replace official names with vague synonyms. Expand unfamiliar abbreviations.
 7. Give concrete examples, actual values and small diagrams. Clearly label assumptions and sample output.
@@ -44,3 +44,7 @@ Consulted 2026-12-08:
 - [Zensical admonitions](https://zensical.org/docs/authoring/admonitions/)
 
 Before committing learning material, use verify-learning-content to read the final lesson in context. Record a concrete comprehension finding or evidence for the language check. Correct blocking ambiguities and reread the revision. The check is not a formal ASD-STE100 certification.
+
+## Orientation before examples
+
+Use the entry contract in LEARNING_DESIGN.md v2.8. The first paragraph is a direct answer, not a fictional scenario. Give an overview of related concepts in familiar words before a detailed vocabulary list. Expand abbreviations on first substantial use; recognition-only names in a clearly explained overview may be deferred. Put a plain explanation immediately before technical details. Explicitly label a fictional example, introduce its actors, and say what the example will demonstrate. Prefer short paragraphs and a few meaningful categories to a large undifferentiated table.

@@ -26,6 +26,11 @@ def candidate():
     for path in sorted(kc.REQUIRED | {kc.LEVEL + "/solutions/one.md"}):
         content = '[{"fixture":true}]' if path.endswith(".yml") else (
             "# Fixture\n\nA worked example.\n\n[One](" + SOURCES[0] + ")\n[Two](" + SOURCES[1] + ")\n")
+        if path in ("index.md", kc.LEVEL + "/index.md"):
+            content = ("# Fixture\n\n## What it is\n\nA plain explanation.\n\n"
+                       "## Overview\n\nTwo approaches. Read the core first.\n\n"
+                       "## Worked example\n\nA worked example.\n\n"
+                       "[One](" + SOURCES[0] + ")\n[Two](" + SOURCES[1] + ")\n")
         items.append({"path": path, "content": content})
     return {"files": items}
 
@@ -38,13 +43,21 @@ def ready(final=False):
     return result
 
 
+def cold_ready():
+    return {"decision": "ready", "findings": [],
+            "evidence": {path: "Synthetic prefix evidence" for path in
+                         ("index.md", kc.LEVEL + "/index.md")}}
+
+
 class FakeProvider:
     def __init__(self, outputs):
         self.outputs = iter(outputs)
         self.roles = []
+        self.inputs = []
 
     def call(self, role, task, data, **kwargs):
         self.roles.append(role)
+        self.inputs.append((role, data))
         return next(self.outputs)
 
 
@@ -90,9 +103,9 @@ class CreatorTests(unittest.TestCase):
                 kc.validate_draft(raw, RESEARCH)
 
     def test_repair_then_ready(self):
-        provider = FakeProvider([PLAN, RESEARCH, candidate(), ready(),
+        provider = FakeProvider([PLAN, RESEARCH, candidate(), cold_ready(), ready(),
                                  {"decision": "needs_revision", "findings": ["Add observable result"]},
-                                 candidate(), ready(), ready(True)])
+                                 candidate(), cold_ready(), ready(), ready(True)])
         folder, meta, files, checks, rounds, revisions, _, _ = kc.generate(
             provider, kc.request_from_event(event()), CATALOGUE, self.root)
         self.assertEqual(rounds, 2)
@@ -100,6 +113,12 @@ class CreatorTests(unittest.TestCase):
         self.assertEqual(set(checks), set(kc.DIMENSIONS))
         self.assertFalse(folder.exists(), "No materialization before READY return")
         self.assertEqual(provider.roles.count("Learning Content Verifier"), 2)
+        self.assertEqual(provider.roles.count("Cold-start Orientation Reviewer"), 2)
+        for role, data in provider.inputs:
+            if role == "Cold-start Orientation Reviewer":
+                self.assertEqual(set(data), {"prefixes"})
+                self.assertTrue(all("Worked example" not in p for p in data["prefixes"].values()))
+        self.assertIn("Cold-start review", checks["comprehension"]["evidence"])
         self.assertEqual(meta["available_levels"], [1])
 
     def test_exhausted_budget_never_writes(self):
@@ -108,6 +127,39 @@ class CreatorTests(unittest.TestCase):
         with self.assertRaisesRegex(kc.Blocked, "Repair budget exhausted"):
             kc.generate(provider, kc.request_from_event(event()), CATALOGUE, self.root)
         self.assertFalse((self.root / "docs/parent/test-pattern").exists())
+
+    def test_orientation_guard(self):
+        valid = "# Topic\n\n## What it is\n\nDefinition.\n\n## Overview\n\nMap.\n\n## Example\n\nDetails.\n"
+        self.assertNotIn("Details", kc.orientation_prefix(valid, "index.md"))
+        for invalid in (
+            "# Topic\n\nExample first.\n\n## What it is\n\nDefinition.\n\n## Overview\n\nMap.",
+            "# Topic\n\n## Overview\n\nMap.\n\n## What it is\n\nDefinition.",
+            "# Topic\n\n## What it is\n\n## Overview\n\nMap.",
+            "# Topic\n\n```text\n## What it is\nDefinition.\n## Overview\nMap.\n```",
+            "# Topic\n\n## What it is\n\nDefinition.\n\n## Overview\n\n## Example\n\nDetails.",
+            "# Topic\n\n## What it is\n\nDefinition.\n\n## Overview\n\nMap but no next section.",
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(kc.Blocked):
+                kc.orientation_prefix(invalid, "index.md")
+        raw = candidate()
+        raw["files"][next(i for i, f in enumerate(raw["files"]) if f["path"] == "index.md")]["content"] = "# Topic\n\nExample first."
+        with self.assertRaises(kc.Blocked):
+            kc.validate_draft(raw, RESEARCH)
+
+    def test_cold_start_rejection_skips_full_review(self):
+        rejected = {"decision": "needs_revision", "findings": ["Overview lacks meaning"]}
+        provider = FakeProvider([PLAN, RESEARCH, candidate(), rejected,
+                                 candidate(), cold_ready(), ready(), ready(True)])
+        _, _, _, _, rounds, revisions, _, _ = kc.generate(
+            provider, kc.request_from_event(event()), CATALOGUE, self.root)
+        self.assertEqual(rounds, 2)
+        self.assertIn("Overview lacks meaning", revisions[0])
+        self.assertEqual(provider.roles.count("Technical and Didactic Reviewer"), 1)
+
+    def test_missing_cold_start_evidence_blocks(self):
+        with self.assertRaises(kc.Blocked):
+            kc.cold_start_evidence({"evidence": {"index.md": "Only one page"}},
+                                   {"index.md": "a", kc.LEVEL + "/index.md": "b"})
 
     def test_missing_verifier_evidence_blocks(self):
         result = ready(True)

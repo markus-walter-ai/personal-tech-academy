@@ -64,3 +64,31 @@ Apply DID-27 and VISUAL_DESIGN.md. Plan the question each diagram answers. Prefe
 Apply DID-28 and RES-10 before committing learning content, not only during the PR review. Use the `verify-learning-content` skill as the final reviewer after the author and specialized reviews. Read the resulting chapter as an experienced developer who is new to the topic. Do not rely on the author's intention or a link directory. Explain the mechanism back from the text alone, then attempt the smallest worked example and one transfer question. A minimal example has a clear initial state, concrete input, action, observable output and explanation; include a contrast or failure where useful. For runnable examples include the command or code, expected output, prerequisites and safe cleanup as relevant. For conceptual examples a small scenario or diagram is sufficient; do not force runnable code into awareness-level material.
 
 Check the actual diagrams, their labels and arrows, the order of terms, progressive disclosure and generic/AWS mappings where relevant. Identify precise blocking findings. Repair them before committing, then reread the entire affected section in context and repeat the check. The default budget is one initial review and two repair/review rounds; a remaining blocker stops commit and push. Record final evidence and file identity using LEARNING_VERIFICATION.md and the receipt template. Do not replace evidence with a numerical readability score or diagram count. Source/structural checks, rendered browser checks, execution and a real learner test are different kinds of evidence. A review receipt is an author/reviewer declaration; CI verifies its coverage and freshness, not its truthfulness. Prefer a separate reviewer context; self-review is a disclosed fallback.
+
+## Version 2.8 — Orientation before examples
+
+**This section takes precedence over earlier problem-first wording in v2.1–2.7.** Content-first means an immediately useful answer to the topic, not an unexplained scenario. A topic entry and each theory level must first answer the learner's question at the appropriate depth. A fictional example is a teaching device, not the definition of the topic.
+
+### The first three minutes
+
+1. **What it is:** give a direct, vendor-neutral definition in familiar words. Explain why the topic exists and where it appears in real systems. Start without fictional actors, case-specific data, commands or unexplained acronyms.
+2. **Overview:** show the small set of important approaches, parts or dimensions and what distinguishes them. Give each a one-line meaning before listing specific technologies. Mark names for recognition only when their details are deferred. Explain overlap and boundaries. A table of contents or a flat glossary is not a concept map. For a narrow tool, use a map of its core components or workflow instead of inventing competing approaches.
+3. **Reading path:** identify the first useful goal, what knowledge is assumed and what can be skipped. Use a short core reading estimate; separate the time for optional material. No need to memorize a catalogue.
+
+The topic overview should be useful by itself in about three minutes. The first core lesson should deliver one complete mental model and worked example in a short session. Times are design targets, not measured promises.
+
+### From overview to detail
+
+Use question-shaped section titles. Introduce the smallest necessary set of terms. Then label the example explicitly: fictional/conceptual or runnable, its purpose, each actor and the initial state. Explain the mechanism in plain prose and only then show the diagram, request, code or detailed configuration. Give an observable result, one contrast and an immediate check. A definition box is not a substitute for connecting ideas.
+
+Use two reading modes: a guided core path and an optional lookup reference. Keep every level's essential teaching, checks and assessed outcomes on its index. Move exhaustive taxonomies, legacy comparisons, secondary cases, provider configuration and extended labs to clearly labeled optional units when they interrupt the path. Do not lose valid existing knowledge. Link directly to the reference section or page, with a way back. An optional AWS mapping still follows its corresponding generic explanation (DID-26); mark it optional and keep the generic narrative complete without it. A brief mapping can remain inline.
+
+At Level 3, start with **What you will build**, then **Overview**: a small build plan, result, prerequisites, setup boundaries. Explicitly label the lab and introduce its actors before code. The optional practice-first route may lead quickly to a safe action, but it does not skip orientation.
+
+### Cold-start review
+
+Before reading beyond the overview, the verifier must act as a new learner opening that page directly. Answer from the actual prefix only: What is this? Why do I need it? What are the main families or parts and how are they related? What should I read first? Identify the first unintroduced concept or unexplained actor. Do not use knowledge from later sections or from the author's intended answer. If the prefix cannot support these answers, return NEEDS_REVISION. Only then read the whole page and perform the existing technical and didactic review. Record concrete prefix evidence, the first example introduction, and a core-vs-reference separation finding in the existing receipt. Heading presence is a structural proxy only.
+
+### Regression example
+
+Unacceptable opening: "The Billing Service must read order 42 from the Order Service." This assumes a scenario before defining the subject. Better: "Machine-to-machine authentication lets software prove its identity to another system without a human signing in." Explain why and map shared secrets, tokens, key proof and platform identity. Then label the fictional Order Service example and introduce its actors. See templates/unit/learning-entry.md. Treat this as a reusable design pattern, not a requirement to use authentication categories in other topics.
