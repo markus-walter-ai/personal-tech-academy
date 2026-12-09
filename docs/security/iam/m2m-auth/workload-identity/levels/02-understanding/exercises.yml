@@ -1,0 +1,22 @@
+[
+  {
+    "id": "workload-identity-l2-exercise",
+    "topic_id": "workload-identity",
+    "level": 2,
+    "title": "Trace the worked mechanism",
+    "competency": "architecture",
+    "minutes": 15,
+    "objective": "Trace AWS IAM role credentials and request signing, Kubernetes projected tokens and federated trust boundaries.",
+    "setup": "No installation; use the fictional lesson scenario.",
+    "instructions": [
+      "Draw the Kubernetes federation path and explain why a token for the Kubernetes API cannot automatically access another service."
+    ],
+    "success_criteria": [
+      "The Pod presents a projected token to an explicitly trusted exchange service; issuer, subject and audience must match; target credentials are issued only under policy."
+    ],
+    "hints": [
+      "Trace the caller, receiver, credential and permission."
+    ],
+    "solution_path": "solutions/answers.md"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mutual-tls-l2-exercise",
+    "topic_id": "mutual-tls",
+    "level": 2,
+    "title": "Trace the worked mechanism",
+    "competency": "architecture",
+    "minutes": 15,
+    "objective": "Trace the TLS handshake, certificate-chain and service-identity checks, renewal and failure diagnosis.",
+    "setup": "No installation; use the fictional lesson scenario.",
+    "instructions": [
+      "Draw a full certificate-based handshake and explain what changes at 12:00 if Billing has not renewed its certificate."
+    ],
+    "success_criteria": [
+      "Both peers verify the certificate and key proof before HTTP. New connections may fail after expiry; renew and verify before the deadline, and handle existing sessions separately."
+    ],
+    "hints": [
+      "Trace the caller, receiver, credential and permission."
+    ],
+    "solution_path": "solutions/answers.md"
+  }
+]

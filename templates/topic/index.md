@@ -20,3 +20,5 @@ Presentation: follow VISUAL_DESIGN.md. Use native cards only for navigation and 
 Pre-commit gate (DID-28 / RES-10): review the complete resulting content with verify-learning-content. Check a concrete minimal worked example where the page teaches a concept, learner comprehension, visual explanation, structure, technical accuracy and transfer. Repair blocking findings before committing. Save the final evidence receipt using templates/review/learning-verification.json; never copy placeholder evidence as a pass.
 
 DID-29–31: Use templates/unit/learning-entry.md. The topic overview itself answers what, why and what exists before the reader selects a level. Label the worked example before introducing its actors. Link the optional lookup reference separately.
+
+DID-32: A broad topic may include a navigable map of essential canonical chapters plus recognition and deferred items. Indicate actual available depth. A narrow topic needs only its own core components and relevant alternatives.

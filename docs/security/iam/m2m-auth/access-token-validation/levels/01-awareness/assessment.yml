@@ -1,0 +1,19 @@
+[
+  {
+    "id": "access-token-validation-l1-quiz",
+    "topic_id": "access-token-validation",
+    "level": 1,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Can a bearer token be opaque?",
+    "expected_concepts": [
+      {
+        "concept": "Yes. Bearer describes presentation; opaque describes the representation.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 2,
+    "solution_path": "solutions/answers.md"
+  }
+]

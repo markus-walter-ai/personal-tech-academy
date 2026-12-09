@@ -6,7 +6,7 @@ This is a lookup reference for common enterprise credentials, protocols and anti
 
 ## Overview
 
-Use the section that answers your question: token purpose, token formats, proof of possession, older protocols, federated identity or failure patterns. The Billing Service and Order Service below are fictional applications. All examples use the same read-only request to order 42.
+Use the [technology map](../../../index.md) for the five essential deep dives. This catalogue is recognition-level for historical methods and supplementary reference for the core mechanisms. Use the section that answers your question: token purpose, token formats, proof of possession, older protocols, federated identity or failure patterns. The Billing Service and Order Service below are fictional applications. All examples use the same read-only request to order 42.
 
 **Unit ID:** m2m-auth-l2-catalogue · **Time:** 10–30 min per selected section.
 
@@ -212,13 +212,13 @@ OAuth is an authorization framework. Kerberos and mTLS can establish identity wi
 
 Not all backend communication uses HTTP. Secure Shell (SSH) public-key authentication can authenticate a deployment job to a server. Simple Authentication and Security Layer (SASL) is a framework for application protocols such as message brokers. Salted Challenge Response Authentication Mechanism (SCRAM) proves knowledge of a password-derived secret. Use the supported mechanism of the database or broker, not a custom OAuth replacement.
 
-A SAML assertion can also be used in an OAuth grant or for client authentication under RFC 7522. This does not turn every SAML assertion into a bearer access token.
+A SAML assertion can be used in an OAuth grant under RFC 7522. Older systems also used it for client authentication. RFC 10070 (November 2026) prohibits this client-authentication method for new applications and tightens audience requirements. This does not turn every SAML assertion into a bearer access token.
 
 A capability URL is a URL that grants access to a particular resource. Amazon S3 presigned URLs and Azure Storage shared access signatures (SAS) are examples. They delegate a limited operation for a limited time. A copied URL may grant the same access until expiry or revocation conditions apply. Protect it like a secret. Do not confuse this designed URL mechanism with putting a normal OAuth bearer token in a URL.
 
 ### Recognize credentials on the wire
 
-The following conceptual headers contain placeholders only. All three are sent over HTTPS in the corresponding protocol.
+The following conceptual headers contain placeholders only. All examples are sent over HTTPS in the corresponding protocol.
 
 | Example | What the receiver checks |
 | --- | --- |
@@ -273,7 +273,7 @@ A vendor only accepts a static API key. Is that an OAuth access token? What can 
 
 ## Sources
 
-Additional protocol references: [SASL RFC 4422](https://www.rfc-editor.org/rfc/rfc4422), [SCRAM RFC 5802](https://www.rfc-editor.org/rfc/rfc5802), [SSH authentication RFC 4252](https://www.rfc-editor.org/rfc/rfc4252), [SAML OAuth profile RFC 7522](https://www.rfc-editor.org/rfc/rfc7522), [S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html), [Azure SAS](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview).
+Additional protocol references: [SASL RFC 4422](https://www.rfc-editor.org/rfc/rfc4422), [SCRAM RFC 5802](https://www.rfc-editor.org/rfc/rfc5802), [SSH authentication RFC 4252](https://www.rfc-editor.org/rfc/rfc4252), [SAML OAuth profile RFC 7522](https://www.rfc-editor.org/rfc/rfc7522), [RFC 10070 update](https://www.rfc-editor.org/info/rfc10070/), [S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html), [Azure SAS](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview).
 
 Standards and vendor documentation consulted 2026-12-09; examples are conceptual.
 

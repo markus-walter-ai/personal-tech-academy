@@ -1,0 +1,19 @@
+[
+  {
+    "id": "workload-identity-l2-interview",
+    "topic_id": "workload-identity",
+    "level": 2,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "What is the difference between an ECS task role and task execution role?",
+    "expected_concepts": [
+      {
+        "concept": "The task role supplies application permissions; ECS uses the execution role for activities such as pulling images.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/answers.md"
+  }
+]

@@ -193,6 +193,10 @@ Read the [authentication catalogue](units/authentication-catalogue.md) for detai
     4. The caller also needs the bound key proof. The API must check binding and replay conditions.
     5. Kerberos is a domain-oriented option. ECS task role credentials with SigV4 fit the IAM-protected API.
 
+## Choose a deeper chapter
+
+The [technology map](../../index.md) links the five essential subjects to their own Levels 1 and 2. For this chapter, the comparison and validation flow are sufficient; the individual deep dives are optional. The historical catalogue is not a mandatory reading list.
+
 ## Next step
 
 [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml). Then [implement the validation checks](../03-implementation/index.md).

@@ -34,3 +34,5 @@ Diagrams (DID-27): choose templates/unit/diagram-mermaid.md for simple flows and
 Pre-commit gate (DID-28 / RES-10): review the complete resulting content with verify-learning-content. Check a concrete minimal worked example where the page teaches a concept, learner comprehension, visual explanation, structure, technical accuracy and transfer. Repair blocking findings before committing. Save the final evidence receipt using templates/review/learning-verification.json; never copy placeholder evidence as a pass.
 
 DID-29–31: Keep optional exhaustive comparisons and provider configuration in labeled reference units when they interrupt the core reading. For Level 3, use "What you will build" in place of "What it is" and introduce the lab after "Overview". Review the opening in isolation; all core assessment answers must follow from the core page.
+
+DID-32–35: Use the scope plan to select essentials. After the overview, derive the problem from a concrete baseline before the correction. Use the technology-deep-dive template for independent essential Level 2 subjects; do not make a deep dive mandatory for every name in the overview.

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "mutual-tls-l1-interview",
+    "topic_id": "mutual-tls",
+    "level": 1,
+    "type": "interview",
+    "competency": "theory",
+    "question": "What is the difference between ordinary certificate-based HTTPS and mTLS?",
+    "expected_concepts": [
+      {
+        "concept": "The client checks the server in both. With mTLS, the server also requests and verifies the client's certificate and key proof.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/answers.md"
+  }
+]

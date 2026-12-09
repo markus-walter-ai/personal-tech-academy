@@ -1,0 +1,21 @@
+{
+  "id": "workload-identity",
+  "title": "Workload identity and federation",
+  "parent": "m2m-auth",
+  "type": "concept",
+  "available_levels": [
+    1,
+    2
+  ],
+  "prerequisites": [],
+  "relations": [
+    {
+      "type": "related",
+      "topic_id": "oauth2"
+    }
+  ],
+  "tags": [
+    "security",
+    "backend"
+  ]
+}

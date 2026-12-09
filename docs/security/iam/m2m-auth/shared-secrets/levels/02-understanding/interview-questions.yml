@@ -1,0 +1,19 @@
+[
+  {
+    "id": "shared-secrets-l2-interview",
+    "topic_id": "shared-secrets",
+    "level": 2,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "How can a team rotate a vendor key without exposing it in logs?",
+    "expected_concepts": [
+      {
+        "concept": "Register a replacement, distribute securely, switch and verify the caller, retire the old key, and log only nonsecret identifiers.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/answers.md"
+  }
+]

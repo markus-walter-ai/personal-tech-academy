@@ -10,7 +10,9 @@ from agents import knowledge_creator as kc
 SOURCES = ["https://example.org/primary-one", "https://example.org/primary-two"]
 RESEARCH = {"sources": SOURCES, "notes": "Synthetic fixture only", "retrieved": "2026-12-08"}
 PLAN = {"decision": "create", "id": "test-pattern", "title": "Test Pattern",
-        "parent": "parent", "type": "pattern", "rationale": "Fixture parent"}
+        "parent": "parent", "type": "pattern", "rationale": "Fixture parent",
+        "coverage": {"essential": [{"name": "Example mechanism", "reason": "Core objective"}],
+                     "recognition": [], "deferred": []}}
 CATALOGUE = {"parent": {"title": "Parent", "directory": "parent"}}
 
 
@@ -40,6 +42,9 @@ def ready(final=False):
     if final:
         result["checks"] = {name: {"status": "pass", "evidence": "Synthetic evidence: " + name}
                             for name in kc.DIMENSIONS}
+        result["depth_coverage"] = {"Example mechanism": {"section": "## Worked example",
+            "mechanism": "Synthetic mechanism evidence", "example": "Synthetic example evidence",
+            "limit": "Synthetic limitation evidence"}}
     return result
 
 
@@ -119,6 +124,8 @@ class CreatorTests(unittest.TestCase):
                 self.assertEqual(set(data), {"prefixes"})
                 self.assertTrue(all("Worked example" not in p for p in data["prefixes"].values()))
         self.assertIn("Cold-start review", checks["comprehension"]["evidence"])
+        self.assertIn("Essential depth", checks["structure"]["evidence"])
+        self.assertIn("Example mechanism", checks["consistency"]["evidence"])
         self.assertEqual(meta["available_levels"], [1])
 
     def test_exhausted_budget_never_writes(self):
@@ -160,6 +167,47 @@ class CreatorTests(unittest.TestCase):
         with self.assertRaises(kc.Blocked):
             kc.cold_start_evidence({"evidence": {"index.md": "Only one page"}},
                                    {"index.md": "a", kc.LEVEL + "/index.md": "b"})
+
+    def test_coverage_plan_is_bounded_and_distinct(self):
+        scope = kc.validate_coverage_plan(PLAN)
+        self.assertEqual(len(scope["essential"]), 1)
+        for modify in (
+            lambda p: p.pop("coverage"),
+            lambda p: p["coverage"].update(essential=[]),
+            lambda p: p["coverage"].update(essential=[{"name": "item" + str(i), "reason": "x"} for i in range(7)]),
+            lambda p: p["coverage"].update(recognition=[{"name": "example mechanism", "reason": "duplicate"}]),
+            lambda p: p["coverage"].update(deferred=[{"name": "future", "reason": ""}]),
+        ):
+            plan = copy.deepcopy(PLAN)
+            modify(plan)
+            with self.assertRaises(kc.Blocked):
+                kc.validate_coverage_plan(plan)
+
+    def test_depth_evidence_requires_exact_essentials_and_core_heading(self):
+        scope = kc.validate_coverage_plan(PLAN)
+        files = kc.validate_draft(candidate(), RESEARCH)
+        self.assertIn("Example mechanism", kc.verify_depth_coverage(ready(True), scope, files))
+        for modify in (
+            lambda r: r.pop("depth_coverage"),
+            lambda r: r["depth_coverage"].clear(),
+            lambda r: r["depth_coverage"]["Example mechanism"].update(section="## Invented"),
+            lambda r: r["depth_coverage"]["Example mechanism"].update(example=""),
+            lambda r: r["depth_coverage"].update(extra={"section": "## Worked example"}),
+        ):
+            result = ready(True)
+            modify(result)
+            with self.assertRaises(kc.Blocked):
+                kc.verify_depth_coverage(result, scope, files)
+
+    def test_missing_depth_evidence_requests_repair(self):
+        incomplete = ready(True)
+        del incomplete["depth_coverage"]
+        provider = FakeProvider([PLAN, RESEARCH, candidate(), cold_ready(), ready(), incomplete,
+                                 candidate(), cold_ready(), ready(), ready(True)])
+        _, _, _, _, rounds, revisions, _, _ = kc.generate(
+            provider, kc.request_from_event(event()), CATALOGUE, self.root)
+        self.assertEqual(rounds, 2)
+        self.assertIn("Verification evidence rejection", revisions[0])
 
     def test_missing_verifier_evidence_blocks(self):
         result = ready(True)

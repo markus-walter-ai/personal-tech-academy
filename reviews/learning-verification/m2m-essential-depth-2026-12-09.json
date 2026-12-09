@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/security/iam/authorization/oauth2/index.md": "a7d4608cceb58cc5d75d569a01285747d8fc7c4f",
+    "docs/security/iam/authorization/oauth2/levels/01-awareness/assessment.yml": "1318781974f8a6a9ed81013b8b10543341da16e2",
+    "docs/security/iam/authorization/oauth2/levels/01-awareness/exercises.yml": "6abff77b52fb02fdd03b8f89e97e263b5cd4c20a",
+    "docs/security/iam/authorization/oauth2/levels/01-awareness/index.md": "78b6a57d83ffc72b2fc5b4bdfe5ddb857757459f",
+    "docs/security/iam/authorization/oauth2/levels/01-awareness/interview-questions.yml": "5ea7130d3fda047d77a4c016eb97a60233f0a0f0",
+    "docs/security/iam/authorization/oauth2/levels/01-awareness/solutions/exercise.md": "693be5fcc20dfd054a5b81408b3191f38f9d16bd",
+    "docs/security/iam/authorization/oauth2/levels/01-awareness/solutions/interview.md": "65457f38243e1b8eadb4844dffbbcf835fed67ae",
+    "docs/security/iam/authorization/oauth2/levels/01-awareness/solutions/quiz.md": "a7ed7206a82a1e678ba3492c73156a19a8da430d",
+    "docs/security/iam/authorization/oauth2/levels/02-understanding/assessment.yml": "eae34dce52d283794b09c98961e09642afe00616",
+    "docs/security/iam/authorization/oauth2/levels/02-understanding/exercises.yml": "1ea621cab7378593bbd16f1087248ddd7f87b7c6",
+    "docs/security/iam/authorization/oauth2/levels/02-understanding/index.md": "364ba2460bdc2f7740f91cca925c6424e1a299bc",
+    "docs/security/iam/authorization/oauth2/levels/02-understanding/interview-questions.yml": "c882e6836e3ebdb33e7146d0a09779788247dc5e",
+    "docs/security/iam/authorization/oauth2/levels/02-understanding/solutions/answers.md": "a69eda11741950cecb6838598149247c9df9bf0e",
+    "docs/security/iam/authorization/oauth2/topic.yml": "0cd1c61423c889db188a78dff8f106d9e1f98f74",
+    "docs/security/iam/m2m-auth/access-token-validation/index.md": "197c8fe785294ad6d20fe704594f2971f2a694a9",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/01-awareness/assessment.yml": "86939424f3fe1f5408eebe889c01a6bbe5230e76",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/01-awareness/exercises.yml": "30bbe28c4b58e2bfe571bc9125a827658602438c",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/01-awareness/index.md": "7ab40350ff006d449444824d82f7d06ca545ebaf",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/01-awareness/interview-questions.yml": "dac0c761c04ade41efea87445e44fc87720cc780",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/01-awareness/solutions/answers.md": "42cd35f2c09ebdee858ccb0149e462c3df38a292",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/02-understanding/assessment.yml": "e9c29b6a0326d30b8fb4544ed779d30842f1cb72",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/02-understanding/exercises.yml": "92a5167ad7354746b3c65570fdcf3f8bca495cec",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/02-understanding/index.md": "a841b103dc25868d35def3d651ef47fcc9964773",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/02-understanding/interview-questions.yml": "5c68e480e7b6af78c235ed4221b8f01eb1478c58",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/02-understanding/solutions/answers.md": "a30afaa9706d3b41ac0ea731aaea5fac297ed734",
+    "docs/security/iam/m2m-auth/access-token-validation/topic.yml": "8b0b37881a64340a2c274bf3d877c7a7c66aa268",
+    "docs/security/iam/m2m-auth/index.md": "b9aef61e2d1da2fadf55e27ad9685e4dca670468",
+    "docs/security/iam/m2m-auth/levels/01-awareness/index.md": "c7d082b0e9ea9395b2e7eae691b04917f239d190",
+    "docs/security/iam/m2m-auth/levels/02-understanding/index.md": "36ddc5d3dd36e6e628328b98515a68528f9c55bb",
+    "docs/security/iam/m2m-auth/levels/02-understanding/units/authentication-catalogue.md": "e9c86c3e076b7b28ec7de4e140a4fad74678cf51",
+    "docs/security/iam/m2m-auth/mutual-tls/index.md": "80042bb3014a23f6fd287139fa1047182640352c",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/01-awareness/assessment.yml": "8611fde879821c55fff6a2cbe01590e9f17b73fd",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/01-awareness/exercises.yml": "1682458a4c44f36480c51970e9d0eab9d0199af3",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/01-awareness/index.md": "45ad2568e4a77fdbd95624c60174ad9d0773fb2d",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/01-awareness/interview-questions.yml": "8f457050a725274febe5a8ad0621aa06d6c013a3",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/01-awareness/solutions/answers.md": "3e20318f092ed0d0ef4d08bd6ada982752ca0f9b",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/02-understanding/assessment.yml": "73d537db8120f6867223f30fa7ec62d86fc3e466",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/02-understanding/exercises.yml": "7df6a333b30625a90b3d53e88e0432586b502bc2",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/02-understanding/index.md": "aa30b81be1181044d0fd2e1994fa990ea6a7220b",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/02-understanding/interview-questions.yml": "658cd5d01ceec29ff4b1c5c29277f2265b4a09b4",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/02-understanding/solutions/answers.md": "19ec742e2fbb81c4477a2f54054f4d1d0b7c4209",
+    "docs/security/iam/m2m-auth/mutual-tls/topic.yml": "1fd86ba49be08d5a96aac80ecc753f664d35d625",
+    "docs/security/iam/m2m-auth/shared-secrets/index.md": "15cc935a63ce35837428d88c67851079c4db5f6a",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/01-awareness/assessment.yml": "f72830d02a05ead62d1764ad8151cb5b4efd03b1",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/01-awareness/exercises.yml": "18853b18ba2c7dff52532a734e858fafdc87410b",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/01-awareness/index.md": "fb5b332078ff7a95ce6313fce3ee68d627bcf6e4",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/01-awareness/interview-questions.yml": "9b97f8c01eea1da93f69aae34e3501c46013a0d8",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/01-awareness/solutions/answers.md": "1fe3c552f642c9f6f5c9f6b9cd7916224bd50ff5",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/02-understanding/assessment.yml": "91484f693347a5d7c4ea508a28d22de08591992e",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/02-understanding/exercises.yml": "19539638130c0e1f4ab9b0cdf05ff1662761d2bd",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/02-understanding/index.md": "b37ba868c38c5d74464986641b2731ea3749a97e",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/02-understanding/interview-questions.yml": "751fe182bf67c55ca1ebc268b7fade7556c717ca",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/02-understanding/solutions/answers.md": "a50f8157ecf1eebbc59e18fe1c3cde684a74bde5",
+    "docs/security/iam/m2m-auth/shared-secrets/topic.yml": "0db5aa718f513459898dc970b83c3fa5270f7989",
+    "docs/security/iam/m2m-auth/workload-identity/index.md": "bdea27f4028f8a2b97838e7628d69027c0bdc20c",
+    "docs/security/iam/m2m-auth/workload-identity/levels/01-awareness/assessment.yml": "a4a43871562b1d56a77566e650a0c9beb91e900e",
+    "docs/security/iam/m2m-auth/workload-identity/levels/01-awareness/exercises.yml": "d29c07f6bc4ca473c4fba16fedb3070e41e40bb2",
+    "docs/security/iam/m2m-auth/workload-identity/levels/01-awareness/index.md": "5eb0054c25fd49776b6b5a6363c7e26059ef4946",
+    "docs/security/iam/m2m-auth/workload-identity/levels/01-awareness/interview-questions.yml": "d6157de8c475d32722e918f99730145c421fac6c",
+    "docs/security/iam/m2m-auth/workload-identity/levels/01-awareness/solutions/answers.md": "23211366d539d9f744c0ed3c54d206ba7c273197",
+    "docs/security/iam/m2m-auth/workload-identity/levels/02-understanding/assessment.yml": "e4571c792426cb8ffe8ead9b038368ec0d13b4aa",
+    "docs/security/iam/m2m-auth/workload-identity/levels/02-understanding/exercises.yml": "6cbf992f9ccaa35918b120aaa38a4613fd10fe69",
+    "docs/security/iam/m2m-auth/workload-identity/levels/02-understanding/index.md": "39665263a6dcfb6de4dcce95969bc41a24c5425b",
+    "docs/security/iam/m2m-auth/workload-identity/levels/02-understanding/interview-questions.yml": "2d9f3ca01e0184718c3b3582bcd333bd770e06e0",
+    "docs/security/iam/m2m-auth/workload-identity/levels/02-understanding/solutions/answers.md": "b43fb1ff66ceb8606991cb202e15014aa3444305",
+    "docs/security/iam/m2m-auth/workload-identity/topic.yml": "0805efe2ca805882ff6cc20a2c4f901e6fd73d96"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Prefix-first self-review: M2M entry defines software identity and permissions, maps shared secrets/tokens/key proof/platform identity, and links a selected five-topic path. Each of the five canonical entries and its two level pages gives a direct definition, roles or mental model, learning goal and next step before the labeled fictional example. Teach-back: direct keys are checked by the API, OAuth grants limited access, token validation checks trust and permission, mTLS proves peer identity, workload identity changes credential sourcing. Recognition names are not required deep dives."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "M2M L1 starts with the same GET /orders/42 sent by permitted Billing Service and unknown C; unchecked baseline returns both, individual key distinguishes caller, copied key and distribution motivate limited tokens and key proof. Shared-secrets L1 shows Basic encoded demo pair and key request; L2 traces k1/k2 rotation. OAuth L2 shows two concrete HTTP messages, 300-second expiry and wrong scope; token L2 uses concrete iss/aud/exp/scope claims and compares introspection; mTLS L2 traces full certificate handshake and noon expiry; workload L2 traces task credentials, signed GET and federation, with expiry. All are conceptual; existing M2M runnable lab not modified."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Reviewed Mermaid source and surrounding explanations for baseline/unprotected versus key-checked GET, OAuth issuer and resource-server sequence, JWT/JWKS and introspection, mTLS full handshake, AWS role and Kubernetes federation. Simple flows selected for mechanism; no new SVGs or ungrounded graphics. Actual rendered browser and tablet checks not performed."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "DID-32–35: five chosen essential canonical chapters with Levels 1–2; shared secrets, OAuth client credentials, JWT/opaque validation, mTLS and workload identity. M2M topic comparison uses the same read-only order 42 requirement. Recognition/legacy catalogue remains optional. Essential mechanism, worked result and limit evidence: shared secrets L2 'Worked example: protect and rotate a read-only key' and 'What happens during rotation?' (k1 disabled after switch); OAuth L2 'Worked example: one grant, two requests' (read token expiry, 401/403); token L2 'Worked example: verify a signed JWT' and 'Opaque access token: introspection' (wrong audience and stale introspection cache); mTLS L2 'How does the handshake work?' (peer verification before HTTP, expiry); workload L2 'AWS example: ECS, IAM and SigV4' and 'Kubernetes and federation' (temporary credentials, explicit trust and permission). Level 3 independent labs and production depth explicitly deferred. Existing M2M level outcomes preserved, old catalogue retained."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "English STE-inspired core chapters; first use definitions and explicit fictional examples; recognition-only names are marked in map. L1 Basic base64 is encoding, OAuth grant is not client authentication, JWT format is not bearer presentation, certificates do not grant business permission, temporary credential source is not an API protocol. No formal certification claimed."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Primary-source review: RFC 7617, 6749, 6750, 7519, 8725, 7662, 8705, 9700, 7523 and Nov 2026 RFC 10070, current TLS 1.3 RFC 9846, RFC 9068/9449; OIDC Core; official AWS ECS task roles/temporary IAM credentials, Secrets Manager handling, API Gateway JWT/IAM/mTLS and usage-plan API key boundaries; Kubernetes ServiceAccount docs; OWASP REST guidance. Clarified issuer-only audience for JWT client assertion under RFC 10070 and SAML client authentication deprecated for new applications. AWS API Gateway keys not sole authorization, mTLS revocation limitation and role vs execution role explicit. No claim of live deployment or full protocol implementation. Historical catalogue sources retained; no independent exhaustive re-audit."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Five topics have Level 1 and 2 exercises, quiz and interview with separate solution files. Checks: Base64 not encryption and key rotation failure, OAuth assertion vs access token and expiry, JWT audience versus scope and introspection outage, trusted certificate versus business permission and expiry, platform identity vs permissions and AWS session token versus OAuth. Existing OAuth L1 IDs and points preserved in English. New assessment records checked for topic/level and solution paths. No learner competence inferred."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Four new child topics under m2m-auth and existing oauth2 canonical node under authorization; links avoid duplicating OAuth. All new nodes have exactly Levels 1–2 and records. No existing files deleted; original M2M IDs, exercises, solutions and Python lab unchanged. 19 relevant Markdown pages checked for relative links and paired fences; 31 JSON-form YAML files checked for metadata and records including 27 new records. Agent, six skills, templates, requirements and review contract align with essential/recognition/deferred selection; pilot remains single new Level 1 topic with bounded calls. Exact docs blob IDs included."
+    }
+  },
+  "revisions": [
+    "Round 1: selected five essential concepts instead of exhaustive independent deep dives; separated baseline problem, map, technical chapters and recognition catalogue. Reused canonical OAuth path and preserved IDs.",
+    "Round 2: added concrete small examples to topic entries, clarified 403 with valid key, corrected introspection endpoint wording, included client-certificate request, AWS task role trust and route permissions, added same-requirement comparison and Nov 2026 RFC 10070 update. Checked links, records and final tree; isolated helper assertions passed."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Core standards and vendor docs accessed 2026-12-09; see chapter citations. Recognition-only catalogue retains prior sources and is not an exhaustive fresh audit."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "No new executable labs. Existing M2M Python lab and Keycloak extension unchanged; earlier eight-test evidence is historical. No real cloud resources or TLS endpoints deployed."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "No Zensical site build, actual browser rendering or tablet review performed locally."
+    },
+    "automated": {
+      "status": "not_run",
+      "evidence": "Connector checks: 19 Markdown pages, relative paths and fence pairs; 31 JSON-form YAML topic/assessment files, topic/level/solution and distinct new IDs; no deletion. 13 isolated scope/evidence Python cases passed using copied helpers and plain Markdown fixture. New repository regression tests added (invalid scope, missing coverage, nonexistent heading, repair). Full repo suite and build not run locally; GitHub DNS resolution unavailable. PR CI remains required."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Self-review only. No independent live model call or human learner trial of this revision."
+    }
+  },
+  "limitations": [
+    "Five selected deep dives are conceptual Levels 1–2; independent Level 3 labs, production and expertise depth not claimed. Historical protocols remain recognition-level.",
+    "New agent scope/evidence guard checks record shape and actual headings, not semantic truth; live pilot behavior not tested. No extra API call or scope expansion.",
+    "Full repository CI, rendered reading experience and actual learner feedback remain necessary before merge."
+  ]
+}

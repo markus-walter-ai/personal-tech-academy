@@ -1,0 +1,19 @@
+[
+  {
+    "id": "shared-secrets-l1-quiz",
+    "topic_id": "shared-secrets",
+    "level": 1,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Does Base64 protect a Basic password?",
+    "expected_concepts": [
+      {
+        "concept": "No; Base64 is reversible encoding. HTTPS protects the connection.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 2,
+    "solution_path": "solutions/answers.md"
+  }
+]

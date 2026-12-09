@@ -1,0 +1,19 @@
+[
+  {
+    "id": "workload-identity-l1-interview",
+    "topic_id": "workload-identity",
+    "level": 1,
+    "type": "interview",
+    "competency": "theory",
+    "question": "Why prefer a workload-specific identity to a permanent key shared by several jobs?",
+    "expected_concepts": [
+      {
+        "concept": "Separate attribution and permissions, temporary credentials, and no permanent key embedded in application configuration.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/answers.md"
+  }
+]

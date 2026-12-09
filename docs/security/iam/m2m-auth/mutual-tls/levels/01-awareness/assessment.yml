@@ -1,0 +1,19 @@
+[
+  {
+    "id": "mutual-tls-l1-quiz",
+    "topic_id": "mutual-tls",
+    "level": 1,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Does mTLS automatically authorize every API operation?",
+    "expected_concepts": [
+      {
+        "concept": "No. It authenticates the peers; the receiver still enforces the operation's permissions.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 2,
+    "solution_path": "solutions/answers.md"
+  }
+]

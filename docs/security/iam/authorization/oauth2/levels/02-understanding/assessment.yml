@@ -1,0 +1,19 @@
+[
+  {
+    "id": "oauth2-l2-quiz",
+    "topic_id": "oauth2",
+    "level": 2,
+    "type": "quiz",
+    "competency": "architecture",
+    "question": "What is the difference between a client assertion and an access token?",
+    "expected_concepts": [
+      {
+        "concept": "The client assertion proves client identity at the authorization server. The access token represents access at the resource server.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 3,
+    "solution_path": "solutions/answers.md"
+  }
+]

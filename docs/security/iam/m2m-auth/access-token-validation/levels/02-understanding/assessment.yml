@@ -1,0 +1,19 @@
+[
+  {
+    "id": "access-token-validation-l2-quiz",
+    "topic_id": "access-token-validation",
+    "level": 2,
+    "type": "quiz",
+    "competency": "architecture",
+    "question": "What should happen to a validly signed token intended for inventory-service?",
+    "expected_concepts": [
+      {
+        "concept": "Order Service rejects it because the audience is wrong.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 2,
+    "solution_path": "solutions/answers.md"
+  }
+]

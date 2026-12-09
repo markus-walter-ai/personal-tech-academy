@@ -3,10 +3,10 @@
   level: 1
   type: quiz
   competency: theory
-  question: Ist OAuth 2.0 allein ein Benutzer-Authentifizierungsprotokoll?
+  question: Is OAuth 2.0 alone a user-authentication protocol?
   expected_concepts:
-    - {concept: Nein, points: 1}
-    - {concept: OIDC ergänzt Identitätsfunktionen, points: 2}
+    - {concept: No, points: 1}
+    - {concept: OIDC adds identity features, points: 2}
   follow_up_questions: []
   estimated_minutes: 2
   solution_path: solutions/quiz.md

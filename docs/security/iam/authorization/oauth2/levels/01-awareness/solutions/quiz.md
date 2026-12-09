@@ -1,2 +1,3 @@
-# Lösung
-Nein. OpenID Connect ergänzt OAuth 2.0 um Identitätsfunktionen.
+# Quiz solution
+
+No. OAuth alone grants access; OIDC adds a standard identity layer for user authentication.

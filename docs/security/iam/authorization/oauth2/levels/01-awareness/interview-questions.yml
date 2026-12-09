@@ -3,10 +3,10 @@
   level: 1
   type: interview
   competency: theory
-  question: Welches Problem löst OAuth 2.0?
+  question: What problem does OAuth 2.0 solve?
   expected_concepts:
-    - {concept: Delegierter Zugriff, points: 2}
-    - {concept: Begrenzte Berechtigung, points: 1}
+    - {concept: Delegated access, points: 2}
+    - {concept: Limited permission, points: 1}
   follow_up_questions: []
   estimated_minutes: 3
   solution_path: solutions/interview.md

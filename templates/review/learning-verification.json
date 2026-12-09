@@ -21,7 +21,7 @@
     },
     "structure": {
       "status": "pass",
-      "evidence": "REPLACE: orientation order, guided core vs optional lookup and assessed outcome evidence"
+      "evidence": "REPLACE: orientation, baseline-to-solution progression, selected essential objectives with section/mechanism/example result/limit, core vs optional lookup"
     },
     "language": {
       "status": "pass",
@@ -37,7 +37,7 @@
     },
     "consistency": {
       "status": "pass",
-      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+      "evidence": "REPLACE: canonical paths, available levels, recognition/deferred boundaries and aligned assessments"
     }
   },
   "revisions": [],

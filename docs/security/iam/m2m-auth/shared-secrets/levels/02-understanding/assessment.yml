@@ -1,0 +1,19 @@
+[
+  {
+    "id": "shared-secrets-l2-quiz",
+    "topic_id": "shared-secrets",
+    "level": 2,
+    "type": "quiz",
+    "competency": "architecture",
+    "question": "What happens to k1 after it is disabled?",
+    "expected_concepts": [
+      {
+        "concept": "The receiver rejects k1, even if the caller still has it.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 2,
+    "solution_path": "solutions/answers.md"
+  }
+]

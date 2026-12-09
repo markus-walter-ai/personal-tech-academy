@@ -1,0 +1,19 @@
+[
+  {
+    "id": "shared-secrets-l1-interview",
+    "topic_id": "shared-secrets",
+    "level": 1,
+    "type": "interview",
+    "competency": "theory",
+    "question": "Why give each caller a different key?",
+    "expected_concepts": [
+      {
+        "concept": "Separate identity, permissions and revocation; one compromised key does not have to affect every caller.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/answers.md"
+  }
+]

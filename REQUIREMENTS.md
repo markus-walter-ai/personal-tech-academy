@@ -88,3 +88,12 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-29 | Orientation before example | Topic and theory-level entries start with a plain general definition, motivation, meaningful concept overview and clear reading path. Every example is explicitly identified and its actors introduced before use. Implementation entries explain the result and plan before the lab. |
 | DID-30 | Separate guided reading from lookup | The core path is short, coherent, and sufficient for all declared outcomes and checks. Exhaustive comparison and optional provider/legacy detail have a labeled reference path; preserve useful knowledge and existing stable IDs. |
 | DID-31 | Cold-start verification | Reviewer answers what/why/main families or parts/next step using only the actual opening, then performs full-page review. Missing orientation, unexplained actors or a mandatory reference detour block READY. Receipt records prefix and example evidence; the pilot rejects missing or out-of-order opening sections mechanically without claiming comprehension. |
+
+## Breadth, problem derivation and essential depth (DID-32–35)
+
+| ID | Requirement | Acceptance evidence |
+| --- | --- | --- |
+| DID-32 | Navigable technology landscape and prioritized scope | Map families/parts and overlaps; distinguish essential objectives from recognition and deferred depth. Existing canonical nodes reused; relevant missing depth explicitly planned. |
+| DID-33 | Derive the problem before introducing the solution | Labeled minimal baseline, intended result, actual failure, simplest correction, remaining limit and reason for the next mechanism. Do not invent a failure or claim every newer option is better. |
+| DID-34 | Real depth for essential concepts | Each selected technology has level-appropriate mechanism, actors, concrete input/action/result, failure or limitation, alternatives and check. Level 2 includes technical sequence/data and lifecycle; runnable and production depth are separate. No claim of depth from a glossary row. |
+| DID-35 | Depth and coverage gate | Plan names current-level essentials and recognition/deferred items. Review evidence maps each essential to a real section, mechanism, worked example/result and failure/limit. Missing coverage blocks READY; comparisons use a consistent scenario. Do not require exhaustive deep dives. |
