@@ -21,3 +21,5 @@ Apply DID-26: check each relevant generic example has an immediately following c
 Apply DID-27: check the diagram answers one learning question, actors and directions match the prose, labels remain readable, colors have text equivalents, and comparisons share a visual grammar. Check actual narrow, tablet and desktop rendering; document viewport, overlaps, clipping and unresolved issues.
 
 Provide section-specific learner-first findings to verify-learning-content. Include a teach-back attempt, the smallest worked example, and the transfer check. Treat a missing essential example or incomprehensible causal step as a blocker. Recheck repaired text in context.
+
+DID-29–31: First review the actual opening only. Answer what, why, main parts/approaches and what to read first. Report the first unexplained term or actor. Reject a case-specific opening, a navigation-only overview, or a reference dump before the mental model. Then check the example is explicitly labeled with purpose, actors and initial state. Verify required assessment answers remain in the core. Review optional lookup links separately. Do not award a pass merely because an overview heading exists.

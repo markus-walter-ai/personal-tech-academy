@@ -17,3 +17,5 @@ Plan a self-contained English reading path. List new core terms in their teachin
 Choose visual explanations or interactive models based on the learning goal, not decoration. Keep the reading path complete without the model.
 
 For architecture principles and patterns, map each generic example to a concrete AWS example per DID-26. Plan service introductions in dependency order. Use the same scenario and observable result. Record exceptions.
+
+Apply orient-learner and DID-29–31 before drafting. Plan a three-minute what/why/concept-map entry, one short core path and separately labeled optional reference material. State which concepts are recognition-only and which must be learned now. The examples, AWS mappings and assessments must follow this plan; no required outcome may depend only on an optional catalogue.

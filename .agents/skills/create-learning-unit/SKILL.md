@@ -15,3 +15,5 @@ Use English and the definition template. Keep terms consistent with the level ch
 Use the shared visual styles and native definition boxes. Use the interactive-example template only where a model supports the unit objective.
 
 Before committing a new or revised unit, use verify-learning-content on the whole unit and its level context. A minimal worked example and a learner answer must follow from the text. Repair and reverify before commit.
+
+Apply DID-29–31 and orient-learner: answer the unit question before its scenario. A reference unit is labeled as lookup material and links back; do not make it the sole source of required core knowledge.

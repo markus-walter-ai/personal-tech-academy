@@ -21,3 +21,5 @@ Explain each arrow. State the actual action, result and failure behavior.
 **Read more:** {{verified_primary_source_links}}
 
 Review: source URL and retrieval date, version if applicable, scenario consistency, clear terminology, service semantics, application responsibilities and limits. Link canonical Academy service topics if present. No required AWS account for a conceptual example. No provisioning or cost claims without approval and evidence.
+
+DID-29–30: Label the AWS block as optional. Keep the generic explanation complete. If the configuration details are long, provide a short same-scenario mapping here and move the configuration to a linked optional unit. Do not require provider knowledge to understand the general concept.

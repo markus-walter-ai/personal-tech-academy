@@ -69,3 +69,7 @@ Automated checks test model calculations and the presence of assets and model ma
 [Zensical customization](https://zensical.org/docs/customization/), [card grids](https://zensical.org/docs/authoring/grids/), [admonitions](https://zensical.org/docs/authoring/admonitions/), accessed 2026-12-08. Existing pinned renderer remains unchanged.
 
 For DID-28, the final verifier checks whether each important diagram teaches a specific idea, whether a minimal example remains understandable without the visual, and whether the rendered labels, arrows and layout are clear. Record actual viewports or state that rendering was unavailable. Missing essential visuals or known misleading diagrams block commit until repaired. Decorative figures are not a substitute for a worked example.
+
+## Orientation and reference navigation (DID-29–30)
+
+Use a small concept map or a short comparison when it answers the learner's first question about the whole topic. Introduce the main categories in plain text before a diagram. Do not use generated navigation or a decorative chart as the overview. Label optional provider examples and reference pages clearly; no mandatory click-through for core objectives. Keep the essential reading path short and show separate reading-time estimates for extensions. Prefer a compact table for a handful of comparable categories, not a dense table of every protocol at the start.

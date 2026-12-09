@@ -9,11 +9,11 @@
   "checks": {
     "comprehension": {
       "status": "pass",
-      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+      "evidence": "REPLACE: actual cold-start prefix what/why/map/next-step evidence; full-page teach-back"
     },
     "minimal_examples": {
       "status": "pass",
-      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+      "evidence": "REPLACE: explicit example label, actor introduction, input/action/result evidence"
     },
     "visuals": {
       "status": "pass",
@@ -21,7 +21,7 @@
     },
     "structure": {
       "status": "pass",
-      "evidence": "REPLACE: file/section and actual evidence or justified not_applicable"
+      "evidence": "REPLACE: orientation order, guided core vs optional lookup and assessed outcome evidence"
     },
     "language": {
       "status": "pass",
