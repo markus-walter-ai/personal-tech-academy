@@ -1,0 +1,24 @@
+- id: m2m-auth-l1-token
+  topic_id: m2m-auth
+  level: 1
+  type: quiz
+  competency: theory
+  question: Which service receives the client secret and which service receives the access token?
+  expected_concepts:
+    - {concept: Authorization server receives client secret, points: 2}
+    - {concept: Protected API receives access token, points: 2}
+  follow_up_questions: [m2m-auth-l1-denied]
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: m2m-auth-l1-denied
+  topic_id: m2m-auth
+  level: 1
+  type: quiz
+  competency: theory
+  question: Why can a valid read-only token fail to delete an order?
+  expected_concepts:
+    - {concept: Token validity does not grant all permissions, points: 2}
+    - {concept: Missing delete permission typically returns HTTP 403, points: 2}
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

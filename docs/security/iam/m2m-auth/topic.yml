@@ -1,0 +1,9 @@
+id: m2m-auth
+title: Machine-to-Machine Authentication
+parent: iam
+type: concept
+available_levels: [1]
+prerequisites: []
+relations:
+  - {type: related, topic_id: oauth2}
+tags: [security, backend, identity, aws]

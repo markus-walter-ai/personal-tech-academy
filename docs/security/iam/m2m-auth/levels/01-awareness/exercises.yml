@@ -1,0 +1,22 @@
+- id: m2m-auth-l1-trace
+  topic_id: m2m-auth
+  level: 1
+  title: Trace access to order 42
+  competency: theory
+  minutes: 10
+  objective: Distinguish client authentication from API authorization
+  setup: No installation. Use the Order Service scenario.
+  instructions:
+    - Draw Billing Service, the authorization server and Order Service.
+    - Label the token request and API request.
+    - Predict the result of a GET request with an expired token.
+    - Predict the result of a DELETE request with a valid read-only token.
+    - Name the AWS mechanism for an IAM-protected API without permanent access keys.
+  success_criteria:
+    - The diagram sends client credentials only to the authorization server.
+    - The API request contains the access token.
+    - Expiry and missing permission are distinguished.
+    - ECS task role and request signing are identified.
+  hints:
+    - Separate proof of identity from the permission to perform an operation.
+  solution_path: solutions/exercise.md

@@ -1,0 +1,14 @@
+- id: m2m-auth-l1-interview
+  topic_id: m2m-auth
+  level: 1
+  type: interview
+  competency: theory
+  question: How would two backend services authenticate without a human login?
+  expected_concepts:
+    - {concept: Separate workload identity, points: 2}
+    - {concept: Client authenticates to authorization server for limited access token, points: 2}
+    - {concept: Protected API validates token and enforces permission, points: 2}
+    - {concept: Alternative is mTLS or platform-issued credentials such as an ECS task role, points: 1}
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md
