@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/security/iam/m2m-auth/topic.yml": "9106cd6b02527b1237fa2ec7f83fd7e5ca918174",
+    "docs/security/iam/m2m-auth/index.md": "aed59b0e3b9246be2533008f8221a6d56e534688",
+    "docs/security/iam/m2m-auth/levels/01-awareness/index.md": "88eb752124f1c6d77c1e6f7a29b2b79496785030",
+    "docs/security/iam/m2m-auth/levels/01-awareness/exercises.yml": "b3a13a5c7a97bc641971fe3844b8207854bde286",
+    "docs/security/iam/m2m-auth/levels/01-awareness/assessment.yml": "5d973be13b5aed69e4353b50843fcddfed89c6cb",
+    "docs/security/iam/m2m-auth/levels/01-awareness/interview-questions.yml": "543a6ac44a6cd3f57d1b40626676d3b3bd5932cc",
+    "docs/security/iam/m2m-auth/levels/01-awareness/solutions/exercise.md": "f7cca2987cb86e15fc76c13f94d0723a82d80e40",
+    "docs/security/iam/m2m-auth/levels/01-awareness/solutions/quiz.md": "287e7b1425d18abb2513c381d582b29141e0e3c2",
+    "docs/security/iam/m2m-auth/levels/01-awareness/solutions/interview.md": "a23f27fb41e07357606c1deba24a6ac654996d8b",
+    "docs/security/iam/index.md": "c1cabe62eabcec0525683b477d593eae1d9c9157"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Level 1 sections 1–3 establish a distinct workload identity, then exchange credentials for access, then verify permission at the API. Teach-back: Billing Service gets a token at the authorization server; Order Service accepts a valid read token but denies deletion. Sections 4–5 explain alternatives and expiry/outage limits without external links."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Section 2 begins with a registered Billing Service, scope orders.read and a 300-second example token. GET /orders/42 returns order 42; DELETE lacks permission. Cognito/API Gateway follows immediately with orders/read. Section 4 pairs temporary workload credentials with an ECS task role and signed GET."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Three Mermaid diagrams chosen for simple ordered message flows and a small graph. Source review confirms defined participants, labeled token/request direction and response paths; surrounding prose explains each diagram. No SVG assets or interactive scripts needed. Browser rendering not inspected."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Topic overview links the self-contained awareness chapter, with problem before mechanism and alternatives. Section 5 leads to checks and separate structured exercises, quiz and interview solutions. One reading path plus practice; no mandatory setup or external reading."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Level uses short English paragraphs and visible definitions for identity, client credentials, authorization server, token, JWT, mTLS, IAM and least privilege. Repair clarified IP address, Cognito registration terms and asymmetric cryptography; removed an unnecessary Fargate reference. STE-inspired, not certified."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "RFC 6749 section 4.4 confirms confidential clients and no usual refresh token; RFC 6750 confirms invalid token 401 and insufficient scope 403 guidance; RFC 9700 and RFC 8705 confirm asymmetric methods and certificate binding. Official Cognito, JWT authorizer, ECS task role and IAM HTTP API docs confirm scopes, client_id fallback and SigV4 execute-api authorization. Added explicit DELETE route protection. No deployment claimed."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "In-page questions and exercise trace secret versus token; a read-only token cannot authorize DELETE, and an expired token normally yields 401. The learner can derive the alternative ECS task-role answer from section 4. Assessment rubrics match separate solutions."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Stable m2m-auth ID matches existing candidate goal, parent iam and related oauth2. No required OAuth prerequisite because chapter explains the flow. Existing OAuth node unchanged; IAM overview translated and links both topics. All ten docs files and exact Git blob IDs fetched; local relative reference path and solution references inspected. Only Level 1 marked available."
+    }
+  },
+  "revisions": [
+    "Round 1 found undefined Fargate, Cognito registration terminology and asymmetric cryptography, and insufficiently explicit DELETE route protection. Removed Fargate, defined terms and clarified route permissions and execute-api permission. Round 2 inspected the revised chapter and associated records."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Consulted eight official RFC Editor and AWS documentation pages on 2026-12-09; checked client credentials grant, bearer errors, asymmetric methods, Cognito scope, JWT authorizer rules, ECS roles and IAM signing."
+    },
+    "runtime": {
+      "status": "not_applicable",
+      "evidence": "Level 1 examples are conceptual HTTP messages and diagrams, not executable labs or deployed AWS resources."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Connector-only authoring; no rendered desktop/tablet/mobile browser review or keyboard test performed."
+    },
+    "automated": {
+      "status": "not_run",
+      "evidence": "Fetched draft Git blobs, inspected heading/fence counts and solution paths. Full repository schema/graph, Zensical build and receipt checker not executed in this connector-only session; PR CI remains required."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No separate reviewer model invocation or actual learner test performed; final semantic gate was a distinct self-review."
+    }
+  },
+  "limitations": [
+    "Awareness only; Levels 2–5 remain planned. No real credentials, deployment, code execution or production competency evidence.",
+    "Rendered diagram legibility and full repository CI remain unverified. Human review required before merge."
+  ]
+}
