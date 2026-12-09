@@ -124,6 +124,14 @@ The gateway rejects a request that does not pass its checks. The Order Service s
 
 **Limit:** Cognito client credentials use a shared client secret. Protect that secret, rotate it, and avoid unnecessary token requests. This is a conceptual architecture, not a deployed AWS system.
 
+## How token terminology fits together
+
+Access token describes the purpose of the credential. Bearer describes how a caller uses it. JWT describes a format. A single credential can be a JWT access token used as a bearer token. An opaque access token can also be a bearer token.
+
+A sender-constrained token requires additional proof from the caller. Examples include a token bound to a client certificate and Demonstrating Proof of Possession (DPoP).
+
+For the wider comparison and historical mechanisms, read [Level 2 — Understanding](../02-understanding/index.md). For an executable local example, read [Level 3 — Implementation](../03-implementation/index.md).
+
 ## 3. What does the API validate?
 
 A signed token can contain the issuer (who issued it), intended audience (who may accept it), expiry time and permissions. The API must trust the issuer and verify the token before it relies on these claims. It must also enforce the required permission.

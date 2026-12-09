@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/security/iam/m2m-auth/index.md": "38a54b943f07c85a94d15d53a394f9250e14b3d4",
+    "docs/security/iam/m2m-auth/levels/01-awareness/index.md": "6a8f6e6cd2918e1ed663d8a3faeb95b9dbe65dc2",
+    "docs/security/iam/m2m-auth/levels/02-understanding/assessment.yml": "4c341d451e7a02e0d55ddab6ade047f45dbd97d5",
+    "docs/security/iam/m2m-auth/levels/02-understanding/exercises.yml": "a70105f72a166b4690b6ea1a1f44a08fe8fbd032",
+    "docs/security/iam/m2m-auth/levels/02-understanding/index.md": "fd4bbb5e74e5b8644ea78c7fc3fb809a45de950f",
+    "docs/security/iam/m2m-auth/levels/02-understanding/interview-questions.yml": "cdce1e7840efa9e0a13928cac04df45780230051",
+    "docs/security/iam/m2m-auth/levels/02-understanding/solutions/exercise.md": "297c5bba2b64f58ad13614666fb376f1610e89b9",
+    "docs/security/iam/m2m-auth/levels/02-understanding/solutions/interview.md": "95b254ce21e7f2112a3f8ea0e3bd2f96a5bdd502",
+    "docs/security/iam/m2m-auth/levels/02-understanding/solutions/quiz.md": "ef40c48e3d0140498890b48b598de033c38d8704",
+    "docs/security/iam/m2m-auth/levels/03-implementation/assessment.yml": "96c20abc5337975961af2df72eed6c25aef8a977",
+    "docs/security/iam/m2m-auth/levels/03-implementation/exercises.yml": "16d24357bb443a21691571bbb62f61b5734003c8",
+    "docs/security/iam/m2m-auth/levels/03-implementation/index.md": "1810c1d71013467b53e7b35b69e58947b8efd6e8",
+    "docs/security/iam/m2m-auth/levels/03-implementation/interview-questions.yml": "51bc2d665fa095ed86a882947ec371bd7f40645f",
+    "docs/security/iam/m2m-auth/levels/03-implementation/lab/order_api.py": "bb2ba2d8d5dad01d998ce90c4fb4d80a7f1a2236",
+    "docs/security/iam/m2m-auth/levels/03-implementation/lab/requirements.txt": "7db6457588c60adbd11383631ad64f26e953b1e7",
+    "docs/security/iam/m2m-auth/levels/03-implementation/lab/test_order_api.py": "f6d26563872148a7d7d47b427271230e77446e84",
+    "docs/security/iam/m2m-auth/levels/03-implementation/solutions/exercise.md": "1b303cd1a94ee1293e97e990a60442e07738444c",
+    "docs/security/iam/m2m-auth/levels/03-implementation/solutions/interview.md": "276f4e5ea7727260b1f01a879c0d5956b58a27f8",
+    "docs/security/iam/m2m-auth/levels/03-implementation/solutions/quiz.md": "9dcbf62279ad0d09258c0eede387f765d1c23526",
+    "docs/security/iam/m2m-auth/topic.yml": "3920ae9d528c84f224f0a267b5b2dcad834ad24a"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Level 1 adds terminology bridge; Level 2 sections 1–3 distinguish purpose, format, presentation, issuance. Teach-back: a JWT bearer access token is one credential described along different axes. API verifies trusted signature and claims, then scope; opaque tokens need a trusted validation path. Level 3 explains code and test fixture before the optional real issuer."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Level 2 uses order 42, illustrative expiry 1800000300, wrong audience and missing scope; examples cover Basic at token endpoint, bearer and DPoP at API, introspection and IAM signing. Level 3 test fixture makes real signed test tokens. Eight exact Python tests passed; deliberately changed test_read scope produced 403 and failed the 200 assertion; restored suite passed."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Level 2 format tree and JWT/introspection/PoP sequences use labeled arrows and explain verifier. AWS examples use simple flows. Level 3 diagram separates test fixture and API; Keycloak sequence shows request and public keys. Mermaid chosen for simple flows; no SVG or widget changes. Rendering not performed."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Level 1 retains content and links deeper levels. Level 2 proceeds from terminology and issuance to validation, alternatives, history, federation and anti-patterns. Level 3 provides local-first runnable lab, code explanation, optional real IdP and cleanup. Each level includes checks and structured exercise, quiz and interview with separate solutions."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "English STE-inspired prose, visible definitions for token, bearer, sender constraint, JWS/JWE, JWKS, PoP, federation and test issuer. Technical abbreviations expanded in context. Older method catalogue and wire examples distinguish credentials from protocol. No formal STE certification claimed."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Verified RFC 6749/6750/9700/7519/8725/9068/7662/7009/7523/8693/8628/8705/9449/9421, historical RFCs 7617/7616/4120/5849/6265/4422/5802/4252/7522, OIDC, SPIFFE, Kubernetes, AWS Cognito/JWT/IAM/ECS/STS/S3, Azure SAS, Keycloak and PyJWT docs. Reviewed bearer versus sender constraint, audience, issuer and scope. Keycloak profile is explicitly provider-specific and not live tested. Lab uses fixed RS256, trusted public key, strict issuer/audience, expiry and scope; not claimed full RFC 9068 compliance."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Level 2 exercise/quiz/interview require distinguishing four dimensions, drawing validation flows and choosing Kerberos vs ECS role. Level 3 exercise deliberately induces 403, then restores passing tests; interview asks how to replace fixture with real issuer. Questions and separate solution records align with objectives."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Existing m2m-auth stable topic ID and Level 1 assessment IDs preserved. available_levels is [1,2,3], parent iam and oauth2 relation unchanged. All new records use stable level-specific IDs and separate solutions. Final candidate diff contains 20 docs files and no deletions; Python blobs match local Git hashes. Earlier receipt remains valid for unchanged files in PR."
+    }
+  },
+  "revisions": [
+    "Added distinction between bearer, JWT, access token and grant to Level 1; reviewed full new levels.",
+    "Expanded historical comparison to include SSH, SASL/SCRAM, SAML OAuth profile and capability URLs; clarified URLs as intentional capability credentials rather than OAuth bearer query parameters. Added recognizable header examples. Rechecked scope and target binding, and the local test's exact file hashes."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Retrieved primary standards and vendor documentation on 2026-12-09; checked JWT profile, DPoP, mTLS, introspection, legacy mechanisms and AWS/Keycloak semantics."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Local Python environment: python -m pytest -q -> 8 passed. Intentional scope change in test_read -> 403 instead of 200, 1 failed / 7 deselected as expected. Restored source -> 8 passed. Git blob hashes for order_api.py and test_order_api.py match candidate. Direct dependencies recorded from installed versions. Optional Keycloak Docker and AWS integration not executed."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Zensical not installed in local runtime; no browser, tablet or mobile rendering/keyboard review performed."
+    },
+    "automated": {
+      "status": "not_run",
+      "evidence": "Candidate tree diff and test file Git hash checks performed; full repository schema/graph, Zensical build and receipt-check script not run in connector session. PR CI remains required."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Distinct self-review; no separate model or actual learner test."
+    }
+  },
+  "limitations": [
+    "Catalogue covers common standard/enterprise mechanisms, not every proprietary token format. Level 4/5 remain planned.",
+    "Local JWT lab tested; real Keycloak and AWS integration are documented but untested. No Docker available in local runtime.",
+    "No full build or rendered review; human approval and CI still required."
+  ]
+}

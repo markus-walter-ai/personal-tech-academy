@@ -1,0 +1,21 @@
+- id: m2m-auth-l2-exercise
+  topic_id: m2m-auth
+  level: 2
+  title: "Classify and compare credentials"
+  competency: architecture
+  minutes: 15
+  objective: "Trace JWT and opaque validation and choose a mechanism"
+  setup: "No installation. Use order 42 from the lesson."
+  instructions:
+    - "Classify a bearer JWT access token across four dimensions."
+    - "Draw JWT and opaque token validation."
+    - "Predict the result for a wrong audience and a missing scope."
+    - "Choose a mechanism for a legacy Windows domain and for an ECS task."
+  success_criteria:
+    - "Four dimensions are distinct."
+    - "Both diagrams identify the verifier."
+    - "Wrong audience and scope are distinguished."
+    - "Kerberos and IAM role with SigV4 are appropriate choices."
+  hints:
+    - "Separate token format from how a caller proves possession."
+  solution_path: solutions/exercise.md
