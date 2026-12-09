@@ -2,7 +2,7 @@
 
 ## What it is
 
-Machine-to-machine authentication (M2M Auth) allows software to identify itself to other software. No human needs to sign in.
+Machine-to-machine authentication (M2M Auth) allows software to identify itself to other software. No human needs to sign in for the machine identity itself. A user may still initiate an operation. The service can act for itself or carry separate verified user context. See the [IAM identity contexts](../../../index.md).
 
 Why is this necessary? A service must not give private data to every application that can reach it. It needs a way to distinguish permitted applications from unknown ones.
 
@@ -39,17 +39,67 @@ flowchart TD
 
 *Every approach must provide a basis for a trust decision.* The protected service accepts the request only if the identity and permission checks pass.
 
-**Reading path:** 15–25 min including a short check. First understand a direct secret, then why a token helps, then the alternatives. No OAuth or AWS knowledge is required.
+**Reading path:** 20–30 min including a short check. First understand a direct secret, then why a token helps, then the alternatives. No OAuth or AWS knowledge is required.
 
 ??? question "Quick check: Is authentication the same as authorization?"
 
     No. Authentication establishes identity. Authorization checks what the caller may do.
 
-## Why use a token instead of a permanent secret?
+## Worked problem: why direct access is not enough
 
-A simple design gives every caller a secret. The receiving service checks that secret on each request. This works, but each receiving service must manage the credential. A stolen permanent secret may remain useful until it is disabled.
+This is a fictional example, not a production design. Application A is Billing Service, a reporting job allowed to read orders. Application C is an unknown application. The Order Service is the receiving API (Application Programming Interface).
 
-A different design uses a trusted server to issue a short-lived access token. The caller proves its identity to that server. The caller then presents the token to the protected API (Application Programming Interface). The API checks the token and its permissions.
+Both callers send the same HTTP request, GET /orders/42. At first, the Order Service has no authentication and simply returns order 42 to any reachable caller. It cannot tell the permitted job from the unknown application.
+
+```mermaid
+flowchart TD
+    A[Application A] -->|GET order 42| O[Order Service without checks]
+    C[Unknown Application C] -->|GET order 42| O
+    O -->|Same response| A
+    O -->|Same response| C
+```
+
+*The same request yields the same private data in this deliberately unsafe example.* The desired result is 200 for A and rejection for C.
+
+### Step 1: Give each caller a secret
+
+A simple API key is a secret string assigned to a caller. The receiver registers the key and its permitted actions. A sends its own key. C has no key. The server validates the credential before returning data. It also checks read permission.
+
+```http
+GET /orders/42 HTTP/1.1
+Host: orders.example.invalid
+X-API-Key: EXAMPLE_KEY
+```
+
+This is an illustrative header, not a usable credential. Both requests must use HTTPS (HTTP over Transport Layer Security). With a valid read key, A gets order 42. With no valid key, C is rejected (401 in this example).
+
+```mermaid
+flowchart TD
+    A[Application A] -->|GET with valid key| O[Order Service]
+    C[Application C] -->|GET without key| O
+    O -->|200 order 42| A
+    O -->|401 rejected| C
+```
+
+The key identifies a registered caller by possession. It does not prove which running process actually holds it. If C steals A's key, it may impersonate A until that key is disabled. Learn storage, rotation and Basic Authentication in the [shared secrets chapter](../../shared-secrets/index.md).
+
+### Step 2: Separate identity proof from API access
+
+Now imagine ten APIs. Each must know which caller is allowed. Distributing every permanent secret to every API increases management effort and the impact of a leak. One alternative is to let a trusted authority verify the caller once and issue a limited credential, a token. The caller presents the token to the API instead of its original secret. The API can verify a token against shared trust rules.
+
+If the token is valid for five minutes and grants read access only, the API can reject a request after expiry or for a different operation. A bearer token can be presented by whoever possesses it. A copied bearer token can still be used during its lifetime. The permanent client credential still needs protection. This is a trade-off, not an automatic security guarantee.
+
+### Step 3: Require key proof, or let the runtime manage identity
+
+To reduce reliance on copyable secrets, the caller can prove that it controls a private key. A certificate binds a public key to an identity. Mutual TLS can authenticate both peers during connection setup. A token can also require separate key proof.
+
+In cloud or container systems, the runtime may supply temporary credentials to the application. This can remove a permanent credential from the application's configuration, but the platform trust policy and target permissions remain essential.
+
+??? question "Quick check: Why is a short-lived token not a complete solution?"
+
+    It reduces the useful lifetime of a copied token but does not stop someone from using a valid bearer token during that time. The issuer, API checks and original credentials still need protection.
+
+## What is an access token?
 
 !!! note "Definition: Access token"
 
@@ -63,7 +113,7 @@ A different design uses a trusted server to issue a short-lived access token. Th
 
 ## Worked example: two fictional backend services
 
-We will use one small fictional example for the rest of the chapter. It is not a real deployment.
+We continue the fictional example with Application A (Billing Service) and Order Service. It is not a real deployment.
 
 - **Billing Service:** the caller. It needs to read one order.
 - **Order Service:** the protected API. It stores or returns order information.
@@ -209,7 +259,7 @@ Exact responses depend on the protocol and API. Do not keep retrying a request w
 
 [Practice](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml). Continue to [Level 2](../02-understanding/index.md) when you can explain the two requests without the diagram.
 
-The [reference system](../../../../../reference-system/index.md) is fictional. [Level 2](../02-understanding/index.md) covers detailed validation, older mechanisms and alternatives.
+For separate technical explanations, return to the [technology map](../../index.md). The [reference system](../../../../../reference-system/index.md) is fictional. [Level 2](../02-understanding/index.md) covers detailed validation, older mechanisms and alternatives.
 
 ## Sources
 

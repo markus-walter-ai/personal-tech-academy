@@ -19,3 +19,5 @@ Choose visual explanations or interactive models based on the learning goal, not
 For architecture principles and patterns, map each generic example to a concrete AWS example per DID-26. Plan service introductions in dependency order. Use the same scenario and observable result. Record exceptions.
 
 Apply orient-learner and DID-29–31 before drafting. Plan a three-minute what/why/concept-map entry, one short core path and separately labeled optional reference material. State which concepts are recognition-only and which must be learned now. The examples, AWS mappings and assessments must follow this plan; no required outcome may depend only on an optional catalogue.
+
+DID-32–35: Plan essential objectives, recognition-only topics and deferred depth before drafting. Use map-technology-landscape, derive-problem and design-learning-progression. Avoid a full lesson for every historical method. Keep the parent outcomes self-contained.

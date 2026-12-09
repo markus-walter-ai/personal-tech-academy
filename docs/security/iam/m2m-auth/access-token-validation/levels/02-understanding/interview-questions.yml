@@ -1,0 +1,19 @@
+[
+  {
+    "id": "access-token-validation-l2-interview",
+    "topic_id": "access-token-validation",
+    "level": 2,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "Compare local signature checking and introspection during an issuer outage.",
+    "expected_concepts": [
+      {
+        "concept": "Local validation can continue with cached trusted keys until token expiry; fresh introspection may fail and caching has freshness trade-offs.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/answers.md"
+  }
+]

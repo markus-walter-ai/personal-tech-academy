@@ -73,3 +73,7 @@ For DID-28, the final verifier checks whether each important diagram teaches a s
 ## Orientation and reference navigation (DID-29–30)
 
 Use a small concept map or a short comparison when it answers the learner's first question about the whole topic. Introduce the main categories in plain text before a diagram. Do not use generated navigation or a decorative chart as the overview. Label optional provider examples and reference pages clearly; no mandatory click-through for core objectives. Keep the essential reading path short and show separate reading-time estimates for extensions. Prefer a compact table for a handful of comparable categories, not a dense table of every protocol at the start.
+
+## Problem and solution comparisons (DID-33–34)
+
+Use the same actors, operation and labels before and after a design change. Make success and failure explicit in text, not color alone. A simple sequence or flow is suitable for a conceptual mechanism; use curated SVG where exact aligned comparisons are essential. Do not add a diagram for every recognition-only row. Explain what changes and why the remaining limitation motivates the next design.

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "access-token-validation-l1-interview",
+    "topic_id": "access-token-validation",
+    "level": 1,
+    "type": "interview",
+    "competency": "theory",
+    "question": "Who checks an access token?",
+    "expected_concepts": [
+      {
+        "concept": "The protected API or its trusted authorization boundary checks validity, intended recipient and permissions.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/answers.md"
+  }
+]

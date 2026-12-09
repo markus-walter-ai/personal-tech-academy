@@ -1,0 +1,19 @@
+[
+  {
+    "id": "oauth2-l2-interview",
+    "topic_id": "oauth2",
+    "level": 2,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "How would you authenticate a confidential client without sharing a signing secret?",
+    "expected_concepts": [
+      {
+        "concept": "Use private_key_jwt or mTLS where supported; register the public key or certificate identity and validate the client proof according to the protocol.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/answers.md"
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "workload-identity-l1-quiz",
+    "topic_id": "workload-identity",
+    "level": 1,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Does platform identity remove all need for permissions?",
+    "expected_concepts": [
+      {
+        "concept": "No. The target still checks what the assigned identity may do.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 2,
+    "solution_path": "solutions/answers.md"
+  }
+]

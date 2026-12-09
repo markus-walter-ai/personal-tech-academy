@@ -1,0 +1,22 @@
+[
+  {
+    "id": "access-token-validation-l2-exercise",
+    "topic_id": "access-token-validation",
+    "level": 2,
+    "title": "Trace the worked mechanism",
+    "competency": "architecture",
+    "minutes": 15,
+    "objective": "Trace signature and claim checks, key rotation, introspection and sender-constrained token boundaries.",
+    "setup": "No installation; use the fictional lesson scenario.",
+    "instructions": [
+      "Trace the example at 1800000100, at 1800000301 and with only orders.write."
+    ],
+    "success_criteria": [
+      "First can succeed if all checks pass; second is expired; third lacks read permission and is denied."
+    ],
+    "hints": [
+      "Trace the caller, receiver, credential and permission."
+    ],
+    "solution_path": "solutions/answers.md"
+  }
+]

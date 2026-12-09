@@ -2,7 +2,10 @@ id: oauth2
 title: OAuth 2.0
 parent: authorization
 type: standard
-available_levels: [1]
+available_levels: [1, 2]
 prerequisites: []
-relations: []
+relations:
+  - {type: related, topic_id: m2m-auth}
+  - {type: related, topic_id: access-token-validation}
+  - {type: related, topic_id: mutual-tls}
 tags: [security]

@@ -28,7 +28,7 @@ L1: Problem, Nutzen, mentale Modelle, Grenzen, einfache Zuordnung. L2: interne K
 Referenzsystem ist ein fiktiver Order Service. Start mit einer HTTP-Anwendung, erweitere schrittweise: Container, Cluster, stabile Erreichbarkeit, Datenhaltung, Identity, Delivery, Telemetrie. Nur aktuell benötigte Bausteine im Diagramm zeigen. Geplante Komponenten und demonstrative Ersatzanwendungen markieren. Keine realen Arbeitgeberdaten. Keine zusätzliche Plattform nötig, um Theorie zu lesen.
 
 ## Didactic Quality Gate
-Der Review ist unabhängig von der Autorrolle, soweit möglich; ein Selbstreview ersetzt keinen Lernertest. Prüfe jede Einheit gegen DID-01–15: Terminologie vor Gebrauch, lückenlose Kausalkette, Diagrammtexte, konsistente Beispielwerte, passende Quellen, erreichbare Links, Ziel-Check-Mapping, Lösungen, realistischer Aufwand. Dokumentiere konkrete Fundstellen und Korrekturen, fehlende Prüfungen und offene Fragen. Technische CI validiert Strukturen, nicht Verständnis. Human Review und realer Lernversuch bleiben erforderlich. Kein automatischer Merge.
+Der Review ist unabhängig von der Autorrolle, soweit möglich; ein Selbstreview ersetzt keinen Lernertest. Prüfe jede Einheit gegen DID-01–15: Terminologie vor Gebrauch, lückenlose Kausalkette, Diagrammtexte, konsistente Beispielwerte, passende Quellen, erreichbare Links, Ziel-Check-Mapping, Lösungen, realistischer Aufwand. Dokumentiere konkrete Fundstellen und Korrekturen, fehlende Prüfungen und offene Fragen. Technische CI validiert Strukturen, nicht Verständnis. Human feedback remains important; never claim an unperformed learner test. Reviewed routine changes may merge after successful CI under the owner's standing authorization in AUTO_MERGE.md; do not bypass required reviews.
 
 ## Feedback
 Nach jeder Einheit: Was konnte ich erklären? Wo musste ich suchen? Welche Begriffe oder Pfeile waren unklar? Nenne die Unit-ID und konkrete Stelle. Korrektur im Quelltext, nicht bloß mehr Umfang. Persönliche Ergebnisse privat halten. Die Academy misst nachgewiesene Kompetenz getrennt von gelesenen Seiten.
@@ -92,3 +92,31 @@ Before reading beyond the overview, the verifier must act as a new learner openi
 ### Regression example
 
 Unacceptable opening: "The Billing Service must read order 42 from the Order Service." This assumes a scenario before defining the subject. Better: "Machine-to-machine authentication lets software prove its identity to another system without a human signing in." Explain why and map shared secrets, tokens, key proof and platform identity. Then label the fictional Order Service example and introduce its actors. See templates/unit/learning-entry.md. Treat this as a reusable design pattern, not a requirement to use authentication categories in other topics.
+
+## Version 2.9 — Essential depth, not encyclopedic depth
+
+The orientation-first contract v2.8 remains in effect. Breadth and depth are separate design decisions. A learner needs a meaningful technology map, but does not need a full course for every historic or proprietary mechanism.
+
+### Design the scope before authoring
+
+Use map-technology-landscape and design-learning-progression. Identify the main families, important components, distinct dimensions and their overlaps. Inspect the existing graph before choosing canonical nodes. Classify each meaningful item as:
+
+- Essential: required for the learner's current goal and level. Teach it with a mechanism, worked result, failure/limit and check.
+- Recognition: a name, plain meaning, typical use and important boundary; no mandatory deep dive.
+- Deferred: relevant but outside this level or request. State what is planned rather than claiming coverage.
+
+Select a small essential set (normally one to six learning objectives for a level). Explain the choice using learning goals, practical relevance, prerequisite value and conceptual coverage, not claimed popularity without evidence. A narrow technology need not invent alternatives. Deep dives for independent, reusable technologies belong in their canonical topic, with links from broader topics. Reuse an existing topic; do not duplicate it under every family. Use the existing five levels and stable paths. Never mark levels available before their teaching, assessment and solution files exist.
+
+### Derive the problem, then the mechanism
+
+After the orientation, show the smallest initial situation without the new technology. Name the intended result and demonstrate what goes wrong. Introduce the simplest reasonable correction; show its result and remaining limitation. Introduce another mechanism only when that limitation or changed requirement creates a reason. Do not frame modern technology as always safer or force artificial historical stages. Use the same fictional actors and operation for the contrast. For M2M, two callers send the same unprotected GET; a per-service key makes the receiver distinguish them; key distribution and copied keys motivate limited tokens and proof of possession; platform identity changes how credentials are sourced.
+
+### Technical deep dive
+
+Use templates/unit/technology-deep-dive.md. An essential Level 2 technology page explains purpose, prerequisites, actors and trust boundaries, exact sequence and data, validation and permission decisions, failure, lifecycle and a comparison with an alternative. Include a small conceptual example, diagram when useful, and a transfer check; add AWS mapping when relevant. Level 3 adds runnable implementation with evidence, Level 4 production diagnosis, Level 5 architecture decisions. Do not describe a conceptual HTTP example as an executed lab or claim production depth. A glossary/table row is recognition, not a deep dive. Avoid overlong required paths; place independent technology chapters behind navigable links, keeping parent-level outcomes self-contained.
+
+### Coverage gate
+
+The reviewer must trace each essential objective to the actual section, explain the mechanism and a concrete example result, and identify a meaningful failure or limit. Record a named coverage decision in structure/consistency evidence, not a count of mentions. Check that deferred depth is honestly labeled. A promised essential topic without teaching or a false deep-dive label requires revision. For comparisons use the same operation, comparable requirements and explicit assumptions. See DID-32–35.
+
+The single-topic Level 1 pilot plans its own essential objectives and recognition items; it must not generate extra topics or higher levels automatically. Its existing planning and final-review calls carry the scope plan and evidence. No extra model call, new runtime or relaxed publication policy is required.

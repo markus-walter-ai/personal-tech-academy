@@ -1,0 +1,22 @@
+[
+  {
+    "id": "oauth2-l2-exercise",
+    "topic_id": "oauth2",
+    "level": 2,
+    "title": "Trace the token lifecycle",
+    "competency": "architecture",
+    "minutes": 15,
+    "objective": "Trace client authentication, token issuance and API validation",
+    "setup": "No installation; fictional Order Service",
+    "instructions": [
+      "Draw the token request and API request. Explain why a request at 10:06 with the token issued at 10:00 is rejected."
+    ],
+    "success_criteria": [
+      "Client authenticates at the token endpoint and obtains a 300-second read token. It sends that token to the API. At 10:06 the token has expired; request a fresh token."
+    ],
+    "hints": [
+      "Separate the two requests and calculate expiry."
+    ],
+    "solution_path": "solutions/answers.md"
+  }
+]

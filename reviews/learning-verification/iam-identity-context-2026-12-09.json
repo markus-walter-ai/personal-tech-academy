@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/security/iam/authorization/oauth2/index.md": "24d1b27467935848be3273068575dbeb3f4a11c9",
+    "docs/security/iam/authorization/oauth2/levels/01-awareness/assessment.yml": "31bd037ee2a7a40e00a0867de08db66f060b0ef3",
+    "docs/security/iam/authorization/oauth2/levels/02-understanding/assessment.yml": "dbcdbd50d6809f501f38a3094c2f86b27128021c",
+    "docs/security/iam/authorization/oauth2/levels/02-understanding/index.md": "c138a8d2ef836513be9c7f96e384bf3ce6db90c6",
+    "docs/security/iam/authorization/oauth2/levels/02-understanding/solutions/answers.md": "3b8a5c629d48021f8420b03404f56ade8e61a2e0",
+    "docs/security/iam/index.md": "52c46997e7dc67dfe46d517d3c9bb5145dc47f6a",
+    "docs/security/iam/m2m-auth/index.md": "0f32e16132937db3a53b4b54689ec382878695f6",
+    "docs/security/iam/m2m-auth/levels/01-awareness/index.md": "4dff6dc5d2c394b0bd0e1389cd7ec422abc517d9",
+    "docs/security/iam/m2m-auth/levels/02-understanding/index.md": "4490607a349a4c1077cce304ec2189dcb529a78c"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Prefix-first read: IAM entry defines identity and authorization, distinguishes user, machine and delegated contexts, then names Alice, Customer Backend and Billing before examples. M2M overview and Levels 1–2 clarify that own service identity needs no human sign-in, even when a user initiates the operation. OAuth L2 separates the new delegation case from the existing app-only flow."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "IAM invoice 42 contrasts direct user access, scheduled job and delegated service call. OAuth L2 'Delegated access: when the user and service both matter' derives the wrong-audience failure, compares token forwarding and mTLS, shows a conceptual RFC 8693 form request with subject and actor token types and a target-specific JWT claim set. Explicit result: read invoice 42 if permitted, deny invoice 99. All credentials fictitious; existing lab unchanged."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Three small IAM Mermaid flows and OAuth exchange sequence identify introduced actors, user and service context, validation and result. Captions distinguish logical identities from two actual tokens. Reviewed diagram source only; no rendered browser or tablet inspection."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "IAM landing page provides context overview above M2M and links to canonical OAuth; M2M core keeps previous learning outcomes and adds brief identity distinction. OAuth L2 retains original Client Credentials example and adds an explicitly separate delegation section, technical mechanism, failure boundary and transfer check. No extra topic or fabricated implementation level. Existing canonical URLs and all original IDs preserved."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "English STE-inspired direct definitions and labeled fictional cases. PAT, PKCE, OIDC, JWT and mTLS expanded or explained; subject, actor and immediate presenter distinguished. App-only access is not a user identity. No claim of formal STE certification."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Checked RFC 6749 and RFC 8693, including sections 1.1, 2 and 4.1 on client grant, subject_token, actor_token and act claim; GitHub PAT and App permission docs; Microsoft OBO documentation. Exchange may deny or narrow access; actor token optional in protocol, issuer must establish authority; act is not proof of bearer presenter. Forward only a target-valid token. Distinguish OIDC ID token and access token. Confused deputy example requires actual object permission and applicable service permission. No provider support assumed. No live token exchange."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "IAM quick check asks whether a Customer Backend audience token can be forwarded to Billing and whether a Client Credentials token identifies Alice. OAuth L2 in-page question and new oauth2-l2-delegated-access quiz test app-only versus delegated/context-preserving options and object/actor permission. Separate solution explains the correct answer. OAuth L1 'No' quoted as a YAML string without changing question or scoring."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Nine revised docs files, no deletions. IAM overview, M2M map/Levels 1–2, OAuth topic/Level 2 and assessments/solutions align. Relative links and paired code fences checked across seven revised Markdown files. Existing essential-depth review receipt remains applicable to unchanged files; this receipt covers their revised blobs plus IAM. User-approved merge policy is independent of semantic readiness; no claim that repository settings changed."
+    }
+  },
+  "revisions": [
+    "Round 1 added IAM overview and separate concrete delegation flow with audience mismatch, explicit subject and actor and confused-deputy contrast; repaired OAuth Level 1 YAML scalar No as quoted text after CI failure.",
+    "Round 2 clarified PKCE, ID token purpose, actor claim versus presenter proof, optional provider OBO, updated OAuth reading-time estimate, checked relative links and code fences and preserved assessment identities."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Retrieved RFC 6749 and RFC 8693 and GitHub PAT/App permissions and Microsoft OBO sources on 2026-12-09; official references in chapters. Existing technical material retained without exhaustive fresh audit."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "No executable lab changed; no live delegated token exchange, mTLS connection or cloud deployment executed."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "No browser/tablet rendering inspected before push; documentation CI and human reading review remain necessary."
+    },
+    "automated": {
+      "status": "not_run",
+      "evidence": "Prior PR #17 CI: agent tests passed, overall unit suite failed because YAML No parsed as Boolean in OAuth L1 assessment. Corrected exact scalar to quoted string. Verified nine changed docs blobs, seven Markdown links/fence pairs, new quiz JSON structure and matching solution path. Full suite and build must run for new head; previous failed CI is not a passing result."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Self-review only; original user feedback motivated the identity distinction, not a human trial of revised material."
+    }
+  },
+  "limitations": [
+    "Conceptual identity and delegation examples only, no live exchange or new implementation lab.",
+    "Native GitHub auto-merge is disabled and main is reported unprotected; integration lacks repository settings access. Default supervised checked merge policy recorded, no protection bypass or privileged merge workflow.",
+    "CI and rendered learning review are still outstanding for the candidate head."
+  ]
+}

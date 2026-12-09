@@ -48,3 +48,7 @@ Before committing learning material, use verify-learning-content to read the fin
 ## Orientation before examples
 
 Use the entry contract in LEARNING_DESIGN.md v2.8. The first paragraph is a direct answer, not a fictional scenario. Give an overview of related concepts in familiar words before a detailed vocabulary list. Expand abbreviations on first substantial use; recognition-only names in a clearly explained overview may be deferred. Put a plain explanation immediately before technical details. Explicitly label a fictional example, introduce its actors, and say what the example will demonstrate. Prefer short paragraphs and a few meaningful categories to a large undifferentiated table.
+
+## Explain causes before adding technologies
+
+Apply DID-33–35. After the overview, state the intended result and the smallest baseline that cannot achieve it. Explain why the first correction helps and what it does not solve. Do not use a list of technology names as a causal explanation. A short meaningful example and contrast are more valuable than unexplained vocabulary. Label recognition-only names and deferred work explicitly.

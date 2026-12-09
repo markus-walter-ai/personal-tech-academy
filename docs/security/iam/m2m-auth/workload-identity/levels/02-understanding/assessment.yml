@@ -1,0 +1,19 @@
+[
+  {
+    "id": "workload-identity-l2-quiz",
+    "topic_id": "workload-identity",
+    "level": 2,
+    "type": "quiz",
+    "competency": "architecture",
+    "question": "Is an AWS STS session token an OAuth bearer access token?",
+    "expected_concepts": [
+      {
+        "concept": "No. It accompanies the temporary AWS access key and secret used for request signing.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 2,
+    "solution_path": "solutions/answers.md"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "workload-identity-l1-exercise",
+    "topic_id": "workload-identity",
+    "level": 1,
+    "title": "Classify the example",
+    "competency": "theory",
+    "minutes": 10,
+    "objective": "Identify the workload, credential issuer and target and distinguish temporary credentials from permanent keys.",
+    "setup": "No installation; use the fictional lesson scenario.",
+    "instructions": [
+      "Identify the credential issuer, caller and receiver in the Billing example."
+    ],
+    "success_criteria": [
+      "The trusted platform supplies credentials; Billing Service uses them; Order Service verifies them and checks permission."
+    ],
+    "hints": [
+      "Trace the caller, receiver, credential and permission."
+    ],
+    "solution_path": "solutions/answers.md"
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "mutual-tls-l2-interview",
+    "topic_id": "mutual-tls",
+    "level": 2,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "How can mTLS and OAuth work together?",
+    "expected_concepts": [
+      {
+        "concept": "mTLS can authenticate the OAuth client and optionally bind the access token to the client's certificate; the API still checks token validity and permission.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/answers.md"
+  }
+]

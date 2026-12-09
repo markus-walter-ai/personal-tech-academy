@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mutual-tls-l1-exercise",
+    "topic_id": "mutual-tls",
+    "level": 1,
+    "title": "Classify the example",
+    "competency": "theory",
+    "minutes": 10,
+    "objective": "Explain the difference between ordinary HTTPS and mTLS and identify certificate, key and permission.",
+    "setup": "No installation; use the fictional lesson scenario.",
+    "instructions": [
+      "Classify a trusted read-only client, an unknown certificate and a trusted client without read permission."
+    ],
+    "success_criteria": [
+      "The first gets 200; the second can fail TLS establishment; the third can connect but receives 403 under the example policy."
+    ],
+    "hints": [
+      "Trace the caller, receiver, credential and permission."
+    ],
+    "solution_path": "solutions/answers.md"
+  }
+]

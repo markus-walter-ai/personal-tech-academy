@@ -1,0 +1,19 @@
+[
+  {
+    "id": "mutual-tls-l2-quiz",
+    "topic_id": "mutual-tls",
+    "level": 2,
+    "type": "quiz",
+    "competency": "architecture",
+    "question": "What should a caller do when its server certificate check fails?",
+    "expected_concepts": [
+      {
+        "concept": "Check the expected identity, trust chain, validity and configuration; do not disable certificate validation.",
+        "points": 3
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 2,
+    "solution_path": "solutions/answers.md"
+  }
+]

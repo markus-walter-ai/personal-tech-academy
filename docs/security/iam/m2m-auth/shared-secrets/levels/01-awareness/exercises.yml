@@ -1,0 +1,22 @@
+[
+  {
+    "id": "shared-secrets-l1-exercise",
+    "topic_id": "shared-secrets",
+    "level": 1,
+    "title": "Classify the example",
+    "competency": "theory",
+    "minutes": 10,
+    "objective": "Distinguish a registered API key from HTTP Basic and explain why HTTPS and separate permissions are necessary.",
+    "setup": "No installation; use the fictional lesson scenario.",
+    "instructions": [
+      "Classify requests with an active read key, no key, and a valid key without read access."
+    ],
+    "success_criteria": [
+      "In the illustrative design: 200, 401 and 403 respectively."
+    ],
+    "hints": [
+      "Trace the caller, receiver, credential and permission."
+    ],
+    "solution_path": "solutions/answers.md"
+  }
+]

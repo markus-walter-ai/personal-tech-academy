@@ -16,7 +16,7 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | RES-02 | Hintergrundverarbeitung mit GitHub Actions | Freigegebenes Issue startet Worker unabhängig vom Laptop |
 | RES-03 | Knowledge Architect prüft Bestand, Einordnung, Voraussetzungen, Redundanz | Plan benennt neue/geänderte Nodes und Begründung |
 | RES-04 | Research Agent nutzt offizielle Quellen, Standards, Primärquellen | Quellen-URL, Versionsstand, Prüfdatum, Unsicherheit dokumentiert |
-| RES-05 | Agent erstellt Kapitel, Diagramme, Übungen und Interviewfragen bis zum benötigten Ziellevel | PR mit vollständigem Diff, kein Auto-Merge |
+| RES-05 | Agent erstellt Kapitel, Diagramme, Übungen und Interviewfragen bis zum benötigten Ziellevel | PR mit vollständigem Diff; Auto-Merge nach erfolgreicher Prüfung gemäß OPS-03 |
 | RES-06 | Review Agent prüft Fakten, Didaktik, Struktur, Sicherheit und Redundanz | Review und deterministische Checks vor Freigabe |
 | RES-07 | AGENTS.md und aufgabenspezifische SKILL.md samt Templates verpflichtend laden | PR nennt Skills, Ausgangsrevision und Checks; fehlende Regeln blockieren |
 | RES-08 | Deduplikation, Budget, Timeout, Wiederanlauf, Fehlerstatus | Doppelte Events erzeugen keine doppelten PRs |
@@ -42,7 +42,7 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | ASM-09 | Persönliche Antworten, Evidenz und Lernfortschritt getrennt, privat, exportierbar und löschbar | Keine Rohantworten in Fachrepo/HTML |
 | OPS-01 | PR-CI: Schema, Graph, Links, Markdown/Mermaid, Build, Codebeispiele, Secrets | Ruleset blockiert Merge bei Fehlern |
 | OPS-02 | HTML-Deployment erst nach Merge auf main; geschütztes Ziel | Private Repo-Sichtbarkeit nicht mit Website-Sichtbarkeit gleichsetzen |
-| OPS-03 | Feature Branch, PR, menschliche Freigabe | Kein direkter Push/Auto-Merge auf main |
+| OPS-03 | Feature branch, PR and owner-approved checked merge | Routine requested learning PRs may merge after exact-head semantic review and successful CI. Native auto-merge only with enforced required checks; sensitive changes require specific approval. No direct push or bypass. See AUTO_MERGE.md. |
 | OPS-04 | Least privilege, Secrets, gepinnte Abhängigkeiten, Budget, Logs | Keine Zugangsdaten im Repo oder Prompt |
 | OPS-05 | Portable Datenformate und austauschbare LLM-Anbieter | Wissensbasis ohne Agenten verwendbar |
 | OPS-06 | Zensical zunächst, später optional FastAPI/SQLite | Statisches Lesen ohne Backend möglich |
@@ -88,3 +88,12 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-29 | Orientation before example | Topic and theory-level entries start with a plain general definition, motivation, meaningful concept overview and clear reading path. Every example is explicitly identified and its actors introduced before use. Implementation entries explain the result and plan before the lab. |
 | DID-30 | Separate guided reading from lookup | The core path is short, coherent, and sufficient for all declared outcomes and checks. Exhaustive comparison and optional provider/legacy detail have a labeled reference path; preserve useful knowledge and existing stable IDs. |
 | DID-31 | Cold-start verification | Reviewer answers what/why/main families or parts/next step using only the actual opening, then performs full-page review. Missing orientation, unexplained actors or a mandatory reference detour block READY. Receipt records prefix and example evidence; the pilot rejects missing or out-of-order opening sections mechanically without claiming comprehension. |
+
+## Breadth, problem derivation and essential depth (DID-32–35)
+
+| ID | Requirement | Acceptance evidence |
+| --- | --- | --- |
+| DID-32 | Navigable technology landscape and prioritized scope | Map families/parts and overlaps; distinguish essential objectives from recognition and deferred depth. Existing canonical nodes reused; relevant missing depth explicitly planned. |
+| DID-33 | Derive the problem before introducing the solution | Labeled minimal baseline, intended result, actual failure, simplest correction, remaining limit and reason for the next mechanism. Do not invent a failure or claim every newer option is better. |
+| DID-34 | Real depth for essential concepts | Each selected technology has level-appropriate mechanism, actors, concrete input/action/result, failure or limitation, alternatives and check. Level 2 includes technical sequence/data and lifecycle; runnable and production depth are separate. No claim of depth from a glossary row. |
+| DID-35 | Depth and coverage gate | Plan names current-level essentials and recognition/deferred items. Review evidence maps each essential to a real section, mechanism, worked example/result and failure/limit. Missing coverage blocks READY; comparisons use a consistent scenario. Do not require exhaustive deep dives. |

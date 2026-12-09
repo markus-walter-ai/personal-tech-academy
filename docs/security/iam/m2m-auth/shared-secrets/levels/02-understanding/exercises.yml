@@ -1,0 +1,22 @@
+[
+  {
+    "id": "shared-secrets-l2-exercise",
+    "topic_id": "shared-secrets",
+    "level": 2,
+    "title": "Trace the worked mechanism",
+    "competency": "architecture",
+    "minutes": 15,
+    "objective": "Trace lookup, permission checks, credential storage, rotation and the failure of a copied key.",
+    "setup": "No installation; use the fictional lesson scenario.",
+    "instructions": [
+      "Draw the rotation stages and explain a 401 at 10:06 from an old caller."
+    ],
+    "success_criteria": [
+      "k1 and k2 overlap during migration; k1 disabled at 10:05. The old caller fails authentication."
+    ],
+    "hints": [
+      "Trace the caller, receiver, credential and permission."
+    ],
+    "solution_path": "solutions/answers.md"
+  }
+]
