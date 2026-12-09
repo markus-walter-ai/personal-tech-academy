@@ -15,7 +15,7 @@ flowchart TD
     E --> C[Pre-commit check and commit]
     C --> P[Pre-push check and PR]
     P --> I[CI receipt and build checks]
-    I --> H[Human approval]
+    I --> H[Owner-authorized checked merge]
 ```
 
 The semantic verifier must read the resulting lesson before any commit-creating operation. Use a separate reviewer context if available; otherwise disclose self-review. The default is three total reviews. Fix material problems, then verify again. If blocked, retain the draft outside a commit and report the issue. Do not waive known failures.
@@ -76,3 +76,5 @@ First isolate the actual page prefix through its overview and reading path, befo
 ## Depth and scope evidence (DID-32–35)
 
 Read the selected scope before reviewing. For each current-level essential, find its actual core section, mechanism, worked input/action/result and failure or limit. Test transfer. Check the baseline-to-solution progression and distinguish recognition-only or future depth. Do not require deep dives for every historical term. The worker checks exact essential coverage keys, a real heading in the core page and nonempty mechanism/example/limit evidence. This verifies completeness of the review record, not semantic truth. Record the evidence in structure and scope/consistency checks. Missing or falsely claimed depth is a blocker.
+
+Merge behavior: the owner authorizes routine learning PRs to merge after the semantic receipt and successful exact-head CI. This does not certify human comprehension. Keep required reviews and the rules in AUTO_MERGE.md; if native auto-merge is unavailable, merge only an explicitly checked green PR via the PR API.

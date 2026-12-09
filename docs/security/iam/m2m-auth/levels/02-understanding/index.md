@@ -19,6 +19,8 @@ There are four different questions about a token. Do not mix their answers.
 
 A JSON Web Token (JWT) is a format. A bearer token is a presentation method: the caller presents the token itself. OAuth is a framework that defines how to obtain and use access tokens. These concepts can be combined.
 
+One further question is whose identity the token represents. An app-only Client Credentials token is not automatically a user token. If Billing needs the user and the calling service, use an appropriate delegated token or independently verified service and user context. A token's client_id may identify the OAuth client that obtained it; it does not prove which process presents a bearer token. See the [IAM identity contexts](../../../index.md) and [OAuth Token Exchange](../../../authorization/oauth2/levels/02-understanding/index.md).
+
 **Reading path:** 25–40 min. Learn token validation first, then stronger proof and alternative methods. Use the [authentication catalogue](units/authentication-catalogue.md) for all historical methods and detailed comparisons.
 
 ## Worked example: one access token

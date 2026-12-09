@@ -1,4 +1,4 @@
-"""Bounded Knowledge Creator pilot: one new Level 1 topic, no automatic merge.
+"""Bounded Knowledge Creator pilot: one new Level 1 topic; checked merge policy in AUTO_MERGE.md.
 
 Run from repository root with: python -m agents.knowledge_creator --event <event.json>
 The model has no shell, Git, filesystem, or GitHub tool. It returns candidate data.
@@ -38,7 +38,7 @@ EXTRA = re.compile(
 RULES = (
     "README.md", "AGENTS.md", "REQUIREMENTS.md", "ARCHITECTURE.md", "ROADMAP.md",
     "LEARNING_DESIGN.md", "WRITING_STANDARD.md", "VISUAL_DESIGN.md",
-    "LEARNING_VERIFICATION.md",
+    "LEARNING_VERIFICATION.md", "AUTO_MERGE.md",
 )
 SKILLS = (
     "knowledge-architecture", "learning-planning", "research-technology",

@@ -29,7 +29,7 @@ The pilot creates one new Level 1 topic under an existing parent. It generates a
 1. Review and merge the implementation PR. Keep normal branch protection and required documentation checks.
 2. In repository Settings > Secrets and variables > Actions, add a repository secret OPENAI_API_KEY using an API project key. Do not paste it in issues, chats, files or logs. API usage is billed separately. Review the project budget and rate limits.
 3. In Actions variables, set KNOWLEDGE_CREATOR_MODEL to a model available to your API project that supports the Responses API, JSON mode and web search. Choose and test the model explicitly. No hardcoded model or automatic provider fallback.
-4. In Settings > Actions > General, allow GitHub Actions to create pull requests if you choose to use this workflow. The job uses a repository-scoped GITHUB_TOKEN; no PAT is needed for the pilot. Review whether your repository requires approval to run workflow-created PR checks. Never relax branch protection or permit automatic merge to make this work.
+4. In Settings > Actions > General, allow GitHub Actions to create pull requests if you choose to use this workflow. The job uses a repository-scoped GITHUB_TOKEN; no PAT is needed for the pilot. Review whether your repository requires approval to run workflow-created PR checks. Never relax branch protection to make this work. The native checked auto-merge preference is documented in AUTO_MERGE.md.
 5. Create the label research if missing. Set KNOWLEDGE_CREATOR_ENABLED to true only when you want approved issues to consume API credits. Unset it or set false to stop future triggers.
 6. Open a Research issue using the form. Enter one new topic and select Awareness. Inspect it, then apply the research label yourself. A run appears under Actions > Knowledge Creator (pilot).
 
@@ -41,7 +41,7 @@ Up to 11 model calls, three review rounds (initial + two repairs), four built-in
 
 A fixed research/issue-N branch and check of all matching PRs avoid duplicate publication. Existing branch without PR stops for owner recovery. Failed semantic reviews or structural/build checks stop before commit. A failed push/PR creation may leave a local commit or remote feature branch; inspect and recover manually. A failed or duplicate request does not auto-merge. The issue receives a PR link on success or an Actions link on failure; job logs contain status, not prompt/response bodies.
 
-The default GitHub token can require a human to approve PR workflow execution. If approval is shown, use the PR's Approve workflows to run control. A future GitHub App can replace the token if fully automatic CI initiation is needed. The merge remains manual.
+The default GitHub token can require a human to approve PR workflow execution. If approval is shown, use the PR's Approve workflows to run control. A future GitHub App can replace the token if fully automatic CI initiation is needed. The pilot currently opens a PR without scheduling an unattended merge. A supervising agent merges a reviewed routine PR after checking its exact head and successful CI. Native unattended merge requires the owner to configure and verify the enforced checks in AUTO_MERGE.md.
 
 ## Local development
 
@@ -61,7 +61,7 @@ API contracts reviewed 2026-12-08: [Responses API](https://platform.openai.com/d
 
 ## Orientation-first generation
 
-The Level 1 pilot requires topic and level entries with the first two second-level headings "What it is" and "Overview". The worker rejects empty, missing or out-of-order opening sections or a missing subsequent section before semantic review. The author and reviewers apply DID-29–31 and templates/unit/learning-entry.md. A separate cold-start reviewer receives only the opening prefixes and must answer four questions for each entry independently. Only then do the full technical/didactic reviewer and final verifier receive the complete candidate. The check is not a readability guarantee. Existing-topic edits, higher levels and real labs remain supervised; no auto-merge is introduced. There is one extra model call per structurally valid review round, within the unchanged eleven-call cap. It can reduce the number of full repair rounds; exhaustion blocks publication.
+The Level 1 pilot requires topic and level entries with the first two second-level headings "What it is" and "Overview". The worker rejects empty, missing or out-of-order opening sections or a missing subsequent section before semantic review. The author and reviewers apply DID-29–31 and templates/unit/learning-entry.md. A separate cold-start reviewer receives only the opening prefixes and must answer four questions for each entry independently. Only then do the full technical/didactic reviewer and final verifier receive the complete candidate. The check is not a readability guarantee. Existing-topic edits, higher levels and real labs remain supervised; merge policy is defined in AUTO_MERGE.md. There is one extra model call per structurally valid review round, within the unchanged eleven-call cap. It can reduce the number of full repair rounds; exhaustion blocks publication.
 
 ## Essential depth and scope planning
 

@@ -2,7 +2,7 @@
 
 ## What it is
 
-Machine-to-machine authentication (M2M Auth) allows software to identify itself to other software. No human needs to sign in.
+Machine-to-machine authentication (M2M Auth) allows software to identify itself to other software. No human needs to sign in for the machine identity itself. A user may still initiate an operation. The service can act for itself or carry separate verified user context. See the [IAM identity contexts](../../../index.md).
 
 Why is this necessary? A service must not give private data to every application that can reach it. It needs a way to distinguish permitted applications from unknown ones.
 

@@ -8,7 +8,7 @@ OAuth separates client authentication, authorization and the use of an access to
 
 Register a client, select how it proves its identity, request an access token, and use that token at the API. These are separate decisions. The grant describes how access is obtained; client authentication proves which client requests it; bearer or key-bound presentation describes how the API receives it.
 
-**Goal:** trace the real token exchange, distinguish client authentication methods, explain lifecycle and diagnose errors. **Time:** 25–35 min. Level 1 recommended. No installation; conceptual examples only.
+**Goal:** trace the real token exchange, distinguish client authentication methods, explain lifecycle and diagnose errors. **Time:** 35–45 min, including optional delegation detail. Level 1 recommended. No installation; conceptual examples only.
 
 ## Worked example: one grant, two requests
 
@@ -110,6 +110,79 @@ flowchart TD
 
 *The mapping preserves the same two requests.* This does not claim that Cognito supports every listed client authentication method. Verify supported features before choosing one. For a live local identity-provider extension, use the [Keycloak example](../../../../m2m-auth/levels/03-implementation/units/keycloak-integration.md); that integration remains untested.
 
+## Delegated access: when the user and service both matter
+
+Client Credentials is not a user-token forwarding flow. In the previous example Billing acts for itself. Now consider a different fictional case. Alice asks Customer Backend to read invoice 42 from Billing Service. Alice can read her own invoice, but not invoice 99. Customer Backend also has an independent service identity.
+
+### Start with the simplest valid design
+
+Customer Backend can forward the user's existing access token only if that token is intended for Billing Service and forwarding is allowed. A token issued for Customer Backend alone fails Billing's audience check. Audience (aud) identifies the intended recipient. A bearer token by itself does not prove the immediate service's identity.
+
+A separate mTLS connection can authenticate Customer Backend to Billing. Billing can then validate a user token intended for it and check the service and user permissions. If the connection terminates at a proxy, Billing must obtain the authenticated caller identity through a protected, trusted boundary.
+
+### OAuth Token Exchange (RFC 8693)
+
+!!! note "Definition: Delegation and impersonation"
+
+    Delegation preserves the distinction between the subject and an authorized actor acting for that subject. Impersonation allows the actor to act as the subject without necessarily exposing the actor separately to the receiver.
+
+Customer Backend authenticates to the authorization server. It submits a subject token (Alice's token) and, in this illustrative delegation profile, an actor token (a trusted token representing Customer Backend). An actor token is optional in the general protocol, but the issuer must establish the actor and delegation policy before issuing a token with that meaning.
+
+```mermaid
+sequenceDiagram
+    participant U as Alice's app
+    participant C as Customer Backend
+    participant A as Authorization Server
+    participant B as Billing Service
+    U->>C: User token for Customer Backend
+    C->>A: Client authentication and token exchange
+    A->>A: Validate subject, actor and delegation policy
+    A-->>C: New delegated token for Billing
+    C->>B: GET /invoices/42 with new token
+    B->>B: Verify token, actor, scope, invoice ownership
+    B-->>C: 200 if authorized
+    C-->>U: Invoice 42
+```
+
+*The issuer creates a new credential for the downstream API.* The following is an illustrative HTTPS form request. Each field is shown on its own line for readability; a real form must use proper URL encoding and ampersands. All credential values are placeholders. The client uses its configured authentication method in addition to the exchange parameters.
+
+```text
+grant_type=urn:ietf:params:oauth:grant-type:token-exchange
+subject_token=EXAMPLE_USER_TOKEN
+subject_token_type=urn:ietf:params:oauth:token-type:access_token
+actor_token=EXAMPLE_ACTOR_TOKEN
+actor_token_type=urn:ietf:params:oauth:token-type:access_token
+audience=billing-service
+scope=invoices.read
+```
+
+The issuer validates both input tokens as applicable, verifies the client, and checks whether the actor may act for the subject at the requested target. It can deny the exchange or issue narrower access. The resulting access token could contain these decoded illustrative JWT claims:
+
+```json
+{
+  "iss": "https://issuer.example.invalid",
+  "sub": "alice",
+  "act": {"sub": "customer-backend"},
+  "aud": "billing-service",
+  "exp": 1800000300,
+  "scope": "invoices.read"
+}
+```
+
+The top-level sub identifies the subject, act identifies the current delegated actor, aud names Billing, and scope describes the granted operation. Assume the token is issued at 1,800,000,000 seconds and expires five minutes later. Billing verifies the token's signature, issuer, audience, expiry and expected profile. It enforces actor permission and Alice's access to the actual invoice. A valid token with invoices.read does not grant Alice access to invoice 99.
+
+This is an illustrative claim set, not a complete mandatory JWT profile. Providers do not all issue act claims. The act claim records the issuer's delegation statement; it does not prove the immediate bearer or TLS peer. If the receiving policy needs proof of the presenter, use appropriate sender-constrained credentials or service authentication.
+
+### On-Behalf-Of and limits
+
+Microsoft Entra's On-Behalf-Of (OBO) flow is a provider-specific way for a middle-tier API to obtain a downstream user access token. Do not assume its request parameters or returned claims are identical to RFC 8693. Token exchange is not universally supported. Validate provider capabilities; the earlier Cognito M2M example does not imply support for arbitrary delegation flows.
+
+If only an app-only token reaches Billing, Billing cannot infer Alice's identity. A trusted upstream service may enforce the user policy itself, but must not misuse its broader application permissions. This is the confused deputy risk. Use a verifiable delegation model or independent caller authentication and user context if Billing must enforce both identities. Do not attach an unsigned user ID as proof.
+
+??? question "Quick check: Can the service obtain a Client Credentials token and call any invoice on behalf of Alice?"
+
+    No. The app-only credential grants the service's own access. User-specific authorization must be enforced at the chosen trusted boundary. If Billing must make the user decision, it needs trustworthy user context and the applicable actor policy.
+
 ## Check your understanding
 
 If a client obtains a valid token with orders.read, can it delete an order? Is the client secret sent to the API?
@@ -125,5 +198,7 @@ If a client obtains a valid token with orders.read, can it delete an order? Is t
 ## Sources
 
 [RFC 6749: OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749), sections 2–5 (2012); [RFC 6750: Bearer tokens](https://www.rfc-editor.org/rfc/rfc6750); [RFC 9700: Security BCP](https://www.rfc-editor.org/rfc/rfc9700) (2025); [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html); [RFC 7523: JWT client assertions](https://www.rfc-editor.org/rfc/rfc7523), as updated by [RFC 10070](https://www.rfc-editor.org/info/rfc10070/) (November 2026); [Cognito resource servers and M2M](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html); [API Gateway JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html). Consulted 2026-12-09.
+
+Delegation references: [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693) (2020), sections 1.1, 2 and 4.1; [Microsoft identity platform OBO](https://learn.microsoft.com/en-us/azure/active-directory/develop/active-directory-protocols-oauth-on-behalf-of). Consulted 2026-12-09. No live delegated exchange executed.
 
 All values are illustrative. No live token endpoint or cloud deployment was executed.

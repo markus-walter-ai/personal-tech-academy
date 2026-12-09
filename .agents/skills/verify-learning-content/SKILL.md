@@ -35,7 +35,7 @@ Run at most three reviews by default: initial review plus two repair/review cycl
 
 Before the first commit or API commit-creating write, prepare a final ready receipt from templates/review/learning-verification.json. Record reviewer mode, rounds, revisions, check-specific evidence, test status, remaining non-blocking limitations and exact Git blob IDs for every changed learning file (or deleted). Use reviews/learning-verification/<unique-id>.json. Include the receipt with the exact reviewed content in the same commit. If content changes, reverify and update its receipt. Run the staged check before commit and final branch check before push. A connector-only agent must implement this order before the remote write; local hooks are not executed by remote APIs.
 
-CI validates the report structure and file identity, not comprehension. Never fabricate reviewer independence, executed tests, learner feedback or findings. Human review remains required. Do not merge automatically.
+CI validates the report structure and file identity, not comprehension. Never fabricate reviewer independence, executed tests, learner feedback or findings. Human feedback remains important. Complete owner-authorized routine PRs only after the exact-head CI and merge checks in AUTO_MERGE.md; never bypass required reviews.
 
 ## Mandatory cold-start gate (DID-29–31)
 

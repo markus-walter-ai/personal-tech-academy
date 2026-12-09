@@ -15,5 +15,30 @@
     "follow_up_questions": [],
     "estimated_minutes": 3,
     "solution_path": "solutions/answers.md"
+  },
+  {
+    "id": "oauth2-l2-delegated-access",
+    "topic_id": "oauth2",
+    "level": 2,
+    "type": "quiz",
+    "competency": "architecture",
+    "question": "A user token targets Customer Backend. Billing requires its own audience and user authorization. Does a Client Credentials token preserve the user, and what design can preserve both contexts?",
+    "expected_concepts": [
+      {
+        "concept": "App-only token does not automatically represent the user",
+        "points": 2
+      },
+      {
+        "concept": "Obtain target-specific delegated access under issuer policy or combine a target-valid user token with separately verified service identity",
+        "points": 2
+      },
+      {
+        "concept": "Enforce user object permission and applicable service permission",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 5,
+    "solution_path": "solutions/answers.md"
   }
 ]

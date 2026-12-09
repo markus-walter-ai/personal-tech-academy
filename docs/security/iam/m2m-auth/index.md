@@ -2,7 +2,7 @@
 
 ## What it is
 
-Machine-to-machine authentication is how one software system proves its identity to another, without a person signing in.
+Machine-to-machine authentication is how one software system proves its identity to another, without requiring a person to sign in. A user may still initiate the business operation. M2M establishes the service's own identity; it does not by itself forward or preserve the user's identity. Start with the [IAM identity-context overview](../index.md) if you need to distinguish user, machine and delegated access.
 
 It is needed whenever an application calls a protected service: a backend calls another backend, a scheduled job reads data, or a deployment pipeline uses a cloud API. The receiver must know who makes the request and what that caller may do.
 
