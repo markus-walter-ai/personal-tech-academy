@@ -403,7 +403,7 @@
     "level": 1,
     "title": "Agent patterns Level 1 (understand): workflow patterns, orchestrator-workers, evaluator-optimizer and subagents",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-patterns/levels/01-understand/index.md",
     "exercise_ids": [],
@@ -412,7 +412,7 @@
       "agents-context-engineering-l4-practice"
     ],
     "definition_of_done": "Explain or apply workflow patterns, orchestrator-workers, evaluator-optimizer and subagents at Level 1 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-patterns-l1-practice",
@@ -420,16 +420,22 @@
     "level": 1,
     "title": "Agent patterns Level 1: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-patterns/levels/01-understand/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-patterns-l1-classify"
+    ],
+    "question_ids": [
+      "agent-patterns-l1-difference",
+      "agent-patterns-l1-multi",
+      "agent-patterns-l1-interview"
+    ],
     "depends_on": [
       "agents-agent-patterns-l1-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-patterns-l2-read",
@@ -437,7 +443,7 @@
     "level": 2,
     "title": "Agent patterns Level 2 (trace): workflow patterns, orchestrator-workers, evaluator-optimizer and subagents",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-patterns/levels/02-trace/index.md",
     "exercise_ids": [],
@@ -446,7 +452,7 @@
       "agents-agent-patterns-l1-practice"
     ],
     "definition_of_done": "Explain or apply workflow patterns, orchestrator-workers, evaluator-optimizer and subagents at Level 2 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-patterns-l2-practice",
@@ -454,16 +460,22 @@
     "level": 2,
     "title": "Agent patterns Level 2: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-patterns/levels/02-trace/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-patterns-l2-trace"
+    ],
+    "question_ids": [
+      "agent-patterns-l2-gate",
+      "agent-patterns-l2-brief",
+      "agent-patterns-l2-interview"
+    ],
     "depends_on": [
       "agents-agent-patterns-l2-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-patterns-l3-read",
@@ -471,7 +483,7 @@
     "level": 3,
     "title": "Agent patterns Level 3 (decide): workflow patterns, orchestrator-workers, evaluator-optimizer and subagents",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-patterns/levels/03-decide/index.md",
     "exercise_ids": [],
@@ -480,7 +492,7 @@
       "agents-agent-patterns-l2-practice"
     ],
     "definition_of_done": "Explain or apply workflow patterns, orchestrator-workers, evaluator-optimizer and subagents at Level 3 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-patterns-l3-practice",
@@ -488,16 +500,22 @@
     "level": 3,
     "title": "Agent patterns Level 3: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-patterns/levels/03-decide/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-patterns-l3-record"
+    ],
+    "question_ids": [
+      "agent-patterns-l3-escalation",
+      "agent-patterns-l3-revisit",
+      "agent-patterns-l3-interview"
+    ],
     "depends_on": [
       "agents-agent-patterns-l3-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-security-l1-read",

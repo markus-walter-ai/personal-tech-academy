@@ -1,0 +1,3 @@
+# Interview solution
+
+I first describe the task: are the steps known, can parts run independently, what are volume and value, what does an error cost, and can results be checked. Then I compare at least three candidates, always including the simplest workflow, on cost, predictability and risk. Usually a workflow handles the frequent case and an escalation path sends the rest to an agent or a person. Every model decision gets limits, replies get gates, and actions that move money or data need rules in code or human approval. I write a one-page decision record with options considered and measurable revisit signals.

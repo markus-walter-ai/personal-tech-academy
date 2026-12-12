@@ -1,0 +1,33 @@
+- id: agent-patterns-l2-gate
+  topic_id: agent-patterns
+  level: 2
+  type: quiz
+  competency: implementation
+  question: What is a gate in a workflow, and why is it often plain code?
+  expected_concepts:
+  - concept: Check between two steps that stops or reroutes
+    points: 2
+  - concept: Plain code is free, fast and deterministic
+    points: 2
+  follow_up_questions:
+  - agent-patterns-l2-brief
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-patterns-l2-brief
+  topic_id: agent-patterns
+  level: 2
+  type: quiz
+  competency: implementation
+  question: Which four parts does a good subagent brief contain?
+  expected_concepts:
+  - concept: Objective
+    points: 1
+  - concept: Output format
+    points: 1
+  - concept: Tools and sources
+    points: 1
+  - concept: Task boundaries
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

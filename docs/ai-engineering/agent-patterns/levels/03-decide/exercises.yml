@@ -1,0 +1,21 @@
+- id: agent-patterns-l3-record
+  topic_id: agent-patterns
+  level: 3
+  title: Write a pattern decision record for refund requests
+  competency: architecture
+  minutes: 30
+  objective: Decide and record a pattern with limits and revisit signals
+  setup: No installation. The shop receives 80 refund requests per day. A person checks the order, the return status and the payment, then approves or refuses. Refunds move money.
+  instructions:
+  - Describe the task with the five properties from the lesson.
+  - Compare three candidate patterns in a table.
+  - Choose one and define limits, checks and an escalation path.
+  - Write a decision record with a revisit signal.
+  success_criteria:
+  - The cost of an error is high because money moves.
+  - Candidates include a workflow and one agent.
+  - The refund itself needs human approval or strict rules in code.
+  - The record has options considered and a measurable revisit signal.
+  hints:
+  - Which step must never be decided by the model alone?
+  solution_path: solutions/exercise.md

@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/agent-patterns/index.md": "09eef2759594b38731a50b84ff8f8b57361cec84",
+    "docs/ai-engineering/agent-patterns/levels/01-understand/assessment.yml": "9a251c75b0206c8b305e5352cdb3d105622c260d",
+    "docs/ai-engineering/agent-patterns/levels/01-understand/exercises.yml": "d414e3612ee1af71857edef97104aa1e9093be9e",
+    "docs/ai-engineering/agent-patterns/levels/01-understand/index.md": "aefde5d65f1b89e9dcefa6733ee8e5c7b0931931",
+    "docs/ai-engineering/agent-patterns/levels/01-understand/interview-questions.yml": "8aec197eaba0d9814b6d48d7bac62ed49b1fa005",
+    "docs/ai-engineering/agent-patterns/levels/01-understand/solutions/exercise.md": "1998d36d609dac8db527d447428b650cb404d51c",
+    "docs/ai-engineering/agent-patterns/levels/01-understand/solutions/interview.md": "b55bcdf87e45f9341098625556326e56a6ac45e7",
+    "docs/ai-engineering/agent-patterns/levels/01-understand/solutions/quiz.md": "ddff052b09d3f82a14de52819fae55cc30132cb1",
+    "docs/ai-engineering/agent-patterns/levels/02-trace/assessment.yml": "a09309d230ce913187b36ec920d75ef03fea969b",
+    "docs/ai-engineering/agent-patterns/levels/02-trace/exercises.yml": "e6de34e28364b95ac1dc99cfb0f9bc611aeb6b70",
+    "docs/ai-engineering/agent-patterns/levels/02-trace/index.md": "855fb98dc101350a0d8c003a11d6c3b8c2bff938",
+    "docs/ai-engineering/agent-patterns/levels/02-trace/interview-questions.yml": "6353111588b45b4a94c44815cb0ff4e6180549b2",
+    "docs/ai-engineering/agent-patterns/levels/02-trace/solutions/exercise.md": "550976c324764fd9394d7778013c41523f9e7b49",
+    "docs/ai-engineering/agent-patterns/levels/02-trace/solutions/interview.md": "433a303e88cc055d880edc330c3e3dae35f3f43f",
+    "docs/ai-engineering/agent-patterns/levels/02-trace/solutions/quiz.md": "29855f3b67545455d8e6b0a13cbca214283b570e",
+    "docs/ai-engineering/agent-patterns/levels/03-decide/assessment.yml": "77c53f05268623de0124207d60f8845f87fe2cfd",
+    "docs/ai-engineering/agent-patterns/levels/03-decide/exercises.yml": "cae1621bf9bbe6a9422496574b0a2c3038b90b8f",
+    "docs/ai-engineering/agent-patterns/levels/03-decide/index.md": "af04c22b61ae7aee8f4ca88e16815b752f1800de",
+    "docs/ai-engineering/agent-patterns/levels/03-decide/interview-questions.yml": "1080c84167112d44ef2a3a8fe06f92521464561c",
+    "docs/ai-engineering/agent-patterns/levels/03-decide/solutions/exercise.md": "d1cda18b264957c247f9dd9344de56abb29af4c1",
+    "docs/ai-engineering/agent-patterns/levels/03-decide/solutions/interview.md": "3cf9db3d24e8eafa199f8fc6d4e5d4724104c315",
+    "docs/ai-engineering/agent-patterns/levels/03-decide/solutions/quiz.md": "5f161b2af6109bc661dcb0c4f94874248b07a7f0",
+    "docs/ai-engineering/agent-patterns/topic.yml": "bf3f580b7fd4f9a5be777d9a5bead5d295291f24",
+    "docs/ai-engineering/coverage-plan.md": "daf3d9695c14abbf572f09dc101b7bc76d700373",
+    "docs/ai-engineering/index.md": "61f1711f40bd4bab6179e825420fd00542885fc2"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start: topic page and L1 open with 'What it is' (workflow vs agent vs multi-agent; the choice decides cost, speed, reliability) and 'Overview' with a three-step ladder and numbered path. L2 opens with what is traced; L3 opens with 'What you will decide' and 'Overview'. Same shop support example."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L1: comparison tables and shop examples for each pattern. L2: Python sketches (llm() placeholder, marked as sketch) for routing+chain with a gate, parallel+evaluator loop with a limit; orchestrator sequence; subagent brief table; call-count table. L3: late-delivery task with properties, candidates, limits and a decision record sketch."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Flowcharts <=5 nodes, decision flowchart, one sequence with 3 participants and 7 messages; tables per step; captions as question and answer. check_diagrams pass."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits: L1 5 steps, 3 terms; L2 5 steps, 1 term; L3 4 steps, 2 terms; 5-6 final questions each."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Sentences <=20 words; terms defined before use: Workflow, Agent, Subagent; Gate; Decision record, Escalation path."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Workflow vs agent definitions, five workflow patterns with sectioning/voting and when-to-use from 'Building effective agents' (2024-12-19, fetched 2026-12-12). Multi-agent facts from 'How we built our multi-agent research system' (2025-06-13, fetched 2026-12-12): orchestrator-worker architecture, ~4x tokens agents vs chat, ~15x multi-agent, 90.2% over single agent on internal research eval, poor fit for shared context/dependencies and most coding, brief = objective/output format/tools/boundaries, effort scaling 1 agent 3-10 calls / 2-4 subagents / >10, failure mode 50 subagents, lead agent saves plan to memory. Four agent checks (complexity, value, viability, cost of error) match the Claude API guidance. Call counts in the example are marked as estimates."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Pattern classification exercise, two-pattern trace exercise, refund decision record exercise. Spot-the-mistake questions (agents always better, vague subagent brief, multi-agent because independent)."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New topic agent-patterns (type pattern, levels 1, 2, 3; prerequisites agent-loop L1, context-engineering L1; related agent-frameworks). Unique new IDs; no existing ID changed. Domain page, coverage plan and learning plan updated."
+    }
+  },
+  "revisions": [
+    "Round 1: long sentence in L3 key idea split.",
+    "Round 2: self-review found the L1 Step 2 table showed four of five promised patterns; evaluator-optimizer row added; checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Both Anthropic articles fetched 2026-12-12 via web-fetch; quoted figures checked."
+    },
+    "runtime": {
+      "status": "not_applicable",
+      "evidence": "Conceptual topic; Python snippets are labeled sketches with an llm() placeholder and are not meant to run."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders all three levels; 13 warnings, same set as main. No browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest OK; knowledge_engine 27 topics; lesson limits all level pages; check_diagrams; check_reading_site; check_diagrams --site."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner test."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "Multi-agent figures are Anthropic's internal results for research tasks, not general benchmarks.",
+    "Plan-and-execute is covered only implicitly through orchestrator-workers and the lead agent's plan."
+  ]
+}

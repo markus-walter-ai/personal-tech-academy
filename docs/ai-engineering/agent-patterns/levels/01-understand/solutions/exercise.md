@@ -1,0 +1,3 @@
+# Exercise solution
+
+1 Routing: one classification, then a fixed path per topic. 2 Prompt chaining: translate, then check terms; fixed steps, a gate can check required terms. 3 One agent: customer questions are open and need tools; changes are confirmed first. 4 Evaluator-optimizer: a style guide gives clear criteria for the critic; limit the rounds. 5 Multi-agent (lead agent with subagents) or orchestrator-workers: 40 independent research parts, high enough value. Too complex: a multi-agent system for task 1 would multiply tokens for a single classification and make the result less predictable.

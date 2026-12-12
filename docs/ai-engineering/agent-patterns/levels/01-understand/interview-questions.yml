@@ -1,0 +1,18 @@
+- id: agent-patterns-l1-interview
+  topic_id: agent-patterns
+  level: 1
+  type: interview
+  competency: architecture
+  question: How do you decide between a workflow, an agent and a multi-agent system?
+  expected_concepts:
+  - concept: Start with the simplest; known steps favor workflows
+    points: 2
+  - concept: Agent when steps are unknown, value is high, errors are recoverable
+    points: 2
+  - concept: Multi-agent only for parallel, independent, valuable work
+    points: 2
+  - concept: Name the workflow patterns
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

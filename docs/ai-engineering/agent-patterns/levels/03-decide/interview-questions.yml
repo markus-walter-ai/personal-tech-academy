@@ -1,0 +1,18 @@
+- id: agent-patterns-l3-interview
+  topic_id: agent-patterns
+  level: 3
+  type: interview
+  competency: architecture
+  question: You must automate a support process with an LLM. How do you pick and justify the architecture?
+  expected_concepts:
+  - concept: 'Task properties first: known steps, independence, volume and value, error cost, checkability'
+    points: 2
+  - concept: Compare candidates including the simplest
+    points: 2
+  - concept: Limits, gates, escalation and human approval for risky actions
+    points: 2
+  - concept: Decision record with revisit signals
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

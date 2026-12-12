@@ -1,0 +1,29 @@
+- id: agent-patterns-l3-escalation
+  topic_id: agent-patterns
+  level: 3
+  type: quiz
+  competency: architecture
+  question: What is an escalation path, and why combine it with a workflow?
+  expected_concepts:
+  - concept: Sends cases the pattern cannot handle to a stronger pattern or a person
+    points: 2
+  - concept: Keeps the frequent case cheap and predictable
+    points: 2
+  follow_up_questions:
+  - agent-patterns-l3-revisit
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-patterns-l3-revisit
+  topic_id: agent-patterns
+  level: 3
+  type: quiz
+  competency: architecture
+  question: Why should a pattern decision record contain a revisit signal, and what makes it good?
+  expected_concepts:
+  - concept: Defines when to reopen the decision
+    points: 2
+  - concept: Measurable, such as an escalation or error rate
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
