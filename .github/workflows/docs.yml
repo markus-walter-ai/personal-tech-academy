@@ -40,6 +40,8 @@ jobs:
           REVIEW_BASE: ${{ github.event.pull_request.base.sha }}
           REVIEW_HEAD: ${{ github.event.pull_request.head.sha }}
         run: python scripts/check_learning_review.py --base "$REVIEW_BASE" --head "$REVIEW_HEAD"
+      - name: Check lesson limits on every level page
+        run: find docs -path '*/levels/0*/index.md' -print0 | sort -z | xargs -0 python scripts/check_lesson_limits.py
       - name: Validate static teaching diagrams
         run: python scripts/check_diagrams.py
       - name: Validate and generate knowledge pages
