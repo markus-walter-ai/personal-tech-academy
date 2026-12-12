@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 1,
+  "files": {
+    "docs/security/iam/authorization/oauth2/levels/02-trace/index.md": "8dab5e978c567153950ad0d956256614d4b6a5dc",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/01-understand/index.md": "0983c5879e6b442cc3b0f25cac5932a67d408e11",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/02-trace/index.md": "21b6f5dbb98a00d39d338113ff72645124abfa7b",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/01-understand/index.md": "e3d70684bdacb67f3d717a0491408e49a99197ac",
+    "docs/security/iam/m2m-auth/workload-identity/levels/01-understand/index.md": "44d0e97278fa1481a9e50613cf87dc67dcdbc11e",
+    "docs/security/iam/m2m-auth/workload-identity/levels/02-trace/index.md": "c72d64c869e82ac4b857f2b9a5469e12695e92bc"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Each added example shows an artifact the text already names (DID-43): token validation L1 a real JWT in three parts and its decoded header; L2 a JWKS and a decoded DPoP proof with the cnf.jkt link; OAuth L2 a decoded private_key_jwt assertion with the token request, and the token exchange form fields; shared secrets L1 reading the key from Secrets Manager; workload identity L1 a GitHub OIDC trust policy; L2 the ECS trust policy, a signed SigV4 request, a task definition with both roles and a projected token volume."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Generated in the session: JWT (RS256, typ at+jwt, part lengths 59/171/342), JWK of the same key, client assertion (typ client-authentication+jwt), DPoP proof (ES256 with embedded P-256 jwk) with PyJWT 2.15; the SigV4 Authorization header was computed with the documented SigV4 algorithm from example credentials. Policies, task definition and Kubernetes volume follow the official schemas."
+    },
+    "visuals": {
+      "status": "not_applicable",
+      "evidence": "No diagram changed; all new code blocks have at most 15 lines (checker)."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py passes on all ten technology level pages after the additions (word counts 580 to 949)."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "No sentence over 20 words; examples labeled as generated where they were."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "JWT/JWK/assertion/DPoP structure checked by decoding the generated artifacts; DPoP binding via cnf.jkt per RFC 9449; client_assertion_type URN per RFC 7523; token exchange fields per RFC 8693; SigV4 header layout per AWS docs; GitHub OIDC condition keys per GitHub docs; projected serviceAccountToken fields per Kubernetes docs."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Existing questions unchanged; the examples support the existing predict and spot-the-mistake questions."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Same names and values as the pages (billing, order-service, auth.example.com, 1800000000). IDs and paths unchanged; relative links resolve."
+    }
+  },
+  "revisions": [],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "No new sources fetched."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Example artifacts generated with PyJWT and cryptography; SigV4 signature computed in Python."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Checked on the published site after merge where possible."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest 52 OK; knowledge_engine pass; check_lesson_limits pass on 10 pages."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Owner review pending."
+    }
+  },
+  "limitations": [
+    "Self-review."
+  ]
+}

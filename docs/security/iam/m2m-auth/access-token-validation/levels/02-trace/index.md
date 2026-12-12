@@ -80,6 +80,15 @@ Decoded, the example token looks like this:
 
     A JWKS is the list of public keys an issuer publishes. The API picks the key whose ID matches the token's `kid`.
 
+The issuer publishes it at a fixed address, for example `https://auth.example.com/.well-known/jwks.json`:
+
+```json
+{"keys": [{"kty": "RSA", "kid": "key-1", "use": "sig", "alg": "RS256",
+           "n": "u1Xc…(342 characters)…Qw", "e": "AQAB"}]}
+```
+
+`n` and `e` are the two numbers of the RSA public key. There is nothing secret in a JWKS.
+
 ```mermaid
 sequenceDiagram
     participant A as Issuer
@@ -187,6 +196,17 @@ flowchart TD
 ```
 
 *Why is a copied bound token useless?* The thief has the token, but not the private key.
+
+With DPoP, the caller sends a fresh proof with every request. Decoded, a real proof looks like this:
+
+```json
+{"typ": "dpop+jwt", "alg": "ES256",
+ "jwk": {"kty": "EC", "crv": "P-256", "x": "nyPifQoh…", "y": "n-tqXhGH…"}}
+{"htm": "GET", "htu": "https://orders.example.com/orders/42",
+ "iat": 1800000000, "jti": "e1j3V_bKic8"}
+```
+
+The proof is signed with the caller's private key and names method, URL and time. The access token contains `"cnf": {"jkt": "<thumbprint of that jwk>"}`, so the API can check that both belong together.
 
 | Binding | Proof | Defined in |
 |---|---|---|

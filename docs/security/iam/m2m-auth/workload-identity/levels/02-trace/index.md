@@ -50,6 +50,15 @@ You need [Level 1](../01-understand/index.md). **Example used in this lesson:** 
 
     A permission policy says what an identity may do. **Example:** "billing-task may call GET /orders/*".
 
+Trust policy of the role `billing-task`:
+
+```json
+{"Effect": "Allow", "Principal": {"Service": "ecs-tasks.amazonaws.com"},
+ "Action": "sts:AssumeRole"}
+```
+
+Permission policy of the same role:
+
 ```json
 {"Effect": "Allow", "Action": "execute-api:Invoke",
  "Resource": "arn:aws:execute-api:eu-central-1:123456789012:abc123/*/GET/orders/*"}
@@ -91,6 +100,16 @@ sequenceDiagram
 
 *Who checks what?* API Gateway verifies the signature and the invoke permission; Order Service checks business rules.
 
+The signed request carries the signature, not the secret. Computed for this lesson with example credentials:
+
+```http
+GET /prod/orders/42 HTTP/1.1
+Host: abc123.execute-api.eu-central-1.amazonaws.com
+X-Amz-Date: 20261212T143000Z
+X-Amz-Security-Token: EXAMPLESESSIONTOKEN
+Authorization: AWS4-HMAC-SHA256 Credential=ASIAEXAMPLEKEYID/20261212/eu-central-1/execute-api/aws4_request, SignedHeaders=host;x-amz-date;x-amz-security-token, Signature=ac1c93db72c7f3fce1863d0c73d4e96cd564e001162bc255b02ff60289df392f
+```
+
 The temporary credentials have four parts: access key ID, secret access key, session token and expiry. The session token is not an OAuth bearer token. It only works together with a valid signature.
 
 ??? question "Quick check: Is an AWS STS session token an OAuth bearer access token?"
@@ -109,6 +128,15 @@ The temporary credentials have four parts: access key ID, secret access key, ses
 | task execution role | the ECS agent | pulling images, writing logs, reading startup secrets |
 
 *Who uses which role?* Your code never needs the execution role's rights.
+
+Both roles appear in the task definition:
+
+```json
+{"family": "billing",
+ "taskRoleArn": "arn:aws:iam::123456789012:role/billing-task",
+ "executionRoleArn": "arn:aws:iam::123456789012:role/billing-execution",
+ "containerDefinitions": [{"name": "billing", "image": "billing:1.4"}]}
+```
 
 !!! warning "Do not merge the roles"
 
@@ -142,6 +170,21 @@ sequenceDiagram
 ```
 
 *Where is trust decided?* At the credential service, which checks issuer, subject and audience before it issues anything.
+
+The Pod asks for the token in its specification:
+
+```yaml
+volumes:
+  - name: cloud-token
+    projected:
+      sources:
+        - serviceAccountToken:
+            audience: sts.amazonaws.com
+            expirationSeconds: 3600
+            path: token
+```
+
+Kubernetes writes the token to the file `token` and renews it before it expires.
 
 A token for the Kubernetes API is not automatically valid elsewhere. The credential service must trust the cluster's issuer and restrict which service account gets which identity. CI systems use the same pattern with OIDC tokens.
 
