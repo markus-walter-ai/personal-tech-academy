@@ -1,0 +1,964 @@
+[
+  {
+    "id": "agents-frameworks-l1-read",
+    "topic_id": "agent-frameworks",
+    "level": 1,
+    "title": "Agent frameworks Level 1: read agent, tool, agent loop and the two framework families",
+    "priority": "P1",
+    "status": "ready",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-frameworks/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [],
+    "definition_of_done": "Explain the agent loop with the support agent example and sort the five frameworks into building blocks and ready harnesses, without the page.",
+    "rationale": "Entry point of the AI agents goal; the content exists."
+  },
+  {
+    "id": "agents-frameworks-l1-practice",
+    "topic_id": "agent-frameworks",
+    "level": 1,
+    "title": "Agent frameworks Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "ready",
+    "minutes": 25,
+    "content_path": "docs/ai-engineering/agent-frameworks/levels/01-understand/index.md",
+    "exercise_ids": [
+      "agent-frameworks-l1-trace"
+    ],
+    "question_ids": [
+      "agent-frameworks-l1-who-runs",
+      "agent-frameworks-l1-families",
+      "agent-frameworks-l1-interview"
+    ],
+    "depends_on": [
+      "agents-frameworks-l1-read"
+    ],
+    "definition_of_done": "Exercise answered in writing, then compared with the solution; open gaps noted.",
+    "rationale": "Active recall after reading."
+  },
+  {
+    "id": "agents-frameworks-l3-read",
+    "topic_id": "agent-frameworks",
+    "level": 3,
+    "title": "Agent frameworks Level 3: read the five decision questions, examples and pros and cons",
+    "priority": "P1",
+    "status": "ready",
+    "minutes": 45,
+    "content_path": "docs/ai-engineering/agent-frameworks/levels/03-decide/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-frameworks-l1-practice"
+    ],
+    "definition_of_done": "Choose a framework for a new scenario with the five questions and name its main cons.",
+    "rationale": "Content exists; it is an overview decision and becomes deeper after the concept topics."
+  },
+  {
+    "id": "agents-frameworks-l3-practice",
+    "topic_id": "agent-frameworks",
+    "level": 3,
+    "title": "Agent frameworks Level 3: ADR exercise, quiz and interview",
+    "priority": "P1",
+    "status": "ready",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-frameworks/levels/03-decide/index.md",
+    "exercise_ids": [
+      "agent-frameworks-l3-exercise"
+    ],
+    "question_ids": [
+      "agent-frameworks-l3-workflow",
+      "agent-frameworks-l3-vendor",
+      "agent-frameworks-l3-interview"
+    ],
+    "depends_on": [
+      "agents-frameworks-l3-read"
+    ],
+    "definition_of_done": "ADR for both agents written and compared with the solution.",
+    "rationale": "Active recall and transfer."
+  },
+  {
+    "id": "agents-agent-loop-l1-read",
+    "topic_id": "agent-loop",
+    "level": 1,
+    "title": "Agent loop Level 1 (understand): messages, tool calls, tool results, stop reasons and turn limits",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-loop/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-frameworks-l3-practice"
+    ],
+    "definition_of_done": "Explain or apply messages, tool calls, tool results, stop reasons and turn limits at Level 1 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-loop-l1-practice",
+    "topic_id": "agent-loop",
+    "level": 1,
+    "title": "Agent loop Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-loop/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-loop-l1-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-loop-l2-read",
+    "topic_id": "agent-loop",
+    "level": 2,
+    "title": "Agent loop Level 2 (trace): messages, tool calls, tool results, stop reasons and turn limits",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-loop/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-loop-l1-practice"
+    ],
+    "definition_of_done": "Explain or apply messages, tool calls, tool results, stop reasons and turn limits at Level 2 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-loop-l2-practice",
+    "topic_id": "agent-loop",
+    "level": 2,
+    "title": "Agent loop Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-loop/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-loop-l2-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-tool-design-mcp-l1-read",
+    "topic_id": "tool-design-mcp",
+    "level": 1,
+    "title": "Tool design mcp Level 1 (understand): tool design rules and MCP host, client and server",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/tool-design-mcp/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-loop-l2-practice"
+    ],
+    "definition_of_done": "Explain or apply tool design rules and MCP host, client and server at Level 1 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-tool-design-mcp-l1-practice",
+    "topic_id": "tool-design-mcp",
+    "level": 1,
+    "title": "Tool design mcp Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/tool-design-mcp/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-tool-design-mcp-l1-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-tool-design-mcp-l2-read",
+    "topic_id": "tool-design-mcp",
+    "level": 2,
+    "title": "Tool design mcp Level 2 (trace): tool design rules and MCP host, client and server",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/tool-design-mcp/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-tool-design-mcp-l1-practice"
+    ],
+    "definition_of_done": "Explain or apply tool design rules and MCP host, client and server at Level 2 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-tool-design-mcp-l2-practice",
+    "topic_id": "tool-design-mcp",
+    "level": 2,
+    "title": "Tool design mcp Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/tool-design-mcp/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-tool-design-mcp-l2-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-tool-design-mcp-l4-read",
+    "topic_id": "tool-design-mcp",
+    "level": 4,
+    "title": "Tool design mcp Level 4 (build): tool design rules and MCP host, client and server",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 50,
+    "content_path": "docs/ai-engineering/tool-design-mcp/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-tool-design-mcp-l2-practice"
+    ],
+    "definition_of_done": "Explain or apply tool design rules and MCP host, client and server at Level 4 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-tool-design-mcp-l4-practice",
+    "topic_id": "tool-design-mcp",
+    "level": 4,
+    "title": "Tool design mcp Level 4: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/tool-design-mcp/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-tool-design-mcp-l4-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-context-engineering-l1-read",
+    "topic_id": "context-engineering",
+    "level": 1,
+    "title": "Context engineering Level 1 (understand): context budget, compaction, notes as memory and retrieval",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/context-engineering/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-tool-design-mcp-l4-practice"
+    ],
+    "definition_of_done": "Explain or apply context budget, compaction, notes as memory and retrieval at Level 1 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-context-engineering-l1-practice",
+    "topic_id": "context-engineering",
+    "level": 1,
+    "title": "Context engineering Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/context-engineering/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-context-engineering-l1-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-context-engineering-l2-read",
+    "topic_id": "context-engineering",
+    "level": 2,
+    "title": "Context engineering Level 2 (trace): context budget, compaction, notes as memory and retrieval",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/context-engineering/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-context-engineering-l1-practice"
+    ],
+    "definition_of_done": "Explain or apply context budget, compaction, notes as memory and retrieval at Level 2 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-context-engineering-l2-practice",
+    "topic_id": "context-engineering",
+    "level": 2,
+    "title": "Context engineering Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/context-engineering/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-context-engineering-l2-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-context-engineering-l4-read",
+    "topic_id": "context-engineering",
+    "level": 4,
+    "title": "Context engineering Level 4 (build): context budget, compaction, notes as memory and retrieval",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 50,
+    "content_path": "docs/ai-engineering/context-engineering/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-context-engineering-l2-practice"
+    ],
+    "definition_of_done": "Explain or apply context budget, compaction, notes as memory and retrieval at Level 4 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-context-engineering-l4-practice",
+    "topic_id": "context-engineering",
+    "level": 4,
+    "title": "Context engineering Level 4: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/context-engineering/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-context-engineering-l4-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-patterns-l1-read",
+    "topic_id": "agent-patterns",
+    "level": 1,
+    "title": "Agent patterns Level 1 (understand): workflow patterns, orchestrator-workers, evaluator-optimizer and subagents",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-patterns/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-context-engineering-l4-practice"
+    ],
+    "definition_of_done": "Explain or apply workflow patterns, orchestrator-workers, evaluator-optimizer and subagents at Level 1 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-patterns-l1-practice",
+    "topic_id": "agent-patterns",
+    "level": 1,
+    "title": "Agent patterns Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-patterns/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-patterns-l1-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-patterns-l2-read",
+    "topic_id": "agent-patterns",
+    "level": 2,
+    "title": "Agent patterns Level 2 (trace): workflow patterns, orchestrator-workers, evaluator-optimizer and subagents",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-patterns/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-patterns-l1-practice"
+    ],
+    "definition_of_done": "Explain or apply workflow patterns, orchestrator-workers, evaluator-optimizer and subagents at Level 2 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-patterns-l2-practice",
+    "topic_id": "agent-patterns",
+    "level": 2,
+    "title": "Agent patterns Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-patterns/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-patterns-l2-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-patterns-l3-read",
+    "topic_id": "agent-patterns",
+    "level": 3,
+    "title": "Agent patterns Level 3 (decide): workflow patterns, orchestrator-workers, evaluator-optimizer and subagents",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-patterns/levels/03-decide/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-patterns-l2-practice"
+    ],
+    "definition_of_done": "Explain or apply workflow patterns, orchestrator-workers, evaluator-optimizer and subagents at Level 3 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-patterns-l3-practice",
+    "topic_id": "agent-patterns",
+    "level": 3,
+    "title": "Agent patterns Level 3: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-patterns/levels/03-decide/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-patterns-l3-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-security-l1-read",
+    "topic_id": "agent-security",
+    "level": 1,
+    "title": "Agent security Level 1 (understand): prompt injection, the lethal trifecta, excessive agency and least privilege",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-security/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-patterns-l3-practice"
+    ],
+    "definition_of_done": "Explain or apply prompt injection, the lethal trifecta, excessive agency and least privilege at Level 1 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-security-l1-practice",
+    "topic_id": "agent-security",
+    "level": 1,
+    "title": "Agent security Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-security/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-security-l1-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-security-l2-read",
+    "topic_id": "agent-security",
+    "level": 2,
+    "title": "Agent security Level 2 (trace): prompt injection, the lethal trifecta, excessive agency and least privilege",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-security/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-security-l1-practice"
+    ],
+    "definition_of_done": "Explain or apply prompt injection, the lethal trifecta, excessive agency and least privilege at Level 2 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-security-l2-practice",
+    "topic_id": "agent-security",
+    "level": 2,
+    "title": "Agent security Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-security/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-security-l2-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-security-l4-read",
+    "topic_id": "agent-security",
+    "level": 4,
+    "title": "Agent security Level 4 (build): prompt injection, the lethal trifecta, excessive agency and least privilege",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 50,
+    "content_path": "docs/ai-engineering/agent-security/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-security-l2-practice"
+    ],
+    "definition_of_done": "Explain or apply prompt injection, the lethal trifecta, excessive agency and least privilege at Level 4 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-security-l4-practice",
+    "topic_id": "agent-security",
+    "level": 4,
+    "title": "Agent security Level 4: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-security/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-security-l4-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-security-l5-read",
+    "topic_id": "agent-security",
+    "level": 5,
+    "title": "Agent security Level 5 (operate): prompt injection, the lethal trifecta, excessive agency and least privilege",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 50,
+    "content_path": "docs/ai-engineering/agent-security/levels/05-operate/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-security-l4-practice"
+    ],
+    "definition_of_done": "Explain or apply prompt injection, the lethal trifecta, excessive agency and least privilege at Level 5 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-security-l5-practice",
+    "topic_id": "agent-security",
+    "level": 5,
+    "title": "Agent security Level 5: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-security/levels/05-operate/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-security-l5-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-evaluation-l1-read",
+    "topic_id": "agent-evaluation",
+    "level": 1,
+    "title": "Agent evaluation Level 1 (understand): eval sets, grading, regression runs and tracing",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-evaluation/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-security-l5-practice"
+    ],
+    "definition_of_done": "Explain or apply eval sets, grading, regression runs and tracing at Level 1 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-evaluation-l1-practice",
+    "topic_id": "agent-evaluation",
+    "level": 1,
+    "title": "Agent evaluation Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-evaluation/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-evaluation-l1-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-evaluation-l2-read",
+    "topic_id": "agent-evaluation",
+    "level": 2,
+    "title": "Agent evaluation Level 2 (trace): eval sets, grading, regression runs and tracing",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-evaluation/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-evaluation-l1-practice"
+    ],
+    "definition_of_done": "Explain or apply eval sets, grading, regression runs and tracing at Level 2 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-evaluation-l2-practice",
+    "topic_id": "agent-evaluation",
+    "level": 2,
+    "title": "Agent evaluation Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-evaluation/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-evaluation-l2-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-evaluation-l4-read",
+    "topic_id": "agent-evaluation",
+    "level": 4,
+    "title": "Agent evaluation Level 4 (build): eval sets, grading, regression runs and tracing",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 50,
+    "content_path": "docs/ai-engineering/agent-evaluation/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-evaluation-l2-practice"
+    ],
+    "definition_of_done": "Explain or apply eval sets, grading, regression runs and tracing at Level 4 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-evaluation-l4-practice",
+    "topic_id": "agent-evaluation",
+    "level": 4,
+    "title": "Agent evaluation Level 4: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-evaluation/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-evaluation-l4-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-evaluation-l5-read",
+    "topic_id": "agent-evaluation",
+    "level": 5,
+    "title": "Agent evaluation Level 5 (operate): eval sets, grading, regression runs and tracing",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 50,
+    "content_path": "docs/ai-engineering/agent-evaluation/levels/05-operate/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-evaluation-l4-practice"
+    ],
+    "definition_of_done": "Explain or apply eval sets, grading, regression runs and tracing at Level 5 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-evaluation-l5-practice",
+    "topic_id": "agent-evaluation",
+    "level": 5,
+    "title": "Agent evaluation Level 5: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-evaluation/levels/05-operate/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-evaluation-l5-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-operations-l1-read",
+    "topic_id": "agent-operations",
+    "level": 1,
+    "title": "Agent operations Level 1 (understand): budgets, retries, durable execution and hosting",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-operations/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-evaluation-l5-practice"
+    ],
+    "definition_of_done": "Explain or apply budgets, retries, durable execution and hosting at Level 1 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-operations-l1-practice",
+    "topic_id": "agent-operations",
+    "level": 1,
+    "title": "Agent operations Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-operations/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-operations-l1-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-operations-l2-read",
+    "topic_id": "agent-operations",
+    "level": 2,
+    "title": "Agent operations Level 2 (trace): budgets, retries, durable execution and hosting",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-operations/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-operations-l1-practice"
+    ],
+    "definition_of_done": "Explain or apply budgets, retries, durable execution and hosting at Level 2 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-operations-l2-practice",
+    "topic_id": "agent-operations",
+    "level": 2,
+    "title": "Agent operations Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-operations/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-operations-l2-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-agent-operations-l5-read",
+    "topic_id": "agent-operations",
+    "level": 5,
+    "title": "Agent operations Level 5 (operate): budgets, retries, durable execution and hosting",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 50,
+    "content_path": "docs/ai-engineering/agent-operations/levels/05-operate/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-operations-l2-practice"
+    ],
+    "definition_of_done": "Explain or apply budgets, retries, durable execution and hosting at Level 5 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-agent-operations-l5-practice",
+    "topic_id": "agent-operations",
+    "level": 5,
+    "title": "Agent operations Level 5: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-operations/levels/05-operate/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-operations-l5-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-langgraph-l2-read",
+    "topic_id": "langgraph",
+    "level": 2,
+    "title": "Langgraph Level 2 (trace): LangGraph graphs, checkpoints and interrupts",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-operations-l5-practice"
+    ],
+    "definition_of_done": "Explain or apply LangGraph graphs, checkpoints and interrupts at Level 2 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-langgraph-l2-practice",
+    "topic_id": "langgraph",
+    "level": 2,
+    "title": "Langgraph Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-langgraph-l2-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-langgraph-l4-read",
+    "topic_id": "langgraph",
+    "level": 4,
+    "title": "Langgraph Level 4 (build): LangGraph graphs, checkpoints and interrupts",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 50,
+    "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-langgraph-l2-practice"
+    ],
+    "definition_of_done": "Explain or apply LangGraph graphs, checkpoints and interrupts at Level 4 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-langgraph-l4-practice",
+    "topic_id": "langgraph",
+    "level": 4,
+    "title": "Langgraph Level 4: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-langgraph-l4-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-claude-agent-sdk-l2-read",
+    "topic_id": "claude-agent-sdk",
+    "level": 2,
+    "title": "Claude agent sdk Level 2 (trace): Claude Agent SDK tools, permissions, hooks and subagents",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-langgraph-l4-practice"
+    ],
+    "definition_of_done": "Explain or apply Claude Agent SDK tools, permissions, hooks and subagents at Level 2 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-claude-agent-sdk-l2-practice",
+    "topic_id": "claude-agent-sdk",
+    "level": 2,
+    "title": "Claude agent sdk Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-claude-agent-sdk-l2-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  },
+  {
+    "id": "agents-claude-agent-sdk-l4-read",
+    "topic_id": "claude-agent-sdk",
+    "level": 4,
+    "title": "Claude agent sdk Level 4 (build): Claude Agent SDK tools, permissions, hooks and subagents",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 50,
+    "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-claude-agent-sdk-l2-practice"
+    ],
+    "definition_of_done": "Explain or apply Claude Agent SDK tools, permissions, hooks and subagents at Level 4 with the support agent example, without the page.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "agents-claude-agent-sdk-l4-practice",
+    "topic_id": "claude-agent-sdk",
+    "level": 4,
+    "title": "Claude agent sdk Level 4: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-claude-agent-sdk-l4-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Active recall; IDs are added when the level exists."
+  }
+]

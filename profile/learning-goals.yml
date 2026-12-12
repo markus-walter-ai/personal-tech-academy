@@ -41,7 +41,16 @@ candidate_goals:
   - {topic_id: fastapi, target_path: [1, 2, 3], priority: P1}
   - {topic_id: opentelemetry, target_path: [1, 2, 3], priority: P1}
   - {topic_id: kubernetes, target_path: [1, 2, 3], priority: P1}
-  - {topic_id: llm-evals, target_path: [1, 2, 3], priority: P1}
+  # AI agents (P1) = overview topic agent-frameworks (1, 3) plus concept topics. Plan: learning/plans/ai-agents-plan.yml
+  # llm-evals is covered by agent-evaluation.
+  - {topic_id: agent-frameworks, target_path: [1, 3], priority: P1}
+  - {topic_id: agent-loop, target_path: [1, 2], priority: P1}
+  - {topic_id: tool-design-mcp, target_path: [1, 2, 4], priority: P1}
+  - {topic_id: context-engineering, target_path: [1, 2, 4], priority: P1}
+  - {topic_id: agent-patterns, target_path: [1, 2, 3], priority: P1}
+  - {topic_id: agent-security, target_path: [1, 2, 4, 5], priority: P1}
+  - {topic_id: agent-evaluation, target_path: [1, 2, 4, 5], priority: P1}
+  - {topic_id: agent-operations, target_path: [1, 2, 5], priority: P1}
   - {topic_id: snowflake, target_path: [1, 2], priority: P2}
   - {topic_id: databricks, target_path: [1, 2], priority: P2}
   - {topic_id: swift, target_path: [1], priority: P3}
