@@ -1,0 +1,29 @@
+- id: agent-security-l5-contain
+  topic_id: agent-security
+  level: 5
+  type: quiz
+  competency: troubleshooting
+  question: An injection campaign is detected. What do you do first, and why?
+  expected_concepts:
+  - concept: Smallest step that stops the harm, such as disabling one tool
+    points: 2
+  - concept: Investigate after containment
+    points: 2
+  follow_up_questions:
+  - agent-security-l5-cost
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-security-l5-cost
+  topic_id: agent-security
+  level: 5
+  type: troubleshooting
+  competency: troubleshooting
+  question: One customer's sessions cost 50 times the average. Name a likely cause and two controls.
+  expected_concepts:
+  - concept: Loop, possibly caused by injection
+    points: 2
+  - concept: Turn, tool call, token or money limits per task
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

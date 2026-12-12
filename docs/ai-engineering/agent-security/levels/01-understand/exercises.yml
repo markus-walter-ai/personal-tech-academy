@@ -1,0 +1,21 @@
+- id: agent-security-l1-assess
+  topic_id: agent-security
+  level: 1
+  title: Find the risks of an email assistant
+  competency: architecture
+  minutes: 15
+  objective: Identify injection paths, the lethal trifecta and excessive agency in an agent design
+  setup: 'No installation. An email assistant for the shop''s managers has these tools: read_inbox, search_customer_db (full access), send_email (any address), fetch_url (any web address), delete_email.'
+  instructions:
+  - Name one direct and one indirect injection path.
+  - Check whether the lethal trifecta is present and name the three elements.
+  - Name one example each of too many functions, permissions and autonomy.
+  - Propose four changes that limit the harm, at least two in code or rights.
+  success_criteria:
+  - Incoming emails are named as the indirect path.
+  - 'All three trifecta elements are present: customer data, inbox, send_email or fetch_url.'
+  - Changes include scoped data access, recipient and host allowlists, and approval for sending.
+  - No change relies only on the system prompt.
+  hints:
+  - Who can write text that the assistant reads?
+  solution_path: solutions/exercise.md

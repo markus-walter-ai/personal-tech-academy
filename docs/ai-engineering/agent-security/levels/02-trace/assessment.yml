@@ -1,0 +1,29 @@
+- id: agent-security-l2-blast
+  topic_id: agent-security
+  level: 2
+  type: quiz
+  competency: implementation
+  question: What is the blast radius of an agent, and what sets it?
+  expected_concepts:
+  - concept: Largest harm from one failure or attack
+    points: 2
+  - concept: Set by tools, rights and credentials, not by the prompt
+    points: 2
+  follow_up_questions:
+  - agent-security-l2-dual
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-security-l2-dual
+  topic_id: agent-security
+  level: 2
+  type: quiz
+  competency: implementation
+  question: How does the dual LLM pattern prevent prompt injection from triggering actions?
+  expected_concepts:
+  - concept: Privileged model with tools never reads untrusted text
+    points: 2
+  - concept: Quarantined model reads it but has no tools
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

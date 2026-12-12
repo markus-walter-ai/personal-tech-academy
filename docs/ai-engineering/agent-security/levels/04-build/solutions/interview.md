@@ -1,0 +1,3 @@
+# Interview solution
+
+I put a policy layer in code between the model and the tools. Each tool has metadata: its effect and whether results contain private or untrusted data. The layer denies unknown tools, checks arguments and hosts against allowlists, tracks private and untrusted content per session and blocks external calls when the trifecta is present. High-impact actions wait for a person who sees the real arguments, and every decision is logged. Around it, tools use scoped short-lived credentials, agent-written code runs in a sandbox, and downstream services authorize every request themselves.

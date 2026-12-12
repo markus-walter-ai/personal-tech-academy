@@ -1,0 +1,29 @@
+- id: agent-security-l1-trifecta
+  topic_id: agent-security
+  level: 1
+  type: quiz
+  competency: theory
+  question: What is the lethal trifecta, and how do you break it?
+  expected_concepts:
+  - concept: Private data, untrusted content, external communication
+    points: 3
+  - concept: Remove one element from the session
+    points: 1
+  follow_up_questions:
+  - agent-security-l1-filters
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-security-l1-filters
+  topic_id: agent-security
+  level: 1
+  type: quiz
+  competency: theory
+  question: Why can a filter or a strong system prompt not fully prevent prompt injection?
+  expected_concepts:
+  - concept: Both rely on language understanding that attacks target
+    points: 2
+  - concept: Attackers rephrase; no known 100% method
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

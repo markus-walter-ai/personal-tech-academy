@@ -523,7 +523,7 @@
     "level": 1,
     "title": "Agent security Level 1 (understand): prompt injection, the lethal trifecta, excessive agency and least privilege",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-security/levels/01-understand/index.md",
     "exercise_ids": [],
@@ -532,7 +532,7 @@
       "agents-agent-patterns-l3-practice"
     ],
     "definition_of_done": "Explain or apply prompt injection, the lethal trifecta, excessive agency and least privilege at Level 1 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-security-l1-practice",
@@ -540,16 +540,22 @@
     "level": 1,
     "title": "Agent security Level 1: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-security/levels/01-understand/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-security-l1-assess"
+    ],
+    "question_ids": [
+      "agent-security-l1-trifecta",
+      "agent-security-l1-filters",
+      "agent-security-l1-interview"
+    ],
     "depends_on": [
       "agents-agent-security-l1-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-security-l2-read",
@@ -557,7 +563,7 @@
     "level": 2,
     "title": "Agent security Level 2 (trace): prompt injection, the lethal trifecta, excessive agency and least privilege",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-security/levels/02-trace/index.md",
     "exercise_ids": [],
@@ -566,7 +572,7 @@
       "agents-agent-security-l1-practice"
     ],
     "definition_of_done": "Explain or apply prompt injection, the lethal trifecta, excessive agency and least privilege at Level 2 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-security-l2-practice",
@@ -574,16 +580,22 @@
     "level": 2,
     "title": "Agent security Level 2: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-security/levels/02-trace/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-security-l2-trace"
+    ],
+    "question_ids": [
+      "agent-security-l2-blast",
+      "agent-security-l2-dual",
+      "agent-security-l2-interview"
+    ],
     "depends_on": [
       "agents-agent-security-l2-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-security-l4-read",
@@ -591,7 +603,7 @@
     "level": 4,
     "title": "Agent security Level 4 (build): prompt injection, the lethal trifecta, excessive agency and least privilege",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 50,
     "content_path": "docs/ai-engineering/agent-security/levels/04-build/index.md",
     "exercise_ids": [],
@@ -600,7 +612,7 @@
       "agents-agent-security-l2-practice"
     ],
     "definition_of_done": "Explain or apply prompt injection, the lethal trifecta, excessive agency and least privilege at Level 4 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-security-l4-practice",
@@ -608,16 +620,22 @@
     "level": 4,
     "title": "Agent security Level 4: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-security/levels/04-build/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-security-l4-extend"
+    ],
+    "question_ids": [
+      "agent-security-l4-allowlist",
+      "agent-security-l4-approval",
+      "agent-security-l4-interview"
+    ],
     "depends_on": [
       "agents-agent-security-l4-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-security-l5-read",
@@ -625,7 +643,7 @@
     "level": 5,
     "title": "Agent security Level 5 (operate): prompt injection, the lethal trifecta, excessive agency and least privilege",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 50,
     "content_path": "docs/ai-engineering/agent-security/levels/05-operate/index.md",
     "exercise_ids": [],
@@ -634,7 +652,7 @@
       "agents-agent-security-l4-practice"
     ],
     "definition_of_done": "Explain or apply prompt injection, the lethal trifecta, excessive agency and least privilege at Level 5 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-security-l5-practice",
@@ -642,16 +660,22 @@
     "level": 5,
     "title": "Agent security Level 5: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-security/levels/05-operate/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-security-l5-incident"
+    ],
+    "question_ids": [
+      "agent-security-l5-contain",
+      "agent-security-l5-cost",
+      "agent-security-l5-interview"
+    ],
     "depends_on": [
       "agents-agent-security-l5-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-evaluation-l1-read",

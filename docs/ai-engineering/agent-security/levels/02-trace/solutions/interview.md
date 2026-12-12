@@ -1,0 +1,3 @@
+# Interview solution
+
+The attacker places instructions in data, for example a review or web page. A tool returns it, it enters the context, and the model may propose a harmful call such as sending data out. I mark external content as data and read as little as possible. Before any tool runs, code checks allowlists, the lethal trifecta and whether a person must approve. Tools have scoped, short-lived credentials so the blast radius stays small, and downstream services check rights themselves. Where possible I use structural patterns like plan-then-execute or dual LLM, and I escape model output before it is shown or executed.

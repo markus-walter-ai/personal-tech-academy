@@ -1,0 +1,18 @@
+- id: agent-security-l4-interview
+  topic_id: agent-security
+  level: 4
+  type: interview
+  competency: implementation
+  question: How would you implement guardrails for a tool-using agent in production code?
+  expected_concepts:
+  - concept: Policy layer in code between model and tools
+    points: 2
+  - concept: Tool metadata, allowlists, trifecta tracking, approval with real arguments
+    points: 2
+  - concept: Audit log of all decisions
+    points: 1
+  - concept: Scoped credentials, sandbox, downstream authorization
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

@@ -1,0 +1,29 @@
+- id: agent-security-l4-allowlist
+  topic_id: agent-security
+  level: 4
+  type: quiz
+  competency: implementation
+  question: Why does the guard use allowlists for tools, arguments and hosts instead of blocklists?
+  expected_concepts:
+  - concept: Unknown values are denied by default
+    points: 2
+  - concept: Attackers can always find values a blocklist misses
+    points: 2
+  follow_up_questions:
+  - agent-security-l4-approval
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-security-l4-approval
+  topic_id: agent-security
+  level: 4
+  type: quiz
+  competency: implementation
+  question: Why does the guard block send_email after the trifecta, even if a person would approve?
+  expected_concepts:
+  - concept: Person cannot see that the body carries stolen data
+    points: 2
+  - concept: Approval fatigue; code rule is reliable
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

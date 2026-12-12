@@ -1,0 +1,18 @@
+- id: agent-security-l1-interview
+  topic_id: agent-security
+  level: 1
+  type: interview
+  competency: architecture
+  question: What are the main security risks of AI agents, and how do you address them?
+  expected_concepts:
+  - concept: Direct and indirect prompt injection; no reliable prevention
+    points: 2
+  - concept: Lethal trifecta
+    points: 2
+  - concept: 'Excessive agency: functions, permissions, autonomy'
+    points: 1
+  - concept: 'Defense in depth in code: least privilege, approvals, allowlists'
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md
