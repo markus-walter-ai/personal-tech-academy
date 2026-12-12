@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/software-architecture/design-principles/index.md": "c648d9e52ecde375cae45988f6f572c5db3a0a08",
+    "docs/software-architecture/design-principles/levels/01-understand/aws-mapping.md": "5b5ff3a942bec735d8fa18398a8e31263b27c5d4",
+    "docs/software-architecture/design-principles/levels/01-understand/index.md": "3ef92d4f6c86f99f235c16d1a67941771597bc71"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Key idea story: every principle solves a problem and costs something; start simple; separate what changes for different reasons; depend on small interfaces; keep optional work from breaking essential work; retries return the first result via a key; stateless instances add capacity, but measure the bottleneck. Topic page gives the level table and a principle/fixes/costs quick reference."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Step 1 comparison table with counts; Step 2 before/after Python of create_order; Step 3 Python Protocol and provider adapter; Step 4 outbox transaction in SQL and backlog numbers (100 in, 80 out, +20/min); Step 5 idempotent sequence, HTTP request with Idempotency-Key and the unique index; Step 6 capacity table showing the 150 req/s database limit."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Existing curated SVGs reused with their alt texts (responsibility, coupling, fault isolation, stateless, combined); Mermaid overview TD 6 nodes, LR flowchart 3 nodes, sequence 3 participants/6 messages; check_diagrams validates 9 SVGs in 2 pages."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py: 6 steps, 10 terms, 1181 core words (was about 4,500 words incl. AWS), 6 final questions. AWS examples (DID-26) preserved in the optional page aws-mapping.md next to the lesson, linked from the info box and next steps."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "No sentence over 20 words; terms defined before use with at most 2 per step."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Content carried over from the reviewed page: KISS, separation of concerns, cohesion, coupling and information hiding, transactional outbox, idempotency keys with atomic storage and a unique constraint, stateless scaling limited by the database bottleneck; no new claims."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Final questions cover the three records: idempotency key quiz (question 2), repair-the-checkout exercise ideas (questions 1 and 2), and the interview on queues for a small service (question 6)."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "IDs and records unchanged; same Order Service, order 42 and EUR 40 throughout; AWS page keeps all eight AWS sections and the transfer check. All relative links resolve."
+    }
+  },
+  "revisions": [
+    "Round 1: checker found 12 terms and two long sentences; removed the design principle box (explained in prose) and merged the idempotency key into one definition.",
+    "Round 2: SVG validator requires diagrams next to the page; moved the AWS mapping from units/ to the level folder. All checks pass."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "Sources not fetched."
+    },
+    "runtime": {
+      "status": "not_applicable",
+      "evidence": "Conceptual code and SQL snippets, not executed."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Checked on the published site after merge."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest 53 OK; knowledge_engine pass; check_diagrams 9 SVGs in 2 pages; check_lesson_limits pass."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Owner review pending."
+    }
+  },
+  "limitations": [
+    "Self-review.",
+    "Practice, quiz and interview Markdown pages of this level keep their older structure."
+  ]
+}
