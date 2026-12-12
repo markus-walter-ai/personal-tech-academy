@@ -1,21 +1,20 @@
 - id: m2m-auth-l2-exercise
   topic_id: m2m-auth
   level: 2
-  title: "Classify and compare credentials"
+  title: "Trace one token and predict every failure"
   competency: architecture
   minutes: 15
-  objective: "Trace JWT and opaque validation and choose a mechanism"
-  setup: "No installation. Use order 42 from the lesson."
+  objective: "Trace a token from request to validation and predict 200, 400, 401 or 403"
+  setup: "No installation. Use the order 42 example and the decoded token from the lesson."
   instructions:
-    - "Classify a bearer JWT access token across four dimensions."
-    - "Draw JWT and opaque token validation."
-    - "Predict the result for a wrong audience and a missing scope."
-    - "Choose a mechanism for a legacy Windows domain and for an ECS task."
+    - "Draw the three phases: token request, token content, token checks."
+    - "Write the token request of Billing Service and name what goes to which server."
+    - "List the API checks in order."
+    - "Predict the result for: wrong client secret, aud inventory-service, request after exp, DELETE with orders.read, revoked token with local JWT check."
   success_criteria:
-    - "Four dimensions are distinct."
-    - "Both diagrams identify the verifier."
-    - "Wrong audience and scope are distinguished."
-    - "Kerberos and IAM role with SigV4 are appropriate choices."
+    - "The client secret goes only to the authorization server; the token only to Order Service."
+    - "The signature is checked before any claim is trusted, and scope comes last."
+    - "Results: 401 invalid_client at the token endpoint, 401, 401, 403, and 200 until the token expires."
   hints:
-    - "Separate token format from how a caller proves possession."
+    - "Ask for each case: is the caller unknown (401) or known but not allowed (403)?"
   solution_path: solutions/exercise.md

@@ -1,0 +1,15 @@
+- id: m2m-auth-l3-interview
+  topic_id: m2m-auth
+  level: 3
+  type: interview
+  competency: interview
+  question: "How would you decide how services authenticate to each other in a new platform?"
+  expected_concepts:
+    - {concept: "Start with what the receivers accept", points: 2}
+    - {concept: "Prefer platform identity to avoid stored secrets", points: 2}
+    - {concept: "Central OAuth issuance for many callers, scopes per caller", points: 2}
+    - {concept: "Proof of possession (mTLS, DPoP) for high-value calls", points: 2}
+    - {concept: "Operating effort and failure modes; record the decision as an ADR", points: 2}
+  follow_up_questions: []
+  estimated_minutes: 8
+  solution_path: solutions/interview.md

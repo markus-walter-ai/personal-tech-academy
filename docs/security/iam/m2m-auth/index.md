@@ -2,85 +2,92 @@
 
 ## What it is
 
-Machine-to-machine authentication is how one software system proves its identity to another, without requiring a person to sign in. A user may still initiate the business operation. M2M establishes the service's own identity; it does not by itself forward or preserve the user's identity. Start with the [IAM identity-context overview](../index.md) if you need to distinguish user, machine and delegated access.
+Machine-to-machine authentication lets one program prove to another program who it is, without a person signing in. Backend services, scheduled jobs and deployment pipelines use it whenever they call a protected API. The receiver must know **who** is calling and **what** that caller may do.
 
-It is needed whenever an application calls a protected service: a backend calls another backend, a scheduled job reads data, or a deployment pipeline uses a cloud API. The receiver must know who makes the request and what that caller may do.
+M2M Auth gives a service its own identity. It does not forward the identity of a user. If you need both, start with the [IAM identity contexts](../index.md).
 
-Authentication answers **who are you?** Authorization answers **what may you do?**
+!!! tip "Key idea"
+
+    A protected service answers only a program that proves who it is and is allowed to do the request.
 
 ## Overview
 
-There are several ways to establish machine identity. Start with these families. The names in the last column are examples, not terms to memorize yet.
+This page is your map. It shows the parts of the topic, the five levels, the deep dives and a quick reference for lookup.
 
-| Family | Basic idea | Examples |
-| --- | --- | --- |
-| Shared secret | Both systems know a secret | Password, Basic Auth, API key |
-| Token | A trusted authority grants access | OAuth access token, Kerberos ticket |
-| Key or certificate | Caller proves it holds a private key | Mutual TLS, signed request |
-| Platform identity | The runtime supplies an identity and credentials | AWS IAM role, Kubernetes ServiceAccount |
+```mermaid
+flowchart LR
+    C[Caller] -->|proof| S[Protected service]
+    S --> A[1. Authentication:<br/>who?]
+    A --> Z[2. Authorization:<br/>allowed?]
+    P[Proof types] -.-> C
+```
 
-These families can overlap. A platform can issue a token. An OAuth client can prove identity with a certificate.
+*What does every approach have in common?* The caller sends a proof. The service checks identity first, then permission.
 
-**Bearer vs. JWT:** Bearer describes how a token is used (possession is enough). JSON Web Token (JWT) describes a format for structured statements, called claims. An access token can be both. These are not competing authentication systems.
+The proof comes in four families. Each has its own deep dive:
 
-### Your learning path
+| Family | Basic idea | Deep dive |
+|---|---|---|
+| Shared secret | Both sides know a secret, for example an API key | [Shared secrets](shared-secrets/index.md) |
+| Token | A trusted server issues a short-lived pass | [OAuth 2.0](../authorization/oauth2/index.md) · [Token validation](access-token-validation/index.md) |
+| Certificate | The caller proves it owns a private key | [Mutual TLS](mutual-tls/index.md) |
+| Platform identity | The cloud or cluster supplies the identity | [Workload identity](workload-identity/index.md) |
 
-Start with Level 1 if M2M authentication is new to you. You do not need to understand the full catalogue before you start.
+## Your learning path
 
-| Read | What you will understand | Suggested time |
-| --- | --- | --- |
-| [Level 1 — Understand](levels/01-understand/index.md) | The landscape and one complete access-token example | 20–30 min |
-| [Level 2 — Trace](levels/02-trace/index.md) | Token formats, validation, proof of possession and decision criteria | 25–40 min |
-| [Level 4 — Build](levels/04-build/index.md) | Test a protected Python API on your computer | 45–60 min |
+The five levels build on each other. After Level 2 the path splits: **Decide** is the architect path, **Build** and **Operate** are the hands-on path.
 
-For lookup rather than sequential reading: [Authentication catalogue](levels/02-trace/units/authentication-catalogue.md) (older and modern methods, token types, anti-patterns). Optional [real Keycloak integration](levels/04-build/units/keycloak-integration.md).
+```mermaid
+flowchart LR
+    L1[1 Understand] --> L2[2 Trace]
+    L2 --> L3[3 Decide]
+    L2 --> L4[4 Build] --> L5[5 Operate]
+```
 
-Level 3 (Decide) and Level 5 (Operate) are planned, not available. No AWS account or Docker is needed for the main reading path or first lab.
+*Which level comes after which?* Decide needs only Trace. Operate needs Build.
 
-## Technology map: what to learn in depth
+| Level | Guiding question | You can afterwards ... | Time |
+|---|---|---|---|
+| [1 Understand](levels/01-understand/index.md) | How does it work in principle? | explain identity, permission, secret, token and the alternatives | 25 min |
+| [2 Trace](levels/02-trace/index.md) | What exactly happens, also when it fails? | trace a token from request to validation and predict each failure | 35 min |
+| [3 Decide](levels/03-decide/index.md) | Which approach fits which situation? | choose an approach with criteria and write a short ADR | 35 min |
+| [4 Build](levels/04-build/index.md) | How do I implement it? | write an API key check, a JWT check and a protected HTTP API | 60 min |
+| [5 Operate](levels/05-operate/index.md) | How do I keep it running? | rotate credentials, diagnose 401 waves and monitor the right signals | 40 min |
 
-Start with the five essential learning chapters below. They were selected for backend and cloud learning: direct secrets establish the baseline, OAuth and tokens explain protected APIs, certificates explain key proof, and workload identity explains modern credential sourcing. The choice is a learning priority, not a universal ranking of security.
+**How the levels and deep dives fit together:** a level explains how the parts work *together*. A deep dive explains *one* technology in detail. Each explanation lives in one place only, so the levels link to the deep dives instead of repeating them.
 
-| Essential chapter | What you will learn | Available depth |
-| --- | --- | --- |
-| [Shared secrets: API keys and Basic Auth](shared-secrets/index.md) | Direct credentials, server checks, storage and rotation | Levels 1–2 |
-| [OAuth 2.0](../authorization/oauth2/index.md) | Client authentication, token endpoint, scopes and access-token lifecycle | Levels 1–2 |
-| [Access token validation: JWT and opaque tokens](access-token-validation/index.md) | Token format, keys, verification, introspection and revocation | Levels 1–2 |
-| [Mutual TLS and certificates](mutual-tls/index.md) | Trust chains, handshake, key proof, certificate lifecycle | Levels 1–2 |
-| [Workload identity and federation](workload-identity/index.md) | Platform-managed temporary credentials, AWS IAM/STS and Kubernetes identity | Levels 1–2 |
+## Quick reference
 
-For the first implementation, use the existing [M2M Level 4 Python lab](levels/04-build/index.md). These five chapters teach the mechanisms in detail; independent runnable labs for each are not yet available.
+Use this section to look things up after you have read the levels.
 
-### Compare the same requirement
+**Which credential goes where?**
 
-Suppose Billing Service must read order 42 but must not delete it. The following options assume HTTPS and explicit read permission. The token format is a separate design choice.
+| Credential | Sent to | Never sent to |
+|---|---|---|
+| Client secret | Authorization server | Protected API, logs |
+| Access token | Protected API | Logs, URLs |
+| Private key | Nobody (stays with its owner) | Anyone |
 
-| Approach | What Billing presents | Who checks it | Main trade-off |
-| --- | --- | --- | --- |
-| Direct API key | Registered key | Order Service | Simple integration; key distribution and rotation |
-| OAuth Client Credentials | Access token from an issuer | Order Service or its trusted gateway | Central issuance and limited lifetime; issuer and token-validation complexity |
-| Mutual TLS | Certificate and private-key proof | TLS receiver | Strong peer identity; certificate and trust lifecycle |
-| Platform-issued identity | Temporary credential, e.g. AWS signing credentials | Compatible target | Less permanent secret distribution; depends on runtime and trust policy |
+**Which status code means what?**
 
-A signed JWT can be the OAuth access token. A platform-issued credential can obtain one. mTLS can complement OAuth. Do not select one item from every row as if they were exclusive alternatives.
+| Code | Meaning | Typical cause | Retry helps? |
+|---|---|---|---|
+| 401 Unauthorized | "I don't know who you are" | missing, expired or invalid token | yes, with a new token |
+| 403 Forbidden | "I know you, but you may not do this" | scope or permission missing | no |
 
-### Recognition and specialist topics
+**What must an API check in a JWT access token?** In this order: allowed algorithm and signature, issuer (`iss`), audience (`aud`), expiry (`exp`), token type, then scope, then the business rule.
 
-| Area | Methods and terms | Depth in this course |
-| --- | --- | --- |
-| Legacy and enterprise | Digest, Kerberos, NTLM, SAML, OAuth 1.0, SASL/SCRAM, SSH | [Catalogue](levels/02-trace/units/authentication-catalogue.md), recognition |
-| Token types | ID token, refresh token, client assertion, device code, authorization code | [Catalogue](levels/02-trace/units/authentication-catalogue.md), recognition; OAuth and token chapters cover the essential distinctions |
-| Additional key proof | DPoP, HMAC, HTTP Message Signatures, private_key_jwt | Catalogue; DPoP mechanism and private_key_jwt comparison in essential chapters |
-| Other runtime and provider identities | SPIFFE/SPIRE, CI OIDC, presigned URLs | Catalogue; workload chapter covers federation, ECS and Kubernetes |
+**Which approach for which situation?** (details in [Level 3](levels/03-decide/index.md))
 
-Do not assume these names form mutually exclusive alternatives. The map combines credential formats, transport mechanisms, protocols and sources of credentials. The [token chapter](access-token-validation/index.md) explains the dimensions separately. No obligation to study every historical method.
+| Situation | First choice |
+|---|---|
+| Caller runs on a platform with workload identity | Platform identity, no stored secret |
+| Many callers and many internal APIs | OAuth 2.0 Client Credentials with short-lived tokens |
+| Vendor API that accepts only keys | API key, narrow scope, rotated, stored in a secret manager |
+| A copied credential must be useless | Mutual TLS or sender-constrained tokens |
 
-## Small example (fictional)
-
-A reporting application needs to read a private status endpoint. A trusted server issues an access token that grants read permission. The reporting application sends the token to the protected endpoint. The receiver checks the token and permits the read request. The same token does not allow the reporting application to change the data. Level 1 explains this flow step by step.
-
-Related topic: [OAuth 2.0](../authorization/oauth2/index.md).
+**Further lookup:** the [authentication catalogue](levels/02-trace/units/authentication-catalogue.md) lists older and special methods (Basic, Digest, Kerberos, NTLM, SAML, HMAC signatures and more) for recognition.
 
 ## Sources
 
-[RFC 6749](https://www.rfc-editor.org/rfc/rfc6749#section-4.4), [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750), [AWS ECS task roles](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html); reviewed 2026-12-09.
+Checked 2026-12-12. [RFC 6749 OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749), [RFC 6750 Bearer tokens](https://www.rfc-editor.org/rfc/rfc6750), [RFC 9068 JWT access tokens](https://www.rfc-editor.org/rfc/rfc9068), [RFC 8705 mTLS](https://www.rfc-editor.org/rfc/rfc8705), [RFC 9700 OAuth security BCP](https://www.rfc-editor.org/rfc/rfc9700), [AWS ECS task roles](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html).

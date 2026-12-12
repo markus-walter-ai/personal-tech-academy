@@ -1,0 +1,20 @@
+- id: m2m-auth-l5-exercise
+  topic_id: m2m-auth
+  level: 5
+  title: "Write a runbook for a 401 wave"
+  competency: troubleshooting
+  minutes: 20
+  objective: "Diagnose authentication incidents in a fixed order and plan prevention"
+  setup: "No installation. Use the log line format and the diagnosis flow from the lesson."
+  instructions:
+    - "Write a runbook with the diagnosis order: scope of callers, reason, claim, recent change."
+    - "Apply it to three log samples: (a) all callers, invalid_signature, right after a key switch; (b) one caller, token_expired, only on one host; (c) one caller, invalid_audience, since a deployment of that caller."
+    - "For each case, name the cause, the immediate fix and one prevention measure."
+  success_criteria:
+    - "(a) stale JWKS cache: refetch keys; prevent with announce phase and refetch on unknown kid."
+    - "(b) clock skew on that host: fix time sync; prevent with NTP monitoring and small leeway."
+    - "(c) wrong audience requested by the caller: fix its configuration; prevent with a test against the real audience."
+    - "The runbook never asks to log or paste full tokens."
+  hints:
+    - "All callers affected points to the server side; one caller points to the caller."
+  solution_path: solutions/exercise.md
