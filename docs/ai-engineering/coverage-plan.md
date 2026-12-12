@@ -31,7 +31,7 @@ flowchart TD
 | [Agent loop](agent-loop/index.md) | concept | 1, 2 | available |
 | [Tool design and MCP](tool-design-mcp/index.md) | concept and standard | 1, 2, 4 | available |
 | [Context engineering](context-engineering/index.md) | concept | 1, 2, 4 | available |
-| Agent patterns | concept | 1, 2, 3 | planned |
+| [Agent patterns](agent-patterns/index.md) | concept | 1, 2, 3 | available |
 | Agent security | concept | 1, 2, 4, 5 | planned |
 | Agent evaluation | practice | 1, 2, 4, 5 | planned |
 | Agent operations | practice | 1, 2, 5 | planned |

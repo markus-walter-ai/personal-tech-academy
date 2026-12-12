@@ -19,7 +19,7 @@ AI engineering builds software that uses large language models as one part of a 
 | [Agent loop](agent-loop/index.md) | what the model and the program exchange in each turn | 1, 2 |
 | [Tool design and MCP](tool-design-mcp/index.md) | how to design tools and share them through the Model Context Protocol | 1, 2, 4 |
 | [Context engineering](context-engineering/index.md) | what the model sees, and how to keep long runs within the context window | 1, 2, 4 |
-| Agent patterns | when to use a workflow pattern, an agent or several agents | 1, 2, 3 |
+| [Agent patterns](agent-patterns/index.md) | when to use a workflow pattern, an agent or several agents | 1, 2, 3 |
 | Agent security | prompt injection, excessive agency and how to limit damage | 1, 2, 4, 5 |
 | Agent evaluation | how to test agents with eval sets and traces | 1, 2, 4, 5 |
 | Agent operations | budgets, retries, durable runs and hosting | 1, 2, 5 |

@@ -1,0 +1,31 @@
+- id: agent-patterns-l1-difference
+  topic_id: agent-patterns
+  level: 1
+  type: quiz
+  competency: theory
+  question: What is the difference between a workflow and an agent?
+  expected_concepts:
+  - concept: 'Workflow: code fixes the steps'
+    points: 2
+  - concept: 'Agent: the model chooses steps and when to stop'
+    points: 2
+  follow_up_questions:
+  - agent-patterns-l1-multi
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-patterns-l1-multi
+  topic_id: agent-patterns
+  level: 1
+  type: quiz
+  competency: architecture
+  question: When does a multi-agent system help, and what does it cost?
+  expected_concepts:
+  - concept: Helps with broad, parallel, independent work
+    points: 2
+  - concept: Costs many more tokens, about 15x chat in Anthropic's report
+    points: 1
+  - concept: Poor fit for shared context or many dependencies
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

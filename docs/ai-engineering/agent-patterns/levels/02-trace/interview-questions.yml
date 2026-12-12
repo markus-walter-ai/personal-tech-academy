@@ -1,0 +1,18 @@
+- id: agent-patterns-l2-interview
+  topic_id: agent-patterns
+  level: 2
+  type: interview
+  competency: architecture
+  question: Walk me through how routing, evaluator-optimizer and orchestrator-workers run, and how you keep each one under control.
+  expected_concepts:
+  - concept: 'Routing: classify, then fixed path; handle multi-topic input'
+    points: 2
+  - concept: Evaluator loop needs criteria and a round limit
+    points: 2
+  - concept: Orchestrator plans per input; code enforces limits
+    points: 2
+  - concept: Cost and predictability comparison
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

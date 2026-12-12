@@ -1,0 +1,21 @@
+- id: agent-patterns-l2-trace
+  topic_id: agent-patterns
+  level: 2
+  title: Trace two patterns for one email
+  competency: implementation
+  minutes: 20
+  objective: Count calls, decisions and limits of two patterns for the same input
+  setup: 'No installation. Email: ''Order 42 is late and I was charged twice.'' Tools: get_order_status, get_tracking, get_payments.'
+  instructions:
+  - 'Trace a routing workflow with parallel checks: list every model call and who decides it.'
+  - Trace an orchestrator-workers run for the same email.
+  - Add a gate and a limit to each trace.
+  - Compare the number of calls and say which pattern you would use.
+  success_criteria:
+  - The router allows two topics or the email escalates.
+  - The orchestrator plans one subtask per topic; code runs them.
+  - Each trace has a code gate and a hard limit.
+  - The comparison names predictability and cost.
+  hints:
+  - A router that returns one category loses one topic.
+  solution_path: solutions/exercise.md

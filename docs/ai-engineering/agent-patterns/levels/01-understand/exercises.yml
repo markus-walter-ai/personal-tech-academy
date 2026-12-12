@@ -1,0 +1,19 @@
+- id: agent-patterns-l1-classify
+  topic_id: agent-patterns
+  level: 1
+  title: Choose a pattern for five shop tasks
+  competency: architecture
+  minutes: 15
+  objective: Match tasks to workflow, agent and multi-agent patterns with reasons
+  setup: 'No installation. Tasks: (1) tag incoming emails by topic, (2) translate a product text and check the terms, (3) answer customers about their orders with tools, (4) improve an ad text until it meets a style guide, (5) compare the delivery terms of 40 carriers.'
+  instructions:
+  - Choose one pattern for each task.
+  - Give one reason for each choice.
+  - For one task, name a pattern that would be too complex and why.
+  success_criteria:
+  - 1 routing, 2 prompt chaining, 3 agent, 4 evaluator-optimizer, 5 multi-agent or orchestrator-workers.
+  - Reasons refer to known steps, independence, criteria or value.
+  - The too-complex example names token cost or lost predictability.
+  hints:
+  - 'Ask first: are the steps known in advance?'
+  solution_path: solutions/exercise.md
