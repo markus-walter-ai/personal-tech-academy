@@ -1,0 +1,21 @@
+- id: agent-operations-l5-plan
+  topic_id: agent-operations
+  level: 5
+  title: Prepare the support agent for a sales event
+  competency: production
+  minutes: 30
+  objective: Plan hosting, capacity, cost and fallback for a traffic peak
+  setup: 'No installation. Normal peak: 20 sessions per minute. Expected sales peak: 80 sessions per minute for 3 hours. Each session averages 6 model calls with 8,000 input tokens. Your input token limit is 2,000,000 per minute. A new prompt version is ready.'
+  instructions:
+  - Compute the input tokens per minute at the sales peak and compare with the limit.
+  - List three measures to stay within the limit.
+  - Decide whether to ship the new prompt before the event.
+  - Write the outage plan if the model provider fails during the event.
+  success_criteria:
+  - 80 x 6 x 8,000 = 3,840,000 tokens per minute, about twice the limit.
+  - Measures include a queue, smaller or cached context, and a limit increase request.
+  - No prompt change right before the event without evals and a canary.
+  - Retries, a tested fallback if available, and handover to people.
+  hints:
+  - Change one thing at a time before a risky period.
+  solution_path: solutions/exercise.md

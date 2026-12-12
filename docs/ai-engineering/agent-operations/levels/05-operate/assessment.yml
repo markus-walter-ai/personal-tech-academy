@@ -1,0 +1,29 @@
+- id: agent-operations-l5-managed
+  topic_id: agent-operations
+  level: 5
+  type: quiz
+  competency: architecture
+  question: Compare a self-hosted agent loop with a managed agent service.
+  expected_concepts:
+  - concept: 'Self-hosted: full control, own scaling, state, sandbox'
+    points: 2
+  - concept: 'Managed: provider runs loop and tool workspace; less control; extra runtime billing'
+    points: 2
+  follow_up_questions:
+  - agent-operations-l5-rollout
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: agent-operations-l5-rollout
+  topic_id: agent-operations
+  level: 5
+  type: troubleshooting
+  competency: troubleshooting
+  question: A canary of a new model shows the same quality but 30% more turns per session. What do you do?
+  expected_concepts:
+  - concept: Do not roll out yet
+    points: 2
+  - concept: Investigate turns, tokens and cost by version
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

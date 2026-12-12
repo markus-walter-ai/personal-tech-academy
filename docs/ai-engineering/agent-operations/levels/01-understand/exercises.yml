@@ -1,0 +1,21 @@
+- id: agent-operations-l1-controls
+  topic_id: agent-operations
+  level: 1
+  title: Plan the production controls for the support agent
+  competency: architecture
+  minutes: 15
+  objective: Choose budgets, retry rules, checkpoints and validation for an agent
+  setup: 'No installation. The support agent answers order questions and changes addresses. Last week: one session ran 80 turns, 3% of requests failed with 529 during a sale, a deployment interrupted 12 address changes, and 5 decisions were prose instead of JSON.'
+  instructions:
+  - Set a budget per session and say what happens at the limit.
+  - Decide for 529, 429, 400 and 401 whether to retry.
+  - Explain how the 12 interrupted address changes should be handled after a restart.
+  - Describe the checks for model decisions.
+  success_criteria:
+  - The budget has turn and token or money limits and a handover.
+  - Retry 429, 529 and timeouts with backoff; not 400 or 401.
+  - Checkpoints plus idempotent address changes with request IDs.
+  - Parse, allowed actions, value checks, rights checks; reject instead of guess.
+  hints:
+  - Which of last week's problems can repeat a change?
+  solution_path: solutions/exercise.md

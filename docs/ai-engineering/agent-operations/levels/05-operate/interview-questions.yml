@@ -1,0 +1,18 @@
+- id: agent-operations-l5-interview
+  topic_id: agent-operations
+  level: 5
+  type: interview
+  competency: production
+  question: How do you host and operate an AI agent at scale?
+  expected_concepts:
+  - concept: Hosting choice by data, control and effort
+    points: 2
+  - concept: Capacity planning against rate limits; queues
+    points: 1
+  - concept: Cost per completed task; caching, context, budgets
+    points: 2
+  - concept: Staged rollouts with evals; outage plan with handover
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

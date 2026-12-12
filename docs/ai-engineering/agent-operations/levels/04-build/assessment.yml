@@ -1,0 +1,29 @@
+- id: agent-operations-l4-atomic
+  topic_id: agent-operations
+  level: 4
+  type: quiz
+  competency: implementation
+  question: Why does the lab write the checkpoint to a temporary file and then rename it?
+  expected_concepts:
+  - concept: Rename replaces in one step
+    points: 2
+  - concept: A crash leaves the old or new file, never half
+    points: 2
+  follow_up_questions:
+  - agent-operations-l4-gap
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-operations-l4-gap
+  topic_id: agent-operations
+  level: 4
+  type: quiz
+  competency: implementation
+  question: Which failure does the checkpoint runner not prevent, and what does?
+  expected_concepts:
+  - concept: Crash after a step's effect but before the save repeats the step
+    points: 2
+  - concept: Idempotent tools with request IDs
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

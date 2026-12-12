@@ -1,0 +1,20 @@
+- id: agent-operations-l4-interview
+  topic_id: agent-operations
+  level: 4
+  type: interview
+  competency: implementation
+  question: How would you implement and test resilience for an agent loop?
+  expected_concepts:
+  - concept: Budget object charged per turn, exception on limit
+    points: 1
+  - concept: Retry helper for transient errors only, backoff, jitter, injectable sleep
+    points: 2
+  - concept: Atomic checkpoints and resume, plus idempotent tools
+    points: 2
+  - concept: Strict validation of decisions
+    points: 1
+  - concept: Deterministic tests with fakes
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

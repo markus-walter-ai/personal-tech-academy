@@ -1,0 +1,3 @@
+# Interview solution
+
+I put the controls in a small runner. A budget object is charged after each turn with the usage from the response and raises an exception at the limit, which the loop turns into a handover. A retry helper retries only transient errors with exponential backoff and jitter, honors retry-after hints, and takes sleep and random functions as parameters for tests. Steps save atomic checkpoints, so a restart resumes; changing tools are idempotent for the gap before a save. Decisions are validated strictly. Tests use fakes for the model, time and crashes, so they are fast and deterministic.

@@ -1,0 +1,18 @@
+- id: agent-operations-l1-interview
+  topic_id: agent-operations
+  level: 1
+  type: interview
+  competency: production
+  question: What do you need to run an AI agent reliably in production?
+  expected_concepts:
+  - concept: Budgets per task with controlled stop
+    points: 2
+  - concept: Timeouts and retries with backoff for transient errors only
+    points: 2
+  - concept: Checkpoints and idempotent tools
+    points: 2
+  - concept: Validate model output before acting
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

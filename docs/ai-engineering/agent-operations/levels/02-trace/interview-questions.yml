@@ -1,0 +1,18 @@
+- id: agent-operations-l2-interview
+  topic_id: agent-operations
+  level: 2
+  type: interview
+  competency: production
+  question: Walk me through how your agent handles an overloaded API, a crash in the middle of a task, and invalid model output.
+  expected_concepts:
+  - concept: Backoff with jitter, one retry layer, limit on tries
+    points: 2
+  - concept: Rate limit headers and queues
+    points: 1
+  - concept: Atomic checkpoints, resume, idempotent changes
+    points: 2
+  - concept: Parse, check, reject, re-ask once, hand over
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

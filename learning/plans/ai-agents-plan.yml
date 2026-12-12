@@ -843,7 +843,7 @@
     "level": 1,
     "title": "Agent operations Level 1 (understand): budgets, retries, durable execution and hosting",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-operations/levels/01-understand/index.md",
     "exercise_ids": [],
@@ -852,7 +852,7 @@
       "agents-agent-evaluation-l5-practice"
     ],
     "definition_of_done": "Explain or apply budgets, retries, durable execution and hosting at Level 1 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-operations-l1-practice",
@@ -860,16 +860,22 @@
     "level": 1,
     "title": "Agent operations Level 1: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-operations/levels/01-understand/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-operations-l1-controls"
+    ],
+    "question_ids": [
+      "agent-operations-l1-retry",
+      "agent-operations-l1-checkpoint",
+      "agent-operations-l1-interview"
+    ],
     "depends_on": [
       "agents-agent-operations-l1-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-operations-l2-read",
@@ -877,7 +883,7 @@
     "level": 2,
     "title": "Agent operations Level 2 (trace): budgets, retries, durable execution and hosting",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-operations/levels/02-trace/index.md",
     "exercise_ids": [],
@@ -886,7 +892,7 @@
       "agents-agent-operations-l1-practice"
     ],
     "definition_of_done": "Explain or apply budgets, retries, durable execution and hosting at Level 2 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-operations-l2-practice",
@@ -894,16 +900,62 @@
     "level": 2,
     "title": "Agent operations Level 2: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-operations/levels/02-trace/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-operations-l2-trace"
+    ],
+    "question_ids": [
+      "agent-operations-l2-jitter",
+      "agent-operations-l2-ratelimit",
+      "agent-operations-l2-interview"
+    ],
     "depends_on": [
       "agents-agent-operations-l2-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
+  },
+  {
+    "id": "agents-agent-operations-l4-read",
+    "topic_id": "agent-operations",
+    "level": 4,
+    "title": "Agent operations Level 4 (build): budget, retries, checkpoints and validation lab",
+    "priority": "P1",
+    "status": "ready",
+    "minutes": 45,
+    "content_path": "docs/ai-engineering/agent-operations/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-agent-operations-l2-practice"
+    ],
+    "definition_of_done": "Lab tests pass locally; explain each control of the runner without the page.",
+    "rationale": "Content exists."
+  },
+  {
+    "id": "agents-agent-operations-l4-practice",
+    "topic_id": "agent-operations",
+    "level": 4,
+    "title": "Agent operations Level 4: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "ready",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-operations/levels/04-build/index.md",
+    "exercise_ids": [
+      "agent-operations-l4-retry-after"
+    ],
+    "question_ids": [
+      "agent-operations-l4-atomic",
+      "agent-operations-l4-gap",
+      "agent-operations-l4-interview"
+    ],
+    "depends_on": [
+      "agents-agent-operations-l4-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-operations-l5-read",
@@ -911,16 +963,16 @@
     "level": 5,
     "title": "Agent operations Level 5 (operate): budgets, retries, durable execution and hosting",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 50,
     "content_path": "docs/ai-engineering/agent-operations/levels/05-operate/index.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
-      "agents-agent-operations-l2-practice"
+      "agents-agent-operations-l4-practice"
     ],
     "definition_of_done": "Explain or apply budgets, retries, durable execution and hosting at Level 5 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-operations-l5-practice",
@@ -928,16 +980,22 @@
     "level": 5,
     "title": "Agent operations Level 5: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-operations/levels/05-operate/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-operations-l5-plan"
+    ],
+    "question_ids": [
+      "agent-operations-l5-managed",
+      "agent-operations-l5-rollout",
+      "agent-operations-l5-interview"
+    ],
     "depends_on": [
       "agents-agent-operations-l5-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-langgraph-l2-read",
