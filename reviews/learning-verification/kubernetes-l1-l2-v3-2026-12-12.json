@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/index.md": "e398c88046eab1a4d5e0311d39d15a8744a68d04",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/index.md": "ca619513dd6592d325a7ef59db8fb3d077f94bdd"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "L1 key idea story: declare desired state; orchestration automates placement, replacement, routing; containers in Pods on Nodes; controllers close the gap; manifests via kubectl; Services give stable access; probes and rollouts handle failures. L2: independent loops around one API; apply stores only; Deployment to ReplicaSet to Pods; scheduler by requests; kubelet and runtime start containers; EndpointSlice lists ready Pods; readiness vs liveness."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L1: Deployment and Service manifests (parsed as valid YAML), reconciliation table, failure reaction table. L2: kubectl apply output, kubectl get output for Deployment/ReplicaSet/Pods, resource request YAML with a fit table, Pod status table, EndpointSlice output, probe YAML. Outputs are illustrative, labeled in the sources."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Mermaid within limits (TD flowcharts at most 6 nodes, sequences at most 4 participants and 4 messages, tables at most 4 columns); role classes applied. Reconciliation (L1) and scheduler (L2) widgets kept with static fallback, as required by check_reading_site.py."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py: L1 6 steps/9 terms/902 words (was 2,472); L2 6 steps/11 terms/875 words (was 2,492); 5 final questions each. The 15 short optional units remain linked under Next steps, so no content is lost."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "No sentence over 20 words; terms defined before use, at most 2 per step."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Facts per official Kubernetes docs: API server and etcd, Deployment/ReplicaSet controllers, scheduler uses requests and leaves Pods Pending, kubelet with CRI runtime, EndpointSlices with ready endpoints, probe semantics, StatefulSet identity without data replication."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "All 10 records remain answerable: Pod vs container, HA guarantee, choose orchestration approach, problem Kubernetes solves, why a Service (L1); scheduler role, Running but not Ready, reconciliation flow, after kubectl apply, StatefulSet vs Deployment (L2). In-page questions restate most of them."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "IDs, records, solutions, widgets and units unchanged; Order Service example consistent; relative links resolve."
+    }
+  },
+  "revisions": [
+    "Round 1: shortened five long sentences, including the scheduler widget fallback.",
+    "Round 2: all checks pass."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "Sources not fetched."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "No cluster available; manifests parsed as YAML only."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "CI check_reading_site verifies widget placeholders and fallbacks in the built site."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest 53 OK; knowledge_engine pass; check_lesson_limits pass on both pages; relative links 0 broken."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Owner review pending."
+    }
+  },
+  "limitations": [
+    "Self-review.",
+    "Kubernetes levels 3 to 5 still use the older structure."
+  ]
+}

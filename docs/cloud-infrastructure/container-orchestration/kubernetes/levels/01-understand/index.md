@@ -1,201 +1,122 @@
-# Kubernetes – Level 1: How Kubernetes works
+# Kubernetes: Understand
 
-Kubernetes runs and manages applications. It can run several copies of an application on one or more computers.
+## What it is
 
-For example, you can tell Kubernetes to run three copies of your Order Service. Kubernetes tries to keep three copies available. If one copy disappears, Kubernetes can create a replacement.
+Kubernetes runs containers on a group of machines and keeps them running. You describe what you want, for example "three copies of the Order Service". Kubernetes places the copies, restarts them when they fail and gives them a stable address. It is the most common platform for running many containerized services.
 
-You can read this chapter without installing software. You need only basic knowledge of software development.
+!!! tip "Key idea"
 
-## 1. Why do we need Kubernetes?
+    You declare the desired state, and Kubernetes keeps working to make the cluster match it.
 
-Imagine that you run a Python Order Service on one Linux server. A client sends an HTTP request to the service on port 8000.
-
-```mermaid
-flowchart LR
-    Client -->|HTTP request| A[Server A: Order Service]
-    A -->|HTTP response| Client
-```
-
-The service returns the details of an order. This setup is simple. But if Server A fails, the service is not available.
-
-You can run three copies of the same application on three servers.
-
-!!! note "Definition: Instance and replica"
-
-    An instance is one running copy of an application. A replica is a copy that performs the same role as another copy.
-
-    **Example:** Three Order Service processes run on three computers.
-
-!!! note "Definition: Load balancer"
-
-    A load balancer distributes network connections or requests to available application instances.
-
-    **Example:** It sends a request to one of three Order Service instances.
+## Overview
 
 ```mermaid
 flowchart TD
-    Client --> LB[Load balancer]
-    LB --> A[Order Service A]
-    LB --> B[Order Service B]
-    LB --> C[Order Service C]
+    Y[You: manifest] --> A[Kubernetes API]
+    A --> C[Controllers]
+    C --> P[Pods on Nodes]
+    S[Service] --> P
+    class Y caller
+    class A,C service
+    class P ok
+    classDef caller fill:#fff3df,stroke:#a65a0a,color:#172b46
+    classDef service fill:#eaf2ff,stroke:#2864b7,color:#172b46
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
 ```
 
-The client uses one address. The load balancer selects a destination.
+*Which parts work together?* You send a description, controllers create Pods on machines, and a Service makes them reachable.
 
-Assume that each instance can handle 100 requests per second. Three instances can handle 300 requests per second under ideal conditions. If one instance fails, the other two can handle 200. This is a simple example, not a real measurement.
+**Your path through this lesson** (35 minutes, no installation needed)
 
-Now someone must start the instances. Someone must also find free resources, replace failed instances and update the application.
+1. What problem does Kubernetes solve? (5 min)
+2. Where does my application run? (6 min)
+3. How does Kubernetes keep it running? (7 min)
+4. How do I tell Kubernetes what I want? (7 min)
+5. How do other applications find it? (5 min)
+6. What happens when something fails? (5 min)
+
+You need [Container basics](../../../../containers/index.md). **Example used in this lesson:** the fictional Order Service runs as three copies.
+
+## Step 1: What problem does Kubernetes solve?
+
+!!! tip "Key idea"
+
+    With many containers on many machines, someone must decide placement, replace failures and route traffic, and Kubernetes automates that.
+
+One Order Service container on one server is easy. Three copies on three servers raise questions. Which server has room? Who restarts a crashed copy? How do clients find the copies?
 
 !!! note "Definition: Orchestration"
 
-    Orchestration is the automatic coordination of applications and their resources.
+    Orchestration is the automatic placement, start, restart, scaling and connection of many containers.
 
-    **Example:** A system starts three instances and replaces a missing instance.
+| Task | By hand | With Kubernetes |
+|---|---|---|
+| choose a server | you check free capacity | the scheduler decides |
+| restart a crashed copy | you notice and restart | a controller replaces it |
+| route traffic | you update a load balancer | a Service follows the copies |
 
-Kubernetes provides orchestration. It does not repair errors in your application code.
+*What does Kubernetes take over?* Placement, replacement and routing.
 
-## 2. How does Kubernetes get my application?
+!!! warning "Not always worth it"
 
-Each computer needs the same application code and libraries. It also needs a compatible runtime environment. Instead of installing Python and all libraries on each computer, you can build a container image.
+    A static website or one small API is often simpler on static hosting, a VM or a managed container service. Kubernetes itself needs operating.
 
-!!! note "Definition: Container image"
+??? question "Quick check: What problem does Kubernetes solve?"
 
-    A container image contains the files and start information that an application needs.
+    It orchestrates many containers on many machines: placement, restarts, scaling and stable network access, from a declared desired state.
 
-    **Example:** An image contains Python, the application code and the required libraries.
+## Step 2: Where does my application run?
 
-!!! note "Definition: Registry"
+!!! tip "Key idea"
 
-    A registry stores container images. Computers can download images from it.
-
-!!! note "Definition: Container and container runtime"
-
-    A container provides an isolated environment for application processes. A container runtime creates and starts containers.
-
-    **Example:** containerd is a container runtime.
-
-```mermaid
-flowchart LR
-    Code[Python code] -->|Build| Image
-    Image -->|Upload| Registry
-    Registry -->|Download| Runtime
-    Runtime -->|Start| Container
-```
-
-First, a build tool creates an image. Then the build system uploads the image to a registry. A container runtime can download the image and start a container.
-
-Docker can build images and run containers. Kubernetes coordinates the execution of applications. Kubernetes does not build the image for you. It does not require Docker Engine as its container runtime.
-
-## 3. Where does my application run?
-
-!!! note "Definition: Cluster"
-
-    A Kubernetes cluster is a group of computers and the components that manage them.
+    Containers run inside Pods, and Pods run on Nodes, which are the machines of the cluster.
 
 !!! note "Definition: Node"
 
-    A Node is a computer in a cluster. It provides resources such as memory and CPU time.
-
-    A Node can be a physical computer or a virtual machine.
-
-!!! note "Definition: Control plane"
-
-    The control plane contains the components that manage the cluster. Worker Nodes usually run the applications.
-
-    In a small test cluster, both roles can share one computer.
-
-Kubernetes needs a unit that it can assign to a Node. This unit is a Pod.
+    A Node is one machine, physical or virtual, in a Kubernetes cluster. The cluster is the group of Nodes plus the control plane that manages them.
 
 !!! note "Definition: Pod"
 
-    A Pod is a unit that Kubernetes assigns to one Node. It contains one or more closely related containers.
-
-    **Example:** One Pod contains one Order Service container.
-
-    **Remember:** A Pod is not a Node or a container image.
+    A Pod is the smallest unit Kubernetes runs. It holds one or more containers that share network and storage.
 
 ```mermaid
 flowchart TD
-    CP[Control plane]
-    subgraph A[Node A]
-      P1[Pod 1: Order container]
-      P2[Pod 2: Order container]
-    end
-    subgraph B[Node B]
-      P3[Pod 3: Order container]
-    end
-    CP -. manages .-> A
-    CP -. manages .-> B
+    N1[Node 1] --> P1[Pod: order-1]
+    N2[Node 2] --> P2[Pod: order-2]
+    N2 --> P3[Pod: order-3]
+    class P1,P2,P3 ok
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
 ```
 
-The boxes show two Nodes. Node A runs two Pods. Node B runs one Pod. Each Pod contains one container. The dotted lines show management, not application traffic.
+*Where do the three copies run?* As three Pods spread over two Nodes.
 
-Containers in the same Pod share a network environment. They can communicate through localhost. Kubernetes places all containers of one Pod on the same Node.
+Usually one Pod holds one application container. A second container in the same Pod is for a close helper, for example a log shipper.
 
-A replacement Pod has a new identity. It can also have a different IP address. Data that exists only in application memory can be lost when the Pod stops.
+??? question "Quick check: Is a Pod the same as a container?"
 
-??? question "Check: One Pod has an extra helper container. How many Pods and containers are there?"
+    No. A Pod is a wrapper that can hold one or more containers, and Kubernetes schedules the Pod as a whole.
 
-    Three Pods and four containers. Kubernetes does not need a separate Pod for a helper that must run with the application.
+## Step 3: How does Kubernetes keep it running?
 
-## 4. How does Kubernetes know what to run?
+!!! tip "Key idea"
 
-You want three Order Service instances. You can describe this requirement instead of writing a script that starts each instance.
+    A controller compares the desired state with the current state and acts on every difference.
 
 !!! note "Definition: Desired state"
 
-    The desired state describes what you want the system to do.
-
-    **Example:** Run three copies of the Order Service.
-
-!!! note "Definition: Current state"
-
-    The current state describes what the system observes at a given time.
-
-    **Example:** Only two Pods exist.
+    The desired state is what you asked for. **Example:** "3 Pods of the Order Service".
 
 !!! note "Definition: Controller"
 
-    A controller monitors the system and requests changes to reach a desired state.
+    A controller is a loop that watches objects and changes the cluster until the current state matches the desired state.
 
-!!! note "Definition: Reconciliation"
+| Moment | Desired | Current | Controller does |
+|---|---|---|---|
+| start | 3 | 0 | creates 3 Pods |
+| Node 2 fails | 3 | 1 | creates 2 replacements |
+| you change to 5 | 5 | 3 | creates 2 more |
 
-    Reconciliation is the repeated process of checking the current state against the desired state.
-
-    **Example:** The desired state is three Pods. The controller finds two Pods. It requests one more Pod.
-
-```mermaid
-flowchart TD
-    S[Desired state: 3 Pods] --> C[Controller]
-    I[Current state: 2 Pods] --> C
-    C -->|Request replacement| P[New Pod]
-    P -->|Observe again| C
-```
-
-A controller does not start the Python process itself. It changes cluster objects. Other components assign the new Pod to a Node and start the container.
-
-!!! note "Definition: Deployment"
-
-    A Deployment describes the desired version and number of Pods for an application. It also manages updates.
-
-    **Example:** Run three Pods with image order-service:v1.
-
-!!! note "Definition: ReplicaSet"
-
-    A ReplicaSet maintains the desired number of matching Pods. A Deployment usually manages one or more ReplicaSets.
-
-```mermaid
-flowchart TD
-    D[Deployment: version v1] --> R[ReplicaSet: 3 Pods]
-    R --> P1[Pod 1]
-    R --> P2[Pod 2]
-    R --> P3[Pod 3]
-```
-
-The arrows show management relationships. The Deployment manages the ReplicaSet. The ReplicaSet controller maintains the number of Pods.
-
-If a Pod disappears, the desired number stays at three. The controller can create a replacement Pod. If no suitable Node has free resources, the Pod cannot start.
-
+*How does the controller react?* It closes the gap, every time, whatever caused it.
 
 <div class="academy-widget" data-academy-widget="reconciliation">
   <h3>Try it: Reconciliation</h3>
@@ -204,214 +125,164 @@ If a Pod disappears, the desired number stays at three. The controller can creat
   <p class="academy-caption">Simplified learning model. No real cluster operation.</p>
 </div>
 
-## 5. How do I tell Kubernetes what I want?
+??? question "Quick check: Does Kubernetes guarantee high availability?"
 
-Kubernetes has an API for management requests.
+    No. It replaces Pods. It also needs enough Nodes across failure zones and an application that runs in several copies.
 
-!!! note "Definition: Kubernetes API and API server"
+## Step 4: How do I tell Kubernetes what I want?
 
-    The Kubernetes API is the interface for management requests. The API server receives these requests and checks them.
+!!! tip "Key idea"
 
-    **Example:** A request creates a Deployment.
-
-!!! note "Definition: kubectl"
-
-    kubectl is a command-line tool that sends requests to the Kubernetes API.
-
-    **Example:** `kubectl get pods` lists Pods in the selected namespace.
-
-    **Remember:** kubectl does not run the containers.
+    You write the desired state in a manifest and send it to the Kubernetes API, usually with kubectl.
 
 !!! note "Definition: Manifest"
 
-    A manifest is a file that describes one or more Kubernetes objects. It usually uses YAML, a text format for structured data.
+    A manifest is a YAML file that describes Kubernetes objects. `kubectl apply -f file.yaml` sends it to the cluster.
 
-Here is a complete example of a Deployment. It uses NGINX as a small test application instead of the future Python Order Service. You do not need to run the example yet.
+!!! note "Definition: Deployment"
+
+    A Deployment is an object that keeps a number of identical Pods running and updates them step by step.
 
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
-metadata:
-  name: order-demo
+metadata: {name: order-service}
 spec:
   replicas: 3
-  selector:
-    matchLabels:
-      app: order-demo
+  selector: {matchLabels: {app: order-service}}
   template:
-    metadata:
-      labels:
-        app: order-demo
+    metadata: {labels: {app: order-service}}
     spec:
       containers:
         - name: web
-          image: nginx:1.28.0-alpine
-          ports:
-            - containerPort: 80
+          image: registry.example.com/shop/order-service:1.4
+          ports: [{containerPort: 8080}]
 ```
 
-| Field | Meaning |
+| Field | Means |
 |---|---|
-| apiVersion | API group and version |
-| kind | Object type |
-| metadata.name | Object name |
-| replicas | Desired number of Pods |
-| selector | Rule to find matching Pods |
-| template | Description of each new Pod |
-| image | Container image to use |
-| containerPort | Intended container port, not a public port |
+| `replicas: 3` | desired number of Pods |
+| `selector`, `labels` | which Pods belong to this Deployment |
+| `image` | which container image to run |
 
-!!! note "Definition: Label and selector"
+*What does the manifest say?* Three Pods with the label `app: order-service`, each running the image.
 
-    A label is a key and value on an object. A selector is a rule that matches labels.
+??? question "Quick check: You change replicas from 3 to 5 and apply again. What happens?"
 
-    **Example:** The selector matches Pods with the label app: order-demo.
+    The desired state changes to 5. The controller creates two more Pods.
 
-In a test cluster, you can save the manifest as deployment.yml. The following commands illustrate how to submit and inspect it. Use only a dedicated test cluster and namespace. Follow the optional practical course for safe setup.
+## Step 5: How do other applications find it?
 
-```bash
-kubectl apply -f deployment.yml
-kubectl get deployment,replicaset,pods
-```
+!!! tip "Key idea"
 
-The first command sends the configuration to Kubernetes. The second command reads the resulting objects. The API can accept a manifest before the Pods are ready.
+    A Service gives a changing set of Pods one stable name and address.
 
-```mermaid
-flowchart LR
-    File[Manifest] --> K[kubectl]
-    K -->|Management request| API[API server]
-    API -. desired state .-> D[Deployment object]
-```
+Pods come and go, and each new Pod gets a new address. Billing Service cannot track them.
 
-The diagram shows management requests. It does not show the path of a client request to the application.
+!!! note "Definition: Service"
 
-## 6. How do other applications find my Pods?
-
-Pods have IP addresses. A replacement Pod can have a different address. Clients need a stable way to find the application.
-
-!!! note "Definition: Kubernetes Service"
-
-    A Service provides a stable network entry point for a group of matching Pods.
-
-    **Example:** Other applications send requests to order-demo instead of using individual Pod IP addresses.
-
-A common internal Service has a virtual IP address and a DNS name. DNS is the system that resolves names to addresses. The cluster network sends connections to suitable Pods.
-
-```mermaid
-flowchart TD
-    Client -->|order-demo:80| S[Service]
-    S --> P1[Pod 1: port 80]
-    S --> P2[Pod 2: port 80]
-    S --> P3[Pod 3: port 80]
-```
-
-The arrows show possible network paths. A request does not go to all three Pods at once.
-
-Here is a Service for the example Deployment:
+    A Service is a stable name and address in front of all Pods with matching labels. **Example:** `order-service` selects `app: order-service`.
 
 ```yaml
 apiVersion: v1
 kind: Service
-metadata:
-  name: order-demo
+metadata: {name: order-service}
 spec:
-  selector:
-    app: order-demo
-  ports:
-    - port: 80
-      targetPort: 80
-  type: ClusterIP
+  selector: {app: order-service}
+  ports: [{port: 80, targetPort: 8080}]
 ```
 
-The selector matches the labels of the Pods. The Service listens on port 80 and sends connections to port 80 of suitable Pods. ClusterIP means that the Service provides an internal network entry point.
+| Caller sends to | Arrives at |
+|---|---|
+| `http://order-service/orders/42` | one of the three ready Pods, port 8080 |
 
-The future Python Order Service can use port 8000 in its container. Its Service can still use port 80. In that case, targetPort is 8000.
+*How does Billing reach the Pods?* Through the Service name; Kubernetes forwards to a ready Pod.
 
-A Service does not create Pods. A Deployment does not provide a stable network entry point. These objects solve different problems.
+??? question "Quick check: Why does an application with a Deployment often need a Service?"
 
-??? question "Check: All three Pods run, but the Service selector is wrong. Can clients reach them through this Service?"
+    Pod addresses change. The Service gives clients one stable entry point.
 
-    Not through that selector. The Service has no matching Pods in this example. Check the selector, labels and backend readiness.
+## Step 6: What happens when something fails?
 
-## 7. What happens when something fails?
+!!! tip "Key idea"
+
+    Probes tell Kubernetes whether a Pod is ready for traffic and still healthy, and updates roll out gradually.
 
 !!! note "Definition: Readiness probe"
 
-    A readiness probe checks if a container can accept normal application traffic.
+    A readiness probe is a regular check, for example `GET /ready`. While it fails, the Service sends no traffic to that Pod.
 
-    A failed readiness probe normally removes the Pod from regular Service traffic.
+| Situation | Kubernetes reacts |
+|---|---|
+| a Pod's container crashes | restarts it |
+| readiness probe fails | removes the Pod from the Service, no restart |
+| a Node disappears | creates replacement Pods elsewhere |
+| new image version | replaces Pods step by step (rollout); can roll back |
 
-!!! note "Definition: Liveness probe"
+*What does each failure trigger?* Restart, traffic removal, replacement or a gradual update.
 
-    A liveness probe checks if Kubernetes must restart a container.
+??? question "Quick check: A Pod runs but its database connection is down. What should the readiness probe do?"
 
-    A failed readiness probe alone does not restart a container.
+    Fail, so the Service stops sending requests to that Pod until it works again.
 
-| Event | Kubernetes action | Limit |
-|---|---|---|
-| Container process stops | The kubelet can restart the container according to its restart policy. | A code error can cause repeated failures. |
-| A managed Pod disappears | The ReplicaSet controller can request a new Pod. | Resources and the image must be available. |
-| The image version changes | The Deployment can replace old Pods with new Pods. | The new version can contain errors. |
-
-The kubelet is the agent on a Node that manages the execution of its assigned Pods. You will learn more about it in Level 2.
-
-!!! note "Definition: Rollout and rollback"
-
-    A rollout introduces a new version of an application. A rollback restores an earlier Deployment revision.
-
-    **Remember:** A rollback does not automatically undo database changes.
-
-Kubernetes helps with recovery. It does not guarantee that the application is always available. Three Pods on one Node can all fail if that Node fails. You also need sufficient resources, correct application behavior and a safe data strategy.
-
-## 8. When should I use Kubernetes?
-
-Use Kubernetes when its shared management functions justify the effort of operating a cluster. For one small internal application, a virtual machine or a managed container service can be simpler. A static website usually needs only static hosting.
-
-Kubernetes is not a cloud provider or a build system. A CI/CD pipeline can build, test and deliver images. Kubernetes manages the execution of the applications.
-
-## 9. Put the concepts together
+## Putting it together
 
 ```mermaid
-flowchart TD
-    Code -->|Build| Image
-    Image -->|Runtime uses image| Pods[Pods on Nodes]
-    K[kubectl] --> API[API server]
-    API -. desired state .-> D[Deployment]
-    D -. manages .-> R[ReplicaSet]
-    R -. maintains .-> Pods
-    Client --> Service
-    Service --> Pods
+sequenceDiagram
+    participant Y as You
+    participant K as Kubernetes
+    participant P as Pods
+    participant B as Billing Service
+    Y->>K: 1. apply Deployment + Service
+    K->>P: 2. start 3 Pods on Nodes
+    B->>K: 3. call order-service
+    K->>P: 4. forward to a ready Pod
 ```
 
-The left and middle paths show how the application gets to the cluster. The client path shows how users reach the application. Management traffic and application traffic are different.
+*How do the parts work together?* You declare, Kubernetes creates and routes, callers use the stable name.
 
-## 10. Check your understanding
+**You can now:**
 
-Try to answer these questions in your own words before you open the answers.
+- explain what Kubernetes automates and when it is not worth it
+- tell Node, Pod and container apart
+- explain desired state and reconciliation
+- read a minimal Deployment and Service manifest
+- name what Kubernetes does on typical failures
 
-1. What is the difference between a Node, a Pod and a container?
-2. What is the difference between a Deployment and a Service?
-3. What happens when one of three managed Pods disappears?
-4. What does kubectl do?
-5. Why do three Pods on one Node not guarantee availability?
+## Check your understanding
 
-??? question "Show the answers"
+??? question "1. Predict: one of three Pods is deleted. What does the Deployment do?"
 
-    1. A Node is a computer. A Pod is the unit that Kubernetes assigns to a Node. A container runs application processes.
-    2. A Deployment describes the application version and desired Pods. A Service gives clients a stable network entry point.
-    3. A controller can request a replacement Pod. Other components must place and start it.
-    4. kubectl sends management requests to the Kubernetes API.
-    5. All three Pods can become unavailable if the Node fails.
+    Its controller sees 2 instead of 3 and creates a new Pod.
 
-You can complete Level 1 when you can explain these concepts and choose a suitable use case for Kubernetes. Practical skill requires separate evidence.
+??? question "2. Spot the mistake: 'Billing Service calls the Order Service Pod at 10.1.4.7.'"
 
-## Optional practice and further reading
+    Pod addresses change when Pods are replaced. Call the Service name instead.
 
-- [Start a test cluster and run an application](../../course/01-cluster.md)
-- [Exercise](practice.md) · [Interview questions](interview.md) · [Quiz](quiz.md)
-- [Level 2: Internal architecture](../02-trace/index.md)
-- Optional units: [processes](units/01-one-server.md), [instances](units/02-many-instances.md), [containers](units/03-containers.md), [Pods](units/04-cluster-pods.md), [desired state](units/05-desired-state.md), [platform choice](units/06-choose-platform.md).
+??? question "3. Choose: a static website, one small API, 25 independent services. Which need Kubernetes?"
+
+    The website needs static hosting, the API a VM or a managed container service. Kubernetes can pay off for the 25 services, if the team can operate it.
+
+??? question "4. Why can Kubernetes not guarantee availability by itself?"
+
+    It needs enough Nodes in separate failure zones, and the application and its data services must support several copies.
+
+??? question "5. Transfer: you want 2 Pods at night and 6 by day. Which field changes?"
+
+    The `replicas` field, by hand or through an autoscaler that sets it.
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Next level: [Trace](../02-trace/index.md): what happens inside the cluster after `kubectl apply`.
+- Optional short units: [one server](units/01-one-server.md) · [many instances](units/02-many-instances.md) · [containers](units/03-containers.md) · [Pods](units/04-cluster-pods.md) · [desired state](units/05-desired-state.md) · [platform choice](units/06-choose-platform.md)
 
 ## Sources
 
-Official Kubernetes documentation: [Overview](https://kubernetes.io/docs/concepts/overview/), [Pods](https://kubernetes.io/docs/concepts/workloads/pods/), [Controllers](https://kubernetes.io/docs/concepts/architecture/controller/), [kubectl](https://kubernetes.io/docs/reference/kubectl/), [Services](https://kubernetes.io/docs/concepts/services-networking/service/). Accessed 2026-12-08. Examples are illustrative. No cluster execution was performed for this revision.
+Checked 2026-12-12. Official Kubernetes documentation; the manifests use stable APIs (`v1`, `apps/v1`) and were not applied to a cluster in this session.
+
+- [Kubernetes: overview](https://kubernetes.io/docs/concepts/overview/)
+- [Kubernetes: Pods](https://kubernetes.io/docs/concepts/workloads/pods/)
+- [Kubernetes: Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [Kubernetes: Services](https://kubernetes.io/docs/concepts/services-networking/service/)
+- [Kubernetes: probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)
