@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 1,
+  "files": {
+    "docs/software-architecture/design-principles/coverage-plan.md": "2b10103d0fc58149eaa8affac8712bc64256d0ad",
+    "docs/software-architecture/design-principles/index.md": "e649e2686b5af27d7d3417c7615dfa8dccbf057d",
+    "docs/software-architecture/index.md": "a3f5a1d3115978e1f6969655da3c32f8e9fa01b1"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Planning and navigation pages, no lesson. Cold start on coverage-plan.md: first paragraph says what the page is (curriculum plan, not a lesson), where to start (Level 1 link) and the status (only overview L1 exists). Topic map and table name the six topics and their levels; 'Learning order' gives the reading path. Domain index states what architecture is, where to start and what is planned."
+    },
+    "minimal_examples": {
+      "status": "not_applicable",
+      "evidence": "No concept is taught on these pages; the existing Level 1 lesson holds the worked Order Service examples. The embedded comparison is marked as a draft for the planned Level 3 step."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "coverage-plan.md: one Mermaid TD flowchart, 6 nodes, caption question 'How is the curriculum organized?' with explanation; service class from mermaid-classes.md. Tables at most 4 columns."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Scope per topic follows templates/topic/coverage-plan.md: essential, recognition and deferred per topic with planned location; essentials per Level 1 are at most 6. Overview topic plus five principle-family subtopics follow the v3 overview/technology pattern (LEARNING_DESIGN section 7). Linked-not-repeated table points security and service identity to existing IAM and M2M Auth topics (no duplicate explanations)."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "English, short sentences, terms in plain words; planned items clearly labeled 'planned'; draft status of the embedded table stated once."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Backend scope items match the cited Azure Architecture Center design principles and AWS Well-Architected reliability principles (existing sources of the topic). Embedded comparison is explicitly labeled as not yet source-checked; no claim is presented as verified."
+    },
+    "transfer": {
+      "status": "not_applicable",
+      "evidence": "No assessment on planning pages; existing Level 1 records unchanged."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "topic.yml unchanged (available_levels [1], no level_model until Level 3 ships). Existing IDs, Level 1 page and records unchanged. Task plan learning/plans/architecture-principles-plan.yml uses the same topic IDs and planned paths as coverage-plan.md and profile/learning-goals.yml; 32 tasks validated against schemas/task.schema.json, depends_on IDs resolve, 'ready' tasks point to existing content and existing exercise/question IDs."
+    }
+  },
+  "revisions": [
+    "Round 1 (self-review): overview target path set to [1, 3] because an overview topic has only Understand and Decide; levels 2, 4, 5 moved to the family goals."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "No new sources fetched; existing topic sources reused. Embedded sources deferred to the Level 3 research and marked as such."
+    },
+    "runtime": {
+      "status": "not_applicable",
+      "evidence": "No runnable example."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Built locally with zensical (coverage-plan page generated); no browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "Local CI commands: unittest 53 OK; check_diagrams source and site pass; knowledge_engine 21 topics, 39 edges; zensical build with 12 warnings, same count as main (pre-existing generated questions.md links); check_reading_site pass; plan YAML validated with jsonschema."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner review of the plan."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "Embedded comparison is a draft until Level 3 research checks its sources.",
+    "Task durations are estimates."
+  ]
+}

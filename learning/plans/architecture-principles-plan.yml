@@ -1,0 +1,553 @@
+[
+  {
+    "id": "arch-overview-l1-read",
+    "topic_id": "architecture-design-principles",
+    "level": 1,
+    "title": "Read the six design principles and answer the quick checks",
+    "priority": "P0",
+    "status": "ready",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/design-principles/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [],
+    "definition_of_done": "Explain each of the six principles with the problem it fixes and its cost, without the page.",
+    "rationale": "Entry point of the P0 goal backend architecture; the content exists."
+  },
+  {
+    "id": "arch-overview-l1-practice",
+    "topic_id": "architecture-design-principles",
+    "level": 1,
+    "title": "Do the Level 1 exercise, quiz and interview question",
+    "priority": "P0",
+    "status": "ready",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/design-principles/levels/01-understand/index.md",
+    "exercise_ids": [
+      "architecture-design-principles-l1-exercise-1"
+    ],
+    "question_ids": [
+      "architecture-design-principles-l1-quiz-1",
+      "architecture-design-principles-l1-interview-1"
+    ],
+    "depends_on": [
+      "arch-overview-l1-read"
+    ],
+    "definition_of_done": "Exercise answered in writing, then compared with the solution; open gaps noted.",
+    "rationale": "Active recall after reading."
+  },
+  {
+    "id": "arch-modularity-l1-read",
+    "topic_id": "architecture-modularity",
+    "level": 1,
+    "title": "Modularity Level 1: read cohesion, coupling, information hiding and dependency direction",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/modularity/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-overview-l1-practice"
+    ],
+    "definition_of_done": "Explain cohesion, coupling, information hiding and dependency direction with the Order Service example.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-modularity-l1-practice",
+    "topic_id": "architecture-modularity",
+    "level": 1,
+    "title": "Modularity Level 1: exercise, quiz and interview",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/modularity/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-modularity-l1-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-modularity-l2-read",
+    "topic_id": "architecture-modularity",
+    "level": 2,
+    "title": "Modularity Level 2: trace cohesion, coupling, information hiding and dependency direction",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/modularity/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-modularity-l1-practice"
+    ],
+    "definition_of_done": "Trace each mechanism step by step with real data and predict one failure.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-modularity-l2-practice",
+    "topic_id": "architecture-modularity",
+    "level": 2,
+    "title": "Modularity Level 2: exercise, quiz and interview",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/modularity/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-modularity-l2-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-modularity-l4-read",
+    "topic_id": "architecture-modularity",
+    "level": 4,
+    "title": "Modularity Level 4: build cohesion, coupling, information hiding and dependency direction",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 60,
+    "content_path": "docs/software-architecture/modularity/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-modularity-l2-practice"
+    ],
+    "definition_of_done": "Lab runs with the expected output; cleanup done.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-modularity-l4-practice",
+    "topic_id": "architecture-modularity",
+    "level": 4,
+    "title": "Modularity Level 4: exercise, quiz and interview",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/modularity/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-modularity-l4-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-resilience-l1-read",
+    "topic_id": "architecture-resilience",
+    "level": 1,
+    "title": "Resilience Level 1: read timeouts, retries with backoff, degradation, circuit breaker and bulkhead",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/resilience/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-modularity-l1-practice"
+    ],
+    "definition_of_done": "Explain timeouts, retries with backoff, degradation, circuit breaker and bulkhead with the Order Service example.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-resilience-l1-practice",
+    "topic_id": "architecture-resilience",
+    "level": 1,
+    "title": "Resilience Level 1: exercise, quiz and interview",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/resilience/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-resilience-l1-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-resilience-l2-read",
+    "topic_id": "architecture-resilience",
+    "level": 2,
+    "title": "Resilience Level 2: trace timeouts, retries with backoff, degradation, circuit breaker and bulkhead",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/resilience/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-resilience-l1-practice"
+    ],
+    "definition_of_done": "Trace each mechanism step by step with real data and predict one failure.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-resilience-l2-practice",
+    "topic_id": "architecture-resilience",
+    "level": 2,
+    "title": "Resilience Level 2: exercise, quiz and interview",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/resilience/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-resilience-l2-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-resilience-l4-read",
+    "topic_id": "architecture-resilience",
+    "level": 4,
+    "title": "Resilience Level 4: build timeouts, retries with backoff, degradation, circuit breaker and bulkhead",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 60,
+    "content_path": "docs/software-architecture/resilience/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-resilience-l2-practice"
+    ],
+    "definition_of_done": "Lab runs with the expected output; cleanup done.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-resilience-l4-practice",
+    "topic_id": "architecture-resilience",
+    "level": 4,
+    "title": "Resilience Level 4: exercise, quiz and interview",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/resilience/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-resilience-l4-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-resilience-l5-read",
+    "topic_id": "architecture-resilience",
+    "level": 5,
+    "title": "Resilience Level 5: operate timeouts, retries with backoff, degradation, circuit breaker and bulkhead",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 60,
+    "content_path": "docs/software-architecture/resilience/levels/05-operate/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-resilience-l4-practice"
+    ],
+    "definition_of_done": "Diagnose two given failure symptoms with evidence.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-resilience-l5-practice",
+    "topic_id": "architecture-resilience",
+    "level": 5,
+    "title": "Resilience Level 5: exercise, quiz and interview",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/resilience/levels/05-operate/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-resilience-l5-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-data-consistency-l1-read",
+    "topic_id": "architecture-data-consistency",
+    "level": 1,
+    "title": "Data consistency Level 1: read transactions, eventual consistency, outbox and saga",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/data-consistency/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-resilience-l1-practice"
+    ],
+    "definition_of_done": "Explain transactions, eventual consistency, outbox and saga with the Order Service example.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-data-consistency-l1-practice",
+    "topic_id": "architecture-data-consistency",
+    "level": 1,
+    "title": "Data consistency Level 1: exercise, quiz and interview",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/data-consistency/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-data-consistency-l1-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-data-consistency-l2-read",
+    "topic_id": "architecture-data-consistency",
+    "level": 2,
+    "title": "Data consistency Level 2: trace transactions, eventual consistency, outbox and saga",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/data-consistency/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-data-consistency-l1-practice"
+    ],
+    "definition_of_done": "Trace each mechanism step by step with real data and predict one failure.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-data-consistency-l2-practice",
+    "topic_id": "architecture-data-consistency",
+    "level": 2,
+    "title": "Data consistency Level 2: exercise, quiz and interview",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/data-consistency/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-data-consistency-l2-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-data-consistency-l4-read",
+    "topic_id": "architecture-data-consistency",
+    "level": 4,
+    "title": "Data consistency Level 4: build transactions, eventual consistency, outbox and saga",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 60,
+    "content_path": "docs/software-architecture/data-consistency/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-data-consistency-l2-practice"
+    ],
+    "definition_of_done": "Lab runs with the expected output; cleanup done.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-data-consistency-l4-practice",
+    "topic_id": "architecture-data-consistency",
+    "level": 4,
+    "title": "Data consistency Level 4: exercise, quiz and interview",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/data-consistency/levels/04-build/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-data-consistency-l4-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-scalability-l1-read",
+    "topic_id": "architecture-scalability",
+    "level": 1,
+    "title": "Scalability Level 1: read stateless instances, caching, partitioning, queues and backpressure",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/scalability/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-data-consistency-l1-practice"
+    ],
+    "definition_of_done": "Explain stateless instances, caching, partitioning, queues and backpressure with the Order Service example.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-scalability-l1-practice",
+    "topic_id": "architecture-scalability",
+    "level": 1,
+    "title": "Scalability Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/scalability/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-scalability-l1-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-scalability-l2-read",
+    "topic_id": "architecture-scalability",
+    "level": 2,
+    "title": "Scalability Level 2: trace stateless instances, caching, partitioning, queues and backpressure",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/scalability/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-scalability-l1-practice"
+    ],
+    "definition_of_done": "Trace each mechanism step by step with real data and predict one failure.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-scalability-l2-practice",
+    "topic_id": "architecture-scalability",
+    "level": 2,
+    "title": "Scalability Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/scalability/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-scalability-l2-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-evolvability-l1-read",
+    "topic_id": "architecture-evolvability",
+    "level": 1,
+    "title": "Evolvability Level 1: read compatibility, API versioning, expand and contract, feature flags",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/evolvability/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-scalability-l1-practice"
+    ],
+    "definition_of_done": "Explain compatibility, API versioning, expand and contract, feature flags with the Order Service example.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-evolvability-l1-practice",
+    "topic_id": "architecture-evolvability",
+    "level": 1,
+    "title": "Evolvability Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/evolvability/levels/01-understand/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-evolvability-l1-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-evolvability-l2-read",
+    "topic_id": "architecture-evolvability",
+    "level": 2,
+    "title": "Evolvability Level 2: trace compatibility, API versioning, expand and contract, feature flags",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/evolvability/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-evolvability-l1-practice"
+    ],
+    "definition_of_done": "Trace each mechanism step by step with real data and predict one failure.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-evolvability-l2-practice",
+    "topic_id": "architecture-evolvability",
+    "level": 2,
+    "title": "Evolvability Level 2: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "backlog",
+    "minutes": 30,
+    "content_path": "docs/software-architecture/evolvability/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-evolvability-l2-read"
+    ],
+    "definition_of_done": "Answers written before reading the solutions; gaps noted for repetition.",
+    "rationale": "Active recall after the lesson."
+  },
+  {
+    "id": "arch-overview-l3-read",
+    "topic_id": "architecture-design-principles",
+    "level": 3,
+    "title": "Decide: trade-offs, combinations and backend versus embedded",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/design-principles/levels/03-decide/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-modularity-l2-practice",
+      "arch-resilience-l2-practice",
+      "arch-data-consistency-l2-practice",
+      "arch-scalability-l2-practice",
+      "arch-evolvability-l2-practice"
+    ],
+    "definition_of_done": "Justify a design choice for the Order Service with alternatives and costs; explain which principles change in embedded systems.",
+    "rationale": "Planned content; the path is the intended location and does not exist yet."
+  },
+  {
+    "id": "arch-overview-l3-adr",
+    "topic_id": "architecture-design-principles",
+    "level": 3,
+    "title": "Write an architecture decision record for the Order Service",
+    "priority": "P0",
+    "status": "backlog",
+    "minutes": 45,
+    "content_path": "docs/software-architecture/design-principles/levels/03-decide/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "arch-overview-l3-read"
+    ],
+    "definition_of_done": "One ADR with context, options, decision, consequences and a verification test.",
+    "rationale": "Decide-level competence needs a written decision."
+  }
+]

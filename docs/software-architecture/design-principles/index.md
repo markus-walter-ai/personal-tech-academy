@@ -15,7 +15,19 @@ A design principle is a rule of thumb for architecture decisions, such as "keep 
 | [1 Understand](levels/01-understand/index.md) | Which six principles matter, what do they fix, what do they cost? | 40 min |
 | [AWS mapping](levels/01-understand/aws-mapping.md) (optional) | How does the same design look with AWS services? | 30 min |
 
-*Which levels exist?* Level 1 with an optional AWS mapping. Trace and Decide are planned: failure boundaries, delivery guarantees, consistency and trade-off decisions.
+*Which levels exist?* Level 1 with an optional AWS mapping. Level 3 Decide is planned.
+
+**Planned principle families.** Each family will get its own topic with deeper levels. Level 3 of this topic compares and combines them, including how the principles change in embedded systems.
+
+| Family | Planned levels |
+|---|---|
+| Modularity | 1, 2, 4 |
+| Resilience | 1, 2, 4, 5 |
+| Data consistency | 1, 2, 4 |
+| Scalability | 1, 2 |
+| Evolvability | 1, 2 |
+
+The [curriculum plan](coverage-plan.md) lists what each topic and level will teach.
 
 ## Quick reference
 

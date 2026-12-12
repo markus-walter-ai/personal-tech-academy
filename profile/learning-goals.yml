@@ -26,7 +26,13 @@ current_skill_hypotheses:
   operations: {self_report: needs_assessment, verified_level: null}
 candidate_goals:
   # P0 keeps its earlier hands-on depth plus Decide; P1 uses the default path. Adjust freely.
-  - {topic_id: backend-architecture, target_path: [1, 2, 3, 4, 5], priority: P0}
+  # Backend architecture (P0, levels 1-5) = overview topic (1, 3) plus its principle families. Plan: learning/plans/architecture-principles-plan.yml
+  - {topic_id: architecture-design-principles, target_path: [1, 3], priority: P0}
+  - {topic_id: architecture-modularity, target_path: [1, 2, 4], priority: P0}
+  - {topic_id: architecture-resilience, target_path: [1, 2, 4, 5], priority: P0}
+  - {topic_id: architecture-data-consistency, target_path: [1, 2, 4], priority: P0}
+  - {topic_id: architecture-scalability, target_path: [1, 2], priority: P1}
+  - {topic_id: architecture-evolvability, target_path: [1, 2], priority: P1}
   - {topic_id: m2m-auth, target_path: [1, 2, 3, 4, 5], priority: P0}
   - {topic_id: github-actions, target_path: [1, 2, 3, 4], priority: P0}
   - {topic_id: incident-management, target_path: [1, 2, 3, 4], priority: P0}
