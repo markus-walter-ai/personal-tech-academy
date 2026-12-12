@@ -1,0 +1,21 @@
+- id: claude-agent-sdk-l2-trace
+  topic_id: claude-agent-sdk
+  level: 2
+  title: Trace four tool calls through the permission checks
+  competency: implementation
+  minutes: 20
+  objective: Predict which check decides each tool call
+  setup: 'No installation. Options: allowed_tools=[''Read'', ''mcp__orders__get_order_status''], disallowed_tools=[''Bash''], permission_mode=''default'', a PreToolUse hook on mcp__orders__change_delivery_address that denies shipped orders, and the lab''s can_use_tool callback. Calls: (1) Read(''README.md''), (2) Bash(''ls''), (3) change_delivery_address for shipped order 42, (4) change_delivery_address for order 43.'
+  instructions:
+  - For each call, name the check that decides it and the outcome.
+  - Say for which calls the callback runs.
+  - Change permission_mode to bypassPermissions and say which outcomes change.
+  - Explain how to keep call 4 under human approval in that mode.
+  success_criteria:
+  - 1 allow rule; 2 deny rule; 3 hook deny; 4 callback.
+  - The callback runs only for call 4.
+  - In bypassPermissions, call 4 runs without asking; 2 and 3 stay denied.
+  - Keep control with a hook that denies changes without a recorded approval, or avoid bypassPermissions.
+  hints:
+  - Hooks and deny rules come before the mode.
+  solution_path: solutions/exercise.md

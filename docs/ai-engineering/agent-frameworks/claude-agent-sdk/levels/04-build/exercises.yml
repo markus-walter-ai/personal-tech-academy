@@ -1,0 +1,20 @@
+- id: claude-agent-sdk-l4-validate
+  topic_id: claude-agent-sdk
+  level: 4
+  title: Add an address validation hook
+  competency: implementation
+  minutes: 25
+  objective: Add a second PreToolUse hook with offline tests
+  setup: Lab in levels/04-build/lab with its venv; all 6 tests pass.
+  instructions:
+  - Write a hook validate_address that denies the change tool if new_address is empty or longer than 100 characters.
+  - Register it in the same HookMatcher as block_shipped_orders.
+  - 'Write two tests: an empty address is denied with a reason; a normal address returns {}.'
+  - Update the options test if needed and run python -m pytest -q.
+  success_criteria:
+  - The hook denies invalid addresses with a clear reason.
+  - Valid addresses pass to the next check.
+  - All tests pass.
+  hints:
+  - Copy the return shape of block_shipped_orders.
+  solution_path: solutions/exercise.md

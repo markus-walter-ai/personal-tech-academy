@@ -1,0 +1,29 @@
+- id: claude-agent-sdk-l2-order
+  topic_id: claude-agent-sdk
+  level: 2
+  type: quiz
+  competency: implementation
+  question: In which order does the SDK evaluate a tool call?
+  expected_concepts:
+  - concept: Hooks, then deny rules
+    points: 2
+  - concept: Then permission mode, allow rules, and finally can_use_tool
+    points: 2
+  follow_up_questions:
+  - claude-agent-sdk-l2-hook
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: claude-agent-sdk-l2-hook
+  topic_id: claude-agent-sdk
+  level: 2
+  type: quiz
+  competency: implementation
+  question: What does a PreToolUse hook return to deny a call, and to make no decision?
+  expected_concepts:
+  - concept: hookSpecificOutput with hookEventName, permissionDecision deny, permissionDecisionReason
+    points: 3
+  - concept: An empty dict for no decision
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

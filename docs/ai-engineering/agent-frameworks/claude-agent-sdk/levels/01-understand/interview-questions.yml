@@ -1,0 +1,18 @@
+- id: claude-agent-sdk-l1-interview
+  topic_id: claude-agent-sdk
+  level: 1
+  type: interview
+  competency: architecture
+  question: When would you use the Claude Agent SDK, and how do you keep such an agent safe?
+  expected_concepts:
+  - concept: Ready harness with built-in tools; self-hosted; Claude models
+    points: 2
+  - concept: Remove unneeded built-in tools; custom tools via in-process MCP
+    points: 2
+  - concept: Hooks, deny and allow rules, permission callback with a person
+    points: 2
+  - concept: Turn and budget limits
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

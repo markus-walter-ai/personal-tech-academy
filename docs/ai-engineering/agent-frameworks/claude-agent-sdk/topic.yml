@@ -1,0 +1,24 @@
+id: claude-agent-sdk
+title: Claude Agent SDK
+parent: agent-frameworks
+type: technology
+available_levels:
+- 1
+- 2
+- 4
+prerequisites:
+- topic_id: agent-frameworks
+  min_level: 1
+  for_level: 1
+- topic_id: agent-security
+  min_level: 1
+  for_level: 2
+relations:
+- type: alternative
+  topic_id: langgraph
+- type: related
+  topic_id: tool-design-mcp
+tags:
+- ai
+- agents
+- python

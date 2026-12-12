@@ -1,0 +1,18 @@
+- id: claude-agent-sdk-l4-interview
+  topic_id: claude-agent-sdk
+  level: 4
+  type: interview
+  competency: implementation
+  question: How would you build and test a production agent with the Claude Agent SDK?
+  expected_concepts:
+  - concept: Task-shaped custom tools on an in-process MCP server, idempotent changes
+    points: 2
+  - concept: No unneeded built-in tools; allow reads; hooks for rules; callback for approval
+    points: 2
+  - concept: Turn and budget limits
+    points: 1
+  - concept: Offline tests of tools, hooks and callback; live evals for behavior
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md
