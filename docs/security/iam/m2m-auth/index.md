@@ -12,81 +12,85 @@ M2M Auth gives a service its own identity. It does not forward the identity of a
 
 ## Overview
 
-This page is your map. It shows the parts of the topic, the five levels, the deep dives and a quick reference for lookup.
+This is an **overview topic**. It explains the problem and helps you choose. Each solution is a **technology topic** of its own, with its own levels.
 
 ```mermaid
-flowchart LR
-    C[Caller] -->|proof| S[Protected service]
-    S --> A[1. Authentication:<br/>who?]
-    A --> Z[2. Authorization:<br/>allowed?]
-    P[Proof types] -.-> C
+flowchart TD
+    M[M2M Auth:<br/>problem and choice] --> K[Shared secrets]
+    M --> T[OAuth and tokens]
+    M --> C[Mutual TLS]
+    M --> P[Platform identity]
+    class M service
+    classDef service fill:#eaf2ff,stroke:#2864b7,color:#172b46
 ```
 
-*What does every approach have in common?* The caller sends a proof. The service checks identity first, then permission.
+*How is the topic organized?* One overview on top, one technology topic per solution below it.
 
-The proof comes in four families. Each has its own deep dive:
-
-| Family | Basic idea | Deep dive |
+| Technology | Basic idea | Levels |
 |---|---|---|
-| Shared secret | Both sides know a secret, for example an API key | [Shared secrets](shared-secrets/index.md) |
-| Token | A trusted server issues a short-lived pass | [OAuth 2.0](../authorization/oauth2/index.md) · [Token validation](access-token-validation/index.md) |
-| Certificate | The caller proves it owns a private key | [Mutual TLS](mutual-tls/index.md) |
-| Platform identity | The cloud or cluster supplies the identity | [Workload identity](workload-identity/index.md) |
+| [Shared secrets](shared-secrets/index.md) | both sides know a secret, for example an API key | 1, 2, 4 |
+| [OAuth 2.0](../authorization/oauth2/index.md) and [Token validation](access-token-validation/index.md) | a trusted server issues a short-lived token | 1, 2 · 1, 2, 4, 5 |
+| [Mutual TLS](mutual-tls/index.md) | the caller proves it owns a private key | 1, 2 |
+| [Workload identity](workload-identity/index.md) | the platform supplies the identity | 1, 2 |
 
 ## Your learning path
 
-The five levels build on each other. After Level 2 the path splits: **Decide** is the architect path, **Build** and **Operate** are the hands-on path.
-
 ```mermaid
-flowchart LR
-    L1[1 Understand] --> L2[2 Trace]
-    L2 --> L3[3 Decide]
-    L2 --> L4[4 Build] --> L5[5 Operate]
+flowchart TD
+    U[M2M: 1 Understand] --> L2[Each technology:<br/>2 Trace]
+    L2 --> D[M2M: 3 Decide]
+    L2 --> B[Technology:<br/>4 Build, 5 Operate]
+    class U,D service
+    classDef service fill:#eaf2ff,stroke:#2864b7,color:#172b46
 ```
 
-*Which level comes after which?* Decide needs only Trace. Operate needs Build.
+*In which order do you learn?* Overview first, then the technologies, then back to the overview to decide. Build and Operate are optional per technology.
 
-| Level | Guiding question | You can afterwards ... | Time |
-|---|---|---|---|
-| [1 Understand](levels/01-understand/index.md) | How does it work in principle? | explain identity, permission, secret, token and the alternatives | 25 min |
-| [2 Trace](levels/02-trace/index.md) | What exactly happens, also when it fails? | trace a token from request to validation and predict each failure | 35 min |
-| [3 Decide](levels/03-decide/index.md) | Which approach fits which situation? | choose an approach with criteria and write a short ADR | 35 min |
-| [4 Build](levels/04-build/index.md) | How do I implement it? | write an API key check, a JWT check and a protected HTTP API | 60 min |
-| [5 Operate](levels/05-operate/index.md) | How do I keep it running? | rotate credentials, diagnose 401 waves and monitor the right signals | 40 min |
-
-**How the levels and deep dives fit together:** a level explains how the parts work *together*. A deep dive explains *one* technology in detail. Each explanation lives in one place only, so the levels link to the deep dives instead of repeating them.
+| Step | Read | You can afterwards ... |
+|---|---|---|
+| 1 | [M2M, Level 1 Understand](levels/01-understand/index.md) (25 min) | explain identity, permission, secret, token and the alternatives |
+| 2 | Level 2 Trace of each technology (20 to 30 min each) | trace each mechanism with real data and predict failures |
+| 3 | [M2M, Level 3 Decide](levels/03-decide/index.md) (40 min) | compare all approaches, choose one and write an ADR |
+| 4 (optional) | Build and Operate of a technology, for example [Token validation, Build](access-token-validation/levels/04-build/index.md) | implement and run it |
 
 ## Quick reference
 
 Use this section to look things up after you have read the levels.
 
+**What does each approach check?**
+
+| Approach | Receiver checks | A copy is usable? |
+|---|---|---|
+| API key | key ID and verifier | yes, until disabled |
+| OAuth bearer token | signature, `iss`, `aud`, `exp`, scope | yes, until `exp` |
+| Mutual TLS | certificate chain and key proof | no |
+| Platform identity | request signature and policy | until credentials expire |
+
 **Which credential goes where?**
 
 | Credential | Sent to | Never sent to |
 |---|---|---|
-| Client secret | Authorization server | Protected API, logs |
-| Access token | Protected API | Logs, URLs |
-| Private key | Nobody (stays with its owner) | Anyone |
+| client secret | authorization server | protected API, logs |
+| access token | protected API | logs, URLs |
+| private key | nobody | anyone |
 
 **Which status code means what?**
 
-| Code | Meaning | Typical cause | Retry helps? |
-|---|---|---|---|
-| 401 Unauthorized | "I don't know who you are" | missing, expired or invalid token | yes, with a new token |
-| 403 Forbidden | "I know you, but you may not do this" | scope or permission missing | no |
+| Code | Meaning | Retry helps? |
+|---|---|---|
+| 401 | "I don't know who you are" | yes, with a new credential |
+| 403 | "I know you, but you may not do this" | no |
 
-**What must an API check in a JWT access token?** In this order: allowed algorithm and signature, issuer (`iss`), audience (`aud`), expiry (`exp`), token type, then scope, then the business rule.
-
-**Which approach for which situation?** (details in [Level 3](levels/03-decide/index.md))
+**Which approach for which situation?** (details in [Decide](levels/03-decide/index.md))
 
 | Situation | First choice |
 |---|---|
-| Caller runs on a platform with workload identity | Platform identity, no stored secret |
-| Many callers and many internal APIs | OAuth 2.0 Client Credentials with short-lived tokens |
-| Vendor API that accepts only keys | API key, narrow scope, rotated, stored in a secret manager |
-| A copied credential must be useless | Mutual TLS or sender-constrained tokens |
+| caller runs on a platform with workload identity | platform identity |
+| many callers and many internal APIs | OAuth Client Credentials |
+| vendor API that accepts only keys | API key, rotated, in a secret manager |
+| a copied credential must be useless | mutual TLS or DPoP |
 
-**Further lookup:** the [authentication catalogue](levels/02-trace/units/authentication-catalogue.md) lists older and special methods (Basic, Digest, Kerberos, NTLM, SAML, HMAC signatures and more) for recognition.
+**Further lookup:** shared [operating rules](levels/03-decide/units/operations-across-mechanisms.md) for all approaches, and the [authentication catalogue](catalogue.md) with older and special methods (Basic, Digest, Kerberos, NTLM, SAML, HMAC signatures and more).
 
 ## Sources
 

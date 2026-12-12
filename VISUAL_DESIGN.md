@@ -1,5 +1,7 @@
 # Visual design and interactive learning
 
+**Learning Design v3 first:** the diagram toolbox, phone-first limits, role classes (`templates/diagrams/mermaid-classes.md`) and page components in LEARNING_DESIGN.md section 6 take precedence over older wording below. `scripts/check_lesson_limits.py` checks node, participant, message, column and code-line limits.
+
 The Academy uses a static, content-first website. The visual design supports understanding. It does not replace the written explanation.
 
 ## Reading experience

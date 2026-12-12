@@ -26,12 +26,15 @@ class KnowledgeEngineTest(unittest.TestCase):
             encoding="utf-8"
         )
 
-    def topic(self, tid, directory=None, parent=None, levels=(), prerequisites=(), relations=()):
+    def topic(self, tid, directory=None, parent=None, levels=(), prerequisites=(), relations=(),
+              level_model=None):
         folder = self.docs / (directory or tid)
         folder.mkdir(parents=True, exist_ok=True)
         data = dict(id=tid, title=tid.upper(), parent=parent, type="concept",
                     available_levels=list(levels), prerequisites=list(prerequisites),
                     relations=list(relations), tags=[])
+        if level_model:
+            data["level_model"] = level_model
         (folder / "topic.yml").write_text(yaml.safe_dump(data), encoding="utf-8")
         (folder / "index.md").write_text(f"# {tid}\n\nOriginal content.\n", encoding="utf-8")
         for level in levels:
@@ -175,6 +178,25 @@ class KnowledgeEngineTest(unittest.TestCase):
 
     def test_operate_requires_build(self):
         self.topic("one", levels=(1, 2, 5))
+        with self.assertRaisesRegex(KnowledgeError, "cumulative"):
+            self.scan()
+
+    def test_overview_topic_has_understand_and_decide(self):
+        self.topic("umbrella", levels=(1, 3), level_model="overview", prerequisites=[
+            {"topic_id": "tech", "min_level": 2, "for_level": 3}])
+        self.topic("tech", parent="umbrella", levels=(1, 2))
+        k = self.scan()
+        self.assertIn((("tech", 2), ("umbrella", 3)), list(k.learning.edges))
+        stage = generate(self.root, k)
+        understand = (stage / "umbrella/levels/01-understand/index.md").read_text(encoding="utf-8")
+        self.assertIn("Next: Level 3 – Decide", understand)
+        overview = (stage / "umbrella/index.md").read_text(encoding="utf-8")
+        self.assertNotIn("Level 2 – Trace", overview)
+        decide = (stage / "umbrella/levels/03-decide/index.md").read_text(encoding="utf-8")
+        self.assertIn("[Previous level](../01-understand/index.md)", decide)
+
+    def test_overview_topic_rejects_build_levels(self):
+        self.topic("umbrella", levels=(1, 2), level_model="overview")
         with self.assertRaisesRegex(KnowledgeError, "cumulative"):
             self.scan()
 

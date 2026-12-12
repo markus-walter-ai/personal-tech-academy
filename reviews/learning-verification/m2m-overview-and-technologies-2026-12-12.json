@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/security/iam/authorization/oauth2/index.md": "d01fdf0d4e3d8bf13a4b4fa41a417bd28c77aac4",
+    "docs/security/iam/authorization/oauth2/levels/02-trace/index.md": "51f58cbce3ae11a11674708ae9934604319d6c6f",
+    "docs/security/iam/m2m-auth/access-token-validation/index.md": "d679ab7944897b12d41317fff9d701c79555346c",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/02-trace/index.md": "6162377d45c72be6d28a69f5798d43241f126454",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/assessment.yml": "0e87c9ba1f12d8bec619c23634c197e610176e2e",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/exercises.yml": "e2df81301e2e4320bb8b8e05328425daa3238a52",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/index.md": "24720a77dbb9dfa93731a6a68db7b3771448208f",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/interview-questions.yml": "7dc97759f1367dbd13d369201cee9deef741ddfa",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/lab/check_jwt.py": "d9902b47dc956b6c8d7defd1a23531ec4746e7b1",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/lab/order_api.py": "bb2ba2d8d5dad01d998ce90c4fb4d80a7f1a2236",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/lab/requirements.txt": "7db6457588c60adbd11383631ad64f26e953b1e7",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/lab/test_check_jwt.py": "82264299e556fc74a4f3b464345359a64af18b56",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/lab/test_order_api.py": "f6d26563872148a7d7d47b427271230e77446e84",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/solutions/exercise.md": "367275093ab219cbe9358a0dbb9904bb2d977db0",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/solutions/interview.md": "276f4e5ea7727260b1f01a879c0d5956b58a27f8",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/solutions/quiz.md": "9dcbf62279ad0d09258c0eede387f765d1c23526",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/units/keycloak-integration.md": "181670f506dc5d051bdc00a458cc6c3ac4cf8a24",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/05-operate/assessment.yml": "fdc2c92418b60ac6930b0ee083023d5538ba8531",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/05-operate/exercises.yml": "ac12f4cf7c992e31a962f6ed91faca8a77f42640",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/05-operate/index.md": "dd021b201ff1b8d3661695dbbf55d1e54678be09",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/05-operate/interview-questions.yml": "06dcdb53a9eb7ef9139042df22fd5d77b4976143",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/05-operate/solutions/exercise.md": "36c5ec9c5b30e25445890cec342ebe3c79a0dd75",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/05-operate/solutions/interview.md": "ea9deaa3fc626eaddf638b4c4c6794f8f0cad1ba",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/05-operate/solutions/quiz.md": "b6af9196372ba73b04f9ede69e79346985233292",
+    "docs/security/iam/m2m-auth/access-token-validation/topic.yml": "77a1dd770e91d9296dfc192e26bf4f7561e8cea8",
+    "docs/security/iam/m2m-auth/catalogue.md": "4012377a4ce93cceed3a7d105e696d4e5f5401e1",
+    "docs/security/iam/m2m-auth/index.md": "647c19ded0d4ccd7186895b9c572d0d0b87e7a5c",
+    "docs/security/iam/m2m-auth/levels/01-understand/index.md": "8e203c2877f1d4f09ae5ad64477b1e5a0be9963a",
+    "docs/security/iam/m2m-auth/levels/02-trace/assessment.yml": "deleted",
+    "docs/security/iam/m2m-auth/levels/02-trace/exercises.yml": "deleted",
+    "docs/security/iam/m2m-auth/levels/02-trace/index.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/02-trace/interview-questions.yml": "deleted",
+    "docs/security/iam/m2m-auth/levels/02-trace/solutions/exercise.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/02-trace/solutions/interview.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/02-trace/solutions/quiz.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/02-trace/units/authentication-catalogue.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/03-decide/index.md": "c32c3cf628c71cfb312cc2c894013b593ded9a86",
+    "docs/security/iam/m2m-auth/levels/03-decide/units/operations-across-mechanisms.md": "c4d6c676a70160580116edad33af8f5cd52c6c42",
+    "docs/security/iam/m2m-auth/levels/04-build/assessment.yml": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/exercises.yml": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/index.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/interview-questions.yml": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/lab/order_api.py": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/lab/requirements.txt": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/lab/stage1_api_key.py": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/lab/stage2_jwt.py": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/lab/test_order_api.py": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/lab/test_stages.py": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/solutions/exercise.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/solutions/interview.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/solutions/quiz.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/04-build/units/keycloak-integration.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/05-operate/assessment.yml": "deleted",
+    "docs/security/iam/m2m-auth/levels/05-operate/exercises.yml": "deleted",
+    "docs/security/iam/m2m-auth/levels/05-operate/index.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/05-operate/interview-questions.yml": "deleted",
+    "docs/security/iam/m2m-auth/levels/05-operate/solutions/exercise.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/05-operate/solutions/interview.md": "deleted",
+    "docs/security/iam/m2m-auth/levels/05-operate/solutions/quiz.md": "deleted",
+    "docs/security/iam/m2m-auth/mutual-tls/index.md": "cd58d563381b3cb445bb660732d4d2c56ef51b71",
+    "docs/security/iam/m2m-auth/shared-secrets/index.md": "78c2d74233e378f053a32241382fd7b785bd2f39",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/assessment.yml": "c24820df65cbfb7e03b8442e4dd08e7761b07122",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/exercises.yml": "543a5f01d0dcc98062dfa0c76ecfefa698f810fa",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/index.md": "ded010b5a37c480f3c4802821f8890a3a5f24c52",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/interview-questions.yml": "b54013c3dc02e6ad45600a0def24f7a94ae22d1f",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/lab/app.py": "87de56fcaaee13aa4bd35ee097bdcde4d0fc0a2e",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/lab/keys.py": "b1596978b710b21b2d9ad1e5b50cd2940448d780",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/lab/requirements.txt": "bf252c5a1edcbc69aed3cfdc31ae1836df1bb2f6",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/lab/test_keys.py": "5b448c3dfc600de8131f69f7ecba433c60d5159c",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/solutions/exercise.md": "2780d738ea2f3748be1385b5790bbd2ea29f300f",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/solutions/interview.md": "1a7724d2381a3561e194e0b3b758e41997012a53",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/solutions/quiz.md": "75ce0040ca105ef6b988ad3de30cba09e4b71ca3",
+    "docs/security/iam/m2m-auth/shared-secrets/topic.yml": "cb5bf10c658a14a6a6759a0c896d192d51dee5b8",
+    "docs/security/iam/m2m-auth/topic.yml": "d56d282d691402fb7b38a8ce9e287206db1011f1",
+    "docs/security/iam/m2m-auth/workload-identity/index.md": "5a65f9b91736edc14e40210add4d155ea266e37a",
+    "docs/stylesheets/academy.css": "39d1c5fcaf9f1d0ae66e9c1348a0c7d544cd5b0e"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Topic page (Map) states that M2M is an overview topic, shows the overview and technology topics in a TD map and a learning path (M2M Understand, each technology Trace, M2M Decide, optional Build/Operate). Decide key-idea story: compare what each approach checks and what a copy can do; receiver limits; platform identity first; central issuance for scale; key proof for high damage; team can operate. Token Build: one function, then HTTP, then real issuer. Shared secrets Build: verifier per key ID with constant-time compare, overlap rotation, Flask endpoint. Operations unit: six shared rules."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Decide Step 1 compares the same GET /orders/42 with API key, bearer token, mTLS and platform identity. Shared secrets lab keys.py and app.py executed: demo prints 200, 403, 401, 200, 401; pytest 3 passed. Token lab check_jwt.py executed: 200, 403, 401; pytest test_check_jwt.py 3 passed. Operate unchanged in substance (moved)."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "All checked pages pass the new diagram rules: LR flowcharts at most 4 nodes (M2M L1 overview changed to TD), flowcharts at most 7, sequences at most 4 participants and 8 messages, tables at most 4 columns, code blocks at most 15 lines. Role classes (caller, service, fail, ok) applied in M2M L1, Decide guide, token Build, shared secrets Build, operations unit and topic map. Rendering not inspected in a browser."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py passes: M2M L1 5 steps/9 terms/1254 words; M2M Decide 6 steps/2 terms/1035 words; token Build 3 steps/732 words; token Operate 5 steps/1018 words; shared secrets Build 3 steps/646 words. M2M topic.yml: level_model overview, available_levels [1, 3], Decide requires Level 2 of shared-secrets, oauth2, access-token-validation, mutual-tls and workload-identity. Former M2M Level 2 dissolved: mechanism details live in the technology Level 2 pages; the comparison moved into Decide; the catalogue moved to the topic folder."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "No sentence over 20 words on checked pages. New terms in boxes: workload identity, central issuance (Decide), verifier (shared secrets Build). Deep dive links use the abstract box component."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Comparison table matches the technology Level 2 pages and RFC 6750/8705/9449 and AWS SigV4 docs. hmac.compare_digest constant-time behavior per Python docs; Flask test client behavior executed. JWT behavior executed with PyJWT 2.15. No new claims in moved Operate content beyond link and title changes."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Decide adds a combination question (platform identity to get a token). Shared secrets Build questions: overlap prediction, timing-unsafe comparison, leaked key, expiry transfer. New records shared-secrets-l4-*; moved records renamed to access-token-validation-l4-* and -l5-* with topic_id access-token-validation; former m2m-auth-l2-* records removed with the dissolved level (content covered by technology Level 2 records)."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Knowledge engine validates 21 topics and the new level_model (tests for overview topics added). All relative links in docs resolve (scripted check: 0 broken after fixing three references in oauth2 and token validation pages). Technology topic pages list their new levels; mTLS and workload identity pages point to M2M Decide."
+    }
+  },
+  "revisions": [
+    "Round 1: checker flagged the M2M L1 overview (6 nodes LR) and three long sentences in Decide; fixed. Link check found three references to removed M2M paths in oauth2 and token pages; fixed.",
+    "Round 2: checker, link check, engine, diagrams and all tests pass."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "Source URLs not fetched in this session."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "shared-secrets lab: python keys.py output as documented, pytest 3 passed (Flask 3.1.3). Token lab: python check_jwt.py output as documented, pytest test_check_jwt.py 3 passed. FastAPI tests and Keycloak not run (not installed)."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Zensical not installed; CI build verifies the site including the new pymdownx.tabbed setting."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest 51 OK (new: overview topic, diagram/table/code limits); knowledge_engine 21 topics; check_diagrams pass; check_lesson_limits pass on 5 pages."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Owner review pending."
+    }
+  },
+  "limitations": [
+    "Self-review.",
+    "Technology Level 1 and 2 pages (shared secrets, token validation, mTLS, workload identity, OAuth) still use the older structure and diagram style.",
+    "The Map page and the operations unit are not covered by the limits checker."
+  ]
+}

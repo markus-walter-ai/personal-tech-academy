@@ -77,3 +77,32 @@
 @media (max-width: 600px) {
   .md-typeset img.academy-diagram { max-width: 100%; margin-block: .9rem .4rem; }
 }
+
+/* Learning Design v3 page components (LEARNING_DESIGN.md section 6). Each purpose has one look. */
+.md-typeset p, .md-typeset li { max-width: 44rem; }
+.md-typeset h2 { padding-top: .9rem; border-top: 1px solid var(--academy-border); }
+.md-typeset .admonition.tip, .md-typeset .admonition.abstract, .md-typeset .admonition.warning,
+.md-typeset .admonition.info, .md-typeset details.question {
+  border: 1px solid var(--academy-border); border-inline-start-width: .25rem; box-shadow: none;
+}
+/* Key idea: the sentence a reader must keep. */
+.md-typeset .admonition.tip { border-inline-start-color: #18794e; background: color-mix(in srgb, #18794e 7%, var(--academy-surface)); }
+.md-typeset .admonition.tip > .admonition-title { background: transparent; font-weight: 750; }
+.md-typeset .admonition.tip > p { font-size: .95rem; font-weight: 560; }
+/* Deep dive: link to the technology topic that owns the explanation. */
+.md-typeset .admonition.abstract { border-inline-start-color: #7544ae; background: var(--academy-surface); }
+.md-typeset .admonition.abstract > .admonition-title { background: color-mix(in srgb, #7544ae 9%, var(--academy-surface)); font-weight: 700; }
+/* Pitfall and optional detail. */
+.md-typeset .admonition.warning { border-inline-start-color: #a65a0a; background: color-mix(in srgb, #a65a0a 6%, var(--academy-surface)); }
+.md-typeset .admonition.info { border-inline-start-color: #64748b; background: var(--academy-surface); }
+/* Check questions: answer stays hidden until the reader tries. */
+.md-typeset details.question { border-inline-start-color: #2864b7; background: var(--academy-surface); }
+.md-typeset details.question > summary { font-weight: 650; }
+/* Italic caption directly under a diagram. */
+.md-typeset .mermaid + p > em:first-child { color: var(--academy-muted); }
+/* Content tabs for Generic / AWS or Python / curl. */
+.md-typeset .tabbed-set { border: 1px solid var(--academy-border); border-radius: .65rem; padding: 0 .8rem .4rem; }
+@media (max-width: 600px) {
+  .md-typeset p, .md-typeset li { max-width: none; }
+  .md-typeset .admonition.tip > p { font-size: .9rem; }
+}

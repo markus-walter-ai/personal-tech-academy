@@ -8,7 +8,7 @@ Mutual Transport Layer Security (mTLS) authenticates both peers of a protected n
 
 The client and server each have a key pair and a certificate. A trusted certificate authority signs certificates. Each receiver validates the other peer's certificate and key proof. An application permission rule still decides what the authenticated peer may do.
 
-Start with [Level 1](levels/01-understand/index.md) (10–15 min), then [Level 2](levels/02-trace/index.md) (20–30 min). Basic HTTP is enough to start. Levels 3–5 are not yet available for this topic. Return to the [M2M technology map](../index.md) for alternatives.
+Start with [Level 1](levels/01-understand/index.md) (10–15 min), then [Level 2](levels/02-trace/index.md) (20–30 min). Basic HTTP is enough to start. Levels 3–5 are not yet available for this topic. To compare with other approaches, use [M2M Authentication, Decide](../levels/03-decide/index.md).
 
 ## Small example (fictional)
 

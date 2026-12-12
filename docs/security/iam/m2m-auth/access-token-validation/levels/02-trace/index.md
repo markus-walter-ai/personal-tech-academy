@@ -89,7 +89,7 @@ Cognito issues JWTs with custom scope orders/read. API Gateway JWT authorization
 | Unknown kid | Key publication and controlled refresh |
 | Introspection unavailable | Network, API's own credentials, timeout and cache policy |
 
-Bearer possession is insufficient for a sender-constrained token. Certificate binding (mTLS) adds proof of the matching key. DPoP (Demonstrating Proof of Possession) adds a request-specific signed proof and replay checks. This is separate from JWT formatting. See the [mutual TLS chapter](../../../mutual-tls/index.md) for certificate proof, and the [main M2M Level 4 lab](../../../levels/04-build/index.md) for the existing Python validation tests.
+Bearer possession is insufficient for a sender-constrained token. Certificate binding (mTLS) adds proof of the matching key. DPoP (Demonstrating Proof of Possession) adds a request-specific signed proof and replay checks. This is separate from JWT formatting. See the [mutual TLS chapter](../../../mutual-tls/index.md) for certificate proof, and the [Level 4 Build lab](../04-build/index.md) for the Python validation tests.
 
 ## Check your understanding
 

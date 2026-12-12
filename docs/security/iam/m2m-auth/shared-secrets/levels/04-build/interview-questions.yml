@@ -1,0 +1,13 @@
+- id: shared-secrets-l4-interview
+  topic_id: shared-secrets
+  level: 4
+  type: interview
+  competency: implementation
+  question: "How would you implement API key authentication that supports rotation without downtime?"
+  expected_concepts:
+    - {concept: "Key ID plus secret; store a verifier, never the secret", points: 2}
+    - {concept: "Constant-time comparison, scopes per key, keys only in headers over HTTPS", points: 2}
+    - {concept: "Rotation: add new key, caller switches, disable old key; disable at once after a leak", points: 2}
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

@@ -11,13 +11,14 @@ extra_javascript = ["javascripts/academy.js"]
 # navigation generator is a separate milestone.
 [project.theme]
 language = "en"
-features = ["navigation.indexes", "navigation.top", "content.code.copy"]
+features = ["navigation.indexes", "navigation.top", "content.code.copy", "content.tabs.link", "toc.follow"]
 
 [project.markdown_extensions]
 attr_list = {}
 md_in_html = {}
 admonition = {}
 pymdownx.details = {}
+pymdownx.tabbed = { alternate_style = true }
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]

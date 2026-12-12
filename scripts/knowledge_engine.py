@@ -21,6 +21,13 @@ LEVELS = {1: "Understand", 2: "Trace", 3: "Decide", 4: "Build", 5: "Operate"}
 LABELS = LEVELS
 # After Trace the path branches: Decide (3) needs only Trace; Build (4) -> Operate (5) is optional.
 LEVEL_PARENT = {1: None, 2: 1, 3: 2, 4: 2, 5: 4}
+# An overview topic (level_model: overview) is an umbrella over technology subtopics:
+# it has only Understand and Decide. Decide then builds on the subtopics' Level 2.
+OVERVIEW_PARENT = {1: None, 3: 1}
+
+
+def level_parents(data):
+    return OVERVIEW_PARENT if data.get("level_model") == "overview" else LEVEL_PARENT
 ASSETS = {"exercises.yml": "exercise", "interview-questions.yml": "question",
           "assessment.yml": "question"}
 
@@ -134,10 +141,11 @@ def scan(docs, schemas):
             raise KnowledgeError(f"Duplicate topic ID: {topic.id}")
         require_file(docs / topic.page)
         levels = data["available_levels"]
+        parents = level_parents(data)
         if len(set(levels)) != len(levels) or any(
-                LEVEL_PARENT[n] is not None and LEVEL_PARENT[n] not in levels for n in levels):
+                n not in parents or (parents[n] is not None and parents[n] not in levels) for n in levels):
             raise KnowledgeError(f"{topic.id}: available levels must be cumulative along the "
-                                 "learning path (1 -> 2 -> 3, and 2 -> 4 -> 5)")
+                                 "learning path (1 -> 2 -> 3, and 2 -> 4 -> 5; overview topics: 1 -> 3)")
         topics[topic.id] = topic
         level_root = docs / topic.directory / "levels"
         declared = {topic.level_dir(n).name for n in levels}
@@ -186,10 +194,11 @@ def build_graph(topics):
     for tid, topic in sorted(topics.items()):
         graph.add_node(tid)
         hierarchy.add_node(tid)
+        parents = level_parents(topic.data)
         for level in LEVELS:
             learning.add_node((tid, level))
-            if LEVEL_PARENT[level] is not None:
-                learning.add_edge((tid, LEVEL_PARENT[level]), (tid, level))
+            if parents.get(level) is not None:
+                learning.add_edge((tid, parents[level]), (tid, level))
 
     def edge(source, target, relation, **attrs):
         if target not in topics:
@@ -254,7 +263,7 @@ def level_links(topic, source):
         f"- {link(source, topic.level_dir(n) / 'index.md', label_level(topic, n))} (Content available)"
         if n in topic.data["available_levels"]
         else f"- {label_level(topic, n)} – planned"
-        for n in LEVELS
+        for n in LEVELS if n in level_parents(topic.data)
     ]
 
 
@@ -299,10 +308,11 @@ def level_overview(k, topic, level):
     lines = ["## Learning navigation", "", breadcrumb(k, topic, page), "",
              *level_links(topic, page), "", "### Learning prerequisites", "",
              *prerequisites(k, topic, page, level)]
-    parent = LEVEL_PARENT[level]
+    parents = level_parents(topic.data)
+    parent = parents[level]
     if parent is not None:
         lines += ["", link(page, topic.level_dir(parent) / "index.md", "Previous level")]
-    for child in sorted(n for n, p in LEVEL_PARENT.items() if p == level):
+    for child in sorted(n for n, p in parents.items() if p == level):
         if child in topic.data["available_levels"]:
             lines += ["", link(page, topic.level_dir(child) / "index.md",
                                f"Next: {label_level(topic, child)}")]

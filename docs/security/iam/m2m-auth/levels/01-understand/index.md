@@ -13,13 +13,21 @@ Machine-to-machine authentication lets one program prove to another program who 
 Every approach follows the same pattern. The caller sends a proof with its request. The service checks two things before it answers.
 
 ```mermaid
-flowchart LR
+flowchart TD
     C[Caller] -->|request + proof| S[Protected service]
     S --> W{Who is calling?}
     W -->|known| A{Allowed?}
     A -->|yes| R[Answer]
     W -->|unknown| X[Reject]
     A -->|no| X
+    class C caller
+    class S service
+    class R ok
+    class X fail
+    classDef caller fill:#fff3df,stroke:#a65a0a,color:#172b46
+    classDef service fill:#eaf2ff,stroke:#2864b7,color:#172b46
+    classDef fail fill:#fff0ee,stroke:#b42318,color:#172b46
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
 ```
 
 *What does every protected service check?* First the identity of the caller, then its permission.
@@ -67,6 +75,13 @@ flowchart LR
     U[Unknown program] -->|GET /orders/42| O
     O -->|order 42| B
     O -->|order 42| U
+    class B caller
+    class U fail
+    class O service
+    classDef caller fill:#fff3df,stroke:#a65a0a,color:#172b46
+    classDef service fill:#eaf2ff,stroke:#2864b7,color:#172b46
+    classDef fail fill:#fff0ee,stroke:#b42318,color:#172b46
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
 ```
 
 *Why is a service without checks a problem?* Both callers send the same request and both get the private data.
@@ -154,7 +169,7 @@ The answer in step 2 looks like this:
 }
 ```
 
-In step 3, Billing Service sends the token in the standard header `Authorization: Bearer EXAMPLE_TOKEN`. After 300 seconds the token expires and Billing Service requests a new one. This flow is called *OAuth 2.0 Client Credentials*. Level 2 explains it in detail.
+In step 3, Billing Service sends the token in the standard header `Authorization: Bearer EXAMPLE_TOKEN`. After 300 seconds the token expires and Billing Service requests a new one. This flow is called *OAuth 2.0 Client Credentials*. The [OAuth 2.0 topic](../../../authorization/oauth2/index.md) explains it in detail.
 
 !!! warning "Short-lived does not mean safe"
 
@@ -222,7 +237,7 @@ All four only answer *who* is calling. The service must still check *what* the c
 
 !!! info "Optional: what this looks like on AWS"
 
-    On Amazon ECS, a *task role* gives a container temporary AWS credentials. Billing Service signs its requests to an IAM-protected API with these credentials. No permanent access key is stored in the code. Level 2 shows the details.
+    On Amazon ECS, a *task role* gives a container temporary AWS credentials. Billing Service signs its requests to an IAM-protected API with these credentials. No permanent access key is stored in the code. The [workload identity topic](../../workload-identity/index.md) shows the details.
 
 ??? question "Quick check: Does a valid certificate allow Billing Service to delete orders?"
 
@@ -281,13 +296,13 @@ sequenceDiagram
 
 ??? question "7. Is every access token a JWT?"
 
-    No. *Bearer* describes how the token is used: whoever holds it can present it. JWT is one possible format for a token. Level 2 explains token formats.
+    No. *Bearer* describes how the token is used: whoever holds it can present it. JWT is one possible format for a token. The [token validation topic](../../access-token-validation/index.md) explains token formats.
 
 ## Next steps
 
 - Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
-- Next level: [Trace](../02-trace/index.md): how token validation works step by step, token formats such as JWT, and the AWS details.
-- Deep dives: [Shared secrets](../../shared-secrets/index.md) · [Access token validation](../../access-token-validation/index.md) · [Mutual TLS](../../mutual-tls/index.md) · [Workload identity](../../workload-identity/index.md)
+- Next: go deeper into each technology at Level 2 (below), then compare them in [Decide](../03-decide/index.md).
+- Technologies, each with its own levels: [Shared secrets](../../shared-secrets/index.md) · [OAuth 2.0](../../../authorization/oauth2/index.md) · [Token validation](../../access-token-validation/index.md) · [Mutual TLS](../../mutual-tls/index.md) · [Workload identity](../../workload-identity/index.md)
 - The [reference system](../../../../../reference-system/index.md) describes the fictional online shop.
 
 ## Sources
