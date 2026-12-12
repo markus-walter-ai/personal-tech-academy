@@ -31,7 +31,7 @@ The pilot creates one new Level 1 topic under an existing parent. It generates a
 3. In Actions variables, set KNOWLEDGE_CREATOR_MODEL to a model available to your API project that supports the Responses API, JSON mode and web search. Choose and test the model explicitly. No hardcoded model or automatic provider fallback.
 4. In Settings > Actions > General, allow GitHub Actions to create pull requests if you choose to use this workflow. The job uses a repository-scoped GITHUB_TOKEN; no PAT is needed for the pilot. Review whether your repository requires approval to run workflow-created PR checks. Never relax branch protection to make this work. The native checked auto-merge preference is documented in AUTO_MERGE.md.
 5. Create the label research if missing. Set KNOWLEDGE_CREATOR_ENABLED to true only when you want approved issues to consume API credits. Unset it or set false to stop future triggers.
-6. Open a Research issue using the form. Enter one new topic and select Awareness. Inspect it, then apply the research label yourself. A run appears under Actions > Knowledge Creator (pilot).
+6. Open a Research issue using the form. Enter one new topic and select Level 1 (Understand). Inspect it, then apply the research label yourself. A run appears under Actions > Knowledge Creator (pilot).
 
 The job accepts only the repository owner's own open issue labeled by that same owner. A label added before activation does not retroactively run. Remove and reapply the label to start an approved retry only after checking no branch/PR exists. There is no automatic paid execution for every chat request. The label is the approval boundary.
 
@@ -66,3 +66,11 @@ The Level 1 pilot requires topic and level entries with the first two second-lev
 ## Essential depth and scope planning
 
 The planner returns an explicit coverage plan with essential current-Level-1 objectives, recognition-only items and deferred work, each with a reason. The author teaches the essentials at Awareness depth, maps related canonical topics, and labels what is not covered. The final reviewer must return one evidence record for each essential, citing an existing heading in the Level 1 core and explaining mechanism, example result and limitation. The worker checks coverage keys, section presence and evidence shape; the model checks meaning. Evidence is stored in the existing receipt and plan audit. No extra API call, higher-level generation or autonomous child-topic creation. Supervised authoring is required for multi-topic deep dives.
+
+## Lesson recipe (Learning Design v3)
+
+The author call follows LEARNING_DESIGN.md v3 and templates/level/index.md: What it is, Overview, 3 to 6 question-shaped steps with key idea, visual, example and quick check, then Putting it together and 5 to 8 check questions. Before any review call, the worker runs `scripts/check_lesson_limits.py` on the generated Level 1 page; a broken limit is a structural rejection that goes back to the author in the existing repair loop. The final verifier records the key idea, cold-start and limits tests.
+
+## Authoring from a Claude chat
+
+The owner can also ask Claude in a chat to add a new technology. Claude then uses the supervised authoring path: it clones the repository, follows AGENTS.md and the lesson recipe, runs `scripts/check_lesson_limits.py`, the tests and the receipt check, pushes a feature branch, opens a PR and merges it after green CI (AUTO_MERGE.md). This path needs no OpenAI key and no Research issue.

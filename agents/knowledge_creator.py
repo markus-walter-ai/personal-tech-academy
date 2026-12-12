@@ -19,6 +19,7 @@ import yaml
 
 from scripts import knowledge_engine
 from scripts.check_learning_review import DIMENSIONS, verify_receipt
+from scripts.check_lesson_limits import check_text as lesson_limits
 
 MAX_CALLS = 11
 MAX_INPUT_BYTES = 260_000
@@ -124,8 +125,9 @@ def request_from_event(event):
     lines = [s.strip() for s in topic.splitlines() if s.strip()]
     need(len(lines) == 1 and 2 <= len(lines[0]) <= 160,
          "Pilot accepts exactly one topic using the Research issue form")
-    need(depth in {"1 – Awareness", "1 - Awareness", "Automatically determine", "Automatisch bestimmen"},
-         "Pilot supports only Level 1; select Awareness or automatic")
+    need(depth in {"1 – Understand", "1 - Understand", "1 – Awareness", "1 - Awareness",
+                   "Automatically determine", "Automatisch bestimmen"},
+         "Pilot supports only Level 1; select Understand or automatic")
     return {"issue": number, "topic": lines[0],
             "focus": "" if focus == "_No response_" else focus[:2000], "level": 1}
 
@@ -327,6 +329,9 @@ def validate_draft(raw, research):
     need(any(p.startswith(LEVEL + "/solutions/") for p in result), "Missing solutions")
     for path in ("index.md", LEVEL + "/index.md"):
         orientation_prefix(result[path], path)
+    # Learning Design v3 hard limits (DID-36–39): structural, measurable, not a meaning test.
+    _, problems, _ = lesson_limits(result[LEVEL + "/index.md"], 1, LEVEL + "/index.md")
+    need(not problems, "Lesson recipe limits failed: " + "; ".join(problems))
     return result
 
 
@@ -417,8 +422,18 @@ def generate(provider, request, catalogue, root, learner=None):
         "Do not write topic.yml; worker owns it. Required paths: " + ", ".join(sorted(REQUIRED))
         + ". Optional files: Level 1 solutions/*.md, units/*.md, diagrams/*.svg. "
         "Use JSON arrays for all .yml assessment records; exact schema IDs, topic_id and level, separate solutions. "
-        "Use a self-contained English chapter with minimal worked examples, definition boxes, diagrams, "
-        "failure/contrast, questions and answers. Apply orient-learner and DID-29–31. "
+        "Follow LEARNING_DESIGN.md v3 exactly (DID-36–39). The Level 1 index uses templates/level/index.md: "
+        "## What it is (3 to 5 plain sentences and a !!! tip \"Key idea\" box), ## Overview (one Mermaid map with at most 7 nodes, "
+        "one sentence per part, numbered path with minutes, the example labeled once), then 3 to 6 sections titled "
+        "'## Step N: <question>?'. Each step has exactly one !!! tip \"Key idea\" box with one sentence, at most 150 words of prose, "
+        "at most 2 !!! note \"Definition: ...\" boxes placed directly before first use, one Mermaid diagram or table with an italic caption question, "
+        "one small concrete example, at most one !!! warning box, and one ??? question quick check. "
+        "Then ## Putting it together (end-to-end diagram and 'You can now' list), ## Check your understanding "
+        "(5 to 8 ??? question items mixing recall, explain, predict, spot the mistake, transfer), ## Next steps, ## Sources. "
+        "Limits: at most 1500 prose words, sentences at most 20 words, at most 10 new terms, no unused acronyms, "
+        "no disclaimer on every example, no deeper-level material. The key-idea boxes alone must tell the whole story. "
+        "The topic index.md is Level 0 (Map): What it is, Overview with the map and the level path. "
+        "Use a self-contained English chapter. Apply orient-learner and DID-29–31. "
         "Both entry pages must start with the title, then ## What it is and ## Overview. "
         "Answer what and why directly, map the main approaches or parts in plain words and state a reading path. "
         "Only then explicitly label the fictional Order Service example and introduce actors and initial state. "
@@ -482,7 +497,10 @@ def generate(provider, request, catalogue, root, learner=None):
                         "language:{status:pass,evidence:string},technical_accuracy:{status:pass,evidence:string},"
                         "transfer:{status:pass,evidence:string},consistency:{status:pass,evidence:string}}, "
                         "depth_coverage:{essential name:{section:exact Markdown heading from core level index,mechanism:string,example:string,limit:string}}}. "
-                        "Only READY when all eight dimensions pass and every named essential has real evidence. Check DID-29–35 including problem derivation and the core vs lookup split. "
+                        "Only READY when all eight dimensions pass and every named essential has real evidence. Check DID-29–39 including problem derivation and the core vs lookup split. "
+                        "Run the three tests in LEARNING_DESIGN.md section 10: write the story the key-idea boxes tell (key idea test), "
+                        "the cold-start test, and the limits test with counts; record them in structure and language evidence. "
+                        "Reject the anti-patterns in section 4 (caveat overload, term before definition, passing acronyms, too much at once, repeated generic diagrams, unconnected definitions). "
                         "Use the supplied essential names as exact keys. In each record cite the actual core heading, explain the mechanism, trace concrete input/action/result, and explain a failure or limit. "
                         "Reject a mere mention or external link; recognition and deferred items need no deep dive. "
                         "Include concrete teach-back, labeled example, actor introduction, input/output, "

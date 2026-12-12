@@ -20,7 +20,7 @@ body:
       label: Target level
       options:
         - Automatically determine
-        - "1 – Awareness"
+        - "1 – Understand"
     validations:
       required: true
   - type: markdown
