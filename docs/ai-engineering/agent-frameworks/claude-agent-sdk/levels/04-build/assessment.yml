@@ -1,0 +1,29 @@
+- id: claude-agent-sdk-l4-tools
+  topic_id: claude-agent-sdk
+  level: 4
+  type: quiz
+  competency: implementation
+  question: What does tools=[] do in ClaudeAgentOptions, and what does it not affect?
+  expected_concepts:
+  - concept: Turns off all built-in tools
+    points: 2
+  - concept: Custom MCP tools stay available
+    points: 2
+  follow_up_questions:
+  - claude-agent-sdk-l4-allow
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: claude-agent-sdk-l4-allow
+  topic_id: claude-agent-sdk
+  level: 4
+  type: troubleshooting
+  competency: troubleshooting
+  question: The approval prompt never appears for address changes, but the changes happen. Name a likely cause.
+  expected_concepts:
+  - concept: The change tool is in allowed_tools, so it is approved before the callback
+    points: 2
+  - concept: Or a permissive mode such as bypassPermissions
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

@@ -1,0 +1,21 @@
+- id: claude-agent-sdk-l1-configure
+  topic_id: claude-agent-sdk
+  level: 1
+  title: Configure an invoice assistant on paper
+  competency: architecture
+  minutes: 15
+  objective: Choose tools, custom tools, controls and limits for an SDK agent
+  setup: No installation. An assistant for the accounting team reads invoices (PDF files in one folder), looks up customers in the CRM, and drafts payment reminders. Sending a reminder needs approval.
+  instructions:
+  - Decide which built-in tools the agent needs and which it must not have.
+  - Name two custom tools with their full names as Claude sees them on a server called crm.
+  - Assign each control (allow rule, deny rule, hook, callback) a concrete job.
+  - Set limits for one run.
+  success_criteria:
+  - Read access to files only; no Bash, Write or web tools.
+  - Tool names follow mcp__crm__<tool>.
+  - Sending reminders goes through the callback with a person; a hook enforces a business rule.
+  - Turn and budget limits are set.
+  hints:
+  - Which step must a person approve, and which rule must always hold?
+  solution_path: solutions/exercise.md

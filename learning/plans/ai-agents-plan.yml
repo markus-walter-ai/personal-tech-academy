@@ -1118,46 +1118,92 @@
     "rationale": "Content exists."
   },
   {
-    "id": "agents-claude-agent-sdk-l2-read",
+    "id": "agents-claude-agent-sdk-l1-read",
     "topic_id": "claude-agent-sdk",
-    "level": 2,
-    "title": "Claude agent sdk Level 2 (trace): Claude Agent SDK tools, permissions, hooks and subagents",
+    "level": 1,
+    "title": "Claude Agent SDK Level 1 (understand): harness, tools, controls and limits",
     "priority": "P1",
-    "status": "backlog",
-    "minutes": 40,
-    "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/index.md",
+    "status": "ready",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/01-understand/index.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
       "agents-langgraph-l4-practice"
     ],
-    "definition_of_done": "Explain or apply Claude Agent SDK tools, permissions, hooks and subagents at Level 2 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "definition_of_done": "Explain the harness, custom tools and control layers with the support agent example, without the page.",
+    "rationale": "Content exists."
+  },
+  {
+    "id": "agents-claude-agent-sdk-l1-practice",
+    "topic_id": "claude-agent-sdk",
+    "level": 1,
+    "title": "Claude Agent SDK Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "ready",
+    "minutes": 20,
+    "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/01-understand/index.md",
+    "exercise_ids": [
+      "claude-agent-sdk-l1-configure"
+    ],
+    "question_ids": [
+      "claude-agent-sdk-l1-harness",
+      "claude-agent-sdk-l1-names",
+      "claude-agent-sdk-l1-interview"
+    ],
+    "depends_on": [
+      "agents-claude-agent-sdk-l1-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Content exists."
+  },
+  {
+    "id": "agents-claude-agent-sdk-l2-read",
+    "topic_id": "claude-agent-sdk",
+    "level": 2,
+    "title": "Claude Agent SDK Level 2 (trace): custom tools, permissions, hooks and limits",
+    "priority": "P1",
+    "status": "ready",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-claude-agent-sdk-l1-practice"
+    ],
+    "definition_of_done": "Explain or apply Claude Agent SDK custom tools, permissions, hooks and limits at Level 2 with the support agent example, without the page.",
+    "rationale": "Content exists."
   },
   {
     "id": "agents-claude-agent-sdk-l2-practice",
     "topic_id": "claude-agent-sdk",
     "level": 2,
-    "title": "Claude agent sdk Level 2: exercise, quiz and interview",
+    "title": "Claude Agent SDK Level 2: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "claude-agent-sdk-l2-trace"
+    ],
+    "question_ids": [
+      "claude-agent-sdk-l2-order",
+      "claude-agent-sdk-l2-hook",
+      "claude-agent-sdk-l2-interview"
+    ],
     "depends_on": [
       "agents-claude-agent-sdk-l2-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-claude-agent-sdk-l4-read",
     "topic_id": "claude-agent-sdk",
     "level": 4,
-    "title": "Claude agent sdk Level 4 (build): Claude Agent SDK tools, permissions, hooks and subagents",
+    "title": "Claude Agent SDK Level 4 (build): custom tools, permissions, hooks and limits",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 50,
     "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/index.md",
     "exercise_ids": [],
@@ -1165,24 +1211,30 @@
     "depends_on": [
       "agents-claude-agent-sdk-l2-practice"
     ],
-    "definition_of_done": "Explain or apply Claude Agent SDK tools, permissions, hooks and subagents at Level 4 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "definition_of_done": "Explain or apply Claude Agent SDK custom tools, permissions, hooks and limits at Level 4 with the support agent example, without the page.",
+    "rationale": "Content exists."
   },
   {
     "id": "agents-claude-agent-sdk-l4-practice",
     "topic_id": "claude-agent-sdk",
     "level": 4,
-    "title": "Claude agent sdk Level 4: exercise, quiz and interview",
+    "title": "Claude Agent SDK Level 4: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "claude-agent-sdk-l4-validate"
+    ],
+    "question_ids": [
+      "claude-agent-sdk-l4-tools",
+      "claude-agent-sdk-l4-allow",
+      "claude-agent-sdk-l4-interview"
+    ],
     "depends_on": [
       "agents-claude-agent-sdk-l4-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   }
 ]

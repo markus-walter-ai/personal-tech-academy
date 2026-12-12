@@ -1,0 +1,18 @@
+- id: claude-agent-sdk-l2-interview
+  topic_id: claude-agent-sdk
+  level: 2
+  type: interview
+  competency: implementation
+  question: Explain how the Claude Agent SDK decides whether a tool call runs, and where you put which rule.
+  expected_concepts:
+  - concept: 'Fixed order: hooks, deny, mode, allow, callback'
+    points: 2
+  - concept: Hard business rules in hooks and deny rules
+    points: 2
+  - concept: Safe reads in allow rules; risky actions in the callback with a person
+    points: 2
+  - concept: bypassPermissions ignores allow lists
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

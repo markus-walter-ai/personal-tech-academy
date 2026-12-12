@@ -1,0 +1,29 @@
+- id: claude-agent-sdk-l1-harness
+  topic_id: claude-agent-sdk
+  level: 1
+  type: quiz
+  competency: theory
+  question: What does the Claude Agent SDK provide compared with a manual tool loop on the Messages API?
+  expected_concepts:
+  - concept: The agent loop and context management of Claude Code
+    points: 2
+  - concept: Built-in tools plus hooks, permissions and limits
+    points: 2
+  follow_up_questions:
+  - claude-agent-sdk-l1-names
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: claude-agent-sdk-l1-names
+  topic_id: claude-agent-sdk
+  level: 1
+  type: quiz
+  competency: theory
+  question: How do you add a custom tool, and which name does Claude see?
+  expected_concepts:
+  - concept: '@tool decorator and create_sdk_mcp_server'
+    points: 2
+  - concept: Name mcp__<server>__<tool>
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

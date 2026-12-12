@@ -14,6 +14,8 @@ prerequisites:
   min_level: 1
   for_level: 2
 relations:
+- type: alternative
+  topic_id: claude-agent-sdk
 - type: implementation
   topic_id: agent-patterns
 tags:

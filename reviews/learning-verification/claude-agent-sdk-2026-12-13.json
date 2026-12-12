@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/index.md": "af4dc207a5fb55c836963ad62e72487e7a956ee6",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/01-understand/assessment.yml": "caa968445191885fe8dcf245700a8942015b61dd",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/01-understand/exercises.yml": "8652aadc620f10e95d8e4a7f16ad440480861037",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/01-understand/index.md": "13c6d8a42ebd1aba15e3d9cd47c5bd0314623817",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/01-understand/interview-questions.yml": "8aaa5a37c6c1883077e80bf4fd74dddaa0f7c94e",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/01-understand/solutions/exercise.md": "5a738e530562d4e2f53e442d31e5ed5b050a97ad",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/01-understand/solutions/interview.md": "fe034735049545a601b2214afd55a349bc3dcd4a",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/01-understand/solutions/quiz.md": "74e9d097ea98523f1e0f890317f78d0708dcdc9c",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/assessment.yml": "6ae66f238a02fd6fc5953a93a252b0042f5b1ac0",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/exercises.yml": "1b0cea19dbefa2206aac1eb7323e55d1079a349e",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/index.md": "823ca80ecb3daf80d86b9935f3f835698d568d00",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/interview-questions.yml": "2cec4dba370411ad995b3ca7ddf859e67d31f2c9",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/solutions/exercise.md": "8372189ca2101b54813566c9c984e90b6763251d",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/solutions/interview.md": "a41c506a5ee507307934cb174a08146069dac4ac",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/02-trace/solutions/quiz.md": "63cc16569645357e96db8f35bf9e03bda770155d",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/assessment.yml": "825ebb0668c7c8dd91f17e2d77c6c7874d5d7a1c",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/exercises.yml": "8fbf0070dfaa6572cdb5433abd5cdb4b255cc3a5",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/index.md": "b476e102059e89959cb071d16fc323d27bbb0a1c",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/interview-questions.yml": "14be220a5db221b26ccffccf683046d440ceb112",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/lab/agent.py": "7c90228fbdabfb694646c04ad565862c0b612d1d",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/lab/requirements.txt": "9d79c915bdbef34f5255b918e75624d4c574f977",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/lab/test_agent.py": "342e653082b3ebe599b65b2be8048af32186de74",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/solutions/exercise.md": "6c4093db84169a6335b1f9128b1db3614a46f145",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/solutions/interview.md": "8f5a973b4188dd7ff693d7354de22ab52e93ce14",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/levels/04-build/solutions/quiz.md": "784c6bee1d7a97f67f27658cac3c73bae4575e97",
+    "docs/ai-engineering/agent-frameworks/claude-agent-sdk/topic.yml": "813f09ae267f2903d8e64cf26d7779557dc5aa61",
+    "docs/ai-engineering/agent-frameworks/index.md": "1a96da6f41a84cb4a7c9dffdca0d41c6d760f149",
+    "docs/ai-engineering/agent-frameworks/langgraph/topic.yml": "4341446a5c0cfbb9ce0653768541ad60140b14a6",
+    "docs/ai-engineering/coverage-plan.md": "8b1674c42b55d086d019bfc897bd24abfd83d21f"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start: topic page and L1 open with 'What it is' (library that runs the Claude Code agent from your program; loop, tools, context; you decide what it may use) and 'Overview' with program-SDK-tools-controls and a numbered path. L2 opens with the traced permission order; L4 with 'What you will build' and 'Overview'. L1 explains the SDK mental model and links the framework comparison instead of repeating it."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L1: harness comparison, tool groups, custom tool steps, control table, fit table. L2: ordered checks, read call trace, hook excerpt with return shapes, callback excerpt with outcomes, tool result shapes. L4: executed lab excerpts (custom tool, in-process server, options), test tables, optional live run marked not run."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Flowcharts <=5 nodes, one sequence with 4 participants and 5 messages; tables per step; captions as question and answer. check_diagrams pass."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits: L1 5 steps, 3 terms; L2 5 steps, 1 term; L4 5 steps; 5-6 final questions each."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Sentences <=20 words; terms defined before use: Agent harness, In-process MCP server, Hook; Matcher."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Docs pages fetched 2026-12-13 (overview, custom tools, permissions; hooks partly): permission order hooks -> deny rules -> ask rules -> mode -> allow rules -> canUseTool; allowed_tools does not constrain bypassPermissions; disallowed_tools removes or denies; mcp__<server>__<tool> naming; handler returns content and is_error, Python decorator does not forward structuredContent; in-process server; PreToolUse deny shape with hookSpecificOutput/hookEventName/permissionDecision/permissionDecisionReason, empty dict for no decision, matcher on tool name. Verified in claude-agent-sdk 0.2.193 by import and inspection: query, ClaudeAgentOptions fields (tools, allowed_tools, disallowed_tools, mcp_servers, hooks, can_use_tool, max_turns, max_budget_usd, permission_mode), tool(name, description, input_schema), create_sdk_mcp_server, HookMatcher, PermissionResultAllow/Deny, SdkMcpTool.handler, server config type 'sdk'. tools=[] passes '--tools=' which disables built-in tools (SDK source comment and local claude --help). Unverified claim about hook 'ask' under bypassPermissions removed from the exercise solution."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Invoice assistant configuration exercise, four-call permission trace exercise incl. bypassPermissions, validation hook build exercise (solution executed: 8 passed). Spot-the-mistake and troubleshooting questions."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New subtopic claude-agent-sdk under agent-frameworks (levels 1, 2, 4), alternative relation with langgraph in both topics. The plan listed 2, 4; Level 1 was added for the level path; coverage plan row, learning plan (two new L1 tasks, titles fixed, 'subagents' removed from titles because not covered) and the framework overview link were updated. Unique new IDs; no existing ID changed."
+    }
+  },
+  "revisions": [
+    "Round 1: three long sentences shortened.",
+    "Round 2: exercise solution executed in a lab copy (8 passed); an unverified statement in the L2 solution was rewritten; plan titles corrected; all checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Claude Agent SDK docs pages fetched 2026-12-13 (hooks page truncated; the used facts are from its verbatim part). SDK API verified by installing version 0.2.193 and inspecting signatures and source."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Offline lab tests executed: python -m pytest -q -> 6 passed (claude-agent-sdk 0.2.193, Python 3.12). Exercise solution executed in a copy: 8 passed. The live run (python agent.py) was not executed: it needs credentials and costs money. Not run in CI."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders all three levels; 13 warnings, same set as main. No browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest OK; knowledge_engine 32 topics; lesson limits all level pages; check_diagrams; check_reading_site; check_diagrams --site."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has done the lab yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "No live SDK session was run; tool choice and agent behavior with a real model are untested.",
+    "Subagents (AgentDefinition), sessions and the TypeScript SDK are not covered.",
+    "The hooks documentation page was read only in part.",
+    "Lab pinned to claude-agent-sdk 0.2.193."
+  ]
+}

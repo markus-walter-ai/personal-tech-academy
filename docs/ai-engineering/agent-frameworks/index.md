@@ -43,7 +43,7 @@ flowchart TD
 | 1 | [Level 1 Understand](levels/01-understand/index.md) (30 min) | explain agent, tool, agent loop and the two framework families |
 | 2 | [Level 3 Decide](levels/03-decide/index.md) (45 min) | compare the five frameworks, list pros and cons, and write an ADR |
 
-Framework deep dives with a tested lab: [LangGraph](langgraph/index.md) (Levels 1, 2, 4). The framework choice is only one part of building agents. The [curriculum plan](../coverage-plan.md) lists the concept deep dives: agent loop, tools and MCP, context, patterns, security, evaluation and operations.
+Framework deep dives with a tested lab: [LangGraph](langgraph/index.md) and the [Claude Agent SDK](claude-agent-sdk/index.md) (Levels 1, 2, 4 each). The framework choice is only one part of building agents. The [curriculum plan](../coverage-plan.md) lists the concept deep dives: agent loop, tools and MCP, context, patterns, security, evaluation and operations.
 
 ## Quick reference
 

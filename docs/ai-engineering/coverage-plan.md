@@ -36,7 +36,7 @@ flowchart TD
 | [Agent evaluation](agent-evaluation/index.md) | practice | 1, 2, 4, 5 | available |
 | [Agent operations](agent-operations/index.md) | practice | 1, 2, 4, 5 | available |
 | [LangGraph](agent-frameworks/langgraph/index.md) | technology (under frameworks) | 1, 2, 4 | available |
-| Claude Agent SDK | technology (under frameworks) | 2, 4 | planned |
+| [Claude Agent SDK](agent-frameworks/claude-agent-sdk/index.md) | technology (under frameworks) | 1, 2, 4 | available |
 
 ## Learning order
 
