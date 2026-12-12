@@ -1,0 +1,21 @@
+- id: agent-security-l5-incident
+  topic_id: agent-security
+  level: 5
+  title: Handle a suspected injection incident
+  competency: troubleshooting
+  minutes: 25
+  objective: Diagnose an incident from audit data, contain it and prevent repeats
+  setup: 'No installation. Audit summary for the last hour: 18 trifecta denials (normal: 0 to 1), all after read_supplier_docs; 3 sessions ran send_email after read_supplier_docs without denial; read_supplier_docs was added yesterday.'
+  instructions:
+  - Explain why 3 emails were not denied.
+  - List containment steps in order.
+  - Describe how you check which data left.
+  - Name two preventive changes.
+  success_criteria:
+  - read_supplier_docs lacks the untrusted flag, or the denials come from sessions that also read reviews.
+  - 'First step: turn off read_supplier_docs or send_email; then hide the poisoned documents.'
+  - 'Trace review of the 3 sessions: email bodies and recipients after private reads.'
+  - Metadata review for new tools and a regression test with the attack.
+  hints:
+  - The trifecta rule needs both flags to be set.
+  solution_path: solutions/exercise.md

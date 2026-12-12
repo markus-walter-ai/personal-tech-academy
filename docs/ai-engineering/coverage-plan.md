@@ -32,7 +32,7 @@ flowchart TD
 | [Tool design and MCP](tool-design-mcp/index.md) | concept and standard | 1, 2, 4 | available |
 | [Context engineering](context-engineering/index.md) | concept | 1, 2, 4 | available |
 | [Agent patterns](agent-patterns/index.md) | concept | 1, 2, 3 | available |
-| Agent security | concept | 1, 2, 4, 5 | planned |
+| [Agent security](agent-security/index.md) | concept | 1, 2, 4, 5 | available |
 | Agent evaluation | practice | 1, 2, 4, 5 | planned |
 | Agent operations | practice | 1, 2, 5 | planned |
 | LangGraph | technology (under frameworks) | 2, 4 | planned |

@@ -1,0 +1,20 @@
+- id: agent-security-l4-extend
+  topic_id: agent-security
+  level: 4
+  title: Log approvals and limit private reads
+  competency: implementation
+  minutes: 30
+  objective: Extend the guard with an approval log and a read limit, with tests
+  setup: Lab in levels/04-build/lab with its venv; all 8 tests pass.
+  instructions:
+  - In run(), write the person's answer to the audit log as an entry with action 'approved' or 'refused'.
+  - Add max_private_reads to Guard (default 5) and deny private reads after the limit.
+  - 'Write two tests: the refusal is logged; the sixth get_order is denied.'
+  - Run python -m pytest -q.
+  success_criteria:
+  - The audit log shows both the ask and the person's answer.
+  - The sixth private read is denied with a clear reason.
+  - All tests pass.
+  hints:
+  - Count private reads in record_result or in _decide.
+  solution_path: solutions/exercise.md

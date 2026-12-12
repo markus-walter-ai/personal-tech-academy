@@ -1,0 +1,20 @@
+- id: agent-security-l2-interview
+  topic_id: agent-security
+  level: 2
+  type: interview
+  competency: architecture
+  question: Walk me through an indirect prompt injection against a tool-using agent and how you would defend each step.
+  expected_concepts:
+  - concept: Enters via tool result, acts via later tool call
+    points: 2
+  - concept: 'Guard in code before tool execution: allowlists, trifecta rule, approval'
+    points: 2
+  - concept: Least privilege and scoped credentials limit blast radius
+    points: 1
+  - concept: 'Structural patterns: plan-then-execute, dual LLM'
+    points: 1
+  - concept: Output handling and other OWASP risks
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md
