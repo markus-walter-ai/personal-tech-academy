@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/agent-loop/index.md": "5d3d507cddc81e863181fe5f6ee15ce9462adfad",
+    "docs/ai-engineering/agent-loop/levels/01-understand/assessment.yml": "5223b1d31b55530e2afcc33df649bcfdd58a2e23",
+    "docs/ai-engineering/agent-loop/levels/01-understand/exercises.yml": "e584ed999d97267d3706ffc34d55f81a2d3b3c9b",
+    "docs/ai-engineering/agent-loop/levels/01-understand/index.md": "d5824a751ee75df022717beb8bea1ffec32ad617",
+    "docs/ai-engineering/agent-loop/levels/01-understand/interview-questions.yml": "3d96306bb1e4918956c1b6ddfd46d3fb6da1dbf8",
+    "docs/ai-engineering/agent-loop/levels/01-understand/solutions/exercise.md": "80c553458d223cb1907ab40639a02d042edf6a01",
+    "docs/ai-engineering/agent-loop/levels/01-understand/solutions/interview.md": "48b0bd8a9814e2bc173cf832b9b6dc6d267fe62f",
+    "docs/ai-engineering/agent-loop/levels/01-understand/solutions/quiz.md": "eab8e6ebde2c6f0e21fc68b1d49302fce827971f",
+    "docs/ai-engineering/agent-loop/levels/02-trace/assessment.yml": "b8dc6a42019b1dd57346bbe1e2df1760b453599f",
+    "docs/ai-engineering/agent-loop/levels/02-trace/exercises.yml": "ce4203fa31e9eaa2e531c1dfdd53df84c5802bd4",
+    "docs/ai-engineering/agent-loop/levels/02-trace/index.md": "832892f3e6b27cd8b0fd699d3f2504aa4cd27a9b",
+    "docs/ai-engineering/agent-loop/levels/02-trace/interview-questions.yml": "3e64e259454552f49c9123efefe00be352260212",
+    "docs/ai-engineering/agent-loop/levels/02-trace/solutions/exercise.md": "580b5d0c30ebfbd21cc0b5d1e1c2666bb44f101e",
+    "docs/ai-engineering/agent-loop/levels/02-trace/solutions/interview.md": "2e4aa3b86e2c2fe1c4f0938a1bd7e9db6f89be60",
+    "docs/ai-engineering/agent-loop/levels/02-trace/solutions/quiz.md": "161611b3501362f28145e6b38c80a1da0467aaab",
+    "docs/ai-engineering/agent-loop/topic.yml": "7ad785ca76cc61164e28f738b005720ad5f5f09e",
+    "docs/ai-engineering/coverage-plan.md": "da67e157803b21cfa239de243d378616ef0649fa",
+    "docs/ai-engineering/index.md": "4a72e5ea15ef14eab55046af3caccfe1d62340fe"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start: topic page and L1 open with 'What it is' (program sends conversation and tools, model answers with text or a tool request, program runs it; repeats) and 'Overview' with the send-decide-act diagram and a numbered 5-step path. L2 opens by linking to L1 and saying what is traced. Same support-agent example as agent-frameworks."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L1: tool call JSON and an is_error tool result. L2: request 1 body, answer 1 with two parallel tool calls, request 2 messages list, an 11-line manual loop with the anthropic SDK. All titled, shortened and marked as not captured or not executed."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Mermaid: L1 loop flowchart (5 nodes), sequence 3 participants/6 messages, final sequence 4 participants/8 messages; L2 stage flowchart (5 nodes), final sequence 4/8. Tables for fields, stop reasons, failures. Each with a question caption. check_diagrams pass."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits: L1 5 steps, 7 terms, 927 words, 6 questions; L2 5 steps, 2 new terms, 846 words, 6 questions. Every step has key idea, visual and quick check."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Sentences <=20 words (checker); terms defined before use: Message, Tool definition, Tool call, Stop reason, Tool result, Turn, Turn limit; L2: Parallel tool calls, Conversation history."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Checked against the Claude API tool-use reference (2026-12-12): tool definition name/description/input_schema; tool_use block id/name/input; tool_result with tool_use_id and is_error; stop reasons tool_use, end_turn, max_tokens (do not run a cut-off call), refusal (run no tools of the turn); all results of parallel calls in one user message; append the full response content; stateless API. Round 1 replaced a quick check that repeated the table."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Spot-the-mistake questions (skipped error result; appending only text), a troubleshooting quiz, approval-rejected scenario, validation placement; L2 exercise traces a three-turn conversation with a failure."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New topic agent-loop (concept, levels 1 and 2, prerequisite agent-frameworks L1). New IDs agent-loop-l1-*/l2-* unique; no existing ID changed. Domain page, coverage plan and learning plan updated (tasks ready with real IDs)."
+    }
+  },
+  "revisions": [
+    "Round 1: limits (two missing visuals, long sentences) fixed; L1 step 5 quick check replaced; L2 exercise solution message count corrected to 5.",
+    "Round 2: complete topic re-read; all checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Official Claude API pages (tool use overview, implementing tool use, handling stop reasons) return HTTP 200 on 2026-12-12; Anthropic 'Building effective agents' confirmed earlier today."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "No API call made; JSON is shortened from the documented format and token counts are illustrative; the loop code is not executed."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders both levels; 13 warnings, same set as main (generated questions.md links). No browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest OK; knowledge_engine 24 topics; lesson limits all level pages; check_diagrams; check_reading_site; check_diagrams --site."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has read it yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "Field names follow the Claude Messages API; other providers differ in naming.",
+    "Examples not executed."
+  ]
+}

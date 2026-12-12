@@ -1,0 +1,17 @@
+id: agent-loop
+title: The Agent Loop
+parent: ai-engineering
+type: concept
+available_levels:
+- 1
+- 2
+prerequisites:
+- topic_id: agent-frameworks
+  min_level: 1
+  for_level: 1
+relations:
+- type: related
+  topic_id: agent-frameworks
+tags:
+- ai
+- agents

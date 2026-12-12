@@ -1,0 +1,29 @@
+- id: agent-loop-l1-history
+  topic_id: agent-loop
+  level: 1
+  type: quiz
+  competency: theory
+  question: Why does the agent program send the whole conversation with every model call?
+  expected_concepts:
+  - concept: The model API keeps no conversation state
+    points: 2
+  - concept: The model only knows what is in the current request
+    points: 2
+  follow_up_questions:
+  - agent-loop-l1-error
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-loop-l1-error
+  topic_id: agent-loop
+  level: 1
+  type: quiz
+  competency: theory
+  question: A tool fails. What must the next message to the model contain?
+  expected_concepts:
+  - concept: A tool result with the ID of the failed tool call
+    points: 2
+  - concept: The error marked with is_error and a specific text
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

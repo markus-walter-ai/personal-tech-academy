@@ -16,7 +16,7 @@ AI engineering builds software that uses large language models as one part of a 
 
 | Topic | What you will understand | Levels |
 |---|---|---|
-| Agent loop | what the model and the program exchange in each turn | 1, 2 |
+| [Agent loop](agent-loop/index.md) | what the model and the program exchange in each turn | 1, 2 |
 | Tool design and MCP | how to design tools and share them through the Model Context Protocol | 1, 2, 4 |
 | Context engineering | what the model sees, and how to keep long runs within the context window | 1, 2, 4 |
 | Agent patterns | when to use a workflow pattern, an agent or several agents | 1, 2, 3 |

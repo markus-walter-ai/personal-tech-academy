@@ -1,0 +1,29 @@
+- id: agent-loop-l2-parallel
+  topic_id: agent-loop
+  level: 2
+  type: quiz
+  competency: implementation
+  question: A model answer contains two tool calls. How do you send the results?
+  expected_concepts:
+  - concept: One result per tool call ID
+    points: 2
+  - concept: All results in one user message
+    points: 2
+  follow_up_questions:
+  - agent-loop-l2-append
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-loop-l2-append
+  topic_id: agent-loop
+  level: 2
+  type: troubleshooting
+  competency: troubleshooting
+  question: After the first tool call, the API rejects every request with an error about a tool result without a matching tool call. What is the likely bug?
+  expected_concepts:
+  - concept: The loop appends only the text of the model answer
+    points: 2
+  - concept: Tool call blocks must stay in the history
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

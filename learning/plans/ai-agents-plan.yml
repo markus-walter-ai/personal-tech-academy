@@ -83,7 +83,7 @@
     "level": 1,
     "title": "Agent loop Level 1 (understand): messages, tool calls, tool results, stop reasons and turn limits",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-loop/levels/01-understand/index.md",
     "exercise_ids": [],
@@ -92,7 +92,7 @@
       "agents-frameworks-l3-practice"
     ],
     "definition_of_done": "Explain or apply messages, tool calls, tool results, stop reasons and turn limits at Level 1 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-loop-l1-practice",
@@ -100,16 +100,22 @@
     "level": 1,
     "title": "Agent loop Level 1: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-loop/levels/01-understand/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-loop-l1-trace"
+    ],
+    "question_ids": [
+      "agent-loop-l1-history",
+      "agent-loop-l1-error",
+      "agent-loop-l1-interview"
+    ],
     "depends_on": [
       "agents-agent-loop-l1-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-loop-l2-read",
@@ -117,7 +123,7 @@
     "level": 2,
     "title": "Agent loop Level 2 (trace): messages, tool calls, tool results, stop reasons and turn limits",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-loop/levels/02-trace/index.md",
     "exercise_ids": [],
@@ -126,7 +132,7 @@
       "agents-agent-loop-l1-practice"
     ],
     "definition_of_done": "Explain or apply messages, tool calls, tool results, stop reasons and turn limits at Level 2 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-loop-l2-practice",
@@ -134,16 +140,22 @@
     "level": 2,
     "title": "Agent loop Level 2: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-loop/levels/02-trace/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-loop-l2-trace"
+    ],
+    "question_ids": [
+      "agent-loop-l2-parallel",
+      "agent-loop-l2-append",
+      "agent-loop-l2-interview"
+    ],
     "depends_on": [
       "agents-agent-loop-l2-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-tool-design-mcp-l1-read",

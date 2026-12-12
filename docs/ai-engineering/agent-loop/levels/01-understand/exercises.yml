@@ -1,0 +1,22 @@
+- id: agent-loop-l1-trace
+  topic_id: agent-loop
+  level: 1
+  title: Trace two turns of the support agent
+  competency: theory
+  minutes: 15
+  objective: Describe each turn of the agent loop with request, stop reason and program action
+  setup: No installation. Use the support agent with the tool get_order_status.
+  instructions:
+  - List what the program sends in turn 1 for the question "Where is order 42?".
+  - Write the model's answer in turn 1 with stop reason and tool call ID.
+  - Write the tool result the program sends in turn 2.
+  - Repeat turn 2 for the case that the Order Service does not know the order.
+  - Name the program action for the stop reasons end_turn, max_tokens and refusal.
+  success_criteria:
+  - Turn 1 contains system prompt, tool definition and the user message.
+  - The tool result carries the same ID as the tool call.
+  - The error case sends a tool result with is_error true and a specific text.
+  - Only tool_use continues the loop; a cut-off or refused tool call is never run.
+  hints:
+  - 'Ask after each step: what does the model know at this moment?'
+  solution_path: solutions/exercise.md
