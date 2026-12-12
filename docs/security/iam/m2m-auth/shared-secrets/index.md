@@ -8,7 +8,7 @@ A shared secret is a credential known to a caller and checked by a receiver. It 
 
 The caller holds a secret. The receiver has a trusted record for that secret and a permission rule. HTTP Basic sends a name and password; an API key commonly sends a single random value. Neither proves possession of a separate private key.
 
-Start with [Level 1](levels/01-understand/index.md) (10–15 min), then [Level 2](levels/02-trace/index.md) (20–30 min). Basic HTTP is enough to start. Levels 3–5 are not yet available for this topic. Return to the [M2M technology map](../index.md) for alternatives.
+Start with [Level 1 Understand](levels/01-understand/index.md) (10–15 min), then [Level 2 Trace](levels/02-trace/index.md) (20–30 min). Basic HTTP is enough to start. Hands-on: [Level 4 Build](levels/04-build/index.md) checks and rotates keys in Python (40 min). To compare API keys with other approaches, use [M2M Authentication, Decide](../levels/03-decide/index.md).
 
 ## Small example (fictional)
 

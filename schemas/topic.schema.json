@@ -103,6 +103,14 @@
         "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
       },
       "uniqueItems": true
+    },
+    "level_model": {
+      "type": "string",
+      "enum": [
+        "full",
+        "overview"
+      ],
+      "description": "full: levels 1 Understand, 2 Trace, 3 Decide, 4 Build, 5 Operate. overview: an umbrella topic with only 1 Understand and 3 Decide; its technologies are subtopics with their own levels."
     }
   },
   "required": [

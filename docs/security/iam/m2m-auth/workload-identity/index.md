@@ -8,7 +8,7 @@ Workload identity gives a running application or job a distinct identity. A trus
 
 A runtime identifies a workload, an issuer or credential service creates a short-lived credential, and a target verifies it under an explicit trust and permission policy. Federation means the target trusts an identity from another system under defined conditions. AWS roles and Kubernetes ServiceAccounts are examples.
 
-Start with [Level 1](levels/01-understand/index.md) (10–15 min), then [Level 2](levels/02-trace/index.md) (20–30 min). Basic HTTP is enough to start. Levels 3–5 are not yet available for this topic. Return to the [M2M technology map](../index.md) for alternatives.
+Start with [Level 1](levels/01-understand/index.md) (10–15 min), then [Level 2](levels/02-trace/index.md) (20–30 min). Basic HTTP is enough to start. Levels 3–5 are not yet available for this topic. To compare with other approaches, use [M2M Authentication, Decide](../levels/03-decide/index.md).
 
 ## Small example (fictional)
 

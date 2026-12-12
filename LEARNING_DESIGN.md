@@ -111,11 +111,45 @@ Rules: every answer follows from the page. Answers are hidden (`??? question`) a
 
 ## 6. Visuals
 
-- Mermaid is the default. Use a curated SVG (see VISUAL_DESIGN.md) only for key comparisons that need exact layout.
-- Each diagram answers one question. Write that question as the caption in italics directly under the diagram.
-- Use the same actor names in all diagrams and in the text.
-- Prefer these diagram types: overview map (`flowchart LR`), sequence (`sequenceDiagram`), before/after (two small flowcharts or one SVG), state (`stateDiagram-v2`), comparison table.
-- Introduce all boxes in the text before or directly after the diagram.
+Diagrams carry much of the teaching. These rules make them readable on a phone and consistent across all topics. `scripts/check_lesson_limits.py` checks the countable ones.
+
+### Diagram toolbox
+
+Pick the type by the question the diagram answers:
+
+| Question | Diagram type | Mermaid |
+|---|---|---|
+| What are the parts? | map | `flowchart TD` (or `LR` with at most 4 nodes) |
+| Who sends what, in which order? | sequence | `sequenceDiagram` |
+| What changes with the new idea? | before/after | two small flowcharts, or one curated SVG |
+| Which option fits? | decision tree | `flowchart TD` with `{question}` nodes |
+| Which states exist? | state | `stateDiagram-v2` |
+| What happens over time? | timeline | `sequenceDiagram` or a table |
+| How do options compare? | comparison matrix | table with at most 4 columns |
+
+### Rules
+
+1. **One question per diagram.** Write it as the italic caption directly under the diagram, then explain it in one or two sentences.
+2. **Fixed roles and colors.** Use the class names from `templates/diagrams/mermaid-classes.md` in flowcharts: `caller` (orange), `service` (blue), `authority` (purple), `infra` (grey), `fail` (red), `ok` (green). Never use color as the only signal; the label says it too.
+3. **Fixed names.** The same actor has the same name in every diagram and in the text of all levels.
+4. **Phone first.** A left-to-right flowchart has at most 4 nodes; otherwise use top-down. Any flowchart has at most 7 nodes. A sequence has at most 4 participants and 8 messages, numbered in the label when order matters. Tables have at most 4 columns.
+5. **Show failure.** Mark failure paths: `alt` blocks in sequences, the `fail` class in flowcharts.
+6. **Grow, do not restart.** When steps build on each other, reuse the previous diagram and add the new part, marked with a class or the label "new".
+7. **Short labels.** At most 4 words per node; no sentences inside boxes.
+8. **Code is a visual too.** At most 15 lines per block, with the expected output right after it. Comment only the lines that matter.
+
+### Page components
+
+Use the same component for the same purpose everywhere:
+
+| Purpose | Markdown |
+|---|---|
+| Key idea of the page or step | `!!! tip "Key idea"` |
+| New term | `!!! note "Definition: Term"` |
+| Link to a technology subtopic | `!!! abstract "Deep dive: Title"` with one sentence and the link |
+| The one pitfall of a step | `!!! warning "..."` |
+| Optional provider or tool detail | content tabs (`=== "Generic"` / `=== "AWS"`) or `!!! info "Optional: ..."` |
+| Check question | `??? question "..."` |
 
 ## 7. Levels and learning path
 
@@ -146,6 +180,23 @@ Rules:
 - **Interview marker:** Level 2 prepares for "Explain how X works". Level 3 prepares for "How would you decide between X and Y?". State the matching interview question in each level's `interview-questions.yml`.
 - Do not pull deeper material into a lower level. Link it as "Next level" or "Optional deep dive".
 - Record IDs carry the level number (`<topic>-l3-...`). The renumbering on 2026-12-12 mapped old Level 3 to 4, old 4 to 5 and old 5 to 3.
+
+### Overview topics and technology topics
+
+There are two kinds of topics. Each explanation lives in exactly one of them.
+
+| Kind | Example | Levels | Answers |
+|---|---|---|---|
+| **Overview topic** (`level_model: overview`) | M2M Authentication | Map, 1 Understand, 3 Decide | What is the problem, which solutions exist, when do I use which? |
+| **Technology topic** (default, `level_model: full`) | Shared secrets, Token validation, Mutual TLS | 1 to 5, as useful | How does this one solution work, and how do I build and run it? |
+
+Rules:
+
+- The technologies of an overview topic are its subtopics. Each has its own levels.
+- The overview topic has no Trace, Build or Operate level. Its **Decide** level lists the subtopics' Level 2 as prerequisites (`prerequisites: [{topic_id: <subtopic>, min_level: 2, for_level: 3}]`).
+- Decide of an overview topic contains three things no single technology can hold: the **comparison** (the same request with each technology), the **combinations** (for example platform identity to obtain a token) and **cross-cutting operations** (rules that apply to all technologies), the last one as a short unit.
+- A level links to a subtopic with a `Deep dive` box instead of repeating its explanation.
+- Start a new subject as an overview topic when it has two or more competing technologies; otherwise as one technology topic.
 
 ### Level 3 recipe: Decide
 
@@ -197,8 +248,8 @@ After a lesson the learner notes: which step was unclear, which term or arrow co
 | 3 Hard limits | DID-21, DID-37 |
 | 4 Anti-patterns | DID-04, DID-07, DID-38 |
 | 5 Check questions | DID-08–10, DID-39 |
-| 6 Visuals | DID-06, DID-24, DID-27 |
-| 7 Levels and path | KNO-03, DID-40 |
+| 6 Visuals | DID-06, DID-24, DID-27, DID-41 |
+| 7 Levels, path and topic kinds | KNO-03, DID-40, DID-42 |
 | 8 Scope | DID-30, DID-32–35 |
 | 9 Examples | DID-05, DID-26, DID-33 |
 | 10 Review | DID-11, DID-15, DID-28, DID-31 |

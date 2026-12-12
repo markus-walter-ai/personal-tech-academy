@@ -108,7 +108,7 @@ flowchart TD
     G -->|Verified read request| O[Order Service]
 ```
 
-*The mapping preserves the same two requests.* This does not claim that Cognito supports every listed client authentication method. Verify supported features before choosing one. For a live local identity-provider extension, use the [Keycloak example](../../../../m2m-auth/levels/04-build/units/keycloak-integration.md); that integration remains untested.
+*The mapping preserves the same two requests.* This does not claim that Cognito supports every listed client authentication method. Verify supported features before choosing one. For a live local identity-provider extension, use the [Keycloak example](../../../../m2m-auth/access-token-validation/levels/04-build/units/keycloak-integration.md); that integration remains untested.
 
 ## Delegated access: when the user and service both matter
 

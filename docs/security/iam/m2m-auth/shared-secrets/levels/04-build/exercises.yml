@@ -1,0 +1,20 @@
+- id: shared-secrets-l4-exercise
+  topic_id: shared-secrets
+  level: 4
+  title: "Rotate a key and add an expiry"
+  competency: implementation
+  minutes: 25
+  objective: "Implement safe key checks, rotation and expiry in code"
+  setup: "Python virtual environment with lab requirements installed."
+  instructions:
+    - "Run python keys.py and python -m pytest -q and compare the output with the lesson."
+    - "Add an expires_at field to each record and return 401 for an expired key."
+    - "Write a test that an expired key returns 401 and a valid key still returns 200."
+    - "Restore the original files when you are done, or keep your version in a separate branch."
+  success_criteria:
+    - "The demo prints 200, 403, 401, 200, 401 as in the lesson; 3 tests pass."
+    - "An expired key returns 401; the comparison still uses hmac.compare_digest."
+    - "The new test passes together with the existing tests."
+  hints:
+    - "Check expiry right after finding the record, before comparing the secret."
+  solution_path: solutions/exercise.md

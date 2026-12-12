@@ -1,0 +1,13 @@
+- id: shared-secrets-l4-quiz
+  topic_id: shared-secrets
+  level: 4
+  type: quiz
+  competency: implementation
+  question: "Why does the lab use a key ID, a stored verifier and hmac.compare_digest?"
+  expected_concepts:
+    - {concept: "Key ID selects the record and can be logged safely", points: 2}
+    - {concept: "Verifier avoids storing usable secrets", points: 2}
+    - {concept: "Constant-time comparison prevents timing leaks", points: 2}
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

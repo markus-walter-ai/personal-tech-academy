@@ -10,7 +10,7 @@ The client requests access. An authorization server grants access under policy. 
 
 For machine-to-machine access, focus on the Client Credentials grant. For user login, OpenID Connect adds identity features to OAuth.
 
-Start with [Level 1](levels/01-understand/index.md) (10–15 min), then [Level 2](levels/02-trace/index.md) (35–45 min, including optional delegation detail). For other service-authentication mechanisms, see the [M2M technology map](../../m2m-auth/index.md). The existing [Python M2M implementation](../../m2m-auth/levels/04-build/index.md) illustrates token validation; its optional Keycloak extension demonstrates a real token request. Independent OAuth levels 3–5 are not yet available.
+Start with [Level 1](levels/01-understand/index.md) (10–15 min), then [Level 2](levels/02-trace/index.md) (35–45 min, including optional delegation detail). To compare OAuth with other service-authentication mechanisms, use [M2M Authentication, Decide](../../m2m-auth/levels/03-decide/index.md). The hands-on part lives in [Token validation, Build](../../m2m-auth/access-token-validation/levels/04-build/index.md); its optional Keycloak unit demonstrates a real token request. Independent OAuth levels 3–5 are not yet available.
 
 ## Small example (fictional)
 

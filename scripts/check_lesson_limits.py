@@ -16,6 +16,11 @@ MAX_SENTENCE = 20
 MAX_TERMS_PER_STEP = 2
 MAX_TERMS_L1 = 10
 MAX_NODES = 7
+MAX_NODES_LR = 4
+MAX_PARTICIPANTS = 4
+MAX_MESSAGES = 8
+MAX_COLUMNS = 4
+MAX_CODE_LINES = 15
 
 
 def level_of(path):
@@ -63,8 +68,9 @@ def sentences(lines):
 def mermaid_nodes(block):
     ids = set()
     if block.lstrip().startswith("sequenceDiagram"):
-        ids.update(re.findall(r"^\s*participant\s+(\w+)", block, flags=re.M))
+        ids.update(re.findall(r"^\s*(?:participant|actor)\s+(\w+)", block, flags=re.M))
         return ids
+    block = "\n".join(l for l in block.splitlines() if not l.strip().startswith(("classDef", "class ", "style ")))
     for match in re.finditer(r"\b([A-Za-z]\w*)\s*[\[\({]", block):
         ids.add(match.group(1))
     return ids
@@ -128,8 +134,27 @@ def check_text(text, level, label="lesson"):
 
     for block in re.findall(r"```mermaid\n(.*?)```", text, flags=re.S):
         nodes = mermaid_nodes(block)
-        if len(nodes) > MAX_NODES:
+        head = block.lstrip().split("\n", 1)[0].strip()
+        if head.startswith("sequenceDiagram"):
+            messages = len(re.findall(r"^\s*\w+\s*-[-.]?[>x)]{1,2}[+-]?\s*\w+\s*:", block, flags=re.M))
+            if len(nodes) > MAX_PARTICIPANTS:
+                problems.append(f"sequence with {len(nodes)} participants (max {MAX_PARTICIPANTS})")
+            if messages > MAX_MESSAGES:
+                problems.append(f"sequence with {messages} messages (max {MAX_MESSAGES})")
+        elif len(nodes) > MAX_NODES:
             problems.append(f"diagram with {len(nodes)} nodes (max {MAX_NODES})")
+        elif re.match(r"(flowchart|graph)\s+(LR|RL)\b", head) and len(nodes) > MAX_NODES_LR:
+            problems.append(f"left-to-right diagram with {len(nodes)} nodes (max {MAX_NODES_LR}; use TD)")
+
+    for header in re.findall(r"^(\|.+\|)\n\|[\s:|-]+\|$", strip_code(text), flags=re.M):
+        columns = header.strip().strip("|").count("|") + 1
+        if columns > MAX_COLUMNS:
+            problems.append(f"table with {columns} columns (max {MAX_COLUMNS})")
+
+    for lang, block in re.findall(r"```(\w*)\n(.*?)```", text, flags=re.S):
+        lines = len(block.rstrip("\n").splitlines())
+        if lang != "mermaid" and lines > MAX_CODE_LINES:
+            problems.append(f"code block with {lines} lines (max {MAX_CODE_LINES})")
 
     caveats = len(re.findall(r"\bnot a (?:production|real|usable|deployed)\b|\bfictional\b", core, flags=re.I))
     if caveats > 2:
