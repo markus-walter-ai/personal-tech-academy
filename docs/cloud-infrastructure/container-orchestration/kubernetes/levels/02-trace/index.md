@@ -1,378 +1,316 @@
-# Level 2 – Understand the Kubernetes architecture
+# Kubernetes: Trace
 
-When you ask Kubernetes to run three copies of an application, several programs cooperate. One stores your request. Another creates Pod objects. Another selects a computer. A program on that computer starts the containers.
+## What it is
 
-This chapter follows one request from a YAML file to a working application. You do not need a cluster to read it. You should know what an image, Pod, Deployment and Service are. We use the fictional Order Service from Level 1. Its Python API listens on port 8000.
+Level 1 showed what Kubernetes does. This level traces how it does it. You follow one `kubectl apply` through the control plane until a container runs and receives traffic. Each step is done by a separate component that watches the API and acts on its own.
 
-## 1. What happens when you use kubectl?
+!!! tip "Key idea"
 
-Assume that you already have an image named `order-service:v1`. You want three Pods to run it. You describe that requirement in a file.
+    Kubernetes is a set of independent loops around one API, not one program that runs your command.
 
-!!! note "Definition: API object"
-
-    An API object is a record that describes a resource in Kubernetes.
-
-    **Example:** A Deployment object describes the application and its desired number of Pods.
-
-!!! note "Definition: Manifest"
-
-    A manifest is a file that describes API objects. It usually uses YAML, a text format for structured data.
-
-!!! note "Definition: kubectl"
-
-    kubectl is a command-line client. It sends requests to the Kubernetes API.
-
-
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: order-service
-spec:
-  replicas: 3
-```
-
-This is an excerpt, not a complete manifest. A complete Deployment also needs a Pod template and a selector.
-
-| Field | What it describes |
-|---|---|
-| apiVersion | The API group and version |
-| kind | The object type |
-| metadata | The object's identity and descriptive information |
-| spec | The desired state |
-| status | The observed state, when the object type has this field |
-
-The file does not run anything. A command such as `kubectl apply -f deployment.yml` sends the object to the cluster. A change in Git alone does not change Kubernetes. A tool must submit that change.
-
-!!! note "Definition: Namespace"
-
-    A namespace is a name scope for many Kubernetes objects.
-
-    **Example:** Two namespaces can each contain a Deployment named order-service. Nodes are not namespaced.
-
-
-A namespace is not a separate computer. It is also not a complete security boundary.
-
-??? question "The YAML file says replicas: 3. Does that mean three Pods run?"
-
-    No. The file describes a requirement. Kubernetes must accept the request and perform the necessary work.
-
-## 2. Where does Kubernetes store its state?
-
-!!! note "Definition: API server"
-
-    The API server receives management requests. It provides the Kubernetes API.
-
-!!! note "Definition: etcd"
-
-    etcd is a distributed key-value database. Kubernetes uses it to store its API data.
-
-
-The API server checks the request before it stores the object. Authentication checks the identity of the caller. Authorization checks what the caller can do. Admission checks additional rules for the request. Validation checks the object against the API's requirements.
-
-```mermaid
-flowchart LR
-    K[kubectl] -->|Management request| A[API server]
-    A <-->|Store and read API data| E[(etcd)]
-```
-
-The arrow from kubectl shows a management request. The arrows between the API server and etcd show access to the stored data.
-
-etcd does not store orders from the Order Service. It stores cluster data, such as the desired replica count. The application must store its own data separately.
-
-A successful API response means that the API operation succeeded. It does not mean that the application is ready. The remaining work takes place independently.
-
-## 3. How does Kubernetes create Pods?
-
-!!! note "Definition: Controller"
-
-    A controller observes API objects and requests changes to reach a desired state.
-
-!!! note "Definition: Reconciliation"
-
-    Reconciliation is the repeated process of checking the current state against the desired state. The controller acts on a difference.
-
-!!! note "Definition: ReplicaSet"
-
-    A ReplicaSet maintains the desired number of matching Pods. A Deployment manages ReplicaSets for its application versions.
-
-
-The Deployment controller sees the new Deployment. It creates or updates a ReplicaSet with the required Pod template. The ReplicaSet controller then creates missing Pod objects.
+## Overview
 
 ```mermaid
 flowchart TD
-    D[Deployment: 3 replicas of v1] -->|Deployment controller| R[ReplicaSet: 3 Pods]
-    R -->|ReplicaSet controller| P1[Pod A]
-    R --> P2[Pod B]
-    R --> P3[Pod C]
+    K[kubectl apply] --> A[API server + etcd]
+    A --> C[Controllers create Pods]
+    C --> S[Scheduler picks a Node]
+    S --> L[kubelet starts containers]
+    L --> E[Service routes traffic]
+    class A authority
+    class E ok
+    classDef authority fill:#f4edff,stroke:#7544ae,color:#172b46
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
 ```
 
-The arrows show ownership and management. They do not show running processes. At this point, a Pod object can exist without a container.
+*Which components act, in which order?* Each one reacts to a change in the API that the previous one made.
 
-Controllers use API lists and watches. A watch lets a program receive information about object changes. Each controller can repeat its work after an error. It does not depend on one uninterrupted chain of shell commands.
+**Your path through this lesson** (45 minutes, no installation needed)
 
-If one Pod disappears, the desired replica count does not change. The ReplicaSet controller can create a replacement. If you change the Pod template to a new image, the Deployment controller manages the replacement of the old version.
+1. What happens when you run kubectl apply? (7 min)
+2. Which controller creates the Pods? (8 min)
+3. Who picks the Node? (8 min)
+4. Who starts the container? (7 min)
+5. How does traffic reach the Pods? (8 min)
+6. When is a Pod ready for traffic? (7 min)
 
-??? question "Which controller creates the missing Pod object?"
+You need [Level 1](../01-understand/index.md). **Example used in this lesson:** the Order Service Deployment with 2 replicas, requesting 250m CPU and 128Mi memory per Pod.
 
-    The ReplicaSet controller. The Deployment controller manages the ReplicaSet. Neither controller directly starts the container.
+## Step 1: What happens when you run kubectl apply?
 
-## 4. Who chooses the computer?
+!!! tip "Key idea"
+
+    The API server checks the request and stores the object in etcd, and nothing runs yet.
+
+!!! note "Definition: API server"
+
+    The API server is the front door of the control plane. Every component reads and writes cluster state only through it.
+
+!!! note "Definition: etcd"
+
+    etcd is the key-value store in which the API server keeps all cluster objects.
+
+```text
+$ kubectl apply -f order-service.yaml
+deployment.apps/order-service created
+```
+
+```mermaid
+sequenceDiagram
+    participant K as kubectl
+    participant A as API server
+    participant E as etcd
+    K->>A: 1. POST Deployment
+    Note over A: authenticate, authorize, validate
+    A->>E: 2. store object
+    A-->>K: 3. created
+```
+
+*What does "created" mean?* The object is stored. Pods do not exist yet.
+
+??? question "Quick check: kubectl reports created. Is the application running?"
+
+    Not necessarily. Only the desired state was stored; controllers, scheduler and kubelet still have to act.
+
+## Step 2: Which controller creates the Pods?
+
+!!! tip "Key idea"
+
+    The Deployment controller creates a ReplicaSet, and the ReplicaSet controller creates the Pod objects.
+
+!!! note "Definition: ReplicaSet"
+
+    A ReplicaSet keeps a fixed number of identical Pods. A Deployment creates one ReplicaSet per version.
+
+!!! note "Definition: StatefulSet"
+
+    A StatefulSet runs Pods with stable names (db-0, db-1) and their own storage claims, for databases and similar systems.
+
+```text
+$ kubectl get deploy,rs,pods
+deployment.apps/order-service          2/2
+replicaset.apps/order-service-7d9c5    2
+pod/order-service-7d9c5-abcde          Running
+pod/order-service-7d9c5-fghij          Running
+```
+
+| Workload | Use for |
+|---|---|
+| Deployment | stateless, replaceable copies |
+| StatefulSet | stable identity and storage per Pod |
+| DaemonSet | one Pod on every Node, for example a log agent |
+| Job | work that runs to completion |
+
+*Which object fits which workload?* Pick by identity, placement and lifetime.
+
+??? question "Quick check: Does a StatefulSet replicate the database data?"
+
+    No. It gives stable identities and storage. The database itself must replicate and back up its data.
+
+## Step 3: Who picks the Node?
+
+!!! tip "Key idea"
+
+    The scheduler places each new Pod on a Node that has enough unreserved capacity for the Pod's requests.
 
 !!! note "Definition: Scheduler"
 
-    The scheduler selects a suitable Node for a Pod that has no assigned Node.
+    The scheduler watches Pods without a Node and assigns each one to a suitable Node. It does not start containers.
 
 !!! note "Definition: Resource request"
 
-    A resource request describes the CPU or memory that a container needs. The scheduler uses requests to decide where a Pod fits.
+    A resource request is the CPU and memory a container reserves. **Example:** `cpu: 250m` is a quarter of one CPU core.
 
-
-CPU is measured in CPU units. The suffix m means one thousandth of a CPU unit. For example, 250m means 0.25 CPU. Mi means mebibytes of memory. One Mi is 1,048,576 bytes.
-
-Suppose that one Pod requests 250m CPU and 128Mi memory. Two Nodes have these remaining resources for requests:
-
-| Node | CPU | Memory | Result |
-|---|---:|---:|---|
-| A | 300m | 64Mi | Not enough memory |
-| B | 700m | 512Mi | Fits |
-
-The scheduler first filters out unsuitable Nodes. It then scores the remaining Nodes and selects one. This is a simplified example. Real scheduling also considers placement rules and other constraints.
-
-```mermaid
-flowchart LR
-    P[Unassigned Pod] --> S[Scheduler]
-    S -. Does not fit .-> A[Node A]
-    S -->|Bind Pod| B[Node B]
+```yaml
+resources:
+  requests: {cpu: 250m, memory: 128Mi}
 ```
 
-Binding records the choice in the API. It does not start a process. The scheduler also does not create new computers by itself.
+| Node | Free CPU | Free memory | Fits? |
+|---|---|---|---|
+| A | 300m | 64Mi | no, too little memory |
+| B | 700m | 512Mi | yes |
 
-!!! note "Definition: Pending"
-
-    Pending is a Pod phase. It includes Pods that Kubernetes has not yet started, for example because a Node is unavailable or an image is still downloading.
-
-
-Look at the Pod events to find the reason. Do not assume that Pending always means a scheduling failure.
-
+*Where can the Pod go?* Only to Node B. If no Node fits, the Pod stays `Pending`.
 
 <div class="academy-widget" data-academy-widget="scheduler">
   <h3>Try it: Resource requests</h3>
   <p>Change the CPU and memory request. See which Nodes can fit the Pod.</p>
-  <p class="academy-fallback">Example: A request of 250m CPU and 128Mi memory fits Node B (700m and 512Mi) but not Node A (300m and 64Mi).</p>
+  <p class="academy-fallback">Example: 250m CPU and 128Mi memory fit Node B (700m, 512Mi). They do not fit Node A (300m, 64Mi).</p>
   <p class="academy-caption">Simplified learning model. No real cluster operation.</p>
 </div>
 
-## 5. Who starts the container?
+??? question "Quick check: Which component selects a Node for a Pod?"
+
+    The scheduler. It writes the Node name into the Pod; it does not start the container.
+
+## Step 4: Who starts the container?
+
+!!! tip "Key idea"
+
+    The kubelet on the chosen Node starts the new Pod through the container runtime and reports its status.
 
 !!! note "Definition: kubelet"
 
-    The kubelet is an agent on a Node. It manages the execution of the Pods assigned to that Node.
+    The kubelet is the agent on every Node. It starts and watches the Pods assigned to its Node.
 
-!!! note "Definition: Container Runtime Interface (CRI)"
+!!! note "Definition: Container runtime"
 
-    CRI is the interface that the kubelet uses to communicate with a compatible container runtime.
-
-    **Example:** containerd and CRI-O can provide this interface.
-
-
-The kubelet observes the Pod assignment through the API. It asks the runtime to prepare the container and start the application. The runtime downloads the image if necessary. Network and storage components also prepare the required resources.
+    The container runtime, for example containerd, pulls images and runs containers. The kubelet talks to it through the Container Runtime Interface (CRI).
 
 ```mermaid
 sequenceDiagram
     participant A as API server
-    participant K as kubelet on Node B
-    participant R as Container runtime
-    participant I as Registry
-    K->>A: Observe assigned Pods
-    K->>R: Prepare container
-    R->>I: Download image if necessary
-    R->>R: Start application process
-    R-->>K: Report runtime state
-    K->>A: Update Pod status
+    participant L as kubelet (Node B)
+    participant R as containerd
+    L->>A: 1. watch: new Pod for Node B
+    L->>R: 2. pull image, start container
+    R-->>L: 3. running
+    L->>A: 4. status: Running
 ```
 
-The diagram shows a simplified start. The kubelet reports status to the API. The scheduler does not manage the running process.
+*Who does the actual work on the machine?* The kubelet and the runtime; the control plane only records what should happen.
 
-If the process fails, the kubelet can restart its container according to the restart policy. The same Pod can remain. If the Pod itself disappears, a controller can create a different Pod object.
+| Pod status | Usual cause |
+|---|---|
+| `Pending` | no Node fits, or the image is still loading |
+| `ImagePullBackOff` | wrong image name or no registry access |
+| `CrashLoopBackOff` | the container starts and exits again and again |
 
-## 6. Which workload object should I use?
+*What does each status point to?* Scheduling, image or application.
 
-!!! note "Definition: Workload"
+??? question "Quick check: A Pod shows ImagePullBackOff. Which component reports it?"
 
-    A workload is an application or a task that runs in the cluster.
+    The kubelet, because the runtime could not pull the image on that Node.
 
+## Step 5: How does traffic reach the Pods?
 
-The Order Service is a long-running API. A data import is different. It should stop after it completes. Kubernetes provides several workload objects to express these different requirements.
+!!! tip "Key idea"
 
-| Object | Purpose | Order system example |
-|---|---|---|
-| Deployment | Manage replaceable Pods | Order API |
-| StatefulSet | Manage Pods with stable identities | A database member |
-| Job | Run a task to completion | Import a set of orders |
-| CronJob | Create Jobs on a schedule | Daily report |
-| DaemonSet | Run a Pod on each eligible Node | Node log collector |
-
-!!! note "Definition: StatefulSet"
-
-    A StatefulSet manages Pods that require stable identities and ordered operations. It can provide each replica with its own storage claim.
-
-!!! note "Definition: PersistentVolume (PV)"
-
-    A PersistentVolume is an API object that represents storage available to the cluster.
-
-!!! note "Definition: PersistentVolumeClaim (PVC)"
-
-    A PersistentVolumeClaim requests storage for a workload. Kubernetes can bind the claim to suitable storage.
-
-
-A database may need stable storage. A StatefulSet does not implement database replication. It does not make backups. The database and its operators must handle these functions. An external managed database can also be a good choice.
-
-## 7. How do clients reach the application?
-
-Our three Order Pods now have network addresses. A replacement Pod can get a different address. The client should not need to discover every replacement.
-
-!!! note "Definition: ClusterIP Service"
-
-    A ClusterIP Service provides a stable virtual IP address inside the cluster. It identifies a group of network destinations.
+    The Service keeps a list of ready Pod addresses, and each Node forwards Service traffic to one of them.
 
 !!! note "Definition: EndpointSlice"
 
-    An EndpointSlice contains endpoint addresses, ports and conditions for a Service.
+    An EndpointSlice lists the current addresses of the ready Pods behind a Service. Kubernetes updates it automatically.
 
-    **Example:** A slice can record the IP addresses of the ready Order Pods.
+!!! note "Definition: CNI plugin"
 
-!!! note "Definition: Container Network Interface (CNI)"
+    A CNI (Container Network Interface) plugin gives each Pod an IP address and connects Pods across Nodes.
 
-    CNI is an interface for configuring container networking. A compatible network implementation connects Pods to the network.
-
-
-A Service selects Pods through labels. For a Service with a selector, a controller updates EndpointSlices. The service network implementation uses the endpoint information to route connections. A component such as kube-proxy can implement this behavior. Other implementations are possible.
-
-Example, with fictional addresses:
-
-| Object | Address |
-|---|---|
-| Order Service | 10.96.5.20:80 |
-| Pod A | 10.244.1.8:8000 |
-| Pod B | 10.244.2.9:8000 |
-| Pod C | 10.244.2.10:8000 |
-
-The client asks DNS (Domain Name System) to resolve the name order-service. DNS returns the Service address in this example. The client connects to that address. The service network sends the connection to a suitable Pod.
+```text
+$ kubectl get endpointslices -l kubernetes.io/service-name=order-service
+NAME                  ADDRESSTYPE   PORTS   ENDPOINTS
+order-service-x7k2p   IPv4          8080    10.1.2.15,10.1.3.22
+```
 
 ```mermaid
 flowchart TD
-    C[Client Pod] -->|Name query| DNS[Cluster DNS]
-    DNS -->|Service address| C
-    C -->|HTTP port 80| S[Service network]
-    S -->|Port 8000| A[Ready Pod A]
-    S -->|Port 8000| B[Ready Pod B]
-    E[EndpointSlices] -. Endpoint information .-> S
+    B[Billing Service] -->|order-service:80| S[Service]
+    S --> P1[Pod 10.1.2.15]
+    S --> P2[Pod 10.1.3.22]
+    class B caller
+    class S service
+    classDef caller fill:#fff3df,stroke:#a65a0a,color:#172b46
+    classDef service fill:#eaf2ff,stroke:#2864b7,color:#172b46
 ```
 
-The solid arrows show communication. The dotted arrow shows configuration information. An EndpointSlice does not forward network packets. The API server and scheduler do not handle ordinary application requests.
+*Where does a request go?* Cluster DNS resolves the Service name; the Node forwards to one listed Pod address.
 
-A Service is not automatically a public web gateway. An external entry point needs suitable infrastructure, such as a LoadBalancer Service or an Ingress or Gateway implementation.
+??? question "Quick check: A Pod is replaced and gets a new IP address. Must Billing change anything?"
 
-??? question "DNS returns the Service address, but the selector matches no Pods. Can the client use the application?"
+    No. The EndpointSlice is updated, and the Service name stays the same.
 
-    Not through the Service in this example. DNS works, but the Service has no matching backend. Check the labels, selector and endpoint conditions.
+## Step 6: When is a Pod ready for traffic?
 
-## 8. When is a Pod ready for traffic?
+!!! tip "Key idea"
 
-A process can start before it can answer requests. The Order Service may need 15 seconds to initialize. Sending traffic too early can cause errors.
+    Only Pods whose readiness probe succeeds are listed for the Service; a failing liveness probe restarts the container.
 
 !!! note "Definition: Probe"
 
-    A probe is a health check that the kubelet performs on a container.
+    A probe is a check the kubelet runs regularly, for example an HTTP request. Startup, readiness and liveness probes have different effects.
 
-!!! note "Definition: Startup probe"
-
-    A startup probe checks whether startup has completed. It delays readiness and liveness checks until it succeeds.
-
-!!! note "Definition: Readiness probe"
-
-    A readiness probe checks whether a container can accept normal traffic. A failure normally removes the Pod from regular Service traffic.
-
-!!! note "Definition: Liveness probe"
-
-    A liveness probe checks whether a container needs a restart. Repeated failures can cause the kubelet to restart the container according to its restart policy.
-
-
-```mermaid
-flowchart TD
-    Start[Process starts] --> SP{Startup probe if configured}
-    SP -->|Success| R[Readiness checks]
-    SP -->|Success| L[Liveness checks]
-    R -->|Ready| Traffic[Normal Service traffic]
-    R -->|Not ready| Wait[Keep checking]
-    L -->|Failure threshold| Restart[Restart container]
+```yaml
+readinessProbe: {httpGet: {path: /ready, port: 8080}, periodSeconds: 5}
+livenessProbe:  {httpGet: {path: /healthz, port: 8080}, periodSeconds: 10}
 ```
 
-These checks have different purposes. A temporary database failure should not automatically restart every Order container. A restart can make the incident worse.
+| Probe fails | Effect |
+|---|---|
+| startup | other probes wait; restart after the limit |
+| readiness | Pod removed from the Service, keeps running |
+| liveness | container restarted |
 
-Running is a Pod phase. Ready is a condition. A Pod can be Running and not Ready. A ready Pod can still have an application bug. Verify the actual HTTP result as well.
+*What does each failing probe do?* Readiness controls traffic; liveness controls restarts.
 
-## 9. Trace the full process
+!!! warning "Do not check dependencies in liveness"
+
+    If liveness fails when the database is down, all Pods restart at once and make the outage worse.
+
+??? question "Quick check: A Pod is Running but not Ready. What does this mean?"
+
+    The container runs, but its readiness probe fails, so the Service sends it no traffic.
+
+## Putting it together
 
 ```mermaid
 sequenceDiagram
-    participant U as kubectl
+    participant K as kubectl
     participant A as API server
-    participant E as etcd
-    participant C as Controllers
-    participant S as Scheduler
-    participant K as kubelet
-    participant R as Runtime
-    U->>A: Apply Deployment
-    A->>E: Store API object
-    A-->>U: Confirm API operation
-    C->>A: Create ReplicaSet and Pod objects
-    S->>A: Bind Pod to Node
-    K->>A: Observe assigned Pod
-    K->>R: Start container
-    R-->>K: Report container state
-    K->>A: Report status and readiness
-    C->>A: Update Service endpoint information
+    participant C as Controllers + scheduler
+    participant L as kubelet
+    K->>A: 1. apply Deployment
+    C->>A: 2. create ReplicaSet and Pods, assign Node
+    L->>A: 3. start containers, report Running, Ready
+    Note over A: EndpointSlice lists ready Pods
 ```
 
-This is a teaching sequence. The actual components use independent, asynchronous loops. They can repeat steps and act at different times.
+*What happens after kubectl apply?* Independent components each make one change in the API until traffic can flow.
 
-The application path is separate: client → DNS lookup → Service network → ready Pod → response. If the API accepts a Deployment, you still need to check its Pods and test the application.
+**You can now:**
 
-| Observation | First question |
-|---|---|
-| API rejects the manifest | Is the object valid and permitted? |
-| Pod stays Pending | What do the scheduling or startup events say? |
-| ImagePullBackOff | Can the runtime obtain the image? |
-| Running, not Ready | Which readiness check fails? |
-| Service has no ready endpoints | Do the labels match? Are the Pods ready? |
+- trace `kubectl apply` through API server, etcd, controllers, scheduler and kubelet
+- choose between Deployment, StatefulSet, DaemonSet and Job
+- explain resource requests and Pending Pods
+- explain how a Service finds ready Pods
+- tell readiness from liveness
 
-## 10. Check your understanding
+## Check your understanding
 
-Draw two diagrams: the management path and the application path. Name the component that stores state, creates Pods, selects Nodes and starts containers. Explain why a StatefulSet does not make a database highly available.
+??? question "1. What happens after kubectl apply, step by step?"
 
-??? question "Show the answers"
+    The API server validates and stores the object. Controllers create a ReplicaSet and Pods. The scheduler assigns Nodes. The kubelet starts the containers and reports status.
 
-    The API server stores API data in etcd. Controllers create and update objects. The scheduler chooses a Node. The kubelet and runtime start containers. DNS and the Service network help clients reach ready Pods. A StatefulSet gives stable identities and can provide storage claims. Database replication and recovery remain separate tasks.
+??? question "2. Predict: every Node has only 100m free CPU, the Pod requests 250m. What happens?"
 
-You complete this level when you can trace the two paths without the diagram and explain two failure cases. Practical evidence is required at Level 4.
+    The Pod stays Pending until capacity is free or a Node is added.
 
-## Optional practice
+??? question "3. Spot the mistake: the liveness probe calls the database."
 
-[Exercise](practice.md) · [Interview questions](interview.md) · [Quiz](quiz.md) · [Level 4](../04-build/index.md)
+    A database outage would restart all Pods at once. Check dependencies in readiness, not liveness.
 
-Additional units: [API objects](units/01-api-object.md), [API server and etcd](units/02-api-server-etcd.md), [controllers](units/03-controller.md), [scheduler](units/04-scheduler.md), [kubelet](units/05-kubelet.md), [workloads](units/06-workload-types.md), [networking](units/07-service-networking.md), [probes](units/08-probes.md), [full flow](units/09-complete-flow.md).
+??? question "4. How does a StatefulSet differ from a Deployment?"
+
+    It gives each Pod a stable name and its own storage claim. A Deployment runs interchangeable Pods. Data replication stays the database's job.
+
+??? question "5. Transfer: you add a log agent that must run once on every Node. Which object?"
+
+    A DaemonSet.
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Next level, architect path: [Decide](../03-decide/index.md). Hands-on path: [Build](../04-build/index.md).
+- Optional short units: [API object](units/01-api-object.md) · [API server and etcd](units/02-api-server-etcd.md) · [controller](units/03-controller.md) · [scheduler](units/04-scheduler.md) · [kubelet](units/05-kubelet.md) · [workload types](units/06-workload-types.md) · [Service networking](units/07-service-networking.md) · [probes](units/08-probes.md) · [complete flow](units/09-complete-flow.md)
 
 ## Sources
 
-Primary references, accessed 2026-12-08. Examples are original teaching models. They use stable Kubernetes APIs. Check your cluster version before execution.
+Checked 2026-12-12. Official Kubernetes documentation; command outputs are shortened illustrations and were not produced on a live cluster in this session.
 
-- [Components](https://kubernetes.io/docs/concepts/overview/components/)
-- [Objects](https://kubernetes.io/docs/concepts/overview/working-with-objects/)
+- [Kubernetes components](https://kubernetes.io/docs/concepts/overview/components/)
 - [Controllers](https://kubernetes.io/docs/concepts/architecture/controller/)
-- [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
-- [Services](https://kubernetes.io/docs/concepts/services-networking/service/)
-- [EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
-- [Probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
-- [Resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+- [Scheduler](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/) and [resource management](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+- [Container runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
+- [Services](https://kubernetes.io/docs/concepts/services-networking/service/) and [EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
+- [Liveness, readiness and startup probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)
+- [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)
