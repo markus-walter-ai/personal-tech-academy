@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/security/iam/authorization/oauth2/index.md": "b15a1c56b4751f38fd6df0f0283114472a51dc27",
+    "docs/security/iam/authorization/oauth2/levels/01-understand/index.md": "e9d259b3df56270227542f887aa11fcc21f83e4d",
+    "docs/security/iam/authorization/oauth2/levels/02-trace/index.md": "32ab9b6dd44cecd06722033fb140838030208d41",
+    "docs/security/iam/m2m-auth/access-token-validation/index.md": "17d4ea3094b02055795016bfb17fd75abe323d47",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/01-understand/index.md": "c6098648bffe36334ed37e7e63ba1d3e16ab3306",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/02-trace/index.md": "f370a1014f7f36a424008102aa81fb73471802fb",
+    "docs/security/iam/m2m-auth/mutual-tls/index.md": "9cc6c3b42b184fbf677765b9e7b8e3784cf7cf48",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/01-understand/index.md": "6c55931d1485bde7fc187ce073b3970f1b4355e3",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/02-trace/index.md": "e36a3185329493673de9aae7b7d9ef533537ea65",
+    "docs/security/iam/m2m-auth/shared-secrets/index.md": "af54436761d2a349d8d9bc8ffdc5bcbe1e9d3736",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/01-understand/index.md": "8901f3a61d03a63442f87c5164ec7f9745af61b9",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/02-trace/index.md": "540e98a2be549fecd086955764c0454a232d8161",
+    "docs/security/iam/m2m-auth/workload-identity/index.md": "bd0310f3f62ccaf4a80f54a9bd913e728bc7e70c",
+    "docs/security/iam/m2m-auth/workload-identity/levels/01-understand/index.md": "ada88d0e2ac76bc54c3d506dc5ce7cc38154f7f2",
+    "docs/security/iam/m2m-auth/workload-identity/levels/02-trace/index.md": "96ade61cea6c0dbfeec9e36f456891dfb4f7b3eb"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Key idea test for each rewritten level: shared secrets (whoever presents the secret counts; registry with verifier, fixed check order, overlap rotation, immediate disable after leak), OAuth (getting vs using access; grant, client authentication and presentation as separate decisions; delegation needs a delegated token), token validation (issuer/audience/expiry/rights; signature first, scope last; rotation, introspection, key binding), mTLS (both sides prove key ownership; chain/time/usage/name checks; identity mapped to explicit permissions), workload identity (platform vouches at runtime; trust vs permission policy). Each topic page states what it is, the level table and a quick reference."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Same scenario everywhere (Billing Service, Order Service, order 42). Shared secrets: header example, Basic decode demo:pass, registry record JSON, rotation timeline 10:00 to 10:06. OAuth: token request and response, assertion fields, 10:00 to 10:05 lifecycle, token exchange claims. Token validation: decoded header and payload, prediction table at 1800000100/1800000301, three-phase key rotation, introspection request. mTLS: handshake messages, permission table, renewal timeline, cnf x5t#S256 example from RFC 8705. Workload identity: policy JSON, ECS SigV4 sequence, task vs execution role table, Kubernetes exchange, 12:05 expiry."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "All diagrams follow LEARNING_DESIGN section 6: LR at most 4 nodes, flowcharts at most 7, sequences at most 4 participants and 8 messages, tables at most 4 columns; role classes applied; caption question under each diagram. Content tabs used for Generic/AWS where provider detail was optional. Not inspected in a browser."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py on all 10 rewritten level pages: docs/security/iam/authorization/oauth2/levels/01-understand/index.md: level 1, 4 steps, 6 terms, 664 core words, 5 final questions | docs/security/iam/authorization/oauth2/levels/02-trace/index.md: level 2, 5 steps, 3 terms, 911 core words, 5 final questions | docs/security/iam/m2m-auth/access-token-validation/levels/01-understand/index.md: level 1, 4 steps, 4 terms, 599 core words, 5 final questions | docs/security/iam/m2m-auth/access-token-validation/levels/02-trace/index.md: level 2, 5 steps, 4 terms, 756 core words, 5 final questions | docs/security/iam/m2m-auth/mutual-tls/levels/01-understand/index.md: level 1, 4 steps, 4 terms, 623 core words, 5 final questions | docs/security/iam/m2m-auth/mutual-tls/levels/02-trace/index.md: level 2, 5 steps, 3 terms, 792 core words, 5 final questions | docs/security/iam/m2m-auth/shared-secrets/levels/01-understand/index.md: level 1, 4 steps, 3 terms, 674 core words, 5 final questions | docs/security/iam/m2m-auth/shared-secrets/levels/02-trace/index.md: level 2, 5 steps, 2 terms, 742 core words, 5 final questions | docs/security/iam/m2m-auth/workload-identity/levels/01-understand/index.md: level 1, 4 steps, 3 terms, 562 core words, 5 final questions | docs/security/iam/m2m-auth/workload-identity/levels/02-trace/index.md: level 2, 5 steps, 4 terms, 743 core words, 5 final questions"
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "No sentence over 20 words on the 10 level pages (checker). New terms in definition boxes before use, at most 2 per step. Old caveat lines removed; each page labels its example once."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Content kept from the previously reviewed pages and checked against the cited standards: RFC 7617 (Basic), RFC 6749/6750/8693/9700 and RFC 7523 as updated by RFC 10070 (already cited before), RFC 7519/8725/9068/7517/7662/9449, RFC 9846 and 5280 and 8705, AWS ECS task and execution roles, SigV4, API Gateway mTLS and IAM, Kubernetes projected tokens, GitHub OIDC. The RFC 8705 cnf example value is the one from the RFC."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Each page ends with 5 mixed questions including predict, spot-the-mistake and transfer. Existing records and solutions (shared-secrets-l1/l2, oauth2-l1/l2, access-token-validation-l1/l2, mutual-tls-l1/l2, workload-identity-l1/l2) remain unchanged and are answerable from the new pages; several in-page questions restate them."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "IDs, paths and available levels unchanged. Topic pages list the real levels (shared secrets 1, 2, 4; OAuth 1, 2; token validation 1, 2, 4, 5; mTLS 1, 2; workload identity 1, 2) and link M2M Decide. All relative links in docs resolve (0 broken)."
+    }
+  },
+  "revisions": [
+    "Round 1: checker found 19 sentences over 20 words across the pages; shortened.",
+    "Round 2: checker passes on all 10 level pages; links, engine, diagrams and tests pass."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "Source URLs not fetched in this session."
+    },
+    "runtime": {
+      "status": "not_applicable",
+      "evidence": "Conceptual Level 1 and 2 pages; snippets are illustrative and not executed."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Zensical not installed; CI builds the site."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest 51 OK; knowledge_engine 21 topics; check_diagrams pass; check_lesson_limits pass on 10 pages; relative links 0 broken."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Owner review pending."
+    }
+  },
+  "limitations": [
+    "Self-review.",
+    "Technology topic pages (Level 0) are not covered by the limits checker."
+  ]
+}

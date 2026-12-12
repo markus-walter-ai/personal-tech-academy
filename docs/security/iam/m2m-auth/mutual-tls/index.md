@@ -2,18 +2,37 @@
 
 ## What it is
 
-Mutual Transport Layer Security (mTLS) authenticates both peers of a protected network connection. Each peer proves that it controls the private key for its certificate. This is useful when backend services must establish identity without sending a reusable password to each other.
+Mutual TLS (mTLS) is TLS in which both client and server prove their identity with a certificate and a private key. No password or token travels over the network, and a copied certificate is useless without its key. Service meshes use it to give every service an identity. This is a technology topic within [M2M Authentication](../index.md).
+
+!!! tip "Key idea"
+
+    In mutual TLS both sides prove they own a private key, and the server still decides what the client may do.
 
 ## Overview
 
-The client and server each have a key pair and a certificate. A trusted certificate authority signs certificates. Each receiver validates the other peer's certificate and key proof. An application permission rule still decides what the authenticated peer may do.
+| Level | Guiding question | Time |
+|---|---|---|
+| [1 Understand](levels/01-understand/index.md) | How do certificates and mutual TLS prove identity? | 15 min |
+| [2 Trace](levels/02-trace/index.md) | What happens in the handshake, what is validated, and how does it combine with OAuth? | 30 min |
 
-Start with [Level 1](levels/01-understand/index.md) (10–15 min), then [Level 2](levels/02-trace/index.md) (20–30 min). Basic HTTP is enough to start. Levels 3–5 are not yet available for this topic. To compare with other approaches, use [M2M Authentication, Decide](../levels/03-decide/index.md).
+*Which levels exist?* Understand and Trace. To compare mTLS with other approaches, use [M2M Authentication, Decide](../levels/03-decide/index.md).
 
-## Small example (fictional)
+## Quick reference
 
-Billing Service connects to Order Service. Both validate the other peer's certificate and key proof before the API receives the order request. A caller with an untrusted certificate is rejected; a trusted caller still needs read permission.
+| Check | Fails when |
+|---|---|
+| chain | issuer missing or not trusted |
+| validity | certificate expired or not yet valid |
+| key usage | not meant for client or server use |
+| name or identity | does not match the receiver's rules |
+
+| Result | Meaning |
+|---|---|
+| handshake fails | certificate not trusted or invalid |
+| connected, 403 | trusted identity, no permission |
+
+**Rules:** one key and certificate per service, never disable verification, renew before expiry, map identities to explicit permissions.
 
 ## Sources
 
-[RFC 9846: TLS 1.3](https://www.rfc-editor.org/info/rfc9846/) (July 2026, supersedes RFC 8446); [RFC 8705: OAuth mTLS and certificate-bound access tokens](https://www.rfc-editor.org/rfc/rfc8705) (2020); [API Gateway HTTP API mutual TLS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-mutual-tls.html). Consulted 2026-12-09.
+Checked 2026-12-12. [RFC 9846 TLS 1.3](https://www.rfc-editor.org/info/rfc9846/), [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280), [RFC 8705](https://www.rfc-editor.org/rfc/rfc8705).

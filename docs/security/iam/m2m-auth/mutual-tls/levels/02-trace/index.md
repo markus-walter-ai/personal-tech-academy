@@ -1,95 +1,231 @@
-# Mutual TLS and certificates — Trace
+# Mutual TLS: Trace
 
 ## What it is
 
-Mutual Transport Layer Security (mTLS) authenticates both peers of a protected network connection. Each peer proves that it controls the private key for its certificate. This is useful when backend services must establish identity without sending a reusable password to each other.
+Level 1 showed that both sides prove their identity with certificates. This level traces the details. You follow the TLS 1.3 handshake, see what each side validates and how a certificate becomes a permission. Then you plan a certificate renewal and see how mTLS works together with OAuth.
+
+!!! tip "Key idea"
+
+    Each side validates the other's certificate chain, validity and name, and the server maps the client identity to explicit permissions.
 
 ## Overview
 
-The client and server each have a key pair and a certificate. A trusted certificate authority signs certificates. Each receiver validates the other peer's certificate and key proof. An application permission rule still decides what the authenticated peer may do.
+```mermaid
+flowchart TD
+    H[Handshake] --> V[Validate chain,<br/>time, name]
+    V --> M[Map identity<br/>to permissions]
+    M --> R[Request allowed]
+    V -.->|fails| F[Connection fails]
+    M -.->|no right| X[403]
+    class R ok
+    class F,X fail
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
+    classDef fail fill:#fff0ee,stroke:#b42318,color:#172b46
+```
 
-**Goal:** Trace the TLS handshake, certificate-chain and service-identity checks, renewal and failure diagnosis. **Time:** 20–30 min. Level 1 is recommended. No installation; conceptual examples only.
+*Which stages does a connection pass?* Handshake, validation, identity mapping. Failures stop at different stages.
 
-## Worked example: establish trust before sending HTTP
+**Your path through this lesson** (30 minutes, no installation needed)
 
-This is a fictional full TLS 1.3 handshake, without session resumption. Billing Service is the client and Order Service is the server. An organization runs a certificate authority (CA). Its root public certificate is installed as a trust anchor where appropriate.
+1. What happens in the handshake? (7 min)
+2. What does each side validate? (6 min)
+3. How does a certificate become a permission? (5 min)
+4. What happens when certificates expire? (6 min)
+5. How does mTLS work with OAuth? (6 min)
 
-!!! note "Definition: Trust chain"
+You need [Level 1](../01-understand/index.md). **Example used in this lesson:** Billing Service (client certificate `billing-service`) calls Order Service (server certificate `orders.example.com`). Both are signed by the company CA.
 
-    A certificate chain connects a peer certificate to a configured trusted certificate authority. A trust store is the set of locally trusted anchors and related certificates used during verification.
+## Step 1: What happens in the handshake?
 
-For the example, the server certificate represents orders.example.invalid. Billing Service holds a distinct client certificate representing billing-service. The receiver maps the validated client identity to read permission. Names are illustrative; the application must specify a real identity format and validation rule.
+!!! tip "Key idea"
 
-## How does the handshake work?
-
-The initial messages negotiate TLS parameters and exchange public key-agreement values. In a certificate-based full handshake, the server sends its certificate and signs the handshake transcript to prove key control. It requests a client certificate. The client verifies the server, sends its certificate and proves control of its private key. Both sides verify the handshake completion messages and establish protected traffic.
+    Both sides sign the handshake with their private keys, which proves key ownership without sending the key.
 
 ```mermaid
 sequenceDiagram
     participant B as Billing Service
     participant O as Order Service
-    B->>O: ClientHello and key share
-    O-->>B: ServerHello and key share
-    O-->>B: Certificate request
-    O-->>B: Server certificate, signature, Finished
-    B->>B: Validate server chain and identity
-    B->>O: Client certificate, signature, Finished
-    O->>O: Validate client chain and identity
-    B->>O: Encrypted GET order 42
-    O-->>B: 200 if permitted
+    B->>O: 1. ClientHello + key share
+    O-->>B: 2. ServerHello, certificate request
+    O-->>B: 3. server certificate, signature, Finished
+    B->>O: 4. client certificate, signature, Finished
+    B->>O: 5. encrypted GET /orders/42
+    O-->>B: 6. 200 if permitted
 ```
 
-*The private key proves identity; negotiated traffic keys protect application data.* This diagram omits protocol details such as encrypted handshake records and extensions.
+*In which order do the messages flow?* The server proves itself first, then the client; only then does HTTP start.
 
-Certificate validation checks the chain, allowed usage, validity time and applicable revocation policy. Server identity must match the expected service name. Client identity must match the receiver's explicit identity rules. A certificate from a trusted CA is not enough if any subject from that CA can obtain administrative access.
+Each signature covers all handshake messages so far. A replayed or altered handshake therefore fails. The negotiated keys then encrypt the HTTP traffic. This is a simplified full handshake without session resumption.
 
-## What happens when certificates expire?
+??? question "Quick check: Why can an attacker not replay a recorded client signature?"
 
-Assume the billing certificate is valid until 12:00. Renew at 11:00, verify that new connections work, and retire the old key and certificate. Rotate trust anchors with a controlled overlap if necessary. If a key is compromised, follow the revocation and trust-removal procedure. Existing connections may need separate handling; renewal alone does not close them.
+    The signature covers the fresh values of this handshake. A recorded one does not match a new handshake.
 
-## Compare with OAuth
+## Step 2: What does each side validate?
 
-OAuth grants access using an access token; mTLS authenticates the connection. They may be combined. OAuth can use mTLS to authenticate a client at the token endpoint. A certificate-bound access token can additionally require the matching client certificate at the protected resource. Merely using mTLS at the token endpoint does not bind the token automatically.
+!!! tip "Key idea"
 
-### Optional AWS mapping
+    A certificate passes only if its chain, validity period, usage and name all fit the receiver's rules.
 
-API Gateway HTTP API mTLS uses a Regional custom domain with a supported TLS security configuration and a trust store in S3. Billing connects with its client certificate. The gateway validates its chain before forwarding to Order Service.
+!!! note "Definition: Trust chain"
+
+    A trust chain links a certificate through intermediate certificates to a CA in the receiver's trust store.
+
+| Check | Fails when |
+|---|---|
+| chain | an issuer is missing or not trusted |
+| validity period | the certificate expired or is not yet valid |
+| key usage | the certificate is not meant for client or server use |
+| name | the server name or client identity does not match the rules |
+
+*What can make a certificate fail?* Any of the four checks. Revocation checks come on top where the policy requires them.
+
+!!! warning "Never switch off verification"
+
+    "Fixing" an error by disabling certificate checks removes the whole protection. Fix the trust store or the name instead.
+
+??? question "Quick check: What should a caller do when its server certificate check fails?"
+
+    Check the expected name, trust chain, validity and configuration. Do not disable certificate validation.
+
+## Step 3: How does a certificate become a permission?
+
+!!! tip "Key idea"
+
+    The server reads the validated client identity and looks it up in an explicit permission table.
+
+| Client identity | Allowed |
+|---|---|
+| `billing-service` | `GET /orders/*` |
+| `reporting-job` | `GET /reports/*` |
+| any other trusted identity | nothing |
+
+*What may each identity do?* Only what the table grants; being trusted is not enough.
+
+The identity comes from a defined certificate field, for example a SAN entry like `spiffe://shop/billing-service`. If a gateway terminates mTLS, it must pass the identity to the backend over a protected path. The backend must block direct calls that bypass the gateway.
+
+??? question "Quick check: Why is 'any certificate from our CA may call admin endpoints' dangerous?"
+
+    One compromised service, or one wrongly issued certificate, would get full admin access.
+
+## Step 4: What happens when certificates expire?
+
+!!! tip "Key idea"
+
+    Renew well before expiry, check that new connections work, then retire the old certificate.
+
+!!! note "Definition: Revocation"
+
+    Revocation marks a certificate as invalid before its expiry date, for example after its key was stolen.
+
+| Time | Action | Result |
+|---|---|---|
+| 11:00 | renew Billing's certificate | new connections use the new one |
+| 11:05 | verify a test connection | 200 |
+| 12:00 | old certificate expires | old certificate no longer accepted |
+| key stolen | revoke and remove trust | stolen certificate rejected where revocation is checked |
+
+*What happens over time?* Renewal before expiry avoids outages. Revocation handles compromise.
+
+Existing connections can outlive a renewal or revocation. Plan to close them. A service mesh automates renewal, often with lifetimes of hours.
+
+??? question "Quick check: The certificate expires at 12:00 and nobody renewed it. What happens at 12:01?"
+
+    New connections fail at the handshake. Existing connections may still run until they close.
+
+## Step 5: How does mTLS work with OAuth?
+
+!!! tip "Key idea"
+
+    mTLS can authenticate an OAuth client and bind its token to the certificate, making copies useless.
+
+!!! note "Definition: Certificate-bound token"
+
+    A certificate-bound token carries a fingerprint of the client certificate. The API accepts it only over mTLS with that same certificate.
+
+```json
+{"sub": "billing-service", "aud": "order-service", "scope": "orders.read",
+ "cnf": {"x5t#S256": "bwcK0esc3ACC3DB2Y5_lESsXE8o9ltc05O89jdN-dg2"}}
+```
+
+| Combination | Effect |
+|---|---|
+| mTLS at the token endpoint | client authenticates without a secret |
+| certificate-bound token at the API | a copied token fails without the certificate |
+
+*What does each combination add?* The first replaces the client secret; the second makes the token useless without the key.
+
+Using mTLS at the token endpoint does not bind the token by itself. The server must issue the `cnf` claim, and the API must check it.
+
+??? question "Quick check: How can mTLS and OAuth work together?"
+
+    mTLS authenticates the OAuth client and can bind the access token to its certificate. The API still checks token validity and permission.
+
+## Putting it together
 
 ```mermaid
-flowchart TD
-    B[Billing Service with client certificate] -->|mTLS connection| G[API Gateway custom domain]
-    T[S3 trust store] -->|Trusted certificates| G
-    G -->|Forward trusted request| O[Order Service]
-    O -->|Order permission check| R[Return or deny]
+sequenceDiagram
+    participant B as Billing Service
+    participant O as Order Service
+    B->>O: 1. handshake with client certificate
+    Note over O: chain, time, usage, name
+    Note over O: identity billing-service: GET allowed
+    B->>O: 2. GET /orders/42
+    O-->>B: 3. 200
 ```
 
-*The gateway is the TLS termination point.* Protect the backend and disable the default endpoint if it would bypass mTLS. API Gateway does not check client certificate revocation automatically. The application or an appropriate additional authorization layer must address revocation and caller permission. A separate TLS connection to the backend does not automatically carry the original peer identity.
+*What does a complete mTLS call look like?* The connection is trusted first, then the identity is mapped to a permission.
 
-## Good and bad practices
+=== "Generic"
 
-| Symptom or design | What to check or change |
-| --- | --- |
-| Unknown CA | Correct trust anchor and intermediate chain; never disable verification |
-| Server name mismatch | Expected host name and certificate identity |
-| Expired certificate | Renewal schedule, time and active certificate |
-| Trusted client cannot read | Application mapping and read policy |
-| All clients share one private key | Separate identity and key per service |
-| Certificate checked at gateway only | Protect trusted forwarding and block bypass |
+    Use an established TLS library and, for tests, a disposable test CA. Never ship test certificates.
 
-For implementation, use established TLS libraries and a disposable test CA. A runnable certificate-issuance lab is not included in this level. No cloud resource is provisioned.
+=== "AWS"
+
+    API Gateway HTTP API mTLS uses a Regional custom domain and a trust store in S3. It does not check revocation by itself. Disable the default endpoint, and pass the client identity to the backend safely.
+
+**You can now:**
+
+- trace the TLS 1.3 handshake with client certificates
+- name the four certificate checks
+- map a client identity to explicit permissions
+- plan renewal and explain revocation
+- combine mTLS with OAuth
 
 ## Check your understanding
 
-What should a caller do when its server certificate check fails?
+??? question "1. What does each signature in the handshake prove?"
 
-??? question "Show the answer"
+    That the sender owns the private key of its certificate, for exactly this handshake.
 
-    Check the expected identity, trust chain, validity and configuration; do not disable certificate validation.
+??? question "2. Trace: Billing's certificate is valid until 12:00. What should the team do, and when?"
 
-## Practice and next step
+    Renew around 11:00, verify that new connections work, then retire the old certificate. Handle existing connections separately.
 
-[Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml). Return to the [M2M technology map](../../../index.md). No independent implementation lab is claimed for this topic.
+??? question "3. Spot the mistake: the gateway checks client certificates, but the backend also accepts direct calls."
+
+    Callers can bypass the gateway and its mTLS check. Block direct access to the backend.
+
+??? question "4. Why does a certificate-bound token resist theft?"
+
+    The API requires the same client certificate over mTLS. A thief has the token but not the private key.
+
+??? question "5. Transfer: a service mesh issues certificates valid for 24 hours. What does that change?"
+
+    Renewal must be fully automatic, and a stolen certificate is useful for at most a day.
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Related: [Access token validation, Trace](../../../access-token-validation/levels/02-trace/index.md) for sender-constrained tokens.
+- Overview: [M2M Authentication, Decide](../../../levels/03-decide/index.md)
 
 ## Sources
 
-[RFC 9846: TLS 1.3](https://www.rfc-editor.org/info/rfc9846/) (July 2026, supersedes RFC 8446); [RFC 8705: OAuth mTLS and certificate-bound access tokens](https://www.rfc-editor.org/rfc/rfc8705) (2020); [API Gateway HTTP API mutual TLS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-mutual-tls.html). Consulted 2026-12-09. Examples are conceptual, not deployed.
+Checked 2026-12-12. Standards and official documentation; examples are not executed.
+
+- [RFC 9846, TLS 1.3](https://www.rfc-editor.org/info/rfc9846/)
+- [RFC 5280, X.509 certificates and revocation](https://www.rfc-editor.org/rfc/rfc5280)
+- [RFC 8705, Mutual TLS for OAuth 2.0](https://www.rfc-editor.org/rfc/rfc8705)
+- [SPIFFE concepts](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)
+- [API Gateway HTTP API mutual TLS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-mutual-tls.html)

@@ -2,18 +2,37 @@
 
 ## What it is
 
-A shared secret is a credential known to a caller and checked by a receiver. It is the simplest way to identify a backend caller when no separate token issuer exists.
+A shared secret is a value that both the caller and the receiver know. The caller sends it with every request; the receiver checks it against its registry. API keys and HTTP Basic are the common forms. This is a technology topic within [M2M Authentication](../index.md).
+
+!!! tip "Key idea"
+
+    Whoever presents the secret counts as the caller, so the secret must stay secret and each caller needs its own.
 
 ## Overview
 
-The caller holds a secret. The receiver has a trusted record for that secret and a permission rule. HTTP Basic sends a name and password; an API key commonly sends a single random value. Neither proves possession of a separate private key.
+| Level | Guiding question | Time |
+|---|---|---|
+| [1 Understand](levels/01-understand/index.md) | How do API keys and HTTP Basic identify a caller? | 15 min |
+| [2 Trace](levels/02-trace/index.md) | What exactly is stored and checked, and how does rotation work? | 25 min |
+| [4 Build](levels/04-build/index.md) | How do I implement checks and rotation in Python? | 40 min |
 
-Start with [Level 1 Understand](levels/01-understand/index.md) (10–15 min), then [Level 2 Trace](levels/02-trace/index.md) (20–30 min). Basic HTTP is enough to start. Hands-on: [Level 4 Build](levels/04-build/index.md) checks and rotates keys in Python (40 min). To compare API keys with other approaches, use [M2M Authentication, Decide](../levels/03-decide/index.md).
+*Which levels exist?* Understand and Trace for everyone, Build for the hands-on path. To compare with other approaches, use [M2M Authentication, Decide](../levels/03-decide/index.md).
 
-## Small example (fictional)
+## Quick reference
 
-Billing Service sends its assigned key to Order Service. The receiver finds the key's registration and read permission, and returns order 42. A caller with no valid key is rejected. If a valid key lacks read permission, the request is still denied.
+| Rule | Why |
+|---|---|
+| one key per caller | separate identity, rights and revocation |
+| store a verifier, not the key | a leaked registry is useless |
+| compare in constant time | no timing leaks |
+| send keys only in headers over HTTPS | URLs and plain HTTP leak |
+| rotate with overlap; disable at once after a leak | no downtime, no lingering access |
+
+| Status | Meaning |
+|---|---|
+| 401 | key unknown, wrong, disabled or expired |
+| 403 | key valid, permission missing |
 
 ## Sources
 
-[RFC 7617: Basic HTTP Authentication](https://www.rfc-editor.org/rfc/rfc7617) (2015); [OWASP REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html); [AWS API Gateway usage plans](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html); [ECS secret storage](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html). Consulted 2026-12-09.
+Checked 2026-12-12. [RFC 7617](https://www.rfc-editor.org/rfc/rfc7617), [OWASP REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html), [OWASP Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).

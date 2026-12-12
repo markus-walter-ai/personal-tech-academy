@@ -1,108 +1,267 @@
-# Access token validation: JWT and opaque tokens — Trace
+# Access token validation: Trace
 
 ## What it is
 
-Token validation checks that a credential represents trusted, current access to the receiving service. A token can carry readable claims or require a lookup at its issuer.
+Level 1 sorted out the terms. This level traces a real validation. You read every claim of a JWT access token and follow the API's checks in order. You also see what happens when keys rotate. Then you compare local checks with introspection and see how key-bound tokens resist copying.
+
+!!! tip "Key idea"
+
+    The API checks the signature first, then issuer, audience, expiry and type, and the scope last.
 
 ## Overview
 
-An issuer grants access, a caller presents the token, and a protected API validates it. The token's purpose, format, presentation method and issuance are different dimensions. A bearer token can be a JWT or an opaque value.
-
-**Goal:** Trace signature and claim checks, key rotation, introspection and sender-constrained token boundaries. **Time:** 20–30 min. Level 1 is recommended. No installation; conceptual examples only.
-
-## Worked example: verify a signed JWT
-
-This is a fictional local validation scenario. Billing calls Order Service using a five-minute access token issued by a trusted server. The API trusts only the configured issuer and key set.
-
-!!! note "Definition: Signature and claims"
-
-    A signature allows a verifier to check origin and integrity using a trusted verification key. A claim is a statement in a token, such as expiry or intended recipient.
-
-A compact signed JWT normally has three parts: encoded header, encoded payload and signature. JSON Web Signature (JWS) protects the signed data. JSON Web Encryption (JWE) provides confidentiality and is a different representation. The examples below are decoded illustrative fields, not complete tokens.
-
-```json
-{"alg":"RS256","kid":"key-1","typ":"at+jwt"}
-```
-```json
-{"iss":"https://issuer.example.invalid","sub":"billing-service",
- "aud":"order-service","iat":1800000000,"exp":1800000300,
- "scope":"orders.read","client_id":"billing-service","jti":"example-42"}
+```mermaid
+flowchart TD
+    T[Token] --> S[Signature]
+    S --> C[Claims: iss, aud, exp, typ]
+    C --> P[Scope and business rule]
+    P --> A[200]
+    S -.->|fails| X[401]
+    C -.->|fails| X
+    P -.->|fails| F[403]
+    class A ok
+    class X,F fail
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
+    classDef fail fill:#fff0ee,stroke:#b42318,color:#172b46
 ```
 
-RS256 denotes an RSA signature algorithm using SHA-256. The issuer signs the encoded header and payload with its private key. The receiver uses the corresponding public key. A JSON Web Key Set (JWKS) lists verification keys; kid identifies a candidate key. The API uses a configured trusted key source, never a URL chosen by the token.
+*In which order does the API check?* Signature, then claims, then permission. Only the last step can give 403.
+
+**Your path through this lesson** (30 minutes, no installation needed)
+
+1. What is inside a JWT access token? (6 min)
+2. In which order does the API check it? (7 min)
+3. What happens when the issuer rotates keys? (5 min)
+4. What if the API cannot read the token? (6 min)
+5. What if someone copies the token? (6 min)
+
+You need [Level 1](../01-understand/index.md). **Example used in this lesson:** Billing Service reads order 42 from Order Service with a 5-minute token from `https://auth.example.com`.
+
+## Step 1: What is inside a JWT access token?
+
+!!! tip "Key idea"
+
+    The header says how the token was signed, the payload says who, for whom, until when and with which rights.
+
+!!! note "Definition: Claim"
+
+    A claim is one statement inside a token. **Example:** `"exp": 1800000300` states the expiry time.
+
+Decoded, the example token looks like this:
+
+```json
+{"alg": "RS256", "kid": "key-1", "typ": "at+jwt"}
+{"iss": "https://auth.example.com", "sub": "billing", "aud": "order-service",
+ "iat": 1800000000, "exp": 1800000300, "scope": "orders.read", "jti": "a81f"}
+```
+
+| Claim | Question it answers |
+|---|---|
+| `iss` | who issued it? |
+| `sub` | who is the caller? |
+| `aud` | which API may accept it? |
+| `iat`, `exp` | issued and expires when (seconds since 1970)? |
+| `scope` | what may the caller do? |
+| header `kid`, `typ` | which key signed it, which token type? |
+
+*What does each claim answer?* Together they describe caller, target, lifetime and rights.
+
+??? question "Quick check: Which claim stops a token for inventory-service from working at Order Service?"
+
+    The audience claim, `aud`.
+
+## Step 2: In which order does the API check it?
+
+!!! tip "Key idea"
+
+    Every claim is untrusted until the signature is verified with a key from the issuer's key set.
+
+!!! note "Definition: JSON Web Key Set (JWKS)"
+
+    A JWKS is the list of public keys an issuer publishes. The API picks the key whose ID matches the token's `kid`.
 
 ```mermaid
 sequenceDiagram
-    participant A as Authorization Server
+    participant A as Issuer
     participant B as Billing Service
     participant O as Order Service
-    A-->>B: Signed access token
-    O->>A: Get configured public key set
-    A-->>O: Public verification keys
-    B->>O: GET with token
-    O->>O: Verify signature, claims and scope
-    O-->>B: 200 if authorized
+    A-->>O: 1. JWKS (loaded once, cached)
+    B->>O: 2. GET /orders/42 + token
+    Note over O: alg allowed, signature, iss, aud, exp, typ
+    Note over O: then scope orders.read
+    O-->>B: 3. 200, order 42
 ```
 
-*The API does not need the signing private key.*
+*Who needs which key?* The issuer signs with its private key; the API verifies with the public key from the JWKS.
 
-Validation order: restrict algorithms and token profile; select the trusted key; verify the signature; validate issuer, audience and required time claims (including nbf if present); enforce required scope and business permission. The API must reject the wrong token type, for example an ID token. A full RFC 9068 profile has additional requirements. Do not rely on typ alone when the provider uses a different profile.
+The API takes the algorithm list and the key source from its own configuration, never from the token. It also rejects other token types, for example an ID token.
 
-At time 1,800,000,100, the sample can be valid. At 1,800,000,301, expiry has passed. A token with audience inventory-service is invalid for order-service. A correctly signed token with only orders.write is not authorized to read.
+| Request | Fails at | Result |
+|---|---|---|
+| at `1800000100`, all correct | nothing | 200 |
+| at `1800000301` | `exp` | 401 |
+| scope `orders.write` only, GET | scope | 403 |
 
-## What happens when keys rotate?
+*Which check stops each request?* Identity problems give 401; a missing right gives 403.
 
-The issuer publishes a new verification key before it begins issuing tokens signed by it. The API refreshes its key set on a controlled schedule or a bounded unknown-key lookup. Keep old verification keys for the agreed overlap while old tokens remain valid, unless compromise requires emergency removal. Key rotation is not the same as revoking every token. Avoid unlimited fetches for arbitrary kid values.
+??? question "Quick check: Why must the API not take the key URL from the token header?"
 
-## Opaque access token: introspection
+    An attacker could point it to his own key and sign any token he likes.
 
-!!! note "Definition: Introspection"
+## Step 3: What happens when the issuer rotates keys?
 
-    An API asks a configured authorization server whether an access token is active and which permissions it represents.
+!!! tip "Key idea"
 
-The API authenticates itself to the configured introspection endpoint, not to an arbitrary URL. The server may return active=true and scope=orders.read with other metadata. The receiver checks the intended target and permission. It denies inactive tokens.
+    The issuer publishes a new key before signing with it, so the API knows every valid key.
+
+| Phase | JWKS contains | Tokens signed with |
+|---|---|---|
+| announce | key-1, key-2 | key-1 |
+| switch | key-1, key-2 | key-2 |
+| retire (after max token lifetime) | key-2 | key-2 |
+
+*Why does the switch break nothing?* The API already has key-2, and old tokens still verify with key-1.
+
+The API refreshes its cached JWKS on a schedule, and once more when it sees an unknown `kid`. It limits these refreshes, so fake `kid` values cannot flood the issuer.
+
+!!! warning "Rotation is not revocation"
+
+    Rotating keys does not invalidate tokens already issued with the old key while it stays published.
+
+??? question "Quick check: The issuer signs with key-2 before publishing it. What happens?"
+
+    The API does not know key-2 and rejects every new token until it fetches the new JWKS.
+
+## Step 4: What if the API cannot read the token?
+
+!!! tip "Key idea"
+
+    For an opaque token, the API must ask the issuer whether the token is still active.
+
+!!! note "Definition: Token introspection"
+
+    Introspection is a call in which the API asks the issuer about a token. The answer says if it is active and what it allows.
+
+```http
+POST /introspect HTTP/1.1
+Host: auth.example.com
+Authorization: Basic b3JkZXJzOkVYQU1QTEVfU0VDUkVU
+Content-Type: application/x-www-form-urlencoded
+
+token=EXAMPLE_OPAQUE_TOKEN
+```
+
+The answer could be `{"active": true, "scope": "orders.read", "aud": "order-service"}`. Order Service authenticates itself for this call.
+
+| | Local JWT check | Introspection |
+|---|---|---|
+| extra call per request | no | yes, or a short cache |
+| issuer down | works with cached keys | requests fail |
+| revoked token | valid until `exp` | rejected at once |
+
+*What do you trade?* Speed and independence against fast revocation.
+
+??? question "Quick check: Compare both checks during an issuer outage."
+
+    Local validation continues with cached keys until tokens expire. Fresh introspection fails, so the API must reject requests.
+
+## Step 5: What if someone copies the token?
+
+!!! tip "Key idea"
+
+    A sender-constrained token also needs proof of the caller's private key, so a copy alone is useless.
+
+!!! note "Definition: Sender-constrained token"
+
+    A sender-constrained token is bound to a key of the caller. The API accepts it only with proof that the caller holds this key.
+
+```mermaid
+flowchart TD
+    T[Copied token] --> X{Key proof?}
+    X -->|bearer: not needed| Y[Accepted]
+    X -->|bound: missing| N[Rejected]
+    class Y fail
+    class N ok
+    classDef fail fill:#fff0ee,stroke:#b42318,color:#172b46
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
+```
+
+*Why is a copied bound token useless?* The thief has the token, but not the private key.
+
+| Binding | Proof | Defined in |
+|---|---|---|
+| mutual TLS | client certificate in the handshake | RFC 8705 |
+| DPoP | a signed proof per request (`DPoP` header) | RFC 9449 |
+
+*Which bindings exist?* Both add key proof on top of HTTPS; neither replaces it.
+
+!!! abstract "Deep dive: certificates"
+
+    [Mutual TLS, Trace](../../../mutual-tls/levels/02-trace/index.md) explains the handshake behind certificate binding.
+
+??? question "Quick check: Does DPoP change the token format?"
+
+    No. The token can still be a JWT. DPoP adds a separate proof that the caller holds the bound key.
+
+## Putting it together
 
 ```mermaid
 sequenceDiagram
+    participant A as Issuer
     participant B as Billing Service
     participant O as Order Service
-    participant A as Authorization Server
-    B->>O: Opaque access token
-    O->>A: Authenticated introspection
-    A-->>O: Active, resource, scope
-    O->>O: Check target and permission
-    O-->>B: 200 if authorized
+    A-->>O: 1. JWKS with key-1, key-2
+    B->>O: 2. GET + JWT signed with key-2
+    Note over O: key by kid, signature, claims, scope
+    O-->>B: 3. 200, 401 or 403
 ```
 
-*The API needs a trusted validation response.* A network outage can prevent a new lookup. A cache can reduce load but may retain stale permission state. Signed JWTs can also be introspected. Neither format automatically guarantees instant revocation.
+*What does a complete validation look like?* The API picks the key by `kid`, verifies, checks claims and scope, then answers.
 
-### Optional AWS mapping
+**You can now:**
 
-Cognito issues JWTs with custom scope orders/read. API Gateway JWT authorization checks signature, issuer, audience (or client_id only when aud is absent), time claims and at least one configured route scope. Protect the route and prevent bypass. Gateway key caches can outlive a key change, so plan overlap. Object permission remains an application concern.
-
-## Failure analysis
-
-| Result | Check |
-| --- | --- |
-| 401 | Signature, expected issuer, audience, type, expiry |
-| 403 | Valid credential lacks the required scope or business permission |
-| Unknown kid | Key publication and controlled refresh |
-| Introspection unavailable | Network, API's own credentials, timeout and cache policy |
-
-Bearer possession is insufficient for a sender-constrained token. Certificate binding (mTLS) adds proof of the matching key. DPoP (Demonstrating Proof of Possession) adds a request-specific signed proof and replay checks. This is separate from JWT formatting. See the [mutual TLS chapter](../../../mutual-tls/index.md) for certificate proof, and the [Level 4 Build lab](../04-build/index.md) for the Python validation tests.
+- read every claim of a JWT access token
+- list the checks in order and predict 200, 401 or 403
+- explain key rotation from the API's view
+- compare local checks with introspection
+- explain why sender-constrained tokens resist copying
 
 ## Check your understanding
 
-What should happen to a validly signed token intended for inventory-service?
+??? question "1. What should happen to a validly signed token intended for inventory-service?"
 
-??? question "Show the answer"
+    Order Service rejects it with 401, because the audience is wrong.
 
-    Order Service rejects it because the audience is wrong.
+??? question "2. Trace three requests: valid token at 1800000100, the same token at 1800000301, a valid token with only orders.write for a GET."
 
-## Practice and next step
+    The first succeeds if all checks pass. The second is expired (401). The third lacks read permission (403).
 
-[Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml). Return to the [M2M technology map](../../../index.md). No independent implementation lab is claimed for this topic.
+??? question "3. Spot the mistake: the API decodes the JWT, reads scope orders.read and allows the request."
+
+    It never verified the signature or the identity claims. Anyone can forge readable claims.
+
+??? question "4. Your API must reject revoked tokens within seconds. Which check fits better?"
+
+    Introspection, or very short token lifetimes. A locally checked JWT stays valid until it expires.
+
+??? question "5. Transfer: why should the API limit JWKS refreshes for unknown kid values?"
+
+    Otherwise an attacker can send tokens with random `kid` values and make the API flood the issuer.
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Hands-on: [Build](../04-build/index.md) implements these checks in Python; [Operate](../05-operate/index.md) covers rotation, outages and diagnosis.
+- Related: [OAuth 2.0, Trace](../../../../authorization/oauth2/levels/02-trace/index.md) explains how the token is issued.
+- Overview: [M2M Authentication, Decide](../../../levels/03-decide/index.md)
 
 ## Sources
 
-[RFC 7519: JWT](https://www.rfc-editor.org/rfc/rfc7519) (2015); [RFC 8725: JWT security BCP](https://www.rfc-editor.org/rfc/rfc8725) (2020); [RFC 6750: Bearer](https://www.rfc-editor.org/rfc/rfc6750); [RFC 7662: introspection](https://www.rfc-editor.org/rfc/rfc7662); [RFC 9068: JWT access-token profile](https://www.rfc-editor.org/rfc/rfc9068); [RFC 9449: DPoP](https://www.rfc-editor.org/rfc/rfc9449); [RFC 8705: certificate-bound tokens](https://www.rfc-editor.org/rfc/rfc8705); [API Gateway JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html). Consulted 2026-12-09. Examples are conceptual, not deployed.
+Checked 2026-12-12. Standards and official documentation; examples are not executed.
+
+- [RFC 7519, JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519) and [RFC 8725, JWT best current practice](https://www.rfc-editor.org/rfc/rfc8725)
+- [RFC 9068, JWT profile for access tokens](https://www.rfc-editor.org/rfc/rfc9068)
+- [RFC 7517, JSON Web Key](https://www.rfc-editor.org/rfc/rfc7517)
+- [RFC 7662, Token introspection](https://www.rfc-editor.org/rfc/rfc7662)
+- [RFC 8705, Mutual TLS for OAuth](https://www.rfc-editor.org/rfc/rfc8705) and [RFC 9449, DPoP](https://www.rfc-editor.org/rfc/rfc9449)
+- [API Gateway JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html)
