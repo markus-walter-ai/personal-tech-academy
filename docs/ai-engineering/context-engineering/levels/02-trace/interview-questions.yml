@@ -1,0 +1,20 @@
+- id: context-engineering-l2-interview
+  topic_id: context-engineering
+  level: 2
+  type: interview
+  competency: implementation
+  question: How do you keep a long-running agent's context within budget without breaking the conversation?
+  expected_concepts:
+  - concept: Measure growth; tool results dominate
+    points: 1
+  - concept: Clear old tool results but keep IDs
+    points: 2
+  - concept: Compact at a safe cut point after saving facts to notes
+    points: 2
+  - concept: Just-in-time retrieval for large data
+    points: 1
+  - concept: Prompt caching with a stable prefix
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

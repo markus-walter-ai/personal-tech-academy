@@ -1,0 +1,29 @@
+- id: context-engineering-l4-valid
+  topic_id: context-engineering
+  level: 4
+  type: quiz
+  competency: implementation
+  question: Which two rules must every function that changes the history keep?
+  expected_concepts:
+  - concept: Every tool call keeps its matching tool result
+    points: 2
+  - concept: Roles user and assistant alternate
+    points: 2
+  follow_up_questions:
+  - context-engineering-l4-cache
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: context-engineering-l4-cache
+  topic_id: context-engineering
+  level: 4
+  type: quiz
+  competency: implementation
+  question: A 20,000-token prefix is sent 10 times at 4 dollars per million tokens. What do you pay with and without a 5-minute cache?
+  expected_concepts:
+  - concept: Without cache 0.80 dollars
+    points: 2
+  - concept: 'With cache about 0.17 dollars: one write at 1.25x plus nine reads at 0.1x'
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

@@ -1,0 +1,21 @@
+- id: context-engineering-l2-trace
+  topic_id: context-engineering
+  level: 2
+  title: Trace clearing, compaction and caching in a message list
+  competency: implementation
+  minutes: 20
+  objective: Apply each technique to a concrete message list and keep it valid
+  setup: 'No installation. A history has 14 messages: a user question, six tool call and tool result pairs, a final assistant answer. Then the customer asks a new question (message 15).'
+  instructions:
+  - Clear all but the two newest tool results and write what an old result looks like afterwards.
+  - Find the safe cut point for compaction if you want to keep about the last 4 messages.
+  - Write the summary message and say which facts you write to notes first.
+  - Order tools, system prompt, notes and history for prompt caching and name one thing that would break the cache.
+  success_criteria:
+  - All six result blocks keep their IDs; four contain a marker.
+  - The cut is at message 15, the plain user question.
+  - Notes hold decisions, request IDs and open tasks before the summary is written.
+  - Stable parts come first; a changing value early in the prefix breaks the cache.
+  hints:
+  - A kept part may not start with a tool result.
+  solution_path: solutions/exercise.md

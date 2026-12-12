@@ -283,7 +283,7 @@
     "level": 1,
     "title": "Context engineering Level 1 (understand): context budget, compaction, notes as memory and retrieval",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/context-engineering/levels/01-understand/index.md",
     "exercise_ids": [],
@@ -292,7 +292,7 @@
       "agents-tool-design-mcp-l4-practice"
     ],
     "definition_of_done": "Explain or apply context budget, compaction, notes as memory and retrieval at Level 1 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-context-engineering-l1-practice",
@@ -300,16 +300,22 @@
     "level": 1,
     "title": "Context engineering Level 1: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/context-engineering/levels/01-understand/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "context-engineering-l1-plan"
+    ],
+    "question_ids": [
+      "context-engineering-l1-window",
+      "context-engineering-l1-where",
+      "context-engineering-l1-interview"
+    ],
     "depends_on": [
       "agents-context-engineering-l1-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-context-engineering-l2-read",
@@ -317,7 +323,7 @@
     "level": 2,
     "title": "Context engineering Level 2 (trace): context budget, compaction, notes as memory and retrieval",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/context-engineering/levels/02-trace/index.md",
     "exercise_ids": [],
@@ -326,7 +332,7 @@
       "agents-context-engineering-l1-practice"
     ],
     "definition_of_done": "Explain or apply context budget, compaction, notes as memory and retrieval at Level 2 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-context-engineering-l2-practice",
@@ -334,16 +340,22 @@
     "level": 2,
     "title": "Context engineering Level 2: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/context-engineering/levels/02-trace/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "context-engineering-l2-trace"
+    ],
+    "question_ids": [
+      "context-engineering-l2-cut",
+      "context-engineering-l2-cache",
+      "context-engineering-l2-interview"
+    ],
     "depends_on": [
       "agents-context-engineering-l2-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-context-engineering-l4-read",
@@ -351,7 +363,7 @@
     "level": 4,
     "title": "Context engineering Level 4 (build): context budget, compaction, notes as memory and retrieval",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 50,
     "content_path": "docs/ai-engineering/context-engineering/levels/04-build/index.md",
     "exercise_ids": [],
@@ -360,7 +372,7 @@
       "agents-context-engineering-l2-practice"
     ],
     "definition_of_done": "Explain or apply context budget, compaction, notes as memory and retrieval at Level 4 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-context-engineering-l4-practice",
@@ -368,16 +380,22 @@
     "level": 4,
     "title": "Context engineering Level 4: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/context-engineering/levels/04-build/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "context-engineering-l4-large"
+    ],
+    "question_ids": [
+      "context-engineering-l4-valid",
+      "context-engineering-l4-cache",
+      "context-engineering-l4-interview"
+    ],
     "depends_on": [
       "agents-context-engineering-l4-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-patterns-l1-read",

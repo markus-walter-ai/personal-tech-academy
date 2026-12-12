@@ -1,0 +1,22 @@
+- id: context-engineering-l4-large
+  topic_id: context-engineering
+  level: 4
+  title: Clear only large tool results
+  competency: implementation
+  minutes: 25
+  objective: Extend the context manager with a size-based clearing rule and tests
+  setup: Lab in levels/04-build/lab with its venv; all 7 tests pass.
+  instructions:
+  - Add clear_large_results(messages, max_chars) to context.py.
+  - Replace the content of every tool result longer than max_chars with a marker that states the original length.
+  - Keep all blocks, IDs and short results unchanged and do not modify the input list.
+  - 'Write two tests: large results are cleared with the length in the marker; the input list is unchanged.'
+  - Run python -m pytest -q.
+  success_criteria:
+  - Only results longer than max_chars are cleared.
+  - The marker states the original length.
+  - IDs and short results stay; the input stays unchanged.
+  - All tests pass.
+  hints:
+  - Reuse _tool_results and copy blocks with dict(b, content=...).
+  solution_path: solutions/exercise.md

@@ -1,0 +1,21 @@
+- id: context-engineering-l1-plan
+  topic_id: context-engineering
+  level: 1
+  title: Plan the context of a long support session
+  competency: architecture
+  minutes: 15
+  objective: Decide what stays in the context, what moves out and what is dropped
+  setup: No installation. A support session runs 40 turns about six orders. The agent has a 30-page return policy, the customer's preferences and the Order Service.
+  instructions:
+  - List the parts of each request and mark which ones grow.
+  - Decide where the return policy, the customer's preferences and live order data should live.
+  - Choose the order in which you would apply clearing, compaction and a subagent when the history gets too long.
+  - Write two instructions for the system prompt as principles, not as case rules.
+  success_criteria:
+  - System prompt and tools are fixed; history and tool results grow.
+  - Policy behind retrieval, preferences in notes, order data fetched by tool.
+  - Clearing first, then compaction; a subagent for a separate large subtask.
+  - Instructions state goals and limits that cover new cases.
+  hints:
+  - 'Ask for each item: is it needed for the next step?'
+  solution_path: solutions/exercise.md
