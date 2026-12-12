@@ -97,10 +97,10 @@ class CreatorTests(unittest.TestCase):
         self.assertEqual(len(kc.validate_draft(candidate(), RESEARCH)), len(kc.REQUIRED) + 1)
         for path, content in (
             ("../../.github/workflows/evil.yml", "x"),
-            ("levels/01-awareness/units/evil.md", "<script>bad()</script>"),
-            ("levels/01-awareness/units/evil.md", "![x](https://example.org/image.png)"),
-            ("levels/01-awareness/units/evil.md", "[bad](javascript:alert(1))"),
-            ("levels/01-awareness/units/evil.md", "[unknown](https://unretrieved.example/)")
+            ("levels/01-understand/units/evil.md", "<script>bad()</script>"),
+            ("levels/01-understand/units/evil.md", "![x](https://example.org/image.png)"),
+            ("levels/01-understand/units/evil.md", "[bad](javascript:alert(1))"),
+            ("levels/01-understand/units/evil.md", "[unknown](https://unretrieved.example/)")
         ):
             raw = candidate()
             raw["files"].append({"path": path, "content": content})

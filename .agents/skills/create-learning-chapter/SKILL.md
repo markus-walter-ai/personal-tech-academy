@@ -22,7 +22,7 @@ Apply DID-27: use the hybrid diagram format decision and the diagram templates. 
 
 Before any commit or push, hand the complete draft and referenced examples/diagrams to verify-learning-content (DID-28). Repair blocking findings and submit the revision again. Do not create the commit until the final review is ready and its exact file receipt is prepared.
 
-Apply orient-learner (DID-29–31). Topic and theory level begin with What it is and Overview. A Level 3 lab begins with What you will build and Overview. Explicitly introduce fictional or real examples and all actors. Split long historical/provider catalogues into optional units, preserve knowledge, and keep the core self-contained.
+Apply orient-learner (DID-29–31). Topic and theory level begin with What it is and Overview. A Level 4 (Build) lab begins with What you will build and Overview. A Level 3 (Decide) page begins with What you will decide and Overview. Explicitly introduce fictional or real examples and all actors. Split long historical/provider catalogues into optional units, preserve knowledge, and keep the core self-contained.
 
 DID-33–35: Apply derive-problem and create-technology-deep-dive. Show intended result, baseline failure, correction and remaining limit after orientation. Teach the selected essentials with mechanism, example result and failure/limit. Do not equate catalogue entries with a deep dive. Compare alternatives with compare-technologies.
 

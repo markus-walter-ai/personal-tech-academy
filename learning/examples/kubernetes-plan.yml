@@ -7,7 +7,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 30,
-    "content_path": "docs/cloud-infrastructure/containers/levels/01-awareness/index.md",
+    "content_path": "docs/cloud-infrastructure/containers/levels/01-understand/index.md",
     "exercise_ids": [
       "containers-l1-exercise-1"
     ],
@@ -17,7 +17,7 @@
     ],
     "depends_on": [],
     "definition_of_done": "Image, Container und Registry korrekt erklären",
-    "rationale": "Generischer Beispiel-Lernpfad bis Level 3; Priorität vorläufig, keine individuelle Kompetenzbewertung."
+    "rationale": "Generischer Beispiel-Lernpfad bis Level 4; Priorität vorläufig, keine individuelle Kompetenzbewertung."
   },
   {
     "id": "networking-l1-plan",
@@ -27,7 +27,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 30,
-    "content_path": "docs/cloud-infrastructure/networking/levels/01-awareness/index.md",
+    "content_path": "docs/cloud-infrastructure/networking/levels/01-understand/index.md",
     "exercise_ids": [
       "networking-l1-exercise-1"
     ],
@@ -37,7 +37,7 @@
     ],
     "depends_on": [],
     "definition_of_done": "DNS, TCP und HTTP unterscheiden",
-    "rationale": "Generischer Beispiel-Lernpfad bis Level 3; Priorität vorläufig, keine individuelle Kompetenzbewertung."
+    "rationale": "Generischer Beispiel-Lernpfad bis Level 4; Priorität vorläufig, keine individuelle Kompetenzbewertung."
   },
   {
     "id": "kubernetes-l1-01-one-server-plan",
@@ -47,7 +47,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 15,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/01-one-server.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/units/01-one-server.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [],
@@ -62,7 +62,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 20,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/02-many-instances.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/units/02-many-instances.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -79,7 +79,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 15,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/03-containers.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/units/03-containers.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -96,7 +96,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 20,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/04-cluster-pods.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/units/04-cluster-pods.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -113,7 +113,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 20,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/05-desired-state.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/units/05-desired-state.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -130,7 +130,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 15,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/units/06-choose-platform.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/units/06-choose-platform.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -147,7 +147,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 35,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/index.md",
     "exercise_ids": [
       "kubernetes-l1-exercise-1"
     ],
@@ -159,7 +159,7 @@
       "kubernetes-l1-06-choose-platform-plan"
     ],
     "definition_of_done": "Orchestrierung und Grenzen erklären",
-    "rationale": "Generischer Beispiel-Lernpfad bis Level 3; Priorität vorläufig, keine individuelle Kompetenzbewertung."
+    "rationale": "Generischer Beispiel-Lernpfad bis Level 4; Priorität vorläufig, keine individuelle Kompetenzbewertung."
   },
   {
     "id": "kubernetes-l2-01-api-object-plan",
@@ -169,7 +169,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 20,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/01-api-object.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/units/01-api-object.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -188,7 +188,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 20,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/02-api-server-etcd.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/units/02-api-server-etcd.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -205,7 +205,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 25,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/03-controller.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/units/03-controller.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -222,7 +222,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 20,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/04-scheduler.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/units/04-scheduler.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -239,7 +239,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 20,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/05-kubelet.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/units/05-kubelet.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -256,7 +256,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 20,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/06-workload-types.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/units/06-workload-types.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -273,7 +273,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 25,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/07-service-networking.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/units/07-service-networking.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -290,7 +290,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 20,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/08-probes.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/units/08-probes.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -307,7 +307,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 25,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/units/09-complete-flow.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/units/09-complete-flow.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
@@ -324,7 +324,7 @@
     "priority": "P1",
     "status": "backlog",
     "minutes": 50,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/index.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/index.md",
     "exercise_ids": [
       "kubernetes-l2-exercise-1"
     ],
@@ -336,50 +336,50 @@
       "kubernetes-l2-09-complete-flow-plan"
     ],
     "definition_of_done": "API, Controller, Scheduler, kubelet und Service korrekt darstellen",
-    "rationale": "Generischer Beispiel-Lernpfad bis Level 3; Priorität vorläufig, keine individuelle Kompetenzbewertung."
+    "rationale": "Generischer Beispiel-Lernpfad bis Level 4; Priorität vorläufig, keine individuelle Kompetenzbewertung."
   },
   {
-    "id": "kubernetes-l3-plan",
+    "id": "kubernetes-l4-plan",
     "topic_id": "kubernetes",
-    "level": 3,
+    "level": 4,
     "title": "Deployment und Service praktisch untersuchen",
     "priority": "P1",
     "status": "backlog",
     "minutes": 60,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/03-implementation/index.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/04-build/index.md",
     "exercise_ids": [
-      "kubernetes-l3-exercise-1"
+      "kubernetes-l4-exercise-1"
     ],
     "question_ids": [
-      "kubernetes-l3-interview-1",
-      "kubernetes-l3-quiz-1"
+      "kubernetes-l4-interview-1",
+      "kubernetes-l4-quiz-1"
     ],
     "depends_on": [
       "kubernetes-l2-plan"
     ],
     "definition_of_done": "HTTP-Prüfung, Replikatskalierung und Wiederherstellung belegen",
-    "rationale": "Generischer Beispiel-Lernpfad bis Level 3; Priorität vorläufig, keine individuelle Kompetenzbewertung."
+    "rationale": "Generischer Beispiel-Lernpfad bis Level 4; Priorität vorläufig, keine individuelle Kompetenzbewertung."
   },
   {
-    "id": "kubernetes-l3-rollout-plan",
+    "id": "kubernetes-l4-rollout-plan",
     "topic_id": "kubernetes",
-    "level": 3,
+    "level": 4,
     "title": "Rollout und Rollback analysieren",
     "priority": "P1",
     "status": "backlog",
     "minutes": 45,
-    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/03-implementation/index.md",
+    "content_path": "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/04-build/index.md",
     "exercise_ids": [
-      "kubernetes-l3-exercise-2"
+      "kubernetes-l4-exercise-2"
     ],
     "question_ids": [
-      "kubernetes-l3-interview-2",
-      "kubernetes-l3-quiz-2"
+      "kubernetes-l4-interview-2",
+      "kubernetes-l4-quiz-2"
     ],
     "depends_on": [
-      "kubernetes-l3-plan"
+      "kubernetes-l4-plan"
     ],
     "definition_of_done": "Fehlerhaften Rollout mit Evidenz erkennen und Rücknahme erklären",
-    "rationale": "Generischer Beispiel-Lernpfad bis Level 3; Priorität vorläufig, keine individuelle Kompetenzbewertung."
+    "rationale": "Generischer Beispiel-Lernpfad bis Level 4; Priorität vorläufig, keine individuelle Kompetenzbewertung."
   }
 ]

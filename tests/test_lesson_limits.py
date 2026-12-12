@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import check_lesson_limits as limits  # noqa: E402
 
-REFERENCE = ROOT / "docs/security/iam/m2m-auth/levels/01-awareness/index.md"
+REFERENCE = ROOT / "docs/security/iam/m2m-auth/levels/01-understand/index.md"
 
 
 class LessonLimitTests(unittest.TestCase):
@@ -26,7 +26,7 @@ class LessonLimitTests(unittest.TestCase):
             '!!! note "Definition: C"\n\n    c\n'
         )
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "levels/01-awareness/index.md"
+            path = Path(tmp) / "levels/01-understand/index.md"
             path.parent.mkdir(parents=True)
             path.write_text(text, encoding="utf-8")
             _, problems, _ = limits.check(path)

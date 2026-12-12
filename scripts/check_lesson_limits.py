@@ -1,6 +1,6 @@
 """Measure a level page against the hard limits in LEARNING_DESIGN.md v3, section 3.
 
-Usage: python scripts/check_lesson_limits.py docs/.../levels/01-awareness/index.md [...]
+Usage: python scripts/check_lesson_limits.py docs/.../levels/01-understand/index.md [...]
 
 The script counts structure, words, sentence length, terms and boxes. It cannot judge
 whether the text is understandable. Exit code 1 means at least one limit is broken.
@@ -77,7 +77,7 @@ def check(path):
     secs = sections(text)
     names = [name for name, _ in secs]
 
-    first = {3: "What you will build", 5: "What you will decide"}.get(level, "What it is")
+    first = {3: "What you will decide", 4: "What you will build"}.get(level, "What it is")
     if not names or names[0] != first:
         problems.append(f"first section must be '{first}'")
     for name in REQUIRED:

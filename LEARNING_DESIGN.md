@@ -24,7 +24,7 @@ Every theory level page (`levels/NN-name/index.md`) follows this shape. Use `tem
 | **Next steps** | Show where to go | Practice, quiz, interview files, next level, optional deep dives. |
 | **Sources** | Make claims checkable | Primary sources with date. Short. |
 
-Level 3 uses **What you will build** instead of **What it is**; each step is a build step with command, expected output and cleanup. Level 5 uses **What you will decide** (see section 7).
+Level 3 (Decide) uses **What you will decide** instead of **What it is** (see section 7). Level 4 (Build) uses **What you will build**; each step is a build step with command, expected output and cleanup.
 
 ### The step shape
 
@@ -119,37 +119,37 @@ Rules: every answer follows from the page. Answers are hidden (`??? question`) a
 
 ## 7. Levels and learning path
 
-Each level answers one question and ends with something the learner can **do**. The levels are not a strict staircase. After Level 2 the path branches: an architect usually goes straight to **Decide**; **Build** and **Operate** are chosen per topic.
+Each level answers one question and ends with something the learner can **do**. The levels are not a strict staircase. After Level 2 the path branches: an architect goes straight to **Decide**; **Build** and **Operate** are chosen per topic.
 
 ```mermaid
 flowchart LR
     L0[0 Map] --> L1[1 Understand] --> L2[2 Trace]
-    L2 --> L5[5 Decide]
-    L2 --> L3[3 Build] --> L4[4 Operate]
-    L4 -.->|deepens| L5
+    L2 --> L3[3 Decide]
+    L2 --> L4[4 Build] --> L5[5 Operate]
+    L5 -.->|deepens| L3
 ```
 
 | Level | Name (folder) | Guiding question | The learner can ... | Check question type |
 |---|---|---|---|---|
 | 0 | Map (topic page `index.md`) | What is it and where does it fit? | say in two sentences what it is for, and name the alternatives | none, or one orientation question |
-| 1 | Understand (`01-awareness`) | How does it work in principle? | explain the mental model to a colleague at a whiteboard | explain, recall |
-| 2 | Trace (`02-understanding`) | What exactly happens, also when it fails? | trace a flow step by step with real data and predict failures | predict with concrete input |
-| 3 | Build (`03-implementation`) | How do I use it? | set up a small working example with expected output and cleanup | task with expected result |
-| 4 | Operate (`04-production`) | How do I keep it running? | diagnose failures, observe, secure, estimate cost | diagnose a given symptom |
-| 5 | Decide (`05-expertise`) | When do I use it, and when not? | justify an architecture decision with alternatives, trade-offs and risks | decide in a scenario and justify |
+| 1 | Understand (`01-understand`) | How does it work in principle? | explain the mental model to a colleague at a whiteboard | explain, recall |
+| 2 | Trace (`02-trace`) | What exactly happens, also when it fails? | trace a flow step by step with real data and predict failures | predict with concrete input |
+| 3 | Decide (`03-decide`) | When do I use it, and when not? | justify an architecture decision with alternatives, trade-offs and risks | decide in a scenario and justify |
+| 4 | Build (`04-build`) | How do I use it? | set up a small working example with expected output and cleanup | task with expected result |
+| 5 | Operate (`05-operate`) | How do I keep it running? | diagnose failures, observe, secure, estimate cost | diagnose a given symptom |
 
 Rules:
 
 - **Level 0 is the topic page.** It holds the map, so Level 1 can focus on one mental model and does not repeat the overview.
-- **Prerequisites:** 1 needs 0, 2 needs 1, 3 needs 2, 4 needs 3, **5 needs 2**. The knowledge engine enforces this path (`available_levels` may be `[1, 2, 5]`).
-- **Decide has two depths.** The core of Level 5 needs only Level 2. If Level 4 exists, Level 5 adds an optional section "With operations experience": running cost, real failure patterns, team effort. Many architecture mistakes come from underestimating operations.
-- **Interview marker:** Level 2 prepares for "Explain how X works". Level 5 prepares for "How would you decide between X and Y?". State the matching interview question in each level's `interview-questions.yml`.
+- **Prerequisites:** 1 needs 0, 2 needs 1, **3 needs 2**, 4 needs 2, 5 needs 4. The knowledge engine enforces this path (`available_levels` may be `[1, 2, 3]` or `[1, 2, 4]`).
+- **Decide has two depths.** The core of Level 3 needs only Level 2. If Level 5 exists, Level 3 adds an optional section "With operations experience": running cost, real failure patterns, team effort. Many architecture mistakes come from underestimating operations.
+- **Interview marker:** Level 2 prepares for "Explain how X works". Level 3 prepares for "How would you decide between X and Y?". State the matching interview question in each level's `interview-questions.yml`.
 - Do not pull deeper material into a lower level. Link it as "Next level" or "Optional deep dive".
-- Folder names and IDs stay unchanged. Only the learner-facing names change. Rename page titles incrementally, for example "Machine-to-Machine Authentication: Understand".
+- Record IDs carry the level number (`<topic>-l3-...`). The renumbering on 2026-12-12 mapped old Level 3 to 4, old 4 to 5 and old 5 to 3.
 
-### Level 5 recipe: Decide
+### Level 3 recipe: Decide
 
-Level 5 uses the same recipe with different content:
+Level 3 uses the same recipe with different content:
 
 | Part | Content |
 |---|---|
@@ -205,4 +205,4 @@ After a lesson the learner notes: which step was unclear, which term or arrow co
 
 ## Reference lesson
 
-[M2M Authentication Level 1](docs/security/iam/m2m-auth/levels/01-awareness/index.md) is the reference implementation of this recipe.
+[M2M Authentication Level 1](docs/security/iam/m2m-auth/levels/01-understand/index.md) is the reference implementation of this recipe.

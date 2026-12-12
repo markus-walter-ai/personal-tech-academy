@@ -25,7 +25,7 @@ DNS and application traffic are separate. The endpoint records describe possible
 
 A NetworkPolicy restricts selected network communication. A supporting network implementation must enforce it. A policy object alone does not prove that the restriction works.
 
-Read [Level 2](../levels/02-understanding/index.md) for the full request path and [Level 3](../levels/03-implementation/index.md) for a Service test.
+Read [Level 2](../levels/02-trace/index.md) for the full request path and [Level 4](../levels/04-build/index.md) for a Service test.
 
 This subtopic is an overview. Its separate five-level curriculum is not yet available.
 

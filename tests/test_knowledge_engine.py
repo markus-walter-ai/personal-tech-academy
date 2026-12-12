@@ -79,11 +79,11 @@ class KnowledgeEngineTest(unittest.TestCase):
         self.assertIn("Original content.", alpha)
         self.assertIn("Backlinks", alpha)
         self.assertIn("[BETA](../beta/index.md)", alpha)
-        self.assertIn("Level 5 – Decide – planned", alpha)
+        self.assertIn("Level 3 – Decide – planned", alpha)
         beta = (stage / "beta/index.md").read_text(encoding="utf-8")
-        self.assertIn("../elsewhere/levels/02-understanding/index.md", beta)
-        level = (stage / "elsewhere/levels/02-understanding/index.md").read_text(encoding="utf-8")
-        self.assertIn("../01-awareness/index.md", level)
+        self.assertIn("../elsewhere/levels/02-trace/index.md", beta)
+        level = (stage / "elsewhere/levels/02-trace/index.md").read_text(encoding="utf-8")
+        self.assertIn("../01-understand/index.md", level)
         nav = tomllib.loads((self.root / "zensical.generated.toml").read_text(encoding="utf-8"))["project"]["nav"]
         self.assertEqual(nav[1]["ROOT"][1]["ALPHA"][0], "elsewhere/index.md")
         graph = json.loads((stage / "_academy/graph.json").read_text(encoding="utf-8"))
@@ -158,29 +158,35 @@ class KnowledgeEngineTest(unittest.TestCase):
             self.scan()
 
     def test_decide_branch_after_trace(self):
-        self.topic("one", levels=(1, 2, 5))
+        self.topic("one", levels=(1, 2, 3))
         stage = generate(self.root, self.scan())
-        trace = (stage / "one/levels/02-understanding/index.md").read_text(encoding="utf-8")
-        self.assertIn("../05-expertise/index.md", trace)
-        self.assertIn("Next: Level 5 – Decide", trace)
-        self.assertNotIn("03-implementation", trace)
-        decide = (stage / "one/levels/05-expertise/index.md").read_text(encoding="utf-8")
-        self.assertIn("[Previous level](../02-understanding/index.md)", decide)
+        trace = (stage / "one/levels/02-trace/index.md").read_text(encoding="utf-8")
+        self.assertIn("../03-decide/index.md", trace)
+        self.assertIn("Next: Level 3 – Decide", trace)
+        self.assertNotIn("05-operate", trace)
+        self.assertNotIn("04-build", trace)
+        decide = (stage / "one/levels/03-decide/index.md").read_text(encoding="utf-8")
+        self.assertIn("[Previous level](../02-trace/index.md)", decide)
 
     def test_decide_requires_trace(self):
-        self.topic("one", levels=(1, 5))
+        self.topic("one", levels=(1, 3))
+        with self.assertRaisesRegex(KnowledgeError, "cumulative"):
+            self.scan()
+
+    def test_operate_requires_build(self):
+        self.topic("one", levels=(1, 2, 5))
         with self.assertRaisesRegex(KnowledgeError, "cumulative"):
             self.scan()
 
     def test_missing_level_asset(self):
         folder = self.topic("one", levels=(1,))
-        (folder / "levels/01-awareness/exercises.yml").unlink()
+        (folder / "levels/01-understand/exercises.yml").unlink()
         with self.assertRaisesRegex(KnowledgeError, "Missing or empty file"):
             self.scan()
 
     def test_unknown_follow_up(self):
         folder = self.topic("one", levels=(1,))
-        path = folder / "levels/01-awareness/interview-questions.yml"
+        path = folder / "levels/01-understand/interview-questions.yml"
         items = yaml.safe_load(path.read_text(encoding="utf-8"))
         items[0]["follow_up_questions"] = ["missing"]
         path.write_text(yaml.safe_dump(items), encoding="utf-8")
@@ -189,7 +195,7 @@ class KnowledgeEngineTest(unittest.TestCase):
 
     def test_solution_outside_level_rejected(self):
         folder = self.topic("one", levels=(1,))
-        path = folder / "levels/01-awareness/exercises.yml"
+        path = folder / "levels/01-understand/exercises.yml"
         items = yaml.safe_load(path.read_text(encoding="utf-8"))
         items[0]["solution_path"] = "../../index.md"
         path.write_text(yaml.safe_dump(items), encoding="utf-8")

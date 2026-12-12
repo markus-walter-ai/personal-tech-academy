@@ -1,0 +1,20 @@
+- id: m2m-auth-l4-exercise
+  topic_id: m2m-auth
+  level: 4
+  title: "Run and change the protected API tests"
+  competency: implementation
+  minutes: 30
+  objective: "Demonstrate signature, claim and permission enforcement"
+  setup: "Python virtual environment with lab requirements installed."
+  instructions:
+    - "Run all eight tests from the lab directory."
+    - "Change test_read scope to orders.write."
+    - "Run the changed test and observe failure."
+    - "Restore the original test and rerun the suite."
+  success_criteria:
+    - "Eight original tests pass."
+    - "Changed read test fails with 403 instead of 200."
+    - "Original code and test are restored."
+  hints:
+    - "A valid token with the wrong scope is not authorized."
+  solution_path: solutions/exercise.md

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kubernetes-l5-interview-1",
+    "topic_id": "kubernetes",
+    "level": 5,
+    "type": "interview",
+    "competency": "troubleshooting",
+    "question": "How do you investigate CrashLoopBackOff?",
+    "expected_concepts": [
+      {
+        "concept": "Events and status",
+        "points": 2
+      },
+      {
+        "concept": "logs --previous",
+        "points": 2
+      },
+      {
+        "concept": "Find the cause instead of repeated restarts",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [
+      "kubernetes-l3-interview-1"
+    ],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-1.md"
+  },
+  {
+    "id": "kubernetes-l5-interview-2",
+    "topic_id": "kubernetes",
+    "level": 5,
+    "type": "interview",
+    "competency": "production",
+    "question": "What does a PodDisruptionBudget protect against?",
+    "expected_concepts": [
+      {
+        "concept": "Voluntary evictions",
+        "points": 2
+      },
+      {
+        "concept": "No general availability guarantee",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-2.md"
+  }
+]

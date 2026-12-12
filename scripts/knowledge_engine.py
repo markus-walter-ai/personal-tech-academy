@@ -16,13 +16,11 @@ import networkx as nx
 import yaml
 from jsonschema import Draft202012Validator
 
-# Folder names stay stable (levels/NN-<name>); LABELS are the learner-facing names.
-LEVELS = {1: "Awareness", 2: "Understanding", 3: "Implementation",
-          4: "Production", 5: "Expertise"}
-LABELS = {1: "Understand", 2: "Trace", 3: "Build", 4: "Operate", 5: "Decide"}
-# Learning path (LEARNING_DESIGN.md v3, section 7): after Level 2 the path branches.
-# Decide (5) needs Trace (2); Build (3) -> Operate (4) is an optional branch.
-LEVEL_PARENT = {1: None, 2: 1, 3: 2, 4: 3, 5: 2}
+# Folder names are levels/NN-<name>. LEARNING_DESIGN.md v3, section 7.
+LEVELS = {1: "Understand", 2: "Trace", 3: "Decide", 4: "Build", 5: "Operate"}
+LABELS = LEVELS
+# After Trace the path branches: Decide (3) needs only Trace; Build (4) -> Operate (5) is optional.
+LEVEL_PARENT = {1: None, 2: 1, 3: 2, 4: 2, 5: 4}
 ASSETS = {"exercises.yml": "exercise", "interview-questions.yml": "question",
           "assessment.yml": "question"}
 
@@ -139,7 +137,7 @@ def scan(docs, schemas):
         if len(set(levels)) != len(levels) or any(
                 LEVEL_PARENT[n] is not None and LEVEL_PARENT[n] not in levels for n in levels):
             raise KnowledgeError(f"{topic.id}: available levels must be cumulative along the "
-                                 "learning path (1 -> 2 -> 3 -> 4, and 2 -> 5)")
+                                 "learning path (1 -> 2 -> 3, and 2 -> 4 -> 5)")
         topics[topic.id] = topic
         level_root = docs / topic.directory / "levels"
         declared = {topic.level_dir(n).name for n in levels}

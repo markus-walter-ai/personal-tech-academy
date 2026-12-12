@@ -34,7 +34,7 @@ flowchart TD
 
 The arrows show management. The Deployment manages the ReplicaSet. The ReplicaSet controller maintains the Pods.
 
-The API server receives management requests. etcd stores API data. The scheduler selects a Node. The kubelet and container runtime start containers. See [Level 2](../levels/02-understanding/index.md) for the full explanation.
+The API server receives management requests. etcd stores API data. The scheduler selects a Node. The kubelet and container runtime start containers. See [Level 2](../levels/02-trace/index.md) for the full explanation.
 
 ## Step 2 – Change the desired state
 
@@ -87,7 +87,7 @@ Three Pods on one Node do not protect the application from a Node failure.
 
 ## Step 4 – Continue or clean up
 
-The next problem is stable network access. Follow [Level 3](../levels/03-implementation/index.md) to create a Service, test it from a client Pod and perform an update.
+The next problem is stable network access. Follow [Level 4](../levels/04-build/index.md) to create a Service, test it from a client Pod and perform an update.
 
 If you are finished with this starter application:
 
@@ -95,7 +95,7 @@ If you are finished with this starter application:
 k -n academy-intro delete deployment order-demo
 ```
 
-Keep the learning namespace if you want to continue with Level 3.
+Keep the learning namespace if you want to continue with Level 4.
 
 To pause your dedicated Minikube cluster, run minikube stop -p academy-k8s. To remove it completely, run minikube delete -p academy-k8s. Confirm that the profile belongs to this course. Do not delete other profiles.
 

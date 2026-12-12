@@ -1,14 +1,14 @@
 <!--
 Level page template (LEARNING_DESIGN.md v3). Replace every {{...}}. Delete these comments.
 Limits: Level 1 at most 1,500 words of prose; at most 2 new terms per step; sentences at most 20 words;
-one warning box per step at most; diagrams at most 7 nodes. Level 3: rename "What it is" to "What you will build"
+one warning box per step at most; diagrams at most 7 nodes. Level 4 (Build): rename "What it is" to "What you will build"
 and make every step a build step (command, expected output, explanation, cleanup).
-Level 5 (Decide): rename "What it is" to "What you will decide"; Overview is a decision map (options and criteria);
+Level 3 (Decide): rename "What it is" to "What you will decide"; Overview is a decision map (options and criteria);
 one step per criterion or option; "Putting it together" holds a decision guide and a short example ADR;
 check questions are scenario decisions with justification. See LEARNING_DESIGN.md section 7.
-Level names: 1 Understand, 2 Trace, 3 Build, 4 Operate, 5 Decide (folder names stay unchanged).
+Levels and folders: 1 Understand (01-understand), 2 Trace (02-trace), 3 Decide (03-decide), 4 Build (04-build), 5 Operate (05-operate).
 -->
-# {{Topic}}: {{Level name: Understand, Trace, Build, Operate or Decide}}
+# {{Topic}}: {{Level name: Understand, Trace, Decide, Build or Operate}}
 
 ## What it is
 

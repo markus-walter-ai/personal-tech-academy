@@ -68,7 +68,7 @@ flowchart TD
 | Token Exchange | New, target-specific access token | Issuer validates the input token and service authorization; delegated token may identify subject and actor |
 | App-only downstream call | Service credential only | The upstream trusted backend must enforce user permissions; Billing has no automatic user identity |
 
-mTLS is mutual Transport Layer Security. The receiving peer checks the caller's certificate and key proof during connection setup. Token Exchange is a protocol for obtaining a new token from an existing credential under issuer policy. Read the [OAuth delegation deep dive](authorization/oauth2/levels/02-understanding/index.md) for the concrete exchange and its limits.
+mTLS is mutual Transport Layer Security. The receiving peer checks the caller's certificate and key proof during connection setup. Token Exchange is a protocol for obtaining a new token from an existing credential under issuer policy. Read the [OAuth delegation deep dive](authorization/oauth2/levels/02-trace/index.md) for the concrete exchange and its limits.
 
 ## Where do PAT, OAuth, Bearer and JWT fit?
 
