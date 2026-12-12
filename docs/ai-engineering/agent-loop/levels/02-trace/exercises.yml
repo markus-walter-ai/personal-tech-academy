@@ -1,0 +1,22 @@
+- id: agent-loop-l2-trace
+  topic_id: agent-loop
+  level: 2
+  title: Write the message list of a three-turn conversation
+  competency: implementation
+  minutes: 25
+  objective: Trace the growing history with parallel tool calls and an error
+  setup: 'No installation. The support agent has the tools get_order_status and get_delivery_date. A customer asks: "Where are orders 42 and 43, and when will 43 arrive?"'
+  instructions:
+  - Write the messages list of request 1.
+  - Write answer 1 with two parallel tool calls for the status of 42 and 43.
+  - Write the messages list of request 2; the status call for 43 fails with a timeout.
+  - Write answer 2 with a tool call for the delivery date of 43, and the messages list of request 3.
+  - Count the messages in request 3 and explain why its input is larger than request 1.
+  success_criteria:
+  - Each assistant message contains the full answer including tool calls.
+  - Both results of answer 1 are in one user message, the failed one with is_error true.
+  - Every tool result has the ID of its tool call.
+  - Request 3 has 5 messages; the growth comes from resending the history.
+  hints:
+  - Keep the IDs distinct, for example toolu_A, toolu_B, toolu_C.
+  solution_path: solutions/exercise.md

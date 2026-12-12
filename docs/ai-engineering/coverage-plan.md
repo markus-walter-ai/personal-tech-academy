@@ -2,7 +2,7 @@
 
 This page is the plan for the AI agents curriculum. It lists which topics and levels exist, which are planned and what each one will teach. It is a planning page, not a lesson. Start learning with [AI agent frameworks, Level 1](agent-frameworks/levels/01-understand/index.md).
 
-Status on 2026-12-12: only the [AI agent frameworks](agent-frameworks/index.md) overview (Level 1 and Level 3) exists. Every other row is **planned**.
+Status: rows marked **available** have content; every other row is **planned**. The table is updated with each new topic.
 
 ## Why more than a framework comparison
 
@@ -28,7 +28,7 @@ flowchart TD
 | Topic | Kind | Levels | Status |
 |---|---|---|---|
 | [AI agent frameworks](agent-frameworks/index.md) | overview | 1 Understand, 3 Decide | both available |
-| Agent loop | concept | 1, 2 | planned |
+| [Agent loop](agent-loop/index.md) | concept | 1, 2 | available |
 | Tool design and MCP | concept and standard | 1, 2, 4 | planned |
 | Context engineering | concept | 1, 2, 4 | planned |
 | Agent patterns | concept | 1, 2, 3 | planned |

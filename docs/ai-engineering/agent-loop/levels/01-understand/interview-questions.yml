@@ -1,0 +1,18 @@
+- id: agent-loop-l1-interview
+  topic_id: agent-loop
+  level: 1
+  type: interview
+  competency: theory
+  question: Explain what happens in one turn of an agent loop.
+  expected_concepts:
+  - concept: Program sends system prompt, tool definitions and full history
+    points: 2
+  - concept: Model returns text or tool calls with IDs and a stop reason
+    points: 2
+  - concept: Program runs tools and returns results with matching IDs
+    points: 2
+  - concept: Loop stops at end_turn or at the program's turn limit
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md
