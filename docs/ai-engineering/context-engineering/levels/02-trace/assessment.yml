@@ -1,0 +1,29 @@
+- id: context-engineering-l2-cut
+  topic_id: context-engineering
+  level: 2
+  type: quiz
+  competency: implementation
+  question: Where may compaction cut a message history, and why?
+  expected_concepts:
+  - concept: Only before a plain user message
+    points: 2
+  - concept: A cut between tool call and result breaks the history
+    points: 2
+  follow_up_questions:
+  - context-engineering-l2-cache
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: context-engineering-l2-cache
+  topic_id: context-engineering
+  level: 2
+  type: troubleshooting
+  competency: troubleshooting
+  question: An agent's cache read tokens stay at zero although every request has the same long system prompt. What do you check?
+  expected_concepts:
+  - concept: Something changing early in the prefix such as a timestamp or ID
+    points: 2
+  - concept: Order of tools, system and messages and the minimum cacheable length
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

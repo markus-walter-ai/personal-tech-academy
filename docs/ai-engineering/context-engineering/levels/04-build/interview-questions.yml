@@ -1,0 +1,20 @@
+- id: context-engineering-l4-interview
+  topic_id: context-engineering
+  level: 4
+  type: interview
+  competency: implementation
+  question: How would you implement and test context management for an agent loop?
+  expected_concepts:
+  - concept: Size estimate with exact counting where needed
+    points: 1
+  - concept: Clearing that keeps IDs, compaction at safe cut points
+    points: 2
+  - concept: Fake summarizer for structure tests, evals for summary quality
+    points: 2
+  - concept: Notes file treated as untrusted data
+    points: 1
+  - concept: Cache-friendly request order and cost check
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

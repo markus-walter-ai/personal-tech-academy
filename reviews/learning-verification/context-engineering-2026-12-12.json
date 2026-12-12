@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/context-engineering/index.md": "5718747874deb441f41d8b6140ecc70956dc4716",
+    "docs/ai-engineering/context-engineering/levels/01-understand/assessment.yml": "4e9b4169d3d51091f1bb7f013d89e0d8b7f9fcb2",
+    "docs/ai-engineering/context-engineering/levels/01-understand/exercises.yml": "6ea92400aee0f59e6ac3073664c2414d65a1bfa2",
+    "docs/ai-engineering/context-engineering/levels/01-understand/index.md": "9f312b7e33fc5d5fb082e491e7091c78879ee594",
+    "docs/ai-engineering/context-engineering/levels/01-understand/interview-questions.yml": "fd19f3f4d155e6825eec006b8e98aa38fdf7f4b1",
+    "docs/ai-engineering/context-engineering/levels/01-understand/solutions/exercise.md": "43ef0ba620afe8ee017951fa67cb13457f6f10e4",
+    "docs/ai-engineering/context-engineering/levels/01-understand/solutions/interview.md": "d1de6dcfb80ae253f933263ea870ef8061ffe62e",
+    "docs/ai-engineering/context-engineering/levels/01-understand/solutions/quiz.md": "1104727fabd750a99cf24786c02ff7a521b678da",
+    "docs/ai-engineering/context-engineering/levels/02-trace/assessment.yml": "b1801f3dec1c05d47f3a18baa6920beda8f6070e",
+    "docs/ai-engineering/context-engineering/levels/02-trace/exercises.yml": "08d63c74cd08ceccf65fe9136d54091dd6b544e8",
+    "docs/ai-engineering/context-engineering/levels/02-trace/index.md": "05faa63a8cffdb2840610615adadce0bb480ca87",
+    "docs/ai-engineering/context-engineering/levels/02-trace/interview-questions.yml": "a529e7f06c4a0128e7523d2d160165d6e81bd749",
+    "docs/ai-engineering/context-engineering/levels/02-trace/solutions/exercise.md": "9959aed9fd153d0624b202dc944eb7262a3e913e",
+    "docs/ai-engineering/context-engineering/levels/02-trace/solutions/interview.md": "70cd3f41ea06571db04437a3e2f033937ba58ccf",
+    "docs/ai-engineering/context-engineering/levels/02-trace/solutions/quiz.md": "b492c607adcef4cd407042c05d7f525b2112631a",
+    "docs/ai-engineering/context-engineering/levels/04-build/assessment.yml": "f9e00ae2070e390c5239a64bf6c0c9390feeaabe",
+    "docs/ai-engineering/context-engineering/levels/04-build/exercises.yml": "c470fd03290e7ec9b16849819e939588e3e6116b",
+    "docs/ai-engineering/context-engineering/levels/04-build/index.md": "b50177868e459b0be616172ba06eca0d1f0fd886",
+    "docs/ai-engineering/context-engineering/levels/04-build/interview-questions.yml": "111c95068d497145153b761435ec9948b82f7d9e",
+    "docs/ai-engineering/context-engineering/levels/04-build/lab/context.py": "26aea106f90e0d0e259a4cea1e8e848e20690290",
+    "docs/ai-engineering/context-engineering/levels/04-build/lab/requirements.txt": "e079f8a6038dd2dc8512967540f96ee0de172067",
+    "docs/ai-engineering/context-engineering/levels/04-build/lab/test_context.py": "a8c549a5a8039ade065ca3dfd2b1ce32b239b375",
+    "docs/ai-engineering/context-engineering/levels/04-build/solutions/exercise.md": "506380b5c2566137a7279c1feb0226b27184eb55",
+    "docs/ai-engineering/context-engineering/levels/04-build/solutions/interview.md": "5504ac42412ce1da8f8f9fed785cdc44a1efe8db",
+    "docs/ai-engineering/context-engineering/levels/04-build/solutions/quiz.md": "1bdfc898a584cd7fcb340390d516918b5fed1c6c",
+    "docs/ai-engineering/context-engineering/topic.yml": "1698dd76242243e23d2356edc3ae75e9e9d4b2ef",
+    "docs/ai-engineering/coverage-plan.md": "e05c84e7c21d5b5d437392baa9cd4053e98f7478",
+    "docs/ai-engineering/index.md": "da71cf3b4e49b7f7d3bcbb24b3390eebb4ba9a58"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start: topic page and L1 open with 'What it is' (model knows only the current request; limited, costly space; deciding what goes in) and 'Overview' with a keep/move/drop diagram and numbered path. L2 opens with what is traced; L4 with 'What you will build' and 'Overview'. Same support agent example."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L1 tables for context parts, budget effects, instruction styles, techniques, information placement. L2: token growth table, clearing before/after JSON, safe-cut table, notes/retrieval moments, cache order and cost. L4: executed lab excerpts (estimate, clearing, safe_cut, Notes, cost_with_cache)."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Flowcharts <=5 nodes (TD), sequences <=4 participants and <=8 messages incl. notes; captions as question and answer. check_diagrams pass."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits: L1 5 steps, 5 terms, 808 words; L2 5 steps, 2 terms; L4 5 steps; 5-6 final questions each."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Sentences <=20 words; terms defined before use: Token, Context window, Compaction, Notes as memory, Retrieval; Just-in-time retrieval, Prompt caching."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Context engineering definition, compaction, tool-result clearing as lightest form, structured notes, sub-agents and just-in-time retrieval from Anthropic's context engineering article (fetched 2026-12-12). Claude API: context window includes output; context editing and compaction exist as API features (pages reachable); prompt caching is an exact prefix match in render order tools, system, messages; 5-minute write 1.25x, read ~0.1x (lower on some newer models), break-even at two requests, per local Claude API reference. Lab arithmetic verified by test (0.80 vs 0.172)."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Context plan exercise, message-list trace exercise, build exercise (size-based clearing; solution executed). Spot-the-mistake and troubleshooting questions (keep everything, keep last 4 blindly, zero cache reads)."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New topic context-engineering (levels 1, 2, 4; prerequisites agent-loop L2, tool-design-mcp L1). Unique new IDs; no existing ID changed. Domain page, coverage plan and learning plan updated."
+    }
+  },
+  "revisions": [
+    "Round 1: limits fixed (long sentences in L2); L4 quick-check answer about safe_cut corrected to match the code.",
+    "Round 2: exercise solution executed in a lab copy (8 passed) and the stated result corrected; all checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Anthropic context engineering article fetched 2026-12-12; Claude API pages (context windows, context editing, compaction, prompt caching) return HTTP 200."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Lab executed: python -m pytest -q -> 7 passed (Python 3.12, pytest only). Exercise solution executed in a copy: 8 passed. Not run in CI."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders all three levels; 13 warnings, same set as main. No browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest OK; knowledge_engine 26 topics; lesson limits all level pages; check_diagrams; check_reading_site; check_diagrams --site."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has done the lab yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "Token numbers are estimates (4 characters per token), not model counts.",
+    "No real model call: summaries are produced by a fake function; summary quality is not tested.",
+    "Cache price factors change by model; learners must check current prices."
+  ]
+}

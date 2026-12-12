@@ -1,0 +1,18 @@
+- id: context-engineering-l1-interview
+  topic_id: context-engineering
+  level: 1
+  type: interview
+  competency: architecture
+  question: What is context engineering and why does it matter for agents?
+  expected_concepts:
+  - concept: Choosing what the model sees in each request
+    points: 2
+  - concept: 'Context as a limited budget: cost, latency, focus'
+    points: 2
+  - concept: Clearing, compaction, subagents for long runs
+    points: 2
+  - concept: Notes and just-in-time retrieval keep knowledge outside
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

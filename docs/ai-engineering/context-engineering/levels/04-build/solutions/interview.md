@@ -1,0 +1,3 @@
+# Interview solution
+
+I estimate the history size each turn and use the provider's token counting where exact numbers matter. A clearing function replaces old result content but keeps IDs; a compaction function cuts only before a plain user message, summarizes the old part and keeps roles alternating. Unit tests use a fake summarizer to check structure fast and offline; summary quality is checked separately with evals. Notes in a file carry facts across compaction and sessions, treated as untrusted data. Requests put stable tools and system prompt first, and I calculate whether caching pays off for the traffic.

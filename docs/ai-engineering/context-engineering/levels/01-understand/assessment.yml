@@ -1,0 +1,31 @@
+- id: context-engineering-l1-window
+  topic_id: context-engineering
+  level: 1
+  type: quiz
+  competency: theory
+  question: What is the context window, and why is a full context costly even below the limit?
+  expected_concepts:
+  - concept: Maximum tokens of one request, input and output
+    points: 2
+  - concept: Cost, latency and focus suffer with more tokens
+    points: 2
+  follow_up_questions:
+  - context-engineering-l1-where
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: context-engineering-l1-where
+  topic_id: context-engineering
+  level: 1
+  type: quiz
+  competency: architecture
+  question: Where should an agent keep a customer preference, a 30-page policy and a live order status?
+  expected_concepts:
+  - concept: Preference in notes
+    points: 1
+  - concept: Policy behind retrieval
+    points: 1
+  - concept: Live status fetched by tool
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
