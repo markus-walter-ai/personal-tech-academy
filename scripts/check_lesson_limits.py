@@ -71,8 +71,12 @@ def mermaid_nodes(block):
 
 
 def check(path):
-    text = Path(path).read_text(encoding="utf-8")
-    level = level_of(path)
+    return check_text(Path(path).read_text(encoding="utf-8"), level_of(path), str(path))
+
+
+def check_text(text, level, label="lesson"):
+    """Check lesson text for a given level; returns (summary, problems, notes)."""
+    path = label
     problems, notes = [], []
     secs = sections(text)
     names = [name for name, _ in secs]

@@ -20,7 +20,26 @@ def event():
     return {"action": "labeled", "label": {"name": "research"},
             "repository": {"owner": {"login": "owner"}}, "sender": {"login": "owner"},
             "issue": {"number": 17, "user": {"login": "owner"}, "state": "open",
-                      "body": "### Topic\n\nTest Pattern\n\n### Focus\n\nExamples\n\n### Target level\n\n1 – Awareness"}}
+                      "body": "### Topic\n\nTest Pattern\n\n### Focus\n\nExamples\n\n### Target level\n\n1 – Understand"}}
+
+
+def lesson():
+    """A minimal Level 1 page that follows the v3 lesson recipe."""
+    step = ("## Step {n}: How does part {n} work?\n\n"
+            '!!! tip "Key idea"\n\n    Part {n} does one clear thing.\n\n'
+            "Part {n} takes an input and returns a result.\n\n"
+            "| Input | Result |\n|---|---|\n| a | b |\n\n"
+            "*What does part {n} return?*\n\n"
+            '??? question "Quick check: What does part {n} return?"\n\n    It returns b.\n\n')
+    questions = "".join('??? question "{0}. Question {0}?"\n\n    Answer {0}.\n\n'.format(i) for i in range(1, 6))
+    return ("# Fixture: Understand\n\n## What it is\n\nA plain explanation.\n\n"
+            '!!! tip "Key idea"\n\n    One sentence.\n\n'
+            "## Overview\n\nTwo approaches. Read the core first.\n\n"
+            + "".join(step.format(n=n) for n in (1, 2, 3))
+            + "## Putting it together\n\nThe parts work in order.\n\n"
+            + "## Check your understanding\n\n" + questions
+            + "## Next steps\n\nPractice.\n\n## Sources\n\n"
+            + "[One](" + SOURCES[0] + ")\n[Two](" + SOURCES[1] + ")\n")
 
 
 def candidate():
@@ -28,11 +47,13 @@ def candidate():
     for path in sorted(kc.REQUIRED | {kc.LEVEL + "/solutions/one.md"}):
         content = '[{"fixture":true}]' if path.endswith(".yml") else (
             "# Fixture\n\nA worked example.\n\n[One](" + SOURCES[0] + ")\n[Two](" + SOURCES[1] + ")\n")
-        if path in ("index.md", kc.LEVEL + "/index.md"):
+        if path == "index.md":
             content = ("# Fixture\n\n## What it is\n\nA plain explanation.\n\n"
                        "## Overview\n\nTwo approaches. Read the core first.\n\n"
                        "## Worked example\n\nA worked example.\n\n"
                        "[One](" + SOURCES[0] + ")\n[Two](" + SOURCES[1] + ")\n")
+        if path == kc.LEVEL + "/index.md":
+            content = lesson()
         items.append({"path": path, "content": content})
     return {"files": items}
 
@@ -42,7 +63,7 @@ def ready(final=False):
     if final:
         result["checks"] = {name: {"status": "pass", "evidence": "Synthetic evidence: " + name}
                             for name in kc.DIMENSIONS}
-        result["depth_coverage"] = {"Example mechanism": {"section": "## Worked example",
+        result["depth_coverage"] = {"Example mechanism": {"section": "## Step 1: How does part 1 work?",
             "mechanism": "Synthetic mechanism evidence", "example": "Synthetic example evidence",
             "limit": "Synthetic limitation evidence"}}
     return result
@@ -81,7 +102,7 @@ class CreatorTests(unittest.TestCase):
             lambda e: e["sender"].update(login="stranger"),
             lambda e: e["issue"]["user"].update(login="stranger"),
             lambda e: e["label"].update(name="other"),
-            lambda e: e["issue"].update(body=e["issue"]["body"].replace("1 – Awareness", "3 – Implementation")),
+            lambda e: e["issue"].update(body=e["issue"]["body"].replace("1 – Understand", "4 – Build")),
         ):
             e = event()
             modify(e)
@@ -134,6 +155,16 @@ class CreatorTests(unittest.TestCase):
         with self.assertRaisesRegex(kc.Blocked, "Repair budget exhausted"):
             kc.generate(provider, kc.request_from_event(event()), CATALOGUE, self.root)
         self.assertFalse((self.root / "docs/parent/test-pattern").exists())
+
+    def test_lesson_recipe_limits_reject_old_style_page(self):
+        raw = candidate()
+        for item in raw["files"]:
+            if item["path"] == kc.LEVEL + "/index.md":
+                item["content"] = ("# Fixture\n\n## What it is\n\nA plain explanation.\n\n"
+                                   "## Overview\n\nTwo approaches.\n\n## Worked example\n\nDetails.\n\n"
+                                   "[One](" + SOURCES[0] + ")\n[Two](" + SOURCES[1] + ")\n")
+        with self.assertRaisesRegex(kc.Blocked, "Lesson recipe limits failed"):
+            kc.validate_draft(raw, RESEARCH)
 
     def test_orientation_guard(self):
         valid = "# Topic\n\n## What it is\n\nDefinition.\n\n## Overview\n\nMap.\n\n## Example\n\nDetails.\n"
@@ -192,7 +223,7 @@ class CreatorTests(unittest.TestCase):
             lambda r: r["depth_coverage"].clear(),
             lambda r: r["depth_coverage"]["Example mechanism"].update(section="## Invented"),
             lambda r: r["depth_coverage"]["Example mechanism"].update(example=""),
-            lambda r: r["depth_coverage"].update(extra={"section": "## Worked example"}),
+            lambda r: r["depth_coverage"].update(extra={"section": "## Step 1: How does part 1 work?"}),
         ):
             result = ready(True)
             modify(result)

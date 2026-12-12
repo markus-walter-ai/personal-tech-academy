@@ -2,6 +2,8 @@
 
 **Owner preference (2026-12-09):** Routine requested learning changes should be merged after review and successful CI without another manual confirmation. This replaces the earlier blanket no-auto-merge policy.
 
+**Owner preference (2026-12-12):** The owner does not want to be asked before merging. Every change the owner requests in a chat, including new topics and changes to the learning design, skills, templates or agent prompts, is merged after the learning verifier, the receipt check and green CI for the exact head. The explicit request in the chat is the owner authorization for that particular change. Secrets, permissions and paid API execution still need their own explicit request.
+
 ## Default for supervised authoring
 
 1. Create a feature branch. Run the required learning verifier and record exact file identities.
