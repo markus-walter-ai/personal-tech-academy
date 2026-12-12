@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { replicaCount, fits, podCount } = require("../docs/javascripts/academy.js");
+const { replicaCount, fits, podCount, summarize } = require("../docs/javascripts/academy.js");
 test("HPA worked example and rounding", () => {
   assert.equal(replicaCount(6, 75, 50), 9);
   assert.equal(replicaCount(3, 60, 50), 4);
@@ -17,4 +17,9 @@ test("reconciliation model", () => {
   assert.equal(podCount(3, true), 2);
   assert.equal(podCount(3, false), 3);
   assert.equal(podCount(1, true), 0);
+});
+test("self-check summary counts known, open and untried", () => {
+  const titles = ["a", "b", "c", "d"];
+  assert.deepEqual(summarize(titles, {a: "known", b: "open", x: "known"}), {known: 1, open: 1, untried: 2, total: 4});
+  assert.deepEqual(summarize([], {}), {known: 0, open: 0, untried: 0, total: 0});
 });
