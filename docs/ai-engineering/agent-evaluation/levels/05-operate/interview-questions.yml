@@ -1,0 +1,18 @@
+- id: agent-evaluation-l5-interview
+  topic_id: agent-evaluation
+  level: 5
+  type: interview
+  competency: production
+  question: How do you monitor an AI agent in production and connect it to your evals?
+  expected_concepts:
+  - concept: Traces with spans for agent, model and tool calls
+    points: 2
+  - concept: 'Metrics: cost, p95 latency, tool errors, turns, by version'
+    points: 2
+  - concept: 'Quality signals without answer key: outcomes, sampled grading, feedback'
+    points: 1
+  - concept: Anonymized failures become eval tasks
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

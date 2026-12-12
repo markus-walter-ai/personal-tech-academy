@@ -1,0 +1,33 @@
+- id: agent-evaluation-l1-terms
+  topic_id: agent-evaluation
+  level: 1
+  type: quiz
+  competency: theory
+  question: Define task, trial and grader in one sentence each.
+  expected_concepts:
+  - concept: 'Task: test case with inputs and success criteria'
+    points: 1
+  - concept: 'Trial: one attempt; several per task'
+    points: 1
+  - concept: 'Grader: logic that scores a trial'
+    points: 2
+  follow_up_questions:
+  - agent-evaluation-l1-graders
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-evaluation-l1-graders
+  topic_id: agent-evaluation
+  level: 1
+  type: quiz
+  competency: theory
+  question: When do you use a code grader, a model grader and a human grader?
+  expected_concepts:
+  - concept: Code for exact checks such as state
+    points: 2
+  - concept: Model for open text with a rubric
+    points: 1
+  - concept: Humans for calibration and hard cases
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

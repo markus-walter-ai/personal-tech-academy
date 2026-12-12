@@ -1,0 +1,31 @@
+- id: agent-evaluation-l5-spans
+  topic_id: agent-evaluation
+  level: 5
+  type: quiz
+  competency: production
+  question: Which spans and attributes would you record for an agent session, using OpenTelemetry GenAI names?
+  expected_concepts:
+  - concept: invoke_agent span for the run
+    points: 1
+  - concept: Model call spans with gen_ai.request.model and gen_ai.usage tokens
+    points: 2
+  - concept: execute_tool spans with gen_ai.tool.name
+    points: 1
+  follow_up_questions:
+  - agent-evaluation-l5-quality
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: agent-evaluation-l5-quality
+  topic_id: agent-evaluation
+  level: 5
+  type: troubleshooting
+  competency: troubleshooting
+  question: Escalations to people rise, but cost, latency and tool errors are normal. How do you find the cause?
+  expected_concepts:
+  - concept: Quality problem invisible in technical metrics
+    points: 2
+  - concept: Read flagged transcripts; sampled grading; compare versions
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

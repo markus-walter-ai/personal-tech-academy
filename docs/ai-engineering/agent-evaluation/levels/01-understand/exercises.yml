@@ -1,0 +1,21 @@
+- id: agent-evaluation-l1-set
+  topic_id: agent-evaluation
+  level: 1
+  title: Design a first eval set for the support agent
+  competency: architecture
+  minutes: 15
+  objective: Write tasks with success criteria and choose graders
+  setup: 'No installation. Last month''s support log shows: wrong delivery dates promised, address changes claimed but not done, rude replies to angry customers, and correct answers to status questions.'
+  instructions:
+  - Write five tasks with input and success criteria, at least one where the right result is a refusal.
+  - Choose a grader type for each task and give a reason.
+  - Mark which tasks belong in a capability set and which in a regression set.
+  - Say how many trials you run per task and why.
+  success_criteria:
+  - Tasks come from the log, not invented cases.
+  - Outcome checks use the Order Service state where possible.
+  - Wording quality uses a model grader with a rubric.
+  - Several trials per task are planned because results vary.
+  hints:
+  - 'Ask for each task: what must be true in the system after a correct run?'
+  solution_path: solutions/exercise.md
