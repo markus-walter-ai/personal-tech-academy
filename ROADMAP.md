@@ -18,3 +18,7 @@ Review Kubernetes Level 1/2 as guided courses, verify links/rendering, collect a
 
 ## Knowledge Creator pilot status
 M3 pilot code supports one new Awareness-level topic per owner-approved issue. The worker, skill loader, source retrieval, review/repair, staging, receipt and PR workflow are implemented in a feature PR. Before scaling: configure opt-in and credentials, run an actual owner-approved pilot issue, review source quality and rendered diagrams with the learner. Extend to existing-topic updates, multiple topics, Levels 2–5, prerequisite planning and private task scheduling only after successful pilot evaluation.
+
+## Content status and next milestone (2026-12-12)
+
+All Kubernetes levels (1 to 5), the M2M Auth overview and its technology topics follow Learning Design v3. Next content milestone: **architecture principles** (P0 backend architecture). The curriculum is in `docs/software-architecture/design-principles/coverage-plan.md`, the task plan in `learning/plans/architecture-principles-plan.yml`. Order: Level 1 of modularity, resilience, data consistency, scalability and evolvability; then their Level 2; then the overview's Level 3 Decide (including backend versus embedded); then Build and Operate labs. One PR per level, each with verifier receipt and green CI. M4 Planning (scoring, board) is still open; the plan file is the interim status source.
