@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 1,
+  "files": {
+    "docs/ai-engineering/agent-frameworks/index.md": "8ce937e7bc68066a39fc090912d1455ee474ac3d",
+    "docs/ai-engineering/coverage-plan.md": "23727457c2a4d9f239429fd6e75c921ce18ac86e",
+    "docs/ai-engineering/index.md": "6999e062fedcf2439ddfc9cf825fc92afd66c5dd"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Coverage plan opens with what the page is (a plan, not a lesson), the status date and where to start; section 'Why more than a framework comparison' answers the owner's question in four short paragraphs before the map. Domain page lists each planned deep dive with one sentence of what you will understand."
+    },
+    "minimal_examples": {
+      "status": "not_applicable",
+      "evidence": "Planning pages; no lesson examples. The plan names the shared support-agent example for all topics."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "One Mermaid topic map with 7 nodes and a question-and-answer caption; check_diagrams pass."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Coverage plan follows the design-principles coverage-plan model: topic map, learning order, essential/recognition/deferred tables per topic, links, sources. No level page changed; check_lesson_limits on all level pages pass; plan sentences <=20 words."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "English, short sentences; MCP, RAG, A2A expanded or explained at first use in the plan tables."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Scope items checked against fetched primary sources (2026-12-12): Anthropic workflow patterns (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer) and workflow/agent definition; context engineering (compaction, tool-result clearing, structured notes, sub-agents, just-in-time retrieval); tool-writing principles; MCP spec 2026-07-28 roles host/client/server and server features tools/resources/prompts; OWASP LLM Top 10 2025 incl. LLM01 Prompt Injection and LLM06 Excessive Agency; Willison lethal trifecta three parts. Unchecked items marked: OWASP agentic top 10 2026 and OTel GenAI status."
+    },
+    "transfer": {
+      "status": "not_applicable",
+      "evidence": "No questions or assessments changed."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New topic IDs only planned (no topic.yml yet), so no graph change; existing IDs and paths unchanged. Learning plan: 56 tasks validated against schemas/task.schema.json, unique IDs, depends_on resolvable, ready tasks point to existing pages and real exercise/question IDs. Profile goals and plan README updated; llm-evals goal mapped to agent-evaluation."
+    }
+  },
+  "revisions": [
+    "Round 1: one 35-word sentence in the coverage plan split; checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Seven primary sources fetched and confirmed 2026-12-12; dates given in the source list."
+    },
+    "runtime": {
+      "status": "not_applicable",
+      "evidence": "No code."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders coverage-plan.md and the domain page; 13 warnings, same as main. No browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest OK; knowledge_engine 23 topics; check_lesson_limits all level pages; check_reading_site; check_diagrams --site; task schema validation script."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Plan requested by the owner; not yet reviewed by the owner."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "Topic list and levels are a recommendation; priorities (P1) are an assumption until the owner confirms.",
+    "OWASP agentic top 10 2026 and OpenTelemetry GenAI conventions status not yet read."
+  ]
+}

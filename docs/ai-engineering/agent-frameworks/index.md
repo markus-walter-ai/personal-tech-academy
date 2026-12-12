@@ -43,7 +43,7 @@ flowchart TD
 | 1 | [Level 1 Understand](levels/01-understand/index.md) (30 min) | explain agent, tool, agent loop and the two framework families |
 | 2 | [Level 3 Decide](levels/03-decide/index.md) (45 min) | compare the five frameworks, list pros and cons, and write an ADR |
 
-Level 2 to 5 for each framework are not available yet.
+Level 2 to 5 for each framework are not available yet. The framework choice is only one part of building agents. The [curriculum plan](../coverage-plan.md) lists the planned deep dives: agent loop, tools and MCP, context, patterns, security, evaluation and operations.
 
 ## Quick reference
 
