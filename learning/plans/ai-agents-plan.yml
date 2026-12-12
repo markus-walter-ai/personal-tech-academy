@@ -163,7 +163,7 @@
     "level": 1,
     "title": "Tool design mcp Level 1 (understand): tool design rules and MCP host, client and server",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/tool-design-mcp/levels/01-understand/index.md",
     "exercise_ids": [],
@@ -172,7 +172,7 @@
       "agents-agent-loop-l2-practice"
     ],
     "definition_of_done": "Explain or apply tool design rules and MCP host, client and server at Level 1 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-tool-design-mcp-l1-practice",
@@ -180,16 +180,22 @@
     "level": 1,
     "title": "Tool design mcp Level 1: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/tool-design-mcp/levels/01-understand/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "tool-design-mcp-l1-redesign"
+    ],
+    "question_ids": [
+      "tool-design-mcp-l1-sees",
+      "tool-design-mcp-l1-roles",
+      "tool-design-mcp-l1-interview"
+    ],
     "depends_on": [
       "agents-tool-design-mcp-l1-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-tool-design-mcp-l2-read",
@@ -197,7 +203,7 @@
     "level": 2,
     "title": "Tool design mcp Level 2 (trace): tool design rules and MCP host, client and server",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/tool-design-mcp/levels/02-trace/index.md",
     "exercise_ids": [],
@@ -206,7 +212,7 @@
       "agents-tool-design-mcp-l1-practice"
     ],
     "definition_of_done": "Explain or apply tool design rules and MCP host, client and server at Level 2 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-tool-design-mcp-l2-practice",
@@ -214,16 +220,22 @@
     "level": 2,
     "title": "Tool design mcp Level 2: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/tool-design-mcp/levels/02-trace/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "tool-design-mcp-l2-trace"
+    ],
+    "question_ids": [
+      "tool-design-mcp-l2-errors",
+      "tool-design-mcp-l2-transport",
+      "tool-design-mcp-l2-interview"
+    ],
     "depends_on": [
       "agents-tool-design-mcp-l2-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-tool-design-mcp-l4-read",
@@ -231,7 +243,7 @@
     "level": 4,
     "title": "Tool design mcp Level 4 (build): tool design rules and MCP host, client and server",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 50,
     "content_path": "docs/ai-engineering/tool-design-mcp/levels/04-build/index.md",
     "exercise_ids": [],
@@ -240,7 +252,7 @@
       "agents-tool-design-mcp-l2-practice"
     ],
     "definition_of_done": "Explain or apply tool design rules and MCP host, client and server at Level 4 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-tool-design-mcp-l4-practice",
@@ -248,16 +260,22 @@
     "level": 4,
     "title": "Tool design mcp Level 4: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/tool-design-mcp/levels/04-build/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "tool-design-mcp-l4-cancel"
+    ],
+    "question_ids": [
+      "tool-design-mcp-l4-toolerror",
+      "tool-design-mcp-l4-stdio",
+      "tool-design-mcp-l4-interview"
+    ],
     "depends_on": [
       "agents-tool-design-mcp-l4-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-context-engineering-l1-read",

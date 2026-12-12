@@ -1,0 +1,29 @@
+- id: tool-design-mcp-l4-toolerror
+  topic_id: tool-design-mcp
+  level: 4
+  type: quiz
+  competency: implementation
+  question: In the MCP Python SDK, why must a tool raise ToolError for expected failures?
+  expected_concepts:
+  - concept: Only ToolError messages reach the client
+    points: 2
+  - concept: Other exceptions become a generic error text without a hint
+    points: 2
+  follow_up_questions:
+  - tool-design-mcp-l4-stdio
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: tool-design-mcp-l4-stdio
+  topic_id: tool-design-mcp
+  level: 4
+  type: troubleshooting
+  competency: troubleshooting
+  question: An MCP server works in in-process tests but fails when a host starts it over stdio. Name two likely causes.
+  expected_concepts:
+  - concept: print output on standard output breaks the protocol
+    points: 2
+  - concept: Missing package or wrong path in the subprocess environment
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

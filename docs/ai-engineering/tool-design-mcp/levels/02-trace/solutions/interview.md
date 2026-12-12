@@ -1,0 +1,3 @@
+# Interview solution
+
+The host's client sends tools/list once and passes names, descriptions and schemas to the model. When the model calls a tool, the host sends tools/call with the name and arguments; the server talks to the backend and returns content and, with an output schema, structuredContent. Failures of the task come back as results with isError true and a helpful text; broken requests are JSON-RPC errors. Over stdio the host runs the server locally; over Streamable HTTP the server must authenticate, validate Origin and, locally, bind to localhost. A host may retry after a timeout, so changing tools need a request ID; annotations like idempotentHint are hints, not guarantees.

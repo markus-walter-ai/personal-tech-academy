@@ -29,7 +29,7 @@ flowchart TD
 |---|---|---|---|
 | [AI agent frameworks](agent-frameworks/index.md) | overview | 1 Understand, 3 Decide | both available |
 | [Agent loop](agent-loop/index.md) | concept | 1, 2 | available |
-| Tool design and MCP | concept and standard | 1, 2, 4 | planned |
+| [Tool design and MCP](tool-design-mcp/index.md) | concept and standard | 1, 2, 4 | available |
 | Context engineering | concept | 1, 2, 4 | planned |
 | Agent patterns | concept | 1, 2, 3 | planned |
 | Agent security | concept | 1, 2, 4, 5 | planned |

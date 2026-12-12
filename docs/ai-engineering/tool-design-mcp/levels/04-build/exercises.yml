@@ -1,0 +1,22 @@
+- id: tool-design-mcp-l4-cancel
+  topic_id: tool-design-mcp
+  level: 4
+  title: Add a safe cancel_order tool to the lab server
+  competency: implementation
+  minutes: 30
+  objective: Extend an MCP server with a validated, idempotent changing tool and tests
+  setup: Lab in levels/04-build/lab with its venv; all 7 tests pass.
+  instructions:
+  - Add a tool cancel_order(order_id, reason, request_id) that cancels an order that is not shipped.
+  - Reuse check_order_id and raise ToolError for a shipped order.
+  - Store results by request_id so that a retry changes nothing.
+  - 'Write three tests: cancel order 43, retry with the same request_id, refuse order 42.'
+  - Run python -m pytest -q.
+  success_criteria:
+  - The tool has a docstring that says when to use it and typed output.
+  - Shipped orders return isError with a helpful text.
+  - A retry returns the first result and does not cancel twice.
+  - All tests pass.
+  hints:
+  - Copy the structure of change_delivery_address.
+  solution_path: solutions/exercise.md

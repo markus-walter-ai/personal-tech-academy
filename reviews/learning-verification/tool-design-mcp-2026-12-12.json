@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/coverage-plan.md": "4da0325f60799a07289f06d040f0d0af3a3cca4a",
+    "docs/ai-engineering/index.md": "f691f1be52f7307717f43d5e7b5fe675da3d155b",
+    "docs/ai-engineering/tool-design-mcp/index.md": "7df7eb6fd25c69833a32e3bbb52e037075dc105d",
+    "docs/ai-engineering/tool-design-mcp/levels/01-understand/assessment.yml": "dbe437f76ef7d849018fee026476ecf411a5862d",
+    "docs/ai-engineering/tool-design-mcp/levels/01-understand/exercises.yml": "20d76a7c34b01425b064c974de44bd3472edf765",
+    "docs/ai-engineering/tool-design-mcp/levels/01-understand/index.md": "979e4bdceae2768e0d1248db29eede97ec0cb031",
+    "docs/ai-engineering/tool-design-mcp/levels/01-understand/interview-questions.yml": "f6c723327e7b7fc820b343fd6011bc489d12af78",
+    "docs/ai-engineering/tool-design-mcp/levels/01-understand/solutions/exercise.md": "b081cb1d98860823def7e0557698c9781438c6d7",
+    "docs/ai-engineering/tool-design-mcp/levels/01-understand/solutions/interview.md": "3b08bbaf64be0556e67dfd0e11b3d232f7c5d9e2",
+    "docs/ai-engineering/tool-design-mcp/levels/01-understand/solutions/quiz.md": "a86f532d61c4ea0cf6431de67bbbe1d92111a043",
+    "docs/ai-engineering/tool-design-mcp/levels/02-trace/assessment.yml": "dddaf65d65f4bbc53eb67425efd85bd0a1671dc7",
+    "docs/ai-engineering/tool-design-mcp/levels/02-trace/exercises.yml": "63ee71ce61a1d83d64536438acfb23f5f522b648",
+    "docs/ai-engineering/tool-design-mcp/levels/02-trace/index.md": "87003ce303cee988e96875c3f3da273420e48952",
+    "docs/ai-engineering/tool-design-mcp/levels/02-trace/interview-questions.yml": "c990b976f4a40119122e282481e27b83d3a7a9ae",
+    "docs/ai-engineering/tool-design-mcp/levels/02-trace/solutions/exercise.md": "ee0abb58fef1033686b6a889eee72b5762ae8a86",
+    "docs/ai-engineering/tool-design-mcp/levels/02-trace/solutions/interview.md": "04bb2b98bdab7c075fdb5a52969fd67a852b9514",
+    "docs/ai-engineering/tool-design-mcp/levels/02-trace/solutions/quiz.md": "e68e2149cc3aa2853c045a845f2e7b380a36a17f",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/assessment.yml": "3b745dd7009ac64b7bd58dec42c6681b5316849e",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/exercises.yml": "dbff5a57285a1570c04fe25a0a6f66dc9a14e29d",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/index.md": "e7a094aeebc70c47072d1ca93d53754f24e59483",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/interview-questions.yml": "eb49e940b26a942c81fc1e3cf90956c6ab510b65",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/lab/orders.py": "7724ff67e4e0c89557fd8ceb98b4be158c1b638b",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/lab/requirements.txt": "28614eb56c2691a15f28d05ab9a3d01972b30c8d",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/lab/server.py": "bb540908efc73f7beeceb1e3066ee7c9be9aad73",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/lab/test_server.py": "aed55489f60f6e37eda81a1bfe265d432436af38",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/solutions/exercise.md": "bdaae5f6a284c36b4b2bc93f157139f54543fe0f",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/solutions/interview.md": "39a6143e9c8d7af2facdb87b53049d1539d468bf",
+    "docs/ai-engineering/tool-design-mcp/levels/04-build/solutions/quiz.md": "790c2aa7355a823210399e428c169d419f3815d3",
+    "docs/ai-engineering/tool-design-mcp/topic.yml": "9824b841c9f2d75773448146124e736721b50369"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start: topic page and L1 open with 'What it is' (model sees only name, description, schema; MCP as standard to offer tools to many hosts) and an 'Overview' with a 5-node path and numbered steps. L2 opens with what is traced; L4 opens with 'What you will build' and 'Overview'. Same support agent and Order Service."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L1: weak vs better tool definitions, tool-set comparison, result/error table. L2: tools/list and tools/call JSON shortened from the real lab server output. L4: excerpts of the executed lab (typed read-only tool, validation with ToolError, idempotent change, stdio test). Titles on all code blocks."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Mermaid flowcharts (<=5 nodes, LR only with 4 nodes), sequences with <=4 participants and <=8 messages; tables per step; captions as question and answer. check_diagrams pass."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits: L1 5 steps, 5 terms, 866 words; L2 5 steps, 3 terms, 838 words; L4 4 steps, 1 term, 705 words; 5-6 final questions each."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Sentences <=20 words (checker). Terms defined before use: Tool description, Task-shaped tool, MCP host, MCP server, Resource; JSON-RPC, Transport, Idempotent tool; MCPServer."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "MCP facts from spec 2026-07-28 (fetched today): host/client/server with 1:1 client-server; tools/resources/prompts; Tool fields name, description, inputSchema, outputSchema, annotations (untrusted unless server trusted); tools/list and tools/call; tool execution errors as isError results vs JSON-RPC protocol errors (-32602 example); stdio and Streamable HTTP; Origin validation MUST, bind to localhost SHOULD, authentication SHOULD. Tool design rules from Anthropic 'Writing effective tools for agents'. SDK behavior verified by running mcp 2.3.0: decorator builds schema from docstring and type hints; TypedDict return gives outputSchema and structuredContent; plain dict gives text only and is refused with structured_output=True; ValueError becomes 'Error executing tool ...' while ToolError message reaches the client; Client(mcp) in-process and StdioServerParameters work. 'claude mcp add' syntax checked with the local CLI help; not run against the server."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Redesign exercise for a bad tool set, MCP trace exercise with errors and retry, build exercise adding cancel_order (solution executed: 10 passed). Spot-the-mistake questions (run_sql, readOnlyHint as permission, print on stdio)."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New topic tool-design-mcp (levels 1, 2, 4; prerequisites agent-loop L1/L2). Unique new IDs; no existing ID changed. Domain page, coverage plan and learning plan updated."
+    }
+  },
+  "revisions": [
+    "Round 1: lab first used ValueError and plain dict returns; tests failed; fixed to ToolError and TypedDict (lesson now teaches this). Limits fixed (LR diagram with 5 nodes, long sentences).",
+    "Round 2: exercise solution executed in a copy of the lab (10 passed) and corrected to mention the tool-list test; all checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "MCP spec pages (tools, transports, architecture) and the Python SDK README fetched 2026-12-12; Anthropic tool article fetched earlier today."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Lab executed locally: python -m pytest -q -> 7 passed (mcp 2.3.0, Python 3.12), including a stdio subprocess test. Exercise solution executed in a copy: 10 passed. Not run in CI (lab dependencies are not installed there)."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders all three levels; 13 warnings, same set as main. No browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest OK; knowledge_engine 25 topics; lesson limits all level pages; check_diagrams; check_reading_site; check_diagrams --site."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has done the lab yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "Lab pinned to mcp 2.3.0; the SDK API changed between major versions (FastMCP to MCPServer).",
+    "Claude Code integration step not executed.",
+    "Lab tests are not part of CI."
+  ]
+}
