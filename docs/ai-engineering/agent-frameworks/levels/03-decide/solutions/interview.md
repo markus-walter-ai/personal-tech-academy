@@ -1,0 +1,3 @@
+# Interview solution
+
+First I check whether the steps are known in advance. If yes, a workflow or a LangGraph graph is enough. If the order of steps is a rule, or runs must pause and resume, I choose LangGraph for its checkpoints. For a simple tool-calling agent I use LangChain `create_agent`. For long tasks with planning and files I need a ready harness: Deep Agents if I must keep model choice, the Claude Agent SDK or the Copilot SDK if one vendor is acceptable and I want a full coding agent. Finally I check where it runs: harnesses with shell or file tools go into a sandbox with only the needed tools. I keep tools framework-neutral, for example as MCP servers, so a later switch stays cheap.

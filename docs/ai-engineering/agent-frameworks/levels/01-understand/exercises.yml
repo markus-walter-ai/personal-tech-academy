@@ -1,0 +1,22 @@
+- id: agent-frameworks-l1-trace
+  topic_id: agent-frameworks
+  level: 1
+  title: Trace the support agent and limit its tools
+  competency: theory
+  minutes: 15
+  objective: Explain the agent loop and decide which tool calls need control
+  setup: No installation. Use the support agent of the fictional online shop.
+  instructions:
+    - Draw the loop for the question "Where is order 42?" with customer, agent program, model and Order Service.
+    - Mark which arrows carry a tool call as data and which arrow sends the real HTTP request.
+    - "List three tools: read order status, change delivery address, refund payment."
+    - For each tool, choose run automatically, ask a person first, or do not offer the tool.
+    - Name one framework from each family and say why it belongs there.
+  success_criteria:
+    - The model returns a tool call as data; only the agent program calls the Order Service.
+    - Reading runs automatically, address changes need approval, refunds are not offered.
+    - The limits are enforced in code or configuration, not only in the prompt.
+    - LangGraph or LangChain is named as building blocks; Deep Agents, Claude Agent SDK or Copilot SDK as a ready harness.
+  hints:
+    - Ask what happens if the model makes a wrong decision for each tool.
+  solution_path: solutions/exercise.md
