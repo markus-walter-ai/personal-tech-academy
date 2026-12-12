@@ -1,565 +1,317 @@
-# Design principles – Level 1: Learn through examples
+# Architecture design principles: Understand
 
-A customer places an order for EUR 40. The Order Service saves order 42. The email provider is unavailable. Should the customer lose the order because the email cannot be sent?
+## What it is
 
-Architecture principles help you make decisions like this. They are guides, not rules that always apply.
+A design principle is a rule of thumb for architecture decisions. It does not prescribe a product. It names a goal, such as "one failure should not stop unrelated work". This lesson covers six principles that appear in almost every backend system. You learn each one with the same small online shop, see what it fixes and what it costs.
 
-The first session covers simplicity, responsibilities and dependencies. The second covers failures and asynchronous work. The third covers retries, scaling and the combined design.
+!!! tip "Key idea"
 
-You need only general software development knowledge. Read the generic examples in three sessions of about 15 minutes. Read the AWS examples in additional short sessions. No software installation is necessary. All systems, numbers and failures in this chapter are fictional. Amazon Web Services (AWS) examples show one possible implementation of the same design. No AWS account or deployment is required.
+    Every principle solves a specific problem and adds a cost, so apply it only when the problem is real.
 
-By the end, you can explain the core principles, identify a problem in a diagram and propose an improvement. You can also name a cost or limit of that improvement.
+## Overview
 
-## 1. Start with a simple design
+```mermaid
+flowchart TD
+    S[1. Keep it simple] --> R[2. Separate<br/>responsibilities]
+    R --> C[3. Couple loosely]
+    C --> F[4. Isolate failures]
+    F --> I[5. Make retries safe]
+    I --> H[6. Scale with<br/>stateless instances]
+```
 
-The first version of the Order Service handles a few orders per minute. A web client sends a request. One application validates the request and stores the order in a database.
+*In which order do the principles appear?* Each step solves a problem that the growing shop meets next.
 
-!!! note "Definition: Design principle"
+**Your path through this lesson** (40 minutes, no installation needed)
 
-    A design principle guides a technical decision across many situations. It does not specify a complete solution.
+1. Why start simple? (5 min)
+2. Why separate responsibilities? (6 min)
+3. Why couple loosely? (6 min)
+4. What if a dependency fails? (8 min)
+5. How do retries stay safe? (7 min)
+6. How do you add capacity? (8 min)
 
-!!! note "Definition: Design pattern"
+You need general software development knowledge. **Example used in this lesson:** a fictional Order Service. A customer places order 42 for EUR 40, and the service sends a confirmation email.
 
-    A design pattern is a reusable approach to a recurring problem. For example, a queue can hold work for later processing.
+## Step 1: Why start simple?
+
+!!! tip "Key idea"
+
+    Choose the simplest design that meets today's requirements, because every extra part can fail and must be run.
 
 !!! note "Definition: KISS"
 
-    KISS means Keep It Simple. Choose the simplest design that meets the current requirements.
+    KISS means Keep It Simple: choose the simplest design that meets the current requirements.
+
+The first Order Service handles ten orders per day. One application validates the order and stores it.
 
 ```mermaid
 flowchart LR
-    C[Client] -->|Create order| A[Order Service]
-    A -->|Save order 42| D[(Database)]
+    C[Client] -->|create order| A[Order Service]
+    A -->|save order 42| D[(Database)]
 ```
 
-The arrow to the database shows a write operation. The application stores the order before it confirms success.
+*What does the simplest design look like?* One application and one database.
 
-Now compare a system that has several independently running services for the same small workload.
+| | One application | Five small services |
+|---|---|---|
+| deployments | 1 | 5 |
+| network calls per order | 1 (database) | 5 |
+| things to monitor | 2 | 6 |
 
-```mermaid
-flowchart LR
-    C[Client] --> G[Gateway]
-    G --> A[Order Service]
-    A --> V[Validation Service]
-    A --> P[Price Service]
-    A --> D[(Database)]
-```
+*What does splitting cost?* Every extra service adds calls that can fail and parts that must be run.
 
-A gateway is a component that forwards client requests to an application. In this example, the other services each perform one separate task.
+!!! warning "Simple is not careless"
 
-Each extra network call can fail. Each running service also needs deployment and monitoring. The second design can be useful if the requirements justify it. It is not automatically better.
+    Simplicity never justifies skipping security, data protection or known growth requirements.
 
-**Decision:** Start with one well-structured application unless independent deployment or another requirement provides a clear benefit.
+??? question "Quick check: Should a small application always use microservices?"
 
-**Limit:** Simple does not mean ignoring security, data loss or known growth requirements. A shortcut that violates a requirement is not a good design.
+    No. Each separate service has an operating cost. Split only when a requirement justifies it.
 
-### AWS example: Start with one application
+## Step 2: Why separate responsibilities?
 
-!!! note "Definition: Amazon ECS and AWS Fargate"
+!!! tip "Key idea"
 
-    Amazon Elastic Container Service (ECS) manages container workloads. AWS Fargate provides compute capacity without requiring you to manage the underlying servers.
-
-!!! note "Definition: Amazon RDS"
-
-    Amazon Relational Database Service (RDS) manages relational database infrastructure. RDS for PostgreSQL runs the PostgreSQL database engine.
-
-Run the whole Order Service as one ECS service on Fargate. Use an Application Load Balancer (ALB) to forward HTTP requests to running application instances. Store orders in RDS for PostgreSQL.
-
-```mermaid
-flowchart TD
-    C[Client] -->|HTTPS request| L[Application Load Balancer]
-    L -->|HTTP request| E[ECS service on Fargate]
-    E -->|SQL write| D[(RDS PostgreSQL)]
-```
-
-The application validates the request and stores order 42 in PostgreSQL. All business functions remain in one application.
-
-**Why this fits:** One application is easier to manage than several unnecessary services. AWS manages parts of the underlying infrastructure.
-
-**Application responsibility:** Implement the order rules and database writes. Configure application access to RDS and the load balancer.
-
-**Limit:** Fargate, the load balancer and RDS incur costs. For a very small system, simpler hosting may be sufficient. Network and security configuration are not shown.
-
-**Read more:** [Fargate and load balancing](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html) · [RDS overview](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html).
-
-
-??? question "Check: Should a small application always use microservices?"
-
-    No. An independently running service has an operational cost. Use that approach only when a requirement justifies the cost.
-
-## 2. Separation of concerns and high cohesion
-
-Imagine that one function validates an order, calculates its price, saves it and sends an email. A change to email formatting can accidentally affect the price calculation.
+    Group code that changes for the same reason, and separate code that changes for different reasons.
 
 !!! note "Definition: Separation of concerns"
 
-    Separate different responsibilities so that you can understand and change them independently.
+    Separation of concerns keeps different responsibilities apart, so each can be understood and changed alone.
 
 !!! note "Definition: Cohesion"
 
-    Cohesion describes how closely the responsibilities inside a component belong together. High cohesion means the responsibilities support one clear purpose.
-
-Compare the designs inside a single application. An arrow means that one part calls another part.
+    Cohesion is how closely the parts of a module belong together. High cohesion means one clear purpose.
 
 ![Before: one function handles validation, pricing, storage and email. After: a workflow calls three cohesive modules in the same application.](diagrams/responsibility-comparison.svg){ .academy-diagram }
 
-*Separate responsibilities.*
+*What changes when responsibilities are separated?* The workflow calls modules with one purpose each, inside the same application.
 
-The workflow is the sequence of actions needed to process an order. It coordinates the task. The order rules contain related business logic. The storage module handles database access. The notification module handles the message.
+```python
+# Before: one function does everything
+def create_order(req):
+    validate(req); price = req.qty * 20; db.save(req, price); smtp.send(req.email)
 
-A change to the message format now has a clear place. You can test pricing without a working email provider.
-
-**Decision:** Group logic that changes for the same reason. Separate unrelated responsibilities behind clear interfaces.
-
-**Limit:** Do not create a module for every function. Excessive separation adds more interfaces and makes the flow difficult to follow. These modules can still run in one process.
-
-### AWS example: Separate responsibilities inside one container
-
-!!! note "Definition: Amazon SES"
-
-    Amazon Simple Email Service (SES) accepts requests to send email.
-
-Keep the order workflow, pricing, storage and notification code as separate modules in the same container. Deploy them together as one ECS service.
-
-```mermaid
-flowchart TD
-    subgraph ECS[Order Service on ECS Fargate]
-        O[Order workflow] --> P[Pricing module]
-        O --> S[Storage module]
-        O --> N[Notification module]
-    end
-    S -->|SQL| D[(RDS PostgreSQL)]
-    N -->|Send email request| E[Amazon SES]
+# After: the workflow coordinates cohesive modules
+def create_order(req):
+    rules.validate(req)
+    order = orders.save(req, rules.price(req))
+    notifications.order_confirmed(order)
 ```
 
-The storage module accesses RDS. The notification module calls SES. The pricing module does not need to know about either service.
+A change to the email text now touches only `notifications`. You can test pricing without an email server.
 
-**Why this fits:** The pricing rules have a clear purpose. You can test them without AWS credentials or an email provider. The module boundaries exist in your code, not in ECS.
+??? question "Quick check: Do these modules need separate servers?"
 
-**Application responsibility:** Define and test the module interfaces. Keep pricing logic independent of storage and email clients.
+    No. Separation of concerns works inside one application and one deployment.
 
-**Limit:** The modules still share a running process and a deployment. They cannot scale independently. An accepted SES request does not guarantee delivery to the recipient.
+## Step 3: Why couple loosely?
 
-**Read more:** [How SES sends email](https://docs.aws.amazon.com/ses/latest/dg/send-email-concepts-process.html).
+!!! tip "Key idea"
 
-
-??? question "Check: Do these modules need separate servers?"
-
-    No. Separation of concerns and high cohesion are possible within a single application.
-
-## 3. Loose coupling and information hiding
-
-The Order Service uses an email provider. In the first design, the workflow creates provider-specific requests. It must change if the provider changes.
+    Depend on a small interface instead of on another component's details, so you can change those details alone.
 
 !!! note "Definition: Coupling"
 
-    Coupling describes how much one component depends on another component. Loose coupling reduces unnecessary dependencies.
+    Coupling is how much one component depends on another. Loose coupling avoids unnecessary dependencies.
 
 !!! note "Definition: Information hiding"
 
-    A component hides internal details behind an interface. An interface describes the operations that another component can use.
+    Information hiding keeps internal details behind an interface. Callers use only the interface.
 
 ![Before: the workflow calls provider A directly. After: the workflow calls a notification interface, which is implemented by an adapter that calls provider A.](diagrams/coupling-comparison.svg){ .academy-diagram }
 
-*Hide provider-specific details.*
+*What does the workflow depend on?* Before, on the email provider. After, only on a notification interface.
 
-An adapter translates the internal notification request into a provider-specific request. The workflow depends on the notification interface. The adapter contains the provider details.
+```python
+class Notifications(Protocol):
+    def order_confirmed(self, order_id: int, email: str) -> None: ...
 
-When you replace provider A with provider B, you can change the adapter. The workflow can stay the same if the interface still meets its needs.
-
-**Decision:** Keep external details outside the business logic. Expose a small, meaningful interface.
-
-**Limit:** The workflow still depends on the meaning of the interface. An interface does not remove all dependencies. It also adds code.
-
-### AWS example: Hide SES behind an adapter
-
-Use a notification interface in the Order Service. Implement an adapter that sends email with the AWS software development kit (SDK). The SDK is a library that lets application code call AWS services.
-
-```mermaid
-flowchart TD
-    O[Order workflow] -->|send confirmation for order 42| I[Notification interface]
-    I --> A[SES adapter]
-    A -->|AWS SDK request| S[Amazon SES]
+class ProviderAAdapter:                     # only this class knows provider A
+    def order_confirmed(self, order_id, email):
+        provider_a.send(to=email, template="confirm", data={"order": order_id})
 ```
 
-The workflow passes the order identifier and the recipient. The adapter creates the SES request. Only the adapter needs to know the AWS request format.
+To switch to provider B, you write a new adapter. In a test, an adapter that only records calls replaces the real one.
 
-In a test, replace the SES adapter with an adapter that records the request in memory. The test can check the recipient and order identifier without sending a real email.
+??? question "Quick check: Is loose coupling the same as asynchronous communication?"
 
-**Why this fits:** You can replace an external provider or test the workflow independently. The provider-specific code stays behind one boundary.
+    No. A direct call can be loosely coupled through a stable interface. A message can still depend tightly on a data format.
 
-**Application responsibility:** Implement the adapter and interface. Configure permissions and map provider errors to the interface contract.
+## Step 4: What if a dependency fails?
 
-**Limit:** The interface still defines a contract. It cannot hide differences in delivery guarantees or provider limits. The application must configure permissions and handle SES errors.
+!!! tip "Key idea"
 
-**Read more:** [SES API and SDK](https://docs.aws.amazon.com/ses/latest/dg/send-email-api.html) · [AWS Well-Architected: loosely coupled dependencies](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html).
+    Keep failures of optional work, such as email, from breaking the essential work, such as accepting the order.
 
-
-??? question "Check: Is loose coupling the same as asynchronous communication?"
-
-    No. A synchronous function call can have a stable interface and low coupling. An asynchronous message can still have tight dependencies on its data format.
-
-## 4. Design for failure and fault isolation
-
-The order workflow stores order 42. It then waits for the email provider. The provider does not respond. The client sees an error and does not know if the order exists.
+The service saves order 42 and then waits for the email provider, which does not answer. After a timeout, the client sees an error, although the order exists.
 
 !!! note "Definition: Fault isolation"
 
-    Fault isolation limits the effect of a failure to a specific part of the system.
-
-!!! note "Definition: Timeout"
-
-    A timeout limits how long a component waits for an operation.
-
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant O as Order Service
-    participant D as Database
-    participant E as Email provider
-    C->>O: Create order
-    O->>D: Save order 42
-    D-->>O: Saved
-    O->>E: Send confirmation
-    Note over O,E: Provider does not respond
-    O-->>C: Error after timeout
-```
-
-Solid arrows show requests. Dashed arrows show results. The order exists even though the client sees an error. A timeout limits the wait but cannot undo the database write.
-
-Suppose confirmation email is not required for order acceptance. The business permits the email to arrive later. The order can succeed independently of the notification.
-
-![The client creates order 42. The order service commits the order and pending notification together and confirms acceptance. A separate worker reads the pending work; the email provider fails. Acceptance is not undone.](diagrams/fault-isolation.svg){ .academy-diagram }
-
-*Keep the accepted order.*
-
-A worker is a process that performs background tasks. A database transaction makes a group of database changes succeed or fail together. The application saves the order and pending notification in one transaction.
-
-The worker can attempt delivery later. It must record progress and handle repeated attempts. It must not consume resources without limit.
-
-**Decision:** Define which work is necessary for success. Isolate other work when business rules permit it.
-
-**Limit:** An unavailable payment provider is different. You must not report a successful payment unless you have evidence. A background worker also requires monitoring and recovery.
-
-### AWS example: Keep order acceptance available during an email failure
-
-Run a separate notification worker as another ECS service on Fargate. Give the worker its own compute resources. Keep the pending email work in RDS with the order.
-
-!!! note "Definition: Transactional outbox"
-
-    A transactional outbox stores a pending event or job in the same database transaction as the business change.
-
-![The client creates order 42. The order service commits the order and pending notification together and confirms acceptance. A separate worker reads the pending work; the email provider fails. Acceptance is not undone.](diagrams/aws-fault-isolation.svg){ .academy-diagram }
-
-*AWS · Isolate email failure.*
-
-The Order Service commits the order and the outbox row together. It returns success after the commit. The worker reads pending jobs and tries to send them.
-
-If SES is unavailable, the worker can retry later. The order remains accepted. The worker needs controlled retry delays and a way to track failed jobs.
-
-**Why this fits:** Email work has a separate execution boundary. A slow email request does not occupy an order request handler.
-
-**Application responsibility:** Implement the outbox transaction, worker recovery and retry policy. Limit worker resources to protect order processing.
-
-**Limit:** Both ECS services still use RDS. Too many worker database requests can affect order acceptance. Limit worker concurrency and database connections. Email delivery can also be ambiguous when a response is lost.
-
-**Read more:** [AWS Prescriptive Guidance: transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html).
-
-
-??? question "Check: Does a timeout prove that an external operation failed?"
-
-    No. The operation may have succeeded before its response was lost.
-
-## 5. Asynchronous communication
-
-The email worker can be unavailable when the Order Service accepts an order. The service must not lose pending work.
-
-!!! note "Definition: Asynchronous communication"
-
-    The sender does not wait for the receiver to finish the requested work. The receiver can process the work later.
+    Fault isolation limits the effect of a failure to one part of the system.
 
 !!! note "Definition: Queue"
 
-    A queue holds messages or work items until a consumer can process them. A durable queue retains accepted messages across supported failures.
+    A queue holds work items until a worker can process them. **Example:** a list of emails still to send.
 
-```mermaid
-flowchart LR
-    O[Order Service] -->|Store pending work| D[(Database)]
-    D -->|Relay pending work| R[Relay]
-    R -->|Publish notification job| Q[Queue]
-    Q -->|Deliver job| W[Notification worker]
-    W -->|Send| E[Email provider]
+![The client creates order 42. The order service commits the order and pending notification together and confirms acceptance. A separate worker reads the pending work; the email provider fails. Acceptance is not undone.](diagrams/fault-isolation.svg){ .academy-diagram }
+
+*What survives an email failure?* The accepted order. A separate worker sends the email later.
+
+The service stores the order and the pending email in one transaction:
+
+```sql
+BEGIN;
+INSERT INTO orders (id, total_eur) VALUES (42, 40);
+INSERT INTO outbox (order_id, job) VALUES (42, 'send_confirmation');
+COMMIT;
 ```
 
-A relay is a component that forwards work between systems. The relay reads pending work from the database and publishes it to the queue. The worker receives a notification job and attempts delivery. The queue decouples the time of publishing from the time of processing.
+A worker reads the outbox and retries until the provider answers. If 100 jobs arrive per minute and the worker handles 80, the backlog grows by 20 per minute.
 
-Assume that 100 jobs arrive each minute and the worker processes 80. The backlog grows by 20 jobs each minute. After five minutes, 100 extra jobs are waiting.
+!!! warning "Only for work that may wait"
 
-A queue absorbs short bursts. It does not create unlimited capacity. The system needs limits, monitoring and a plan for excess work.
+    A payment is different. Never report a payment as successful without evidence from the provider.
 
-**Decision:** Use asynchronous work if the caller does not need the final result immediately.
+??? question "Quick check: Does a timeout prove that the external operation failed?"
 
-**Limit:** Duplicate delivery, delay and message ordering require explicit design. If the relay publishes twice, the consumer must handle duplicate messages. A queue does not guarantee exactly-once business effects.
+    No. It may have succeeded, and only the response was lost.
 
-### AWS example: Buffer background work with Amazon SQS
+## Step 5: How do retries stay safe?
 
-!!! note "Definition: Amazon SQS"
+!!! tip "Key idea"
 
-    Amazon Simple Queue Service (SQS) stores messages for later processing. A standard queue can deliver the same message more than once.
-
-Add SQS when the notification worker needs a separate buffer. Keep the outbox in RDS. A relay publishes committed outbox entries to SQS.
-
-![Order and outbox are committed in RDS. A relay publishes to SQS. A notification ECS worker receives a job, sends through SES and deletes the message after successful processing.](diagrams/aws-sqs-flow.svg){ .academy-diagram }
-
-*AWS · Buffer notification jobs.*
-
-The worker receives a message. SQS temporarily hides that message from other consumers. The worker deletes it after successful processing. If the worker fails before deletion, SQS can deliver it again.
-
-With 100 new jobs and 80 completed jobs per minute, the queue grows by 20 jobs per minute. Adding workers may help if SES and RDS have enough capacity.
-
-**Why this fits:** The order workflow and notification processing do not need to run at the same time. A queue absorbs short bursts.
-
-**Application responsibility:** Implement the relay and consumer. Handle repeated jobs, monitor backlog and track work that cannot complete.
-
-**Limit:** SQS does not make the database write and the message publication atomic. The outbox addresses that gap. Duplicate and out-of-order messages remain possible. A lost response from SES can still cause duplicate email.
-
-**Read more:** [SQS standard queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html) · [Visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html).
-
-
-??? question "Check: Can the queue fix a permanent capacity shortage?"
-
-    No. If jobs arrive faster than they are processed for a long time, the backlog continues to grow.
-
-## 6. Idempotency
-
-The customer creates an order for EUR 40. The server saves it, but the response is lost. The client sends the same request again.
+    Give each logical request a key, so a repeated request returns the first result instead of acting twice.
 
 !!! note "Definition: Idempotency"
 
-    Repeating the same logical operation has no additional intended effect after the first successful operation.
-
-!!! note "Definition: Idempotency key"
-
-    An idempotency key identifies one logical request. The client reuses this key when it retries that request.
+    An operation is idempotent if repeating it has no further effect after the first success. An idempotency key marks one logical request; the client resends it on retry.
 
 ```mermaid
 sequenceDiagram
     participant C as Client
     participant O as Order Service
     participant D as Database
-    C->>O: Create order, key K123
-    O->>D: Save order 42 and key K123
-    D-->>O: Saved
-    Note over C,O: Response lost
-    C->>O: Retry with key K123
-    O->>D: Find result for K123
-    D-->>O: Existing order 42
-    O-->>C: Order 42
+    C->>O: 1. create order, key K123
+    O->>D: 2. save order 42 + K123
+    Note over C,O: response lost
+    C->>O: 3. retry with key K123
+    O->>D: 4. look up K123
+    D-->>O: 5. existing order 42
+    O-->>C: 6. order 42 (no order 43)
 ```
 
-Without a key, a second request might create order 43. With the key, the service can recognize the original request.
+*Why is the retry harmless?* The service finds the key and returns the existing order.
 
-The service must scope the key to the caller and operation. It must store the key and order atomically. Atomic changes succeed or fail together. Concurrent requests must not create two orders. The service rejects a reused key with different request data.
+```http
+POST /orders HTTP/1.1
+Idempotency-Key: K123
+Content-Type: application/json
 
-**Decision:** Design operations that change important data so that a safe retry is possible.
-
-**Limit:** The service needs storage, a key retention policy and concurrency control. An order key alone does not make an external payment idempotent.
-
-### AWS example: Use PostgreSQL on RDS to prevent duplicate orders
-
-Keep the same RDS PostgreSQL database. Store a caller identifier, the operation, key K123, the request data or its fingerprint, and the order identifier.
-
-!!! note "Definition: Unique constraint"
-
-    A unique constraint prevents more than one database row from having the same specified key values.
-
-Add a unique constraint to the combination of caller, operation and idempotency key. Store the key record, order and outbox entry in one transaction.
-
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant A as ECS task A
-    participant B as ECS task B
-    participant D as RDS PostgreSQL
-    C->>A: Create order, K123
-    A->>D: Commit order 42 and K123
-    Note over C,A: Response lost
-    C->>B: Retry with K123
-    B->>D: Check existing key and request data
-    D-->>B: Existing order 42
-    B-->>C: Order 42
+{"item": "book", "total_eur": 40}
 ```
 
-The second request can reach a different ECS task. Both tasks use the same database. The unique constraint protects against two concurrent inserts for the same key. The application must resolve a conflicting insert and read the committed result.
+```sql
+CREATE UNIQUE INDEX one_result_per_key ON idempotency (caller, operation, key);
+```
 
-**Why this fits:** The idempotency record and the order share one database transaction. A lost response does not require the original ECS task to remain available.
+The unique index stops two parallel requests with the same key from both creating an order.
 
-**Application responsibility:** Define the key scope and request comparison. Handle conflicting inserts and return the committed order.
+??? question "Quick check: What if the customer really wants two identical orders?"
 
-**Limit:** RDS does not implement business idempotency for you. The application defines the key scope, validates repeated request data and sets a retention policy. External effects need separate protection.
+    The client uses two different keys. Identical data does not always mean the same intent.
 
-**Read more:** [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) · [AWS Builders' Library: safe retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+## Step 6: How do you add capacity?
 
+!!! tip "Key idea"
 
-??? question "Check: What if the customer really wants two identical orders?"
+    Keep instances free of session data, then add instances, but first find out what really limits capacity.
 
-    Use two different keys. Identical request data does not always mean identical intent.
+!!! note "Definition: Stateless instance"
 
-## 7. Stateless design and horizontal scaling
-
-The application initially stores temporary shopping carts inside its own memory. A second running copy of the application cannot read a cart from the first copy.
-
-!!! note "Definition: Stateless service instance"
-
-    A stateless service instance does not require session data from its own memory to process a later request. The application can still store business data in shared storage.
+    A stateless instance keeps no session data in its own memory between requests. Shared storage holds that data.
 
 !!! note "Definition: Horizontal scaling"
 
-    Horizontal scaling changes capacity by changing the number of running instances.
-
-!!! note "Definition: Load balancer"
-
-    A load balancer distributes requests or connections across available instances.
+    Horizontal scaling adds capacity by running more instances behind a load balancer.
 
 ![Before: instance A contains cart 7, while B has no cart. After: both instances can read cart 7 from shared storage.](diagrams/stateless-comparison.svg){ .academy-diagram }
 
-*Move session state outside instances.*
+*Why can any instance serve cart 7 after the change?* The cart lives in shared storage, not in one instance's memory.
 
-The arrows from the load balancer show possible request destinations. Both instances in the second design can read cart 7 from shared storage.
+| Instances | Possible app capacity | Database limit | Real capacity |
+|---|---|---|---|
+| 1 | 100 req/s | 150 req/s | 100 req/s |
+| 3 | 300 req/s | 150 req/s | 150 req/s |
 
-Assume one instance can process 100 requests per second. Three instances may process up to 300 under ideal conditions. If the database supports only 150 requests per second, adding more application instances cannot remove that limit.
+*What does a third instance bring?* Nothing beyond 150 requests per second, because the database is the bottleneck.
 
-**Decision:** Store durable business data and required session state outside replaceable instances. Measure the actual bottleneck before scaling. A bottleneck is the resource that limits the capacity of the system.
+??? question "Quick check: Does stateless mean the application cannot use a database?"
 
-**Limit:** Shared storage adds network latency and can become a failure point. Stateless instances do not guarantee availability. The data store and the network also need a suitable design.
+    No. It means a later request does not depend on data held in one particular instance.
 
-### AWS example: Scale ECS tasks without losing the shopping cart
-
-!!! note "Definition: ECS task"
-
-    An ECS task is a running instance of a task definition. In this example, one task runs one Order Service container.
-
-!!! note "Definition: ECS Service Auto Scaling"
-
-    ECS Service Auto Scaling adjusts the desired number of tasks based on configured scaling policies.
-
-!!! note "Definition: Amazon CloudWatch"
-
-    CloudWatch collects operational measurements, such as CPU usage or request counts. A measurement over time is called a metric.
-
-Store cart 7 in shared RDS storage, not only in the memory of one ECS task. Configure the Application Load Balancer to distribute traffic to healthy tasks.
-
-![The load balancer sends requests to healthy ECS Fargate tasks that access shared RDS storage. CloudWatch metrics inform Service Auto Scaling, which changes the desired task count of the ECS service.](diagrams/aws-ecs-scaling.svg){ .academy-diagram }
-
-*AWS · Scale replaceable tasks.*
-
-Solid arrows show requests and database access. Dashed arrows show scaling and management actions. Configure a scaling policy with a suitable metric and minimum and maximum task counts.
-
-If three tasks each support 100 requests per second, the theoretical application capacity is 300. If RDS limits the system to 150 requests per second, more tasks do not fix that limit.
-
-**Why this fits:** Any healthy task can process a later cart request. ECS can add or remove tasks without losing cart data stored in RDS.
-
-**Application responsibility:** Store session data outside tasks. Configure scaling limits, health checks and suitable metrics.
-
-**Limit:** Scaling takes time and does not guarantee availability. More tasks increase database load and cost. Choose metrics from real measurements.
-
-**Read more:** [ECS service scaling](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html) · [Choosing scaling metrics](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-autoscaling-best-practice.html).
-
-
-??? question "Check: Does stateless mean that the application cannot use a database?"
-
-    No. It means later requests do not depend on session data held only in one particular instance.
-
-## 8. Combine the principles and evaluate the cost
-
-The example has grown from one application to two main roles: accepting orders and delivering notifications. The notification worker can run separately. The Order Service can run as several instances.
+## Putting it together
 
 ![The client uses a load balancer and two order instances. Both write orders, keys and pending work to one database. A relay sends jobs to a queue, and a worker sends confirmation email.](diagrams/combined-order-service.svg){ .academy-diagram }
 
-*Combined Order Service.*
-
-Requests travel from the client through the load balancer to one order instance. The database holds orders, keys and pending work. The lower path handles notifications separately.
-
-This is one possible design, not a required target. The original small application may be sufficient for a small workload. Each added component must solve a problem.
-
-!!! note "Definition: Trade-off"
-
-    A trade-off occurs when an improvement in one property creates a cost or disadvantage in another property.
+*What does the shop look like with all six principles?* Orders are accepted on the top path, emails are sent on the bottom path. This is one possible end state, not a required target.
 
 | Decision | Benefit | Cost or new risk |
-| --- | --- | --- |
-| Split responsibilities into modules | Easier changes and tests | More interfaces |
-| Isolate notifications | Orders can succeed during email failure | Delayed email, recovery logic |
-| Add a queue | Absorb bursts and decouple processing time | Backlog and duplicate delivery |
-| Use idempotency keys | Avoid duplicate orders on retry | Storage and concurrency control |
-| Add stateless instances | More capacity and replaceable instances | Shared storage load and cost |
+|---|---|---|
+| separate modules | easier changes and tests | more interfaces |
+| isolate notifications and add a queue | orders succeed during email failure | delayed email, backlog, duplicates |
+| idempotency keys | no duplicate orders on retry | storage and concurrency control |
+| stateless instances | more capacity, replaceable instances | load on shared storage, cost |
 
-### AWS example: Put the decisions together
+*What does each decision cost?* Every benefit brings a new thing to design, run or pay for.
 
-The examples describe one possible evolution of the same AWS system. The diagram does not require all components for a small workload.
+!!! info "Optional: the same shop on AWS"
 
-![The client uses a load balancer and two order instances. Both write orders, keys and pending work to one database. A relay sends jobs to a queue, and a worker sends confirmation email.](diagrams/aws-combined-order-service.svg){ .academy-diagram }
+    The unit [AWS mapping](aws-mapping.md) shows each step with AWS services: ECS on Fargate, RDS, SES, SQS and ECS auto scaling.
 
-*AWS · Combined Order Service.*
+**You can now:**
 
-The top path accepts orders. The bottom path sends confirmation email later. The database protects the order and key in one transaction. The queue buffers work. Each service solves a specific problem.
-
-| Need | AWS component or mechanism | What you still design |
-| --- | --- | --- |
-| Run one application | ECS on Fargate | Module boundaries and deployment |
-| Store orders | RDS for PostgreSQL | Transactions and constraints |
-| Separate email work | ECS worker and outbox | Failure handling and resource limits |
-| Buffer notifications | SQS | Duplicate handling and backlog policy |
-| Send email | SES | Adapter and delivery failure handling |
-| Scale the application | ALB and ECS Service Auto Scaling | Shared state, capacity and metrics |
-
-**Why this fits:** Each added component solves a specific problem from the generic example.
-
-**Application responsibility:** Implement the business logic, secure the resources and monitor failures. Test the order and notification paths separately.
-
-**Limit:** This is a conceptual reference, not a production-ready deployment. Production also requires identity and access control, network boundaries, monitoring, recovery, backups and cost management.
-
-??? question "AWS transfer check: Does SQS alone guarantee that every saved order produces exactly one confirmation email?"
-
-    No. The order write and message publication need a reliable handoff, such as the outbox. SQS messages can be delivered again. The email sending operation needs its own duplicate and failure handling.
-
-**Read more:** [AWS Well-Architected reliability principles](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html).
-
+- explain six principles with a problem they solve
+- spot the problem in a design and propose an improvement
+- name the cost of each improvement
 
 ## Check your understanding
 
-Try each question before opening its answer.
+??? question "1. An email provider fails. Which principle keeps order acceptance available?"
 
-1. An email provider fails. Which principle helps keep order acceptance available?
-2. A client retries a request after a lost response. Which principle prevents duplicate orders?
-3. One application function does unrelated jobs. Which two principles can improve the code?
-4. A new application has ten orders per day. Is a queue always necessary?
-5. The database is at capacity. Will more application instances always help?
+    Fault isolation. Separate the email work, for example with an outbox and a worker, if the business allows a delay.
 
-??? question "Show answers"
+??? question "2. A client retries a create-order request after a timeout. How can the service avoid a second order?"
 
-    1. Fault isolation. Separate notification work if the business permits delayed delivery.
-    2. Idempotency. Reuse a key and enforce the intended effect atomically.
-    3. Separation of concerns and high cohesion.
-    4. No. KISS requires a benefit that justifies the additional component.
-    5. No. Measure the bottleneck. More instances can increase database load.
+    The client reuses an idempotency key. The service stores order and key atomically and blocks concurrent duplicates with a unique index.
 
-## Summary and practice
+??? question "3. Spot the mistake: 'We split our ten-orders-a-day shop into eight microservices to be ready for scale.'"
 
-You can identify the problem, name a principle, explain a possible solution and name a disadvantage. This is the target of Level 1. Production competence requires further evidence.
+    It breaks KISS. Eight services add deployments, network failures and monitoring without a current requirement.
 
-- [Architecture exercise: repair a failing checkout](practice.md) — 15 min.
-- [Interview question](interview.md) and [quiz](quiz.md).
-- Return to the [topic overview](../../index.md).
+??? question "4. Predict: the database handles 150 requests per second. You go from 3 to 6 instances. What happens?"
 
-The next planned level will explain concrete mechanisms, including failure boundaries, delivery semantics and consistency. It is not available yet.
+    Capacity stays at about 150 requests per second, and the database load may get worse. Measure the bottleneck first.
+
+??? question "5. One function validates, prices, saves and emails. Which two principles help?"
+
+    Separation of concerns and high cohesion: split it into a workflow and focused modules.
+
+??? question "6. Transfer: should a small Order Service use a queue and a separate notification service?"
+
+    Only if the business needs order acceptance to survive email failures. Otherwise the extra parts and delayed delivery cost more than they bring.
+
+## Next steps
+
+- Practice: [Exercise: repair a failing checkout](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Optional: [AWS mapping](aws-mapping.md) of every step.
+- Context: the [Order Service reference system](../../../../reference-system/index.md).
 
 ## Sources
 
-Reference links for verification (2026-12-08; full source retrieval not confirmed). These are conceptual sources; no cloud product or API version is required.
+Checked 2026-12-12. Conceptual sources; diagrams and numbers are illustrative.
 
-- [Microsoft Azure Architecture Center: Design principles](https://learn.microsoft.com/azure/architecture/guide/design-principles/) — design for evolution, failure, scale and business needs.
-- [Microsoft Azure Architecture Center: Minimize coordination](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/minimize-coordination) — asynchronous work, state and duplicate handling.
-- [AWS Builders' Library: Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) — caller-provided keys, atomicity and semantic intent.
-
-The diagrams and numbers are original illustrative examples, not measured results. AWS references in each example were consulted on 2026-12-08. The examples describe service capabilities, not a deployed workload or a specific service configuration. Mermaid rendering and runtime behavior have not been tested for this revision.
+- [Microsoft Azure Architecture Center: design principles](https://learn.microsoft.com/azure/architecture/guide/design-principles/)
+- [Microsoft Azure Architecture Center: minimize coordination](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/minimize-coordination)
+- [AWS Prescriptive Guidance: transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+- [AWS Builders' Library: making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+- [PostgreSQL: unique constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
