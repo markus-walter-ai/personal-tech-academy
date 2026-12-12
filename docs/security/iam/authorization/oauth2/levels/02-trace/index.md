@@ -87,7 +87,24 @@ grant_type=client_credentials&scope=orders.read
 
     A client assertion is a short-lived JWT that the client signs to prove its identity to the authorization server. It is not an access token.
 
-With `private_key_jwt`, the assertion has `iss` and `sub` set to `billing`, a short expiry and a unique `jti`. RFC 10070 (November 2026) updates RFC 7523. The audience must be the authorization server's issuer identifier, not the token endpoint URL. Check that your product supports this profile.
+With `private_key_jwt`, the client signs a short JWT and sends it instead of a secret. Decoded, a real assertion looks like this:
+
+```json
+{"alg": "RS256", "typ": "client-authentication+jwt", "kid": "billing-1"}
+{"iss": "billing", "sub": "billing", "aud": "https://auth.example.com",
+ "iat": 1800000000, "exp": 1800000060, "jti": "b7e2c1"}
+```
+
+```http
+POST /token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&scope=orders.read
+&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
+&client_assertion=eyJhbGciOiJSUzI1NiIs…
+```
+
+The server verifies the signature with Billing's registered public key and rejects a reused `jti`. RFC 10070 (November 2026) updates RFC 7523. The audience must be the authorization server's issuer identifier, not the token endpoint URL. Check that your product supports this profile.
 
 ??? question "Quick check: What is the difference between a client assertion and an access token?"
 
@@ -156,6 +173,16 @@ sequenceDiagram
 ```
 
 *How does the user context reach Billing?* The authorization server issues a new token for Billing that names Alice as subject and Customer Backend as actor.
+
+The exchange request in step 1 is a normal token request with these form fields, shown one per line:
+
+```text
+grant_type=urn:ietf:params:oauth:grant-type:token-exchange
+subject_token=EXAMPLE_ALICE_TOKEN
+subject_token_type=urn:ietf:params:oauth:token-type:access_token
+audience=billing-service
+scope=invoices.read
+```
 
 ```json
 {"sub": "alice", "act": {"sub": "customer-backend"},

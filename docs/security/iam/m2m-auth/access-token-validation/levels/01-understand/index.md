@@ -69,6 +69,16 @@ You need only general knowledge of HTTP. **Example used in this lesson:** Billin
 
     An opaque token is a random-looking string. The API cannot read anything from it and must ask the issuer.
 
+A real JWT, generated for this lesson, has three Base64 parts separated by dots:
+
+```text
+eyJhbGciOiJSUzI1NiIsImtp…     header, 59 characters
+.eyJpc3MiOiJodHRwczovL2F1…    payload, 171 characters
+.dpoa1HJelEB9-pvW…            signature, 342 characters
+```
+
+Decoded, the header reads `{"alg": "RS256", "kid": "key-1", "typ": "at+jwt"}`.
+
 | | JWT | Opaque token |
 |---|---|---|
 | looks like | `eyJhbGci…` (three parts) | `8f3a9c…` |

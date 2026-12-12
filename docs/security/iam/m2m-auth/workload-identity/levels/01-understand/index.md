@@ -109,6 +109,17 @@ sequenceDiagram
 
 *Who trusts whom?* The target defines which outside issuer and which program it accepts.
 
+On AWS, the role's trust policy names GitHub as issuer and limits it to one repository and branch:
+
+```json
+{"Effect": "Allow",
+ "Principal": {"Federated": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"},
+ "Action": "sts:AssumeRoleWithWebIdentity",
+ "Condition": {"StringEquals": {
+   "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+   "token.actions.githubusercontent.com:sub": "repo:shop/billing:ref:refs/heads/main"}}}
+```
+
 ??? question "Quick check: Why does a CI pipeline with federation need no stored cloud key?"
 
     It receives a fresh identity token per run and exchanges it for temporary cloud credentials.

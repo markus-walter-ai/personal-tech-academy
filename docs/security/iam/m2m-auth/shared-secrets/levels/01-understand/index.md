@@ -142,7 +142,15 @@ Imagine Billing Service and Reporting Job share one key. Then Order Service cann
 
 === "AWS"
 
-    On Amazon ECS, the task role may read exactly one secret in AWS Secrets Manager. Note: API Gateway usage-plan keys track usage; AWS advises against using them as the only access control.
+    On Amazon ECS, the task role may read exactly one secret in AWS Secrets Manager:
+
+    ```python
+    import boto3
+    key = boto3.client("secretsmanager").get_secret_value(
+        SecretId="billing/order-service-key")["SecretString"]
+    ```
+
+    Note: API Gateway usage-plan keys track usage; AWS advises against using them as the only access control.
 
 ??? question "Quick check: Does a secret manager stop a leaked key from working?"
 
