@@ -26,14 +26,14 @@ MAX_FILES = 32
 MAX_DRAFT_BYTES = 100_000
 MAX_ROUNDS = 3
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-LEVEL = "levels/01-awareness"
+LEVEL = "levels/01-understand"
 REQUIRED = {
     "index.md", LEVEL + "/index.md", LEVEL + "/exercises.yml",
     LEVEL + "/assessment.yml", LEVEL + "/interview-questions.yml",
     LEVEL + "/practice.md", LEVEL + "/quiz.md", LEVEL + "/interview.md",
 }
 EXTRA = re.compile(
-    r"levels/01-awareness/(?:solutions/[a-z0-9-]+\.md|units/[a-z0-9-]+\.md|diagrams/[a-z0-9-]+\.svg)\Z"
+    r"levels/01-understand/(?:solutions/[a-z0-9-]+\.md|units/[a-z0-9-]+\.md|diagrams/[a-z0-9-]+\.svg)\Z"
 )
 RULES = (
     "README.md", "AGENTS.md", "REQUIREMENTS.md", "ARCHITECTURE.md", "ROADMAP.md",

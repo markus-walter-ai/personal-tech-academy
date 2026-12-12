@@ -13,6 +13,9 @@ preferences:
   main_tasks_per_day: 2
   task_duration_minutes: [15, 30, 45, 60]
   enterprise_context: true
+  # Level path (LEARNING_DESIGN.md section 7): 1 Understand, 2 Trace, 3 Decide, 4 Build, 5 Operate.
+  # Default for an architect: understand, trace, decide. Build and Operate only where chosen per topic.
+  default_path: [1, 2, 3]
 current_skill_hypotheses:
   software-architecture: {self_report: experienced, verified_level: null}
   system-integration: {self_report: experienced, verified_level: null}
@@ -22,16 +25,17 @@ current_skill_hypotheses:
   terraform: {self_report: unknown, verified_level: null}
   operations: {self_report: needs_assessment, verified_level: null}
 candidate_goals:
-  - {topic_id: backend-architecture, target_level: 4, priority: P0}
-  - {topic_id: m2m-auth, target_level: 4, priority: P0}
-  - {topic_id: github-actions, target_level: 3, priority: P0}
-  - {topic_id: incident-management, target_level: 3, priority: P0}
-  - {topic_id: aws-iam, target_level: 4, priority: P1}
-  - {topic_id: terraform, target_level: 3, priority: P1}
-  - {topic_id: fastapi, target_level: 4, priority: P1}
-  - {topic_id: opentelemetry, target_level: 3, priority: P1}
-  - {topic_id: kubernetes, target_level: 3, priority: P1}
-  - {topic_id: llm-evals, target_level: 4, priority: P1}
-  - {topic_id: snowflake, target_level: 2, priority: P2}
-  - {topic_id: databricks, target_level: 2, priority: P2}
-  - {topic_id: swift, target_level: 1, priority: P3}
+  # P0 keeps its earlier hands-on depth plus Decide; P1 uses the default path. Adjust freely.
+  - {topic_id: backend-architecture, target_path: [1, 2, 3, 4, 5], priority: P0}
+  - {topic_id: m2m-auth, target_path: [1, 2, 3, 4, 5], priority: P0}
+  - {topic_id: github-actions, target_path: [1, 2, 3, 4], priority: P0}
+  - {topic_id: incident-management, target_path: [1, 2, 3, 4], priority: P0}
+  - {topic_id: aws-iam, target_path: [1, 2, 3], priority: P1}
+  - {topic_id: terraform, target_path: [1, 2, 3], priority: P1}
+  - {topic_id: fastapi, target_path: [1, 2, 3], priority: P1}
+  - {topic_id: opentelemetry, target_path: [1, 2, 3], priority: P1}
+  - {topic_id: kubernetes, target_path: [1, 2, 3], priority: P1}
+  - {topic_id: llm-evals, target_path: [1, 2, 3], priority: P1}
+  - {topic_id: snowflake, target_path: [1, 2], priority: P2}
+  - {topic_id: databricks, target_path: [1, 2], priority: P2}
+  - {topic_id: swift, target_path: [1], priority: P3}

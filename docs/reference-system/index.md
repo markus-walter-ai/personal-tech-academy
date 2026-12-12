@@ -17,7 +17,7 @@ Der Pfeil Client → Order ist eine Anfrage, der Rückpfeil die Antwort. In frü
 Drei gleichartige Order-Service-Prozesse auf zwei oder mehr Rechnern. Beispielannahme: jeder Prozess bearbeitet unter Testbedingungen 100 Anfragen/s. Das ist keine echte Messung. Ein stabiler Netzwerkzugriff verteilt Verbindungen auf verfügbare Instanzen. Ein Ausfall soll erkannt und Ersatz gestartet werden. Zielwerte sind didaktische Annahmen, keine Produktionsgarantien.
 
 ## Phase C – Kubernetes
-Ein Container-Image verpackt die Anwendung. Ein Deployment beschreibt drei Pods mit demselben Image; ein Service bietet einen stabilen Namen und Port. Die Beispielanwendung hört auf Port 8000, der interne Service auf Port 80. Das vorhandene Level-3-Lab verwendet aus Gründen der Einfachheit NGINX auf Port 80 als HTTP-Ersatz, nicht die tatsächliche Python-App. [Geführter Kubernetes-Kurs](../cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md).
+Ein Container-Image verpackt die Anwendung. Ein Deployment beschreibt drei Pods mit demselben Image; ein Service bietet einen stabilen Namen und Port. Die Beispielanwendung hört auf Port 8000, der interne Service auf Port 80. Das vorhandene Level-3-Lab verwendet aus Gründen der Einfachheit NGINX auf Port 80 als HTTP-Ersatz, nicht die tatsächliche Python-App. [Geführter Kubernetes-Kurs](../cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/index.md).
 
 ## Phase D – Geplante Weiterentwicklung
 ```mermaid

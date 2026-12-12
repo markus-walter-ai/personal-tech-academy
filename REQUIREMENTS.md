@@ -5,7 +5,7 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 |---|---|---|
 | KNO-01 | Markdown/Git als kanonische Wissensquelle, YAML-Metadaten | Inhalt ohne proprietäre Plattform lesbar |
 | KNO-02 | Rekursiver selbstähnlicher Knowledge Node mit Übersicht, stabiler ID und Kindern | Domäne, Thema und Detail haben denselben Vertrag |
-| KNO-03 | Fünf kumulative Lerntiefen, unabhängig von Baumtiefe | Level 1 Awareness, 2 Understanding, 3 Implementation, 4 Production, 5 Expertise; fehlende Stufen sichtbar |
+| KNO-03 | Fünf Lerntiefen als verzweigter Lernpfad, unabhängig von Baumtiefe | Level 1 Understand, 2 Trace, 3 Decide, 4 Build, 5 Operate (Ordner 01-understand bis 05-operate); Pfad 1 → 2 → 3 und 2 → 4 → 5; fehlende Stufen sichtbar |
 | KNO-04 | Eine kanonische Heimat pro Konzept, Querverweise statt Kopien | IDs eindeutig, alle Referenzen auflösbar |
 | KNO-05 | Typisierte Beziehungen parent, prerequisite mit Mindestlevel, related, alternative, used_by, implementation, extends | Graph prüft Eltern- und Voraussetzungspfad auf Zyklen |
 | KNO-06 | Automatische Übersichten, Breadcrumbs, Topic Explorer, Dependency Explorer, Backlinks, Level-Wechsel, Lernpfade, Volltextsuche | Neue Nodes ohne manuelle Navigationspflege sichtbar |
@@ -31,7 +31,7 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | PLN-06 | Persistentes Board mit Backlog, Ready, In Progress, Blocked, Done und Wiederholung; Skill-Matrix, Roadmap | Genau eine Statusquelle, geräteübergreifend |
 | PLN-07 | Zeitkritische reale Lerngelegenheiten bevorzugen | Frist berücksichtigen, keine vertraulichen Arbeitgeberdaten übernehmen |
 | PLN-08 | Lernfortschritt aktualisiert Aufgaben und Zielplanung | Erledigte Aktivität ist nicht automatisch nachgewiesene Kompetenz |
-| ASM-01 | Praxisübungen je verfügbarer Stufe mit Ziel, Voraussetzungen, Setup, Zeit, Erfolgskriterien, Hinweisen, separater Lösung | L1 Einordnung, L2 Diagramm, L3 Implementierung, L4 Fehleranalyse, L5 Architekturentwurf |
+| ASM-01 | Praxisübungen je verfügbarer Stufe mit Ziel, Voraussetzungen, Setup, Zeit, Erfolgskriterien, Hinweisen, separater Lösung | L1 Einordnung, L2 Diagramm und Vorhersage, L3 Architekturentscheidung, L4 Implementierung, L5 Fehleranalyse |
 | ASM-02 | Interview- und Wissensfragen je Stufe, stabile IDs, erwartete Konzepte, Rubrik und Follow-ups | Antworten erst nach eigenem Versuch anzeigen |
 | ASM-03 | Adaptives Quiz nach bearbeiteten Levels, Wissenslücken, Zielprofil, Wiederholungen und Zeit | Neue Inhalte nur als explizite Diagnose; Fragen einzeln |
 | ASM-04 | Quick Quiz, Interview, Architecture Review, Troubleshooting, Hands-on, Flashcards | 5/15/30/60-min Sessions, adaptive Nachfragen |
@@ -97,3 +97,13 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-33 | Derive the problem before introducing the solution | Labeled minimal baseline, intended result, actual failure, simplest correction, remaining limit and reason for the next mechanism. Do not invent a failure or claim every newer option is better. |
 | DID-34 | Real depth for essential concepts | Each selected technology has level-appropriate mechanism, actors, concrete input/action/result, failure or limitation, alternatives and check. Level 2 includes technical sequence/data and lifecycle; runnable and production depth are separate. No claim of depth from a glossary row. |
 | DID-35 | Depth and coverage gate | Plan names current-level essentials and recognition/deferred items. Review evidence maps each essential to a real section, mechanism, worked example/result and failure/limit. Missing coverage blocks READY; comparisons use a consistent scenario. Do not require exhaustive deep dives. |
+
+## Lesson recipe requirements (DID-36–39, Learning Design v3)
+
+| ID | Requirement | Acceptance |
+|---|---|---|
+| DID-36 | Fixed lesson recipe and step shape | Each theory level page has What it is, Overview (map diagram and numbered path), 3 to 6 steps, Putting it together, Check your understanding, Next steps, Sources. Each step has a question title, one-sentence key idea, short explanation, one visual, one concrete example and one quick check. Key ideas alone tell the story. |
+| DID-37 | Hard readability limits | Level 1 core prose at most 1,500 words, Level 2 to 5 at most 2,500; sentences at most 20 words; at most 2 new terms per step and 10 per Level 1 page; no unused acronyms; diagrams at most 7 nodes; at most one warning box per step. Review records the counts. |
+| DID-38 | No known anti-patterns | No caveat overload, no term before its definition, no passing acronyms, no deeper-level material at Level 1, no repeated generic diagrams, no unconnected definition blocks (LEARNING_DESIGN.md section 4). |
+| DID-39 | Varied check questions | 5 to 8 hidden-answer questions per level page mixing recall, explain, predict, spot the mistake and transfer; every key idea tested; answers follow from the page. |
+| DID-40 | Branching level path with Decide after Trace | Level names, guiding questions, can-do outcomes and check types as in LEARNING_DESIGN.md section 7. Decide (Level 3) needs only Trace (Level 2); Build (4) and Operate (5) are an optional branch chosen per topic. Level 3 uses the Decide recipe with a decision map, decision guide, example ADR and scenario questions. |

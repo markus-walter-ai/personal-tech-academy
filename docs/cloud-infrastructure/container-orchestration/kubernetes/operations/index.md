@@ -19,7 +19,7 @@ The arrows show a possible incident response sequence. A mitigation reduces impa
 
 Plan spare capacity and safe updates. A Horizontal Pod Autoscaler changes a replica count based on metrics. It does not create Nodes by itself. A PodDisruptionBudget limits certain voluntary evictions, not every failure.
 
-Read the worked incident and scaling calculation in [Level 4](../levels/04-production/index.md).
+Read the worked incident and scaling calculation in [Level 5](../levels/05-operate/index.md).
 
 This subtopic is an overview. Its separate five-level curriculum is not yet available.
 

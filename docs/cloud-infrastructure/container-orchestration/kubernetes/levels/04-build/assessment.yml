@@ -1,0 +1,44 @@
+[
+  {
+    "id": "kubernetes-l4-quiz-1",
+    "topic_id": "kubernetes",
+    "level": 4,
+    "type": "quiz",
+    "competency": "implementation",
+    "question": "Which probe controls readiness for normal Service traffic?",
+    "expected_concepts": [
+      {
+        "concept": "Readiness",
+        "points": 2
+      },
+      {
+        "concept": "Liveness has a different purpose",
+        "points": 1
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-1.md"
+  },
+  {
+    "id": "kubernetes-l4-quiz-2",
+    "topic_id": "kubernetes",
+    "level": 4,
+    "type": "quiz",
+    "competency": "theory",
+    "question": "Why must you not commit a Base64-encoded real Secret to Git?",
+    "expected_concepts": [
+      {
+        "concept": "Base64 is reversible",
+        "points": 2
+      },
+      {
+        "concept": "Secret management is necessary",
+        "points": 1
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-2.md"
+  }
+]

@@ -5,7 +5,7 @@ title: Learn the basics
 priority: P1
 status: backlog
 minutes: 30
-content_path: docs/example/levels/01-awareness/index.md
+content_path: docs/example/levels/01-understand/index.md
 exercise_ids: [example-l1-exercise]
 question_ids: [example-l1-interview]
 depends_on: []

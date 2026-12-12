@@ -16,8 +16,11 @@ import networkx as nx
 import yaml
 from jsonschema import Draft202012Validator
 
-LEVELS = {1: "Awareness", 2: "Understanding", 3: "Implementation",
-          4: "Production", 5: "Expertise"}
+# Folder names are levels/NN-<name>. LEARNING_DESIGN.md v3, section 7.
+LEVELS = {1: "Understand", 2: "Trace", 3: "Decide", 4: "Build", 5: "Operate"}
+LABELS = LEVELS
+# After Trace the path branches: Decide (3) needs only Trace; Build (4) -> Operate (5) is optional.
+LEVEL_PARENT = {1: None, 2: 1, 3: 2, 4: 2, 5: 4}
 ASSETS = {"exercises.yml": "exercise", "interview-questions.yml": "question",
           "assessment.yml": "question"}
 
@@ -131,8 +134,10 @@ def scan(docs, schemas):
             raise KnowledgeError(f"Duplicate topic ID: {topic.id}")
         require_file(docs / topic.page)
         levels = data["available_levels"]
-        if sorted(levels) != list(range(1, len(levels) + 1)):
-            raise KnowledgeError(f"{topic.id}: available levels must be cumulative from 1")
+        if len(set(levels)) != len(levels) or any(
+                LEVEL_PARENT[n] is not None and LEVEL_PARENT[n] not in levels for n in levels):
+            raise KnowledgeError(f"{topic.id}: available levels must be cumulative along the "
+                                 "learning path (1 -> 2 -> 3, and 2 -> 4 -> 5)")
         topics[topic.id] = topic
         level_root = docs / topic.directory / "levels"
         declared = {topic.level_dir(n).name for n in levels}
@@ -183,8 +188,8 @@ def build_graph(topics):
         hierarchy.add_node(tid)
         for level in LEVELS:
             learning.add_node((tid, level))
-            if level > 1:
-                learning.add_edge((tid, level - 1), (tid, level))
+            if LEVEL_PARENT[level] is not None:
+                learning.add_edge((tid, LEVEL_PARENT[level]), (tid, level))
 
     def edge(source, target, relation, **attrs):
         if target not in topics:
@@ -232,7 +237,7 @@ def append_page(stage, page, lines):
 
 
 def label_level(topic, level):
-    return f"Level {level} – {LEVELS[level]}"
+    return f"Level {level} – {LABELS[level]}"
 
 
 def breadcrumb(k, topic, source):
@@ -294,10 +299,13 @@ def level_overview(k, topic, level):
     lines = ["## Learning navigation", "", breadcrumb(k, topic, page), "",
              *level_links(topic, page), "", "### Learning prerequisites", "",
              *prerequisites(k, topic, page, level)]
-    if level > 1:
-        lines += ["", link(page, topic.level_dir(level - 1) / "index.md", "Previous level")]
-    if level + 1 in topic.data["available_levels"]:
-        lines += ["", link(page, topic.level_dir(level + 1) / "index.md", "Next level")]
+    parent = LEVEL_PARENT[level]
+    if parent is not None:
+        lines += ["", link(page, topic.level_dir(parent) / "index.md", "Previous level")]
+    for child in sorted(n for n, p in LEVEL_PARENT.items() if p == level):
+        if child in topic.data["available_levels"]:
+            lines += ["", link(page, topic.level_dir(child) / "index.md",
+                               f"Next: {label_level(topic, child)}")]
     return lines
 
 

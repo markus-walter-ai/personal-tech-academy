@@ -29,13 +29,13 @@ Start with Level 1 if M2M authentication is new to you. You do not need to under
 
 | Read | What you will understand | Suggested time |
 | --- | --- | --- |
-| [Level 1 — Awareness](levels/01-awareness/index.md) | The landscape and one complete access-token example | 20–30 min |
-| [Level 2 — Understanding](levels/02-understanding/index.md) | Token formats, validation, proof of possession and decision criteria | 25–40 min |
-| [Level 3 — Implementation](levels/03-implementation/index.md) | Test a protected Python API on your computer | 45–60 min |
+| [Level 1 — Understand](levels/01-understand/index.md) | The landscape and one complete access-token example | 20–30 min |
+| [Level 2 — Trace](levels/02-trace/index.md) | Token formats, validation, proof of possession and decision criteria | 25–40 min |
+| [Level 4 — Build](levels/04-build/index.md) | Test a protected Python API on your computer | 45–60 min |
 
-For lookup rather than sequential reading: [Authentication catalogue](levels/02-understanding/units/authentication-catalogue.md) (older and modern methods, token types, anti-patterns). Optional [real Keycloak integration](levels/03-implementation/units/keycloak-integration.md).
+For lookup rather than sequential reading: [Authentication catalogue](levels/02-trace/units/authentication-catalogue.md) (older and modern methods, token types, anti-patterns). Optional [real Keycloak integration](levels/04-build/units/keycloak-integration.md).
 
-Level 4 (Production) and Level 5 (Expertise) are planned, not available. No AWS account or Docker is needed for the main reading path or first lab.
+Level 3 (Decide) and Level 5 (Operate) are planned, not available. No AWS account or Docker is needed for the main reading path or first lab.
 
 ## Technology map: what to learn in depth
 
@@ -49,7 +49,7 @@ Start with the five essential learning chapters below. They were selected for ba
 | [Mutual TLS and certificates](mutual-tls/index.md) | Trust chains, handshake, key proof, certificate lifecycle | Levels 1–2 |
 | [Workload identity and federation](workload-identity/index.md) | Platform-managed temporary credentials, AWS IAM/STS and Kubernetes identity | Levels 1–2 |
 
-For the first implementation, use the existing [M2M Level 3 Python lab](levels/03-implementation/index.md). These five chapters teach the mechanisms in detail; independent runnable labs for each are not yet available.
+For the first implementation, use the existing [M2M Level 4 Python lab](levels/04-build/index.md). These five chapters teach the mechanisms in detail; independent runnable labs for each are not yet available.
 
 ### Compare the same requirement
 
@@ -68,8 +68,8 @@ A signed JWT can be the OAuth access token. A platform-issued credential can obt
 
 | Area | Methods and terms | Depth in this course |
 | --- | --- | --- |
-| Legacy and enterprise | Digest, Kerberos, NTLM, SAML, OAuth 1.0, SASL/SCRAM, SSH | [Catalogue](levels/02-understanding/units/authentication-catalogue.md), recognition |
-| Token types | ID token, refresh token, client assertion, device code, authorization code | [Catalogue](levels/02-understanding/units/authentication-catalogue.md), recognition; OAuth and token chapters cover the essential distinctions |
+| Legacy and enterprise | Digest, Kerberos, NTLM, SAML, OAuth 1.0, SASL/SCRAM, SSH | [Catalogue](levels/02-trace/units/authentication-catalogue.md), recognition |
+| Token types | ID token, refresh token, client assertion, device code, authorization code | [Catalogue](levels/02-trace/units/authentication-catalogue.md), recognition; OAuth and token chapters cover the essential distinctions |
 | Additional key proof | DPoP, HMAC, HTTP Message Signatures, private_key_jwt | Catalogue; DPoP mechanism and private_key_jwt comparison in essential chapters |
 | Other runtime and provider identities | SPIFFE/SPIRE, CI OIDC, presigned URLs | Catalogue; workload chapter covers federation, ECS and Kubernetes |
 

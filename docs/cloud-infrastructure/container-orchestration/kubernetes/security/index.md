@@ -25,7 +25,7 @@ flowchart TD
 
 The top arrow shows management access. The lower path shows application access. A namespace separates object names. It does not create a complete security boundary.
 
-Read [Level 4](../levels/04-production/index.md) for operational controls and [Level 5](../levels/05-expertise/index.md) for trust boundaries.
+Read [Level 5](../levels/05-operate/index.md) for operational controls and [Level 3](../levels/03-decide/index.md) for trust boundaries.
 
 This subtopic is an overview. Its separate five-level curriculum is not yet available.
 

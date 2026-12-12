@@ -6,7 +6,7 @@ Use the fictional Order Service throughout the course. NGINX is a small temporar
 
 ## Learning path
 
-Read [Level 1](levels/01-awareness/index.md) first. Then study [Level 2](levels/02-understanding/index.md) for the management and network paths. Use [Level 3](levels/03-implementation/index.md) to deploy and verify a workload. Study [Level 4](levels/04-production/index.md) for incident response. Use [Level 5](levels/05-expertise/index.md) for design decisions.
+Read [Level 1](levels/01-understand/index.md) first. Then study [Level 2](levels/02-trace/index.md) for the management and network paths. Use [Level 4](levels/04-build/index.md) to deploy and verify a workload. Study [Level 5](levels/05-operate/index.md) for incident response. Use [Level 3](levels/03-decide/index.md) for design decisions.
 
 Choose one or two sections per day. Use the optional units and assessment questions to check understanding. Use the practical starter course and lab when you have a safe test environment.
 

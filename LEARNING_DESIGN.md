@@ -1,122 +1,208 @@
-# Learning Design v2
+# Learning Design v3
 
-## Zweck und Zielgruppe
-Die Academy ist ein Selbstlernkurs, keine bloße Enzyklopädie. Zielgruppe sind technisch erfahrene Menschen, die eine konkrete Technologie noch nicht sicher beherrschen. Allgemeines Programmierwissen ist hilfreich, Fachwissen zum neuen Thema wird nicht unterstellt. Ein Lernender soll verstehen, warum eine Komponente existiert, wie sie funktioniert und wie er eine Aussage überprüft. Vollständige Fragefreiheit ist nicht garantierbar; vorhersehbare Verständnislücken sollen systematisch geschlossen werden.
+**v3 replaces all v2.x text.** It keeps what worked (orientation first, levels, reference system, generic before AWS, pre-commit review) and adds one fixed lesson recipe with hard limits. The DID IDs in REQUIREMENTS.md stay valid. If an older skill, template or note conflicts with this file, this file wins.
 
-## Drei getrennte Dimensionen
-- Topic-Hierarchie: fachliche Heimat im Knowledge Graph.
-- Level 1–5: kumulative Tiefe (Awareness, Understanding, Implementation, Production, Expertise).
-- Learning Unit: kleine sequenzielle Unterrichtseinheit innerhalb eines Levels. Eine Unit ist kein neuer Knowledge Node. Sie hat einen stabilen Dateinamen/ID und explizite Navigation. Unit-IDs können später von Aufgaben und Assessments referenziert werden.
+Why v3: the v2 rules were correct but abstract. Agents followed them literally and produced dense pages: many caveats, terms used before they were explained, too many technologies at Level 1, and repeated generic diagrams. v3 tells the author exactly what a lesson looks like.
 
-## Entwurf vor Recherche
-1. Definiere beobachtbare Fähigkeiten am Ende des Levels. Wähle die Zielgruppe und diagnostiziere Vorwissen, ohne es zu erfinden.
-2. Erstelle eine Begriffs- und Abhängigkeitsliste: Welche Frage entsteht zuerst? Welche Begriffe sind dafür notwendig? Ordne Einheiten so, dass jede Erklärung auf bereits eingeführtem Wissen aufbaut.
-3. Verwende ein konkretes Problem aus dem [Order-Service-Referenzsystem](docs/reference-system/index.md). Neue Technologien kommen erst hinzu, wenn ein Bedarf entstanden ist.
-4. Recherchiere Primärquellen, vermerke URL, Abrufdatum und bei versionsabhängigen Aussagen die Version. Keine unüberprüften Behauptungen als Fakten.
-5. Lege für jedes Ziel mindestens einen Abruf- oder Transfercheck fest. Aufwand realistisch schätzen, Pausen ermöglichen.
+## 1. The learner
 
-## Einheit
-Verwende templates/unit/index.md. In 10–30 Minuten typischerweise ein Hauptkonzept, mit einer klaren Frage. Einstieg: Problem und Ausgangszustand. Danach Intuition, präzise Definition, schrittweiser Ablauf, Beispiel mit konkreten Zahlen/Objekten, Diagramm falls hilfreich, Abgrenzung, typische Fragen und Fehlerbilder. Definiere Begriffe bei erster Verwendung. Kleine Übungen sind auch ohne Rechner möglich; Lösung nach Versuch anzeigen. Beende mit Zusammenfassung, überprüfbarem Lernziel, Vor/Zurück und Überleitung. Keine künstliche Mindestwortzahl. Komplexe Konzepte aufteilen, nicht komprimieren.
+An experienced software developer or architect who is new to this technology. Busy. Often reads on a phone or tablet. Wants to understand the idea quickly, then go deeper step by step, then test himself.
 
-## Level-Einstieg
-Ein Level-Index ist ein selbstständig lesbares Lehrbuchkapitel mit tatsächlichem Fachinhalt. Er beginnt unmittelbar mit einer verständlichen Erklärung und führt ohne Pflichtnavigation bis zum Lernziel. Kursplan, Vorwissen-Links, Zeit, Übungen und Interview/Quiz unterstützen den Text, ersetzen ihn aber nicht. Die Wissensübersicht eines Topics bleibt separat. Einheiten liegen als Markdown unter levels/NN-name/units/; die bestehenden YAML-Records für Übungen/Fragen bleiben kanonisch. Kleine formative Checks stehen direkt in der Unit, Abschlussfragen behalten IDs/Rubriken. Für wiederverwendbare strukturierte Fragen künftig eine einzige Quelle und generierte Ansichten; bestehende Parallelseiten konsistent halten.
+The learner should finish every step thinking: "I understand this, and I can explain it."
 
-## Tiefe
-L1: Problem, Nutzen, mentale Modelle, Grenzen, einfache Zuordnung. L2: interne Komponenten, Schnittstellen, konkrete Zustände, Ursache-Wirkung, vollständiger Ablauf. L3: eigenständige Implementierung mit Setup, prüfbarem Ergebnis und Cleanup. L4: Störung, Diagnose, Evidenz, Mitigation und Verifikation. L5: Alternativen, Architekturentscheidung, Risiken, quantitative Annahmen und Tests. Vertiefung nur optional vorziehen.
+## 2. The lesson recipe
 
-## Durchgängige Architektur
-Referenzsystem ist ein fiktiver Order Service. Start mit einer HTTP-Anwendung, erweitere schrittweise: Container, Cluster, stabile Erreichbarkeit, Datenhaltung, Identity, Delivery, Telemetrie. Nur aktuell benötigte Bausteine im Diagramm zeigen. Geplante Komponenten und demonstrative Ersatzanwendungen markieren. Keine realen Arbeitgeberdaten. Keine zusätzliche Plattform nötig, um Theorie zu lesen.
+Every theory level page (`levels/NN-name/index.md`) follows this shape. Use `templates/level/index.md`.
 
-## Didactic Quality Gate
-Der Review ist unabhängig von der Autorrolle, soweit möglich; ein Selbstreview ersetzt keinen Lernertest. Prüfe jede Einheit gegen DID-01–15: Terminologie vor Gebrauch, lückenlose Kausalkette, Diagrammtexte, konsistente Beispielwerte, passende Quellen, erreichbare Links, Ziel-Check-Mapping, Lösungen, realistischer Aufwand. Dokumentiere konkrete Fundstellen und Korrekturen, fehlende Prüfungen und offene Fragen. Technische CI validiert Strukturen, nicht Verständnis. Human feedback remains important; never claim an unperformed learner test. Reviewed routine changes may merge after successful CI under the owner's standing authorization in AUTO_MERGE.md; do not bypass required reviews.
+| Part | Purpose | Shape |
+|---|---|---|
+| **What it is** | Answer "what is this and why should I care?" | 3 to 5 short sentences. Plain words, no acronyms, no fictional actors. Then a `Key idea` box with one sentence. |
+| **Overview** | Show the big picture before any detail | One overview diagram (at most 7 boxes). One sentence per box. Then "Your path through this lesson": the numbered steps with minutes. |
+| **Steps 1 to N** | Teach one idea per step | 3 to 6 steps. Each step uses the step shape below. |
+| **Putting it together** | Connect the steps | One end-to-end diagram and a "You can now" list (3 to 5 items). |
+| **Check your understanding** | Active recall and transfer | 5 to 8 questions with hidden answers. Mix the types in section 5. |
+| **Next steps** | Show where to go | Practice, quiz, interview files, next level, optional deep dives. |
+| **Sources** | Make claims checkable | Primary sources with date. Short. |
 
-## Feedback
-Nach jeder Einheit: Was konnte ich erklären? Wo musste ich suchen? Welche Begriffe oder Pfeile waren unklar? Nenne die Unit-ID und konkrete Stelle. Korrektur im Quelltext, nicht bloß mehr Umfang. Persönliche Ergebnisse privat halten. Die Academy misst nachgewiesene Kompetenz getrennt von gelesenen Seiten.
+Level 3 (Decide) uses **What you will decide** instead of **What it is** (see section 7). Level 4 (Build) uses **What you will build**; each step is a build step with command, expected output and cleanup.
 
-## Referenzen
-- [Kubernetes Level 1](docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md)
-- [Kubernetes Level 2](docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-understanding/index.md)
-- [Unit-Template](templates/unit/index.md)
+### The step shape
 
-## Ergänzung v2.1 – Praxisorientierter Einstieg für erfahrene Entwickler
-Trenne die Lernreise vom fachlichen Wissensbaum. Ein Topic mit Praxis-Einstieg zeigt zuerst einen einzigen primären Startlink, beobachtbares Ergebnis, Zeit und notwendige Umgebung. Die detaillierte Referenz bleibt verlinkt; vorhandene IDs und Inhalte bleiben erhalten. Erkläre allgemeine Softwaregrundlagen nur bei Bedarf. Für technische Tools zunächst eine kleine, sichere Aktion mit Beispielausgabe, dann die entstandene Frage erklären. Pro Schritt: Ziel, konkreter Befehl, erwartete Beobachtung, Erklärung, Fehlerhilfe und nächste Aktion. Biete bei Infrastruktur-Tools möglichst einen optionalen Browser- oder Lesepfad an. Ein Playground darf nicht mit einem echten eigenen Cluster verwechselt werden. Vor schreibenden Befehlen Kontext und Namespace absichern; Cleanup erklären. Keine neue Engine oder UI allein für diese Lernreise. Ein Pilot aus drei Lektionen muss durch tatsächliches Lernfeedback evaluiert werden, bevor er auf weitere Themen übertragen wird.
+Every step has the same five parts, in this order:
 
-## Ergänzung v2.2 – Content first, Navigation second
-Die Auswahl eines Levels muss bereits das fachliche Lernen ermöglichen. Ein Inhaltsverzeichnis, eine Liste von Lernzielen, ein Link auf eine Unit oder ein optionales Praxis-Tutorial allein ist kein vollständiges Level. Schreibe pro Level eine zusammenhängende Kernerklärung, die direkt auf der Level-Seite sichtbar ist: Definition, Problem, schrittweise Herleitung, konkrete Beispiele, Diagramme, Grenzen und Fragen mit Antworten. Erkläre jede für das Ziel notwendige Aussage auf dieser Seite. Units vertiefen, üben oder liefern zusätzliche Beispiele; sie bleiben optional für das Verständnis des Kerntexts. Vermeide identische Textkopien und nutze vorhandene Inhalte als Basis einer eigenständigen Synthese. Das gilt auch für Level 2–5 und andere Technologien. Lesepfad und Hands-on-Pfad ergänzen sich; Installation ist keine Voraussetzung für das Verstehen. Ein kurzer Einstiegsabsatz muss bereits einen fachlichen Erkenntnisgewinn liefern. Prüfe im Review die tatsächliche Einstiegsseite ohne Links anzuklicken und ohne die generierte Navigation mitzuzählen. Erhalte bestehende IDs und URLs. Keine Engine-Erweiterung erforderlich.
+1. **Title as a question.** Example: "Why is a shared secret not enough?"
+2. **Key idea.** One sentence in a `!!! tip "Key idea"` box. A reader who reads only the key ideas must get the full story of the lesson.
+3. **Explanation.** At most 150 words of plain prose. Introduce at most 2 new terms, each in a definition box directly before its first use.
+4. **One visual and one small example.** A diagram or a compact table, plus a concrete example with real values (a request, 3 to 10 lines of code or config, or a short scenario). Explain the visual in one or two sentences under it.
+5. **Quick check.** One collapsible question (`??? question`) with a short answer.
 
-## Version 2.3 – Simple English and definitions
-English is the default for all new or revised learning material. Apply [WRITING_STANDARD.md](WRITING_STANDARD.md) and DID-20–23. Use short sentences, one main idea at a time and consistent technical names. The style draws on ASD-STE100 but does not claim formal compliance. Do not reduce the learning objectives or omit important limits. Explain each new core technical term in a visible definition box at its first substantial use. Use templates/unit/definition.md. Give a concrete example where it helps. Keep the main level page self-contained and use optional units for depth. All changes to the teaching approach must also update applicable skills and templates. Migrate legacy pages incrementally; English navigation alone is not a translated course.
+Optional: one `!!! warning` box for the single most important limit or pitfall of this step. Never more than one.
 
-## Version 2.4 – Visual and interactive learning
-Follow [VISUAL_DESIGN.md](VISUAL_DESIGN.md) and DID-24–25. The level page is still a complete chapter. Use diagrams, definition boxes, short sections and clear typography to support reading. Use interactive examples for state changes and calculations when they add value. The explanation and static worked example must remain available without JavaScript. Keep the presentation layer separate from the knowledge model. Reuse native Zensical features and reviewed widget implementations. Do not generate decorative widgets or mandatory extra navigation.
+## 3. Hard limits
 
-## Version 2.5 – Generic concept and concrete implementation
-Apply DID-26 to architecture principles, patterns and relevant distributed-system concepts. Teach the vendor-neutral problem and solution first. Then show an AWS example directly after the generic example. Reuse the same Order Service scenario, data and failure where possible. AWS is the default concrete cloud mapping for this learning path, not a universal recommendation. Do not force a mapping onto a concept that has no useful AWS equivalent.
+Treat a broken limit as a blocking review finding.
 
-Use [the concrete example template](templates/unit/concrete-technology-example.md). Explain the role of each service before its diagram. Trace the operation and the failure. State why the service fits, what the application must still implement, and one trade-off. Separate a conceptual example from a runnable lab. Link the official AWS service documentation or Well-Architected guidance, with retrieval date and version when applicable. Keep the generic reading path complete and the provider example optional for a reader who wants only theory. When the Academy has a canonical service chapter, link it instead of duplicating its full explanation. Do not invent a missing topic or link.
+| Rule | Limit |
+|---|---|
+| Core reading path, Level 1 | at most 1,500 words of prose (code and tables not counted) |
+| Core reading path, Level 2 to 5 | at most 2,500 words; split into units when more is needed |
+| Sentence length | target 15 words, at most 20 |
+| Paragraph length | at most 4 sentences |
+| New terms per step | at most 2 |
+| New terms per Level 1 page | at most 10 |
+| Acronyms | expand at first use; if used only once, write the full words and drop the acronym |
+| Forward references | none: never use a term that is explained later |
+| Caveats | at most one warning box per step; one example label per page (see 4.1) |
+| Diagram size | at most 7 nodes, labels at most 4 words |
+| Provider detail (AWS) at Level 1 | at most one short optional box at the end, no configuration |
+| Check questions | every step's key idea is tested at least once in "Check your understanding" |
 
-The reference implementation begins with ECS on Fargate, an Application Load Balancer and RDS for PostgreSQL. Add an outbox, SQS and SES only when a scenario needs them. Mark alternative architectures explicitly. New cloud deployments, costs, and operational guarantees require separate evidence and approval. Review checks every relevant principle for the paired example or an explicit exception.
+## 4. Anti-patterns with real before/after examples
 
-## Version 2.6 – Instructional diagram fidelity
-Apply DID-27 and VISUAL_DESIGN.md. Plan the question each diagram answers. Prefer a curated SVG for before/after comparisons and key system diagrams that need precise placement. Use Mermaid for simple flows, sequences and graphs where automatic layout is clear. Use the diagram templates; no new renderer or arbitrary executable SVG content. Preserve the same scenario, actor names and arrow semantics across generic and AWS examples. Provide a visible caption, meaningful alternative text, and a complete written explanation. Review the rendered result, not only the source. Automated structural checks cannot prove layout quality.
+These examples come from earlier Academy pages. Do not repeat them.
 
-## Version 2.7 – Learner-first pre-commit verification
-Apply DID-28 and RES-10 before committing learning content, not only during the PR review. Use the `verify-learning-content` skill as the final reviewer after the author and specialized reviews. Read the resulting chapter as an experienced developer who is new to the topic. Do not rely on the author's intention or a link directory. Explain the mechanism back from the text alone, then attempt the smallest worked example and one transfer question. A minimal example has a clear initial state, concrete input, action, observable output and explanation; include a contrast or failure where useful. For runnable examples include the command or code, expected output, prerequisites and safe cleanup as relevant. For conceptual examples a small scenario or diagram is sufficient; do not force runnable code into awareness-level material.
+### 4.1 Caveat overload
 
-Check the actual diagrams, their labels and arrows, the order of terms, progressive disclosure and generic/AWS mappings where relevant. Identify precise blocking findings. Repair them before committing, then reread the entire affected section in context and repeat the check. The default budget is one initial review and two repair/review rounds; a remaining blocker stops commit and push. Record final evidence and file identity using LEARNING_VERIFICATION.md and the receipt template. Do not replace evidence with a numerical readability score or diagram count. Source/structural checks, rendered browser checks, execution and a real learner test are different kinds of evidence. A review receipt is an author/reviewer declaration; CI verifies its coverage and freshness, not its truthfulness. Prefer a separate reviewer context; self-review is a disclosed fallback.
+Before: "This is a fictional example, not a production design." ... "This is an illustrative header, not a usable credential." ... "This is a trade-off, not an automatic security guarantee." ... "This is a conceptual mapping, not a deployed system."
 
-## Version 2.8 — Orientation before examples
+After: label the example **once** where it starts ("Example: two services in a fictional online shop"). Put real limits in the step's single warning box. Placeholders like `EXAMPLE_TOKEN` explain themselves.
 
-**This section takes precedence over earlier problem-first wording in v2.1–2.7.** Content-first means an immediately useful answer to the topic, not an unexplained scenario. A topic entry and each theory level must first answer the learner's question at the appropriate depth. A fictional example is a teaching device, not the definition of the topic.
+### 4.2 Term before definition
 
-### The first three minutes
+Before: Step 2 says "issue a limited credential, a token", and "access token" is only defined three sections later.
 
-1. **What it is:** give a direct, vendor-neutral definition in familiar words. Explain why the topic exists and where it appears in real systems. Start without fictional actors, case-specific data, commands or unexplained acronyms.
-2. **Overview:** show the small set of important approaches, parts or dimensions and what distinguishes them. Give each a one-line meaning before listing specific technologies. Mark names for recognition only when their details are deferred. Explain overlap and boundaries. A table of contents or a flat glossary is not a concept map. For a narrow tool, use a map of its core components or workflow instead of inventing competing approaches.
-3. **Reading path:** identify the first useful goal, what knowledge is assumed and what can be skipped. Use a short core reading estimate; separate the time for optional material. No need to memorize a catalogue.
+After: the definition box for "Access token" stands directly before the first sentence that needs it.
 
-The topic overview should be useful by itself in about three minutes. The first core lesson should deliver one complete mental model and worked example in a short session. Times are design targets, not measured promises.
+### 4.3 Passing acronyms and names
 
-### From overview to detail
+Before: one paragraph introduces ECS, IAM, AWS Signature Version 4 (SigV4) and API Gateway at once, at Level 1.
 
-Use question-shaped section titles. Introduce the smallest necessary set of terms. Then label the example explicitly: fictional/conceptual or runnable, its purpose, each actor and the initial state. Explain the mechanism in plain prose and only then show the diagram, request, code or detailed configuration. Give an observable result, one contrast and an immediate check. A definition box is not a substitute for connecting ideas.
+After: Level 1 names at most one provider mechanism, in the optional box at the end. The rest moves to Level 2 or a deep dive.
 
-Use two reading modes: a guided core path and an optional lookup reference. Keep every level's essential teaching, checks and assessed outcomes on its index. Move exhaustive taxonomies, legacy comparisons, secondary cases, provider configuration and extended labs to clearly labeled optional units when they interrupt the path. Do not lose valid existing knowledge. Link directly to the reference section or page, with a way back. An optional AWS mapping still follows its corresponding generic explanation (DID-26); mark it optional and keep the generic narrative complete without it. A brief mapping can remain inline.
+### 4.4 Everything at once
 
-At Level 3, start with **What you will build**, then **Overview**: a small build plan, result, prerequisites, setup boundaries. Explicitly label the lab and introduce its actors before code. The optional practice-first route may lead quickly to a safe action, but it does not skip orientation.
+Before: Level 1 of M2M authentication teaches API keys, OAuth Client Credentials, Bearer, JWT, opaque tokens, refresh tokens, mTLS, platform identity, Cognito, API Gateway, ECS task roles and SigV4.
 
-### Cold-start review
+After: Level 1 teaches the core mental model (identity, permission, secret, token, alternatives) and names the rest as "you will meet this in Level 2".
 
-Before reading beyond the overview, the verifier must act as a new learner opening that page directly. Answer from the actual prefix only: What is this? Why do I need it? What are the main families or parts and how are they related? What should I read first? Identify the first unintroduced concept or unexplained actor. Do not use knowledge from later sections or from the author's intended answer. If the prefix cannot support these answers, return NEEDS_REVISION. Only then read the whole page and perform the existing technical and didactic review. Record concrete prefix evidence, the first example introduction, and a core-vs-reference separation finding in the existing receipt. Heading presence is a structural proxy only.
+### 4.5 Generic diagrams
 
-### Regression example
+Before: four flowcharts with the same shape: "Application → Service → OK? → yes/no".
 
-Unacceptable opening: "The Billing Service must read order 42 from the Order Service." This assumes a scenario before defining the subject. Better: "Machine-to-machine authentication lets software prove its identity to another system without a human signing in." Explain why and map shared secrets, tokens, key proof and platform identity. Then label the fictional Order Service example and introduce its actors. See templates/unit/learning-entry.md. Treat this as a reusable design pattern, not a requirement to use authentication categories in other topics.
+After: each diagram answers a different question, stated in its caption. Example: "Which credential goes where?" is a sequence diagram with two requests.
 
-## Version 2.9 — Essential depth, not encyclopedic depth
+### 4.6 Definitions without connection
 
-The orientation-first contract v2.8 remains in effect. Breadth and depth are separate design decisions. A learner needs a meaningful technology map, but does not need a full course for every historic or proprietary mechanism.
+Before: three definition boxes in a row, then a table.
 
-### Design the scope before authoring
+After: definition boxes sit inside the step that needs them, at most two per step, and the prose explains how the terms relate.
 
-Use map-technology-landscape and design-learning-progression. Identify the main families, important components, distinct dimensions and their overlaps. Inspect the existing graph before choosing canonical nodes. Classify each meaningful item as:
+## 5. Check questions
 
-- Essential: required for the learner's current goal and level. Teach it with a mechanism, worked result, failure/limit and check.
-- Recognition: a name, plain meaning, typical use and important boundary; no mandatory deep dive.
-- Deferred: relevant but outside this level or request. State what is planned rather than claiming coverage.
+Questions test understanding, not memory of phrases. Use a mix:
 
-Select a small essential set (normally one to six learning objectives for a level). Explain the choice using learning goals, practical relevance, prerequisite value and conceptual coverage, not claimed popularity without evidence. A narrow technology need not invent alternatives. Deep dives for independent, reusable technologies belong in their canonical topic, with links from broader topics. Reuse an existing topic; do not duplicate it under every family. Use the existing five levels and stable paths. Never mark levels available before their teaching, assessment and solution files exist.
+- **Recall:** "What is the difference between X and Y?"
+- **Explain:** "Why does X need Y?"
+- **Predict:** "What happens when ...?" (with a concrete input)
+- **Spot the mistake:** show a small wrong design or config and ask what is wrong.
+- **Transfer:** apply the idea to a slightly different situation.
 
-### Derive the problem, then the mechanism
+Rules: every answer follows from the page. Answers are hidden (`??? question`) and short (1 to 3 sentences). The YAML records (`assessment.yml`, `exercises.yml`, `interview-questions.yml`) stay canonical and keep their IDs. In-page questions may repeat their content in simpler form.
 
-After the orientation, show the smallest initial situation without the new technology. Name the intended result and demonstrate what goes wrong. Introduce the simplest reasonable correction; show its result and remaining limitation. Introduce another mechanism only when that limitation or changed requirement creates a reason. Do not frame modern technology as always safer or force artificial historical stages. Use the same fictional actors and operation for the contrast. For M2M, two callers send the same unprotected GET; a per-service key makes the receiver distinguish them; key distribution and copied keys motivate limited tokens and proof of possession; platform identity changes how credentials are sourced.
+## 6. Visuals
 
-### Technical deep dive
+- Mermaid is the default. Use a curated SVG (see VISUAL_DESIGN.md) only for key comparisons that need exact layout.
+- Each diagram answers one question. Write that question as the caption in italics directly under the diagram.
+- Use the same actor names in all diagrams and in the text.
+- Prefer these diagram types: overview map (`flowchart LR`), sequence (`sequenceDiagram`), before/after (two small flowcharts or one SVG), state (`stateDiagram-v2`), comparison table.
+- Introduce all boxes in the text before or directly after the diagram.
 
-Use templates/unit/technology-deep-dive.md. An essential Level 2 technology page explains purpose, prerequisites, actors and trust boundaries, exact sequence and data, validation and permission decisions, failure, lifecycle and a comparison with an alternative. Include a small conceptual example, diagram when useful, and a transfer check; add AWS mapping when relevant. Level 3 adds runnable implementation with evidence, Level 4 production diagnosis, Level 5 architecture decisions. Do not describe a conceptual HTTP example as an executed lab or claim production depth. A glossary/table row is recognition, not a deep dive. Avoid overlong required paths; place independent technology chapters behind navigable links, keeping parent-level outcomes self-contained.
+## 7. Levels and learning path
 
-### Coverage gate
+Each level answers one question and ends with something the learner can **do**. The levels are not a strict staircase. After Level 2 the path branches: an architect goes straight to **Decide**; **Build** and **Operate** are chosen per topic.
 
-The reviewer must trace each essential objective to the actual section, explain the mechanism and a concrete example result, and identify a meaningful failure or limit. Record a named coverage decision in structure/consistency evidence, not a count of mentions. Check that deferred depth is honestly labeled. A promised essential topic without teaching or a false deep-dive label requires revision. For comparisons use the same operation, comparable requirements and explicit assumptions. See DID-32–35.
+```mermaid
+flowchart LR
+    L0[0 Map] --> L1[1 Understand] --> L2[2 Trace]
+    L2 --> L3[3 Decide]
+    L2 --> L4[4 Build] --> L5[5 Operate]
+    L5 -.->|deepens| L3
+```
 
-The single-topic Level 1 pilot plans its own essential objectives and recognition items; it must not generate extra topics or higher levels automatically. Its existing planning and final-review calls carry the scope plan and evidence. No extra model call, new runtime or relaxed publication policy is required.
+| Level | Name (folder) | Guiding question | The learner can ... | Check question type |
+|---|---|---|---|---|
+| 0 | Map (topic page `index.md`) | What is it and where does it fit? | say in two sentences what it is for, and name the alternatives | none, or one orientation question |
+| 1 | Understand (`01-understand`) | How does it work in principle? | explain the mental model to a colleague at a whiteboard | explain, recall |
+| 2 | Trace (`02-trace`) | What exactly happens, also when it fails? | trace a flow step by step with real data and predict failures | predict with concrete input |
+| 3 | Decide (`03-decide`) | When do I use it, and when not? | justify an architecture decision with alternatives, trade-offs and risks | decide in a scenario and justify |
+| 4 | Build (`04-build`) | How do I use it? | set up a small working example with expected output and cleanup | task with expected result |
+| 5 | Operate (`05-operate`) | How do I keep it running? | diagnose failures, observe, secure, estimate cost | diagnose a given symptom |
+
+Rules:
+
+- **Level 0 is the topic page.** It holds the map, so Level 1 can focus on one mental model and does not repeat the overview.
+- **Prerequisites:** 1 needs 0, 2 needs 1, **3 needs 2**, 4 needs 2, 5 needs 4. The knowledge engine enforces this path (`available_levels` may be `[1, 2, 3]` or `[1, 2, 4]`).
+- **Decide has two depths.** The core of Level 3 needs only Level 2. If Level 5 exists, Level 3 adds an optional section "With operations experience": running cost, real failure patterns, team effort. Many architecture mistakes come from underestimating operations.
+- **Interview marker:** Level 2 prepares for "Explain how X works". Level 3 prepares for "How would you decide between X and Y?". State the matching interview question in each level's `interview-questions.yml`.
+- Do not pull deeper material into a lower level. Link it as "Next level" or "Optional deep dive".
+- Record IDs carry the level number (`<topic>-l3-...`). The renumbering on 2026-12-12 mapped old Level 3 to 4, old 4 to 5 and old 5 to 3.
+
+### Level 3 recipe: Decide
+
+Level 3 uses the same recipe with different content:
+
+| Part | Content |
+|---|---|
+| **What you will decide** | The decision in one sentence, for example "Token, mTLS or platform identity for service-to-service calls?" Plus a key-idea box. |
+| **Overview** | A decision map: the options and the 3 to 5 criteria that separate them. Numbered path. |
+| **Steps** | One step per criterion or option: when it fits, when not, cost and risk, with a small scenario. Same step shape (key idea, visual, example, quick check). |
+| **Putting it together** | A decision guide (table or flowchart) and a short example ADR (context, options, decision, consequences). |
+| **Check your understanding** | 5 to 8 scenario questions: "Team X has constraints Y. What do you choose and why?" Answers name the option and the deciding trade-off. |
+
+The learner's own goals choose the branch. See `target_path` in `profile/learning-goals.yml`.
+
+## 8. Scope before writing
+
+Before writing, list the candidate ideas and sort them:
+
+- **Essential:** taught in a step with key idea, visual, example and check.
+- **Recognition:** named once with a one-line meaning, often in the overview or "Next steps".
+- **Deferred:** belongs to a later level or another topic.
+
+A Level 1 page has 3 to 6 essentials. If you find more, move them down.
+
+## 9. Examples and the reference system
+
+Use the fictional Order Service (`docs/reference-system/index.md`) when it fits. Keep the same actors and values through the whole page. For architecture concepts show the generic example first, then the AWS example (DID-26). At Level 1 the AWS part is optional and short.
+
+## 10. Review
+
+Run the existing gate (verify-learning-content, receipt, CI). In addition, check the page with these three tests:
+
+1. **Key idea test:** read only the `Key idea` boxes in order. Do they tell the whole story?
+2. **Cold-start test:** read only "What it is" and "Overview". Can you say what it is, why it matters, the main parts and the next step?
+3. **Limits test:** check every limit in section 3. Count words, terms per step and warning boxes.
+
+Report what you counted. A self-review is not a learner test; never claim one.
+
+## 11. Feedback
+
+After a lesson the learner notes: which step was unclear, which term or arrow confused him, which question he could not answer. Fix the source text. Do not only add more text.
+
+## Mapping to requirement IDs
+
+| v3 section | Requirement IDs |
+|---|---|
+| 2 Recipe, step shape | DID-01–03, DID-18–19, DID-29, DID-36 |
+| 3 Hard limits | DID-21, DID-37 |
+| 4 Anti-patterns | DID-04, DID-07, DID-38 |
+| 5 Check questions | DID-08–10, DID-39 |
+| 6 Visuals | DID-06, DID-24, DID-27 |
+| 7 Levels and path | KNO-03, DID-40 |
+| 8 Scope | DID-30, DID-32–35 |
+| 9 Examples | DID-05, DID-26, DID-33 |
+| 10 Review | DID-11, DID-15, DID-28, DID-31 |
+
+## Reference lesson
+
+[M2M Authentication Level 1](docs/security/iam/m2m-auth/levels/01-understand/index.md) is the reference implementation of this recipe.

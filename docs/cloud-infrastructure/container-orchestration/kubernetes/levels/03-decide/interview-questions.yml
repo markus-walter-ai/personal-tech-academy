@@ -1,0 +1,52 @@
+[
+  {
+    "id": "kubernetes-l3-interview-1",
+    "topic_id": "kubernetes",
+    "level": 3,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "When would you use multiple clusters instead of namespaces?",
+    "expected_concepts": [
+      {
+        "concept": "Trust boundary and blast radius",
+        "points": 2
+      },
+      {
+        "concept": "Cost and complexity",
+        "points": 2
+      },
+      {
+        "concept": "Justified decision",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-1.md"
+  },
+  {
+    "id": "kubernetes-l3-interview-2",
+    "topic_id": "kubernetes",
+    "level": 3,
+    "type": "interview",
+    "competency": "architecture",
+    "question": "How would you design disaster recovery for a Kubernetes application?",
+    "expected_concepts": [
+      {
+        "concept": "RTO and RPO",
+        "points": 2
+      },
+      {
+        "concept": "Cluster state and application data",
+        "points": 2
+      },
+      {
+        "concept": "Restore tests",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-2.md"
+  }
+]

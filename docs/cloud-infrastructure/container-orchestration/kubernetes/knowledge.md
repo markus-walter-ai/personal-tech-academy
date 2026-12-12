@@ -6,11 +6,11 @@ Use the five chapters as a continuous learning path. Each chapter contains the m
 
 | Level | What you will learn |
 |---|---|
-| [1 – Awareness](levels/01-awareness/index.md) | Why Kubernetes exists and what the main objects do |
-| [2 – Understanding](levels/02-understanding/index.md) | How the API, controllers, scheduler, kubelet and network cooperate |
-| [3 – Implementation](levels/03-implementation/index.md) | Deploy, test, scale and update an application |
-| [4 – Production](levels/04-production/index.md) | Diagnose incidents, plan capacity and protect workloads |
-| [5 – Expertise](levels/05-expertise/index.md) | Design and evaluate an enterprise platform |
+| [1 – Understand](levels/01-understand/index.md) | Why Kubernetes exists and what the main objects do |
+| [2 – Trace](levels/02-trace/index.md) | How the API, controllers, scheduler, kubelet and network cooperate |
+| [3 – Decide](levels/03-decide/index.md) | Design and evaluate an enterprise platform |
+| [4 – Build](levels/04-build/index.md) | Deploy, test, scale and update an application |
+| [5 – Operate](levels/05-operate/index.md) | Diagnose incidents, plan capacity and protect workloads |
 
 ## Architecture
 

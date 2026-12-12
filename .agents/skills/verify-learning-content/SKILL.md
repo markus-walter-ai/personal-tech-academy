@@ -39,8 +39,18 @@ CI validates the report structure and file identity, not comprehension. Never fa
 
 ## Mandatory cold-start gate (DID-29–31)
 
-Read only the actual topic/level opening through its concept overview and reading path, before the first worked example. Answer these questions without using the remaining lesson or prior technical knowledge: what is the topic, why is it needed, what main approaches or parts exist and how do they differ, what should I read first? For Level 3, answer what will be built, what is simulated, what the steps are, and what result to expect. State the actual prefix passages supporting the answers. If the opening starts with an unexplained example, has only navigation or a jargon list, or leaves the reader unable to answer, return NEEDS_REVISION. Then read the full lesson and assess the eight existing dimensions. Locate the example label and first introduction of each actor. Check essential outcomes against the core alone and distinguish lookup material. Record prefix teach-back in comprehension, example context in minimal_examples, and reading-path evidence in structure. A passing structural heading check is never evidence of comprehension. Use actual page evidence, not the author's assertions.
+Read only the actual topic/level opening through its concept overview and reading path, before the first worked example. Answer these questions without using the remaining lesson or prior technical knowledge: what is the topic, why is it needed, what main approaches or parts exist and how do they differ, what should I read first? For Level 4 (Build), answer what will be built, what is simulated, what the steps are, and what result to expect. State the actual prefix passages supporting the answers. If the opening starts with an unexplained example, has only navigation or a jargon list, or leaves the reader unable to answer, return NEEDS_REVISION. Then read the full lesson and assess the eight existing dimensions. Locate the example label and first introduction of each actor. Check essential outcomes against the core alone and distinguish lookup material. Record prefix teach-back in comprehension, example context in minimal_examples, and reading-path evidence in structure. A passing structural heading check is never evidence of comprehension. Use actual page evidence, not the author's assertions.
 
 ## Essential-depth gate (DID-32–35)
 
 Load verify-depth-and-coverage and the scope plan. A core objective is not explained by a name, definition alone or external link. For every current-level essential, identify the actual core section, explain its mechanism, trace a concrete worked example and result, and state a real failure or limit. Check the baseline-to-solution progression where relevant and transfer. Verify that only selected essential technologies promise depth, and recognition/deferred items are clearly labeled. Store section-specific evidence in structure and consistency; missing essential evidence or false depth claims block READY. Review the current level, not hypothetical future levels.
+
+## Learning Design v3 checks (DID-36–39)
+
+Before the eight dimensions, run the three tests in LEARNING_DESIGN.md section 10 and record the counts:
+
+1. Key idea test: read only the key-idea boxes in order and write the story they tell. Missing or broken story blocks READY.
+2. Cold-start test: as above (DID-29–31).
+3. Limits test: count prose words of the core path, the longest sentences, new terms per step, warning boxes per step and diagram nodes. Check the step shape and the mix of check questions. A broken hard limit or a section 4 anti-pattern (caveat overload, term before definition, passing acronyms, too much at once, generic repeated diagrams, unconnected definitions) is a NEEDS_REVISION finding.
+
+Record the counts in structure and language evidence.

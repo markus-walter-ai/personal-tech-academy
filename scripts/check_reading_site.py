@@ -34,9 +34,9 @@ def main():
         if not (site / asset).is_file():
             raise SystemExit(f"Missing built asset: {asset}")
     for directory, widget in (
-        ("01-awareness", "reconciliation"),
-        ("02-understanding", "scheduler"),
-        ("04-production", "hpa"),
+        ("01-understand", "reconciliation"),
+        ("02-trace", "scheduler"),
+        ("05-operate", "hpa"),
     ):
         page = load(base / directory / "index.html")
         if widget not in page.widgets or page.fallback < 1:

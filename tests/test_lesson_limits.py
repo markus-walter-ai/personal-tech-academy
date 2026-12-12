@@ -1,0 +1,40 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import check_lesson_limits as limits  # noqa: E402
+
+REFERENCE = ROOT / "docs/security/iam/m2m-auth/levels/01-understand/index.md"
+
+
+class LessonLimitTests(unittest.TestCase):
+    def test_reference_lesson_passes(self):
+        _, problems, _ = limits.check(REFERENCE)
+        self.assertEqual(problems, [])
+
+    def test_broken_lesson_fails(self):
+        text = (
+            "# Topic\n\n## Overview\n\nThis is a fictional example, not a production design. "
+            "This sentence is deliberately much too long because it keeps adding words without any real need at all, and it still continues with even more extra words here.\n\n"
+            "## Step 1: Without a question\n\n"
+            '!!! note "Definition: A"\n\n    a\n\n'
+            '!!! note "Definition: B"\n\n    b\n\n'
+            '!!! note "Definition: C"\n\n    c\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "levels/01-understand/index.md"
+            path.parent.mkdir(parents=True)
+            path.write_text(text, encoding="utf-8")
+            _, problems, _ = limits.check(path)
+        joined = "\n".join(problems)
+        for expected in ("What it is", "Putting it together", "steps", "3 new terms",
+                         "question title", "key idea", "sentence with", "final check questions"):
+            self.assertIn(expected, joined)
+
+
+if __name__ == "__main__":
+    unittest.main()

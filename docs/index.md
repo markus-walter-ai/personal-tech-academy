@@ -10,7 +10,7 @@ Learn how technical systems work. Read a complete chapter, explore a diagram and
 
 Understand container orchestration from the first Pod to an enterprise platform. Learn in simple English, with clear definitions and interactive examples.
 
-[Start learning Kubernetes](cloud-infrastructure/container-orchestration/kubernetes/levels/01-awareness/index.md){ .md-button .md-button--primary }
+[Start learning Kubernetes](cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/index.md){ .md-button .md-button--primary }
 
 [Explore all five levels](cloud-infrastructure/container-orchestration/kubernetes/index.md)
 
@@ -36,7 +36,7 @@ Understand container orchestration from the first Pod to an enterprise platform.
 
     Learn design principles through practical Order Service examples, ten diagrams and comprehension checks.
 
-    [Start the visual introduction](software-architecture/design-principles/levels/01-awareness/index.md)
+    [Start the visual introduction](software-architecture/design-principles/levels/01-understand/index.md)
 
 - **Security and IAM**
 

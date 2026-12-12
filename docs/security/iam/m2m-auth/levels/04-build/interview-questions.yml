@@ -1,0 +1,14 @@
+- id: m2m-auth-l4-interview
+  topic_id: m2m-auth
+  level: 4
+  type: interview
+  competency: implementation
+  question: "How would you replace the local test issuer with a real OAuth provider?"
+  expected_concepts:
+    - {concept: "Register a confidential client with a restricted scope", points: 2}
+    - {concept: "Request a client credentials access token", points: 2}
+    - {concept: "Use configured issuer public keys and enforce audience and scope", points: 2}
+    - {concept: "Keep production TLS and secrets safe", points: 2}
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

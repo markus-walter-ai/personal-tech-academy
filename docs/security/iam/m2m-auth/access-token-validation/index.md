@@ -8,7 +8,7 @@ Token validation checks that a credential represents trusted, current access to 
 
 An issuer grants access, a caller presents the token, and a protected API validates it. The token's purpose, format, presentation method and issuance are different dimensions. A bearer token can be a JWT or an opaque value.
 
-Start with [Level 1](levels/01-awareness/index.md) (10–15 min), then [Level 2](levels/02-understanding/index.md) (20–30 min). Basic HTTP is enough to start. Levels 3–5 are not yet available for this topic. Return to the [M2M technology map](../index.md) for alternatives.
+Start with [Level 1](levels/01-understand/index.md) (10–15 min), then [Level 2](levels/02-trace/index.md) (20–30 min). Basic HTTP is enough to start. Levels 3–5 are not yet available for this topic. Return to the [M2M technology map](../index.md) for alternatives.
 
 ## Small example (fictional)
 

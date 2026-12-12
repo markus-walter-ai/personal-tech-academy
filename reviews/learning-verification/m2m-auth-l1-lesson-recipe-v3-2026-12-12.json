@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/security/iam/m2m-auth/levels/01-awareness/index.md": "5e4f49a724aee33fb7534161467c4e0a3211bdaf"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold-start test on 'What it is' and 'Overview' only: what (one program proves to another who it is, no person types a password), why (otherwise private data goes to any reachable caller), main parts (overview diagram: identity check then permission check; four proof forms in one sentence each), next step (numbered 5-step path, 25 minutes). Key idea test: the six key-idea boxes read in order tell the full story: identity plus permission, key recognizes but can be copied, prove once and show short-lived token, 401 vs 403, private key or platform identity as alternatives."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Example labeled once in Overview (fictional online shop, Billing Service reads from Order Service). Step 1: same GET /orders/42 from two callers, both get data. Step 2: X-API-Key request with result table 200 vs 401. Step 3: two-request sequence plus token JSON (expires_in 300, scope orders.read). Step 4: table of four requests with failing check and 200/401/401/403."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Four Mermaid diagrams, each with a caption question: overview map (6 nodes, what every service checks), step 1 before-state (4 nodes), step 3 sequence (which credential goes where, 3 participants), putting-together sequence with the two checks. Steps 2, 4, 5 use compact tables (result per caller, failing check per request, comparison of four approaches). No repeated generic flowchart."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Follows LEARNING_DESIGN v3 recipe: What it is, Overview, Steps 1 to 5 with question titles, key idea, at most 2 definition boxes, one visual, one example, one quick check each; Putting it together, Check your understanding, Next steps, Sources. scripts/check_lesson_limits.py: 5 steps, 9 terms, 1248 core prose words (limit 1500), no sentence over 20 words, at most one warning box per step, 7 final questions. Essentials: authentication vs authorization, API key and its limit, token flow, 401 vs 403 with scope, alternatives. Deferred to Level 2 with explicit pointer: token formats (JWT, opaque), validation details, OAuth flow details, AWS configuration."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Limit counts from check_lesson_limits.py (longest sentence 20 words). Disclaimer phrases reduced from 9 to 0 in core text; the example label appears once. Acronyms: HTTPS explained in step 2 quick check, mTLS in its definition box, ECS and IAM only in the optional AWS box. Terms defined directly before first use: authentication, authorization, credential, API key, authorization server, access token, scope, mutual TLS, platform identity."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Client secret only to the authorization server and bearer token to the API matches RFC 6749 section 4.4 and RFC 6750. 401 for missing or invalid token and 403 for insufficient scope matches RFC 6750 section 3.1 and RFC 9110 sections 15.5.2 and 15.5.4. mTLS description matches RFC 8705 scope at awareness level. ECS task role temporary credentials and IAM-authorized API Gateway match the linked AWS documentation. Content carried over from the previously reviewed version; no new technical claims beyond simplification."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Seven final questions mixing recall (1, 2), predict with concrete input (3: DELETE with orders.read gives 403), spot the mistake (4: one shared API key in ten services), explain (5), transfer (6: nightly job with platform identity) and a boundary question (7: bearer vs JWT). Every step key idea is tested at least once. Answers follow from the page."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Path and stable IDs unchanged; assessment.yml, exercises.yml and interview-questions.yml unchanged and still answerable: client secret vs token (step 3), 403 for read-only token (step 4), expired token 401 (step 4 table), ECS task role and request signing (optional AWS box), mTLS and platform identity alternative (step 5). Links to sibling deep dives, Level 2 and reference system resolve to existing files."
+    }
+  },
+  "revisions": [
+    "Round 1 limits check found three key-idea sentences with 21 words; shortened.",
+    "Round 2 replaced colon inside Mermaid note text to avoid parser ambiguity; limits check passes."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "Links were not fetched in this session; sources are the RFCs and AWS pages already used by the previous reviewed version plus RFC 9110."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "Conceptual awareness lesson; HTTP and JSON snippets are illustrative and not executed."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Zensical is not installed and package installs are blocked in this session. A separate Markdown preview was generated, but Mermaid rendering and the Zensical site were not inspected in a browser."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "python -m unittest discover -s tests: 43 tests OK (including new test_lesson_limits). node --test tests/reading_widgets.test.cjs passed. scripts/check_diagrams.py and scripts/knowledge_engine.py passed."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Owner feedback on the reworked lesson is pending."
+    }
+  },
+  "limitations": [
+    "Self-review in the authoring session; no separate reviewer context.",
+    "Zensical build and rendered Mermaid diagrams not checked; CI build will verify the build."
+  ]
+}

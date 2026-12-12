@@ -1,0 +1,44 @@
+[
+  {
+    "id": "kubernetes-l3-quiz-1",
+    "topic_id": "kubernetes",
+    "level": 3,
+    "type": "quiz",
+    "competency": "production",
+    "question": "Why is an etcd backup alone insufficient?",
+    "expected_concepts": [
+      {
+        "concept": "API state",
+        "points": 1
+      },
+      {
+        "concept": "Application data needs separate protection",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-1.md"
+  },
+  {
+    "id": "kubernetes-l3-quiz-2",
+    "topic_id": "kubernetes",
+    "level": 3,
+    "type": "quiz",
+    "competency": "architecture",
+    "question": "Which metric can show whether a platform architecture improved?",
+    "expected_concepts": [
+      {
+        "concept": "Measurable objective",
+        "points": 2
+      },
+      {
+        "concept": "Trade-offs and baseline",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/quiz-2.md"
+  }
+]

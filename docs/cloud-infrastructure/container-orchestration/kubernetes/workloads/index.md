@@ -25,7 +25,7 @@ flowchart LR
 
 The arrows represent workload choices, not communication.
 
-Read the detailed explanation in [Level 2](../levels/02-understanding/index.md) and apply a Deployment in [Level 3](../levels/03-implementation/index.md).
+Read the detailed explanation in [Level 2](../levels/02-trace/index.md) and apply a Deployment in [Level 4](../levels/04-build/index.md).
 
 This subtopic is an overview. Its separate five-level curriculum is not yet available.
 

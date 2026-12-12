@@ -45,9 +45,30 @@ Consulted 2026-12-08:
 
 Before committing learning material, use verify-learning-content to read the final lesson in context. Record a concrete comprehension finding or evidence for the language check. Correct blocking ambiguities and reread the revision. The check is not a formal ASD-STE100 certification.
 
+## Plain and direct (Learning Design v3)
+
+These rules come first. They make the STE rules above concrete.
+
+1. **Say it, then stop.** State a fact once. Do not add a disclaimer to every example.
+2. **Short.** Target 15 words per sentence, at most 20. At most 4 sentences per paragraph.
+3. **One new idea per paragraph.** At most 2 new terms per lesson step.
+4. **Familiar words first.** Write "prove who you are" before "authenticate". Then give the official term in a definition box.
+5. **No unused acronyms.** If an acronym appears only once, write the full words instead.
+6. **Concrete beats abstract.** Prefer "Order Service returns order 42" to "the resource server returns the requested resource".
+7. **Limits in one place.** Put the most important limit of a step in its single warning box, not spread over every paragraph.
+8. **Talk to the reader.** Use "you" in instructions and questions.
+
+Before and after:
+
+| Before | After |
+|---|---|
+| "The key identifies a registered caller by possession. It does not prove which running process actually holds it." | "Whoever has the key counts as the caller. If someone copies the key, they can pretend to be you." |
+| "This is a trade-off, not an automatic security guarantee." | (delete; the warning box already states the limit) |
+| "Both requests must use HTTPS (HTTP over Transport Layer Security)." | "Always send credentials over an encrypted connection (HTTPS)." |
+
 ## Orientation before examples
 
-Use the entry contract in LEARNING_DESIGN.md v2.8. The first paragraph is a direct answer, not a fictional scenario. Give an overview of related concepts in familiar words before a detailed vocabulary list. Expand abbreviations on first substantial use; recognition-only names in a clearly explained overview may be deferred. Put a plain explanation immediately before technical details. Explicitly label a fictional example, introduce its actors, and say what the example will demonstrate. Prefer short paragraphs and a few meaningful categories to a large undifferentiated table.
+Use the entry contract in LEARNING_DESIGN.md v3 (section 2). The first paragraph is a direct answer, not a fictional scenario. Give an overview of related concepts in familiar words before a detailed vocabulary list. Expand abbreviations on first substantial use; recognition-only names in a clearly explained overview may be deferred. Put a plain explanation immediately before technical details. Explicitly label a fictional example, introduce its actors, and say what the example will demonstrate. Prefer short paragraphs and a few meaningful categories to a large undifferentiated table.
 
 ## Explain causes before adding technologies
 

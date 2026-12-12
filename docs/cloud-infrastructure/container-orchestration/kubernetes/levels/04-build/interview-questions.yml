@@ -1,0 +1,54 @@
+[
+  {
+    "id": "kubernetes-l4-interview-1",
+    "topic_id": "kubernetes",
+    "level": 4,
+    "type": "interview",
+    "competency": "implementation",
+    "question": "How does a Service find its Pods?",
+    "expected_concepts": [
+      {
+        "concept": "Label selector",
+        "points": 2
+      },
+      {
+        "concept": "EndpointSlices",
+        "points": 2
+      },
+      {
+        "concept": "Readiness",
+        "points": 1
+      }
+    ],
+    "follow_up_questions": [
+      "kubernetes-l5-interview-1"
+    ],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-1.md"
+  },
+  {
+    "id": "kubernetes-l4-interview-2",
+    "topic_id": "kubernetes",
+    "level": 4,
+    "type": "interview",
+    "competency": "implementation",
+    "question": "What is the difference between resource requests and limits?",
+    "expected_concepts": [
+      {
+        "concept": "Scheduling uses requests",
+        "points": 2
+      },
+      {
+        "concept": "CPU throttling",
+        "points": 1
+      },
+      {
+        "concept": "Memory limit and OOM",
+        "points": 2
+      }
+    ],
+    "follow_up_questions": [],
+    "estimated_minutes": 4,
+    "solution_path": "solutions/interview-2.md"
+  }
+]
