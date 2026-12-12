@@ -71,7 +71,7 @@ You need only general knowledge of HTTP. **Example used in this lesson:** Billin
 
 A real JWT, generated for this lesson, has three Base64 parts separated by dots:
 
-```text
+```text title="Encoded JWT: three Base64 parts"
 eyJhbGciOiJSUzI1NiIsImtp…     header, 59 characters
 .eyJpc3MiOiJodHRwczovL2F1…    payload, 171 characters
 .dpoa1HJelEB9-pvW…            signature, 342 characters
@@ -101,7 +101,7 @@ Decoded, the header reads `{"alg": "RS256", "kid": "key-1", "typ": "at+jwt"}`.
 
     A bearer token works for anyone who presents it. The API does not ask for any further proof.
 
-```http
+```http title="HTTP request: API call with a bearer token"
 GET /orders/42 HTTP/1.1
 Authorization: Bearer EXAMPLE_TOKEN
 ```

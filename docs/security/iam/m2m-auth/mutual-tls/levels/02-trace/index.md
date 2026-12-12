@@ -104,7 +104,7 @@ Each signature covers all handshake messages so far. A replayed or altered hands
 
 The identity comes from a defined certificate field, here the Subject Alternative Name `spiffe://shop/billing-service`. After the handshake, Python's `getpeercert()` returns the verified certificate. The check is then a lookup:
 
-```python
+```python title="Python: permission table for certificate identities"
 PERMISSIONS = {
     "spiffe://shop/billing-service": {("GET", "/orders/")},
     "spiffe://shop/reporting-job": {("GET", "/reports/")},
@@ -161,7 +161,7 @@ Existing connections can outlive a renewal or revocation. Plan to close them. A 
 
     A certificate-bound token carries a fingerprint of the client certificate. The API accepts it only over mTLS with that same certificate.
 
-```json
+```json title="Decoded token payload: certificate-bound token"
 {"sub": "billing-service", "aud": "order-service", "scope": "orders.read",
  "cnf": {"x5t#S256": "bwcK0esc3ACC3DB2Y5_lESsXE8o9ltc05O89jdN-dg2"}}
 ```

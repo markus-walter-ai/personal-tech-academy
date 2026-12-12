@@ -85,7 +85,7 @@ Restarting Pods at random can destroy evidence and make an outage worse. Read fi
 
     Root cause analysis finds why an incident happened and what change prevents it next time. It starts after the service works again.
 
-```text
+```text title="Terminal: read-only investigation commands"
 $ kubectl -n orders get deployment,pods
 $ kubectl -n orders get events --sort-by=.metadata.creationTimestamp
 $ kubectl -n orders describe pod POD_NAME
@@ -127,7 +127,7 @@ flowchart TD
 
 *How does one bug become customer errors?* Each box causes the next. This is one possible chain; a 503 can have other causes.
 
-```text
+```text title="Terminal: EndpointSlice readiness and application log"
 $ kubectl -n orders get endpointslices -l kubernetes.io/service-name=order-service \
     -o jsonpath='{.items[*].endpoints[*].conditions.ready}'
 false false false
@@ -159,7 +159,7 @@ Example: six Order Pods each request 200m CPU and use 150m. That is 75% of the r
 
 `desired = ceil(current replicas × current use / target) = ceil(6 × 75 / 50) = 9`
 
-```yaml
+```yaml title="YAML manifest: HorizontalPodAutoscaler for the Order Service"
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata: {name: order-service, namespace: orders}
@@ -205,7 +205,7 @@ spec:
 
     A failure domain is a group of machines that can fail together. **Example:** one Node, or one zone (a separate data center of a cloud region).
 
-```yaml
+```yaml title="YAML manifest: PodDisruptionBudget for the Order Service"
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata: {name: order-service, namespace: orders}
@@ -249,7 +249,7 @@ Namespaces only group objects. They do not restrict anything by themselves. Two 
 
     A NetworkPolicy allows selected network connections to or from Pods. It works only if the network plugin supports it.
 
-```yaml
+```yaml title="YAML manifest: NetworkPolicy that allows only the gateway"
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata: {name: order-service-ingress, namespace: orders}

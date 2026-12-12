@@ -44,7 +44,7 @@ You need only general computer knowledge. **Example used in this lesson:** Billi
 
     DNS (Domain Name System) translates names into IP addresses. **Example:** `orders.example.com` becomes `10.0.3.17`.
 
-```text
+```text title="Terminal: resolve a name with getent"
 $ getent hosts localhost
 127.0.0.1       localhost
 ```
@@ -73,7 +73,7 @@ $ getent hosts localhost
 
     TCP (Transmission Control Protocol) opens a connection and delivers bytes completely and in order.
 
-```text
+```text title="Output of curl -v: the TCP connection"
 *   Trying 127.0.0.1:8080...
 * Connected to localhost (127.0.0.1) port 8080
 ```
@@ -101,7 +101,7 @@ $ getent hosts localhost
 
 Real output of `curl -v http://localhost:8080/orders/42`, shortened:
 
-```text
+```text title="Output of curl -v: HTTP request and response"
 > GET /orders/42 HTTP/1.1
 > Host: localhost:8080
 >
@@ -132,7 +132,7 @@ Real output of `curl -v http://localhost:8080/orders/42`, shortened:
 
 Real `curl` errors from the same test:
 
-```text
+```text title="Output of curl: one error message per layer"
 * Could not resolve host: no-such-host.invalid
 * connect to 127.0.0.1 port 9999 ... failed: Connection refused
 < HTTP/1.0 200 OK

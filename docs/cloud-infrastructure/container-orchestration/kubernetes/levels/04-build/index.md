@@ -55,7 +55,7 @@ You need [Level 2](../02-trace/index.md) and a learning cluster from the [cluste
 
     A namespace is a named group of objects inside one cluster. **Example:** `academy-intro` holds all objects of this lab.
 
-```text
+```text title="Terminal: check the learning cluster and namespace"
 $ k get nodes
 NAME       STATUS   ROLES           AGE   VERSION
 minikube   Ready    control-plane   12m   v1.34.0
@@ -95,7 +95,7 @@ Download [web.yml](lab/web.yml) into your working folder. It holds two objects: 
 
     A resource limit is the most CPU or memory a container may use. Above its memory limit, the container is killed.
 
-```yaml
+```yaml title="YAML: Deployment part of web.yml (excerpt)"
 spec:
   replicas: 2
   selector:
@@ -134,7 +134,7 @@ The file also sets `automountServiceAccountToken: false`. The web server never c
 
 First let the API server check the file without storing it (`--dry-run=server`). Then apply it and wait until the rollout is complete.
 
-```text
+```text title="Terminal: dry run, apply and rollout status"
 $ k apply --dry-run=server -f web.yml
 deployment.apps/academy-web created (server dry run)
 service/academy-web created (server dry run)
@@ -147,7 +147,7 @@ deployment "academy-web" successfully rolled out
 
 Now test from inside the cluster. A temporary client Pod calls the Service by its name.
 
-```text
+```text title="Terminal: HTTP check from a temporary client Pod"
 $ k -n academy-intro run http-check --image=nginx:1.28.0-alpine \
     --restart=Never --command -- sh -ec 'wget -qO- http://academy-web/ | grep -q nginx'
 $ k -n academy-intro wait --for=jsonpath='{.status.phase}'=Succeeded pod/http-check --timeout=120s
@@ -178,7 +178,7 @@ $ k -n academy-intro delete pod http-check
 
     Horizontal scaling changes the number of Pod copies. **Example:** from 2 to 3 replicas.
 
-```text
+```text title="Terminal: scale to 3 Pods, then delete one Pod"
 $ k -n academy-intro scale deployment academy-web --replicas=3
 $ k -n academy-intro get pods -l app=academy-web
 NAME                           READY   STATUS
@@ -223,7 +223,7 @@ academy-web-6d4b8c7f9-w5n2r    0/1     ContainerCreating
 
 Set the update rule: `maxSurge: 1` allows one extra Pod during the update. `maxUnavailable: 0` keeps all 3 old Pods until a new one is ready. Then deploy an image that does not exist.
 
-```text
+```text title="Terminal: broken update and rollback"
 $ k -n academy-intro patch deployment academy-web --type=merge \
     -p '{"spec":{"strategy":{"rollingUpdate":{"maxSurge":1,"maxUnavailable":0}}}}'
 $ k -n academy-intro set image deployment/academy-web web=nginx:does-not-exist
@@ -261,7 +261,7 @@ deployment.apps/academy-web rolled back
 
 Create a Secret as output only (`--dry-run=client`), so nothing reaches the cluster. Look at how it stores the value.
 
-```text
+```text title="Terminal: the Secret value is only Base64-encoded"
 $ k create secret generic db-login --from-literal=password=EXAMPLE_PASSWORD \
     --dry-run=client -o yaml | grep password
   password: RVhBTVBMRV9QQVNTV09SRA==
@@ -299,7 +299,7 @@ sequenceDiagram
 
 Clean up only this lab's objects:
 
-```text
+```text title="Terminal: clean up the lab objects"
 $ k delete -f web.yml
 deployment.apps "academy-web" deleted
 service "academy-web" deleted

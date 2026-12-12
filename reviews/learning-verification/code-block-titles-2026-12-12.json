@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/course/01-cluster.md": "cbd019d324b801d26620c8b81e6336891bb85974",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/course/02-deploy.md": "7cc21713fe22b83549c8c1a370bb7d89a4706257",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/course/03-explore.md": "7a9ffdb5263ef6506a8fa5f7effd176f531f6d80",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/lab/README.md": "d17dd69b5f731d26f02fdb62113a9fe26e3da355",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/01-understand/index.md": "c8e914365cc2c5e9acd224dd341e7c1b04d68c82",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/02-trace/index.md": "271435f7adbe607377e1c4c1d32509f6090fdfe9",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/03-decide/index.md": "ad58df123079b8ad5778ffb4e29302a297f5a40f",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/04-build/index.md": "dea911aca054c64216561e8f4b0b958397f04ecd",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/05-operate/index.md": "4c0e975daca604dc4d974a97eb84b48f83fe1040",
+    "docs/cloud-infrastructure/containers/levels/01-understand/index.md": "793b26bafb2dd5664d808bbc0a528fd03f970198",
+    "docs/cloud-infrastructure/networking/levels/01-understand/index.md": "40bdccc45608fcc8f197b5934c8c36c1cfce1764",
+    "docs/security/iam/authorization/oauth2/levels/02-trace/index.md": "a8839f601f28088e8ac7ee1db99de27380769a9c",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/01-understand/index.md": "0f067e2a640aaaba7e4bc14794f43a2590163dbb",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/02-trace/index.md": "5abaa38d1b86ed2b9216d52384d07b7f0fd07b5b",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/index.md": "9391f9cda218e24bee67d99d516c86fd85ea043b",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/solutions/exercise.md": "3250e7b44bc56851196cb708c64db510c2318c79",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/04-build/units/keycloak-integration.md": "457a72a53e02e7dec13a9ac745d6ddf61e6c9e4a",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/05-operate/index.md": "d0423f9ab7fe53596e98c8ba72850a70f7216933",
+    "docs/security/iam/m2m-auth/catalogue.md": "d193f1b8818063f529b13818b1f12aa63fe2dce1",
+    "docs/security/iam/m2m-auth/levels/01-understand/index.md": "75854b9c2ec0e41e22372545cb900de150187dd8",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/01-understand/index.md": "cae3d037724fbeea32731ecc42dfbe040011be67",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/02-trace/index.md": "4ff76f6eadeac40ea3d110bc2a1f9f29019345f4",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/01-understand/index.md": "8af2c502604f0dbc6e60bb1974aadce16880b88a",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/02-trace/index.md": "31ec1147f1a99830e9a7509db2bc575cb2b703c4",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/index.md": "6243ce4eceda290981bbb2330c9e718f7fed6433",
+    "docs/security/iam/m2m-auth/shared-secrets/levels/04-build/solutions/exercise.md": "25bf3d9fa9d7cf28b174510e31010028b0686a84",
+    "docs/security/iam/m2m-auth/workload-identity/levels/01-understand/index.md": "81a1e493483d741a8f7c33fcb2fbf7e9a0da84dd",
+    "docs/security/iam/m2m-auth/workload-identity/levels/02-trace/index.md": "58bdc5dc067bb7c661c3b88b70b6633600bb0209",
+    "docs/software-architecture/design-principles/levels/01-understand/index.md": "07e2b18bb41fafb5f98fde249d77c3c16cf73e47"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Owner feedback: the HTTP request and the SQL index in design-principles L1 step 5 had no title or description, so it was unclear what they were. Now every code block in docs (99 blocks, 29 files) names its artifact and purpose, e.g. 'HTTP request: create an order with an idempotency key', 'SQL (PostgreSQL): unique index on the idempotency table'. Step 5 also gained one lead-in sentence before each block (key sent in a header; key table with unique index). Lesson text otherwise unchanged."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Examples unchanged; each now states what it is (request, response body, decoded token, command, sample output, file, policy). Titles checked one by one against the first code line (title list reviewed in full)."
+    },
+    "visuals": {
+      "status": "not_applicable",
+      "evidence": "No diagram changed."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py on all 23 level pages: pass, including the new rule 'code block without title'. Design-principles L1: 6 steps, 10 terms, 1222 core words (unchanged limits)."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Titles are short English noun phrases with the artifact type first; no acronym without context (SigV4 avoided: 'signed with temporary AWS credentials'). New lead-in sentences under 20 words."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Titles describe the existing code without new claims. Round 1 check: catalogue token request and payload kept their 'conceptual'/'illustrative' status in the title; Kubernetes excerpts labeled as excerpts."
+    },
+    "transfer": {
+      "status": "not_applicable",
+      "evidence": "No question or assessment changed."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Same title pattern on all pages ('<artifact>: <what it shows>', 'Terminal: ...', 'Sample output of ...'). LEARNING_DESIGN.md section 6 rule 8, templates/level/index.md, explain-concept and verify-learning-content skills updated in the same change (DID-23). IDs and paths unchanged."
+    }
+  },
+  "revisions": [
+    "Round 1: titles drafted from context for 68 level-page blocks and 31 other blocks; checker regex fixed to accept fence attributes (it mis-paired blocks with titles).",
+    "Round 2: every title compared with its first code line; build and checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_applicable",
+      "evidence": "No factual content changed."
+    },
+    "runtime": {
+      "status": "not_applicable",
+      "evidence": "No code changed in examples."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders the titles as code block headers (104 'filename' spans in the built site, design-principles L1 checked in HTML). No browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest discover -s tests OK including new test_code_block_needs_title; check_lesson_limits all level pages pass; knowledge_engine 21 topics; zensical build 12 warnings, same as main; check_reading_site and check_diagrams pass."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Change requested by the owner after reading; no re-read yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "check_lesson_limits.py is not run on all pages in CI (only via the reference-lesson unit test); adding it to the workflow needs separate owner approval."
+  ]
+}

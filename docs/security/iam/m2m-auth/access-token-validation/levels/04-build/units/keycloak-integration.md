@@ -22,7 +22,7 @@ This path is documented from the official Keycloak administration and container 
 
 Use Docker on your own computer. Choose an exact supported Keycloak image tag from the official container registry. Set KEYCLOAK_IMAGE to that image name and tag. Use a new local admin password, not a real account password.
 
-```sh
+```sh title="Terminal: start Keycloak in Docker with a lab admin password"
 read -r -s -p "Lab admin password: " KC_BOOTSTRAP_ADMIN_PASSWORD
 echo
 export KC_BOOTSTRAP_ADMIN_PASSWORD
@@ -41,7 +41,7 @@ Create client scope orders.read and assign it to billing-service as an optional 
 
 From the same lab directory, in a second terminal, activate the virtual environment and create a local file live_api.py:
 
-```python
+```python title="Python: live_api.py with keys from the Keycloak JWKS address"
 from jwt import PyJWKClient
 from order_api import create_app
 
@@ -53,7 +53,7 @@ app = create_app(
 )
 ```
 
-```sh
+```sh title="Terminal: start the live API"
 python -m uvicorn live_api:app --host 127.0.0.1 --port 8000
 ```
 
@@ -63,7 +63,7 @@ Keycloak typically uses a provider-specific access-token claim typ=Bearer. The e
 
 Open a third terminal in the lab directory. Activate the virtual environment. Read the generated client secret without printing it:
 
-```sh
+```sh title="Terminal: read the Billing client secret without echo"
 read -r -s -p "Billing client secret: " BILLING_CLIENT_SECRET
 echo
 export BILLING_CLIENT_SECRET
@@ -71,7 +71,7 @@ export BILLING_CLIENT_SECRET
 
 Save the following as a local file billing_client.py. Run python billing_client.py. It requests a token with HTTP Basic client authentication and then uses the returned token in the API request. It does not print the token or secret.
 
-```python
+```python title="Python: billing_client.py requests a token and calls the API"
 import os
 import httpx
 

@@ -50,7 +50,7 @@ You need only general knowledge of HTTPS. **Example used in this lesson:** Billi
 
 This is what Billing Service's certificate contains, shortened from `openssl x509 -text`:
 
-```text
+```text title="Certificate fields of Billing Service (openssl x509 -text, shortened)"
 Issuer:      CN = Shop Internal CA
 Subject:     O = Shop, CN = billing-service
 Not Before:  Dec 12 2026    Not After: Jan 11 2027

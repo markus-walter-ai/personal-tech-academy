@@ -60,7 +60,7 @@ flowchart LR
 
 *{{The question this visual answers.}}* {{One or two sentences that explain the arrows or rows.}}
 
-{{Small example with real values: a request, 3 to 10 lines of code or config, or a short scenario.}}
+{{Small example with real values: a request, 3 to 10 lines of code or config, or a short scenario. Give every code block a title: ```http title="HTTP request: ..."```.}}
 
 !!! warning "{{Optional: the one most important limit or pitfall}}"
 

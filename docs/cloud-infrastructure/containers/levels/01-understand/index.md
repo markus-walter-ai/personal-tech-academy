@@ -47,7 +47,7 @@ You need general software development knowledge. **Example used in this lesson:*
 
 A minimal build file for the Order Service:
 
-```dockerfile
+```dockerfile title="Dockerfile: minimal build file for the Order Service"
 FROM python:3.13-slim
 COPY app/ /app
 RUN pip install -r /app/requirements.txt
@@ -79,7 +79,7 @@ CMD ["python", "/app/main.py"]
 
     A digest is a SHA-256 fingerprint of an image's content. The same digest always means the same bytes.
 
-```text
+```text title="Image references: by tag and by digest"
 registry.example.com/shop/order-service:1.4
 registry.example.com/shop/order-service@sha256:7d46a3224fadd80e7db2d28344da4cd84f715ea00a2f8ff1cfd2728144de139a
 ```
@@ -134,7 +134,7 @@ flowchart TD
 
     The image holds the program; configuration, secrets and data come from the environment at start.
 
-```text
+```text title="Terminal: start a container with configuration and a volume"
 docker run \
   -e DATABASE_URL=postgres://orders-db:5432/orders \
   -v order-data:/var/lib/orders \

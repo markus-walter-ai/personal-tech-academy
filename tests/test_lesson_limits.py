@@ -41,12 +41,20 @@ class LessonLimitTests(unittest.TestCase):
         crowded = ("```mermaid\nsequenceDiagram\n" + "".join(f"    participant P{i}\n" for i in range(5))
                    + "".join("    P0->>P1: m\n" for _ in range(9)) + "```\n")
         table = "| a | b | c | d | e |\n|---|---|---|---|---|\n| 1 | 2 | 3 | 4 | 5 |\n"
-        code = "```python\n" + "x = 1\n" * 16 + "```\n"
+        code = '```python title="Python: long block"\n' + "x = 1\n" * 16 + "```\n"
         _, problems, _ = limits.check_text("# T\n\n## What it is\n\n" + wide_lr + crowded + table + code, 1)
         joined = "\n".join(problems)
         for expected in ("left-to-right diagram with 5 nodes", "sequence with 5 participants",
                          "sequence with 9 messages", "table with 5 columns", "code block with 16 lines"):
             self.assertIn(expected, joined)
+
+    def test_code_block_needs_title(self):
+        untitled = "```sql\nCREATE UNIQUE INDEX k ON t (a);\n```\n"
+        titled = '```sql title="SQL: unique index"\nCREATE UNIQUE INDEX k ON t (a);\n```\n'
+        _, problems, _ = limits.check_text("# T\n\n## What it is\n\n" + untitled, 1)
+        self.assertTrue([p for p in problems if "without title" in p])
+        _, problems, _ = limits.check_text("# T\n\n## What it is\n\n" + titled, 1)
+        self.assertFalse([p for p in problems if "without title" in p])
 
     def test_class_lines_are_not_nodes(self):
         lr = ("```mermaid\nflowchart LR\n    A[a] --> B[b]\n    class A caller\n"

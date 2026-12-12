@@ -157,7 +157,7 @@ Pick the type by the question the diagram answers:
 5. **Show failure.** Mark failure paths: `alt` blocks in sequences, the `fail` class in flowcharts.
 6. **Grow, do not restart.** When steps build on each other, reuse the previous diagram and add the new part, marked with a class or the label "new".
 7. **Short labels.** At most 4 words per node; no sentences inside boxes.
-8. **Code is a visual too.** At most 15 lines per block, with the expected output right after it. Comment only the lines that matter.
+8. **Code is a visual too.** At most 15 lines per block, with the expected output right after it. Comment only the lines that matter. Every code block has a title that says what it is and what it shows, for example ```` ```http title="HTTP request: create an order with an idempotency key" ````. Introduce it with one sentence when the context is not obvious. A reader who skips the prose must still know whether the block is a request, a command, a file, a decoded token or output.
 
 ### Page components
 

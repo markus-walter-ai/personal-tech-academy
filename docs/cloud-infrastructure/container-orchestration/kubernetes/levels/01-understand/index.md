@@ -143,7 +143,7 @@ Usually one Pod holds one application container. A second container in the same 
 
     A Deployment is an object that keeps a number of identical Pods running and updates them step by step.
 
-```yaml
+```yaml title="YAML manifest: Order Service Deployment"
 apiVersion: apps/v1
 kind: Deployment
 metadata: {name: order-service}
@@ -183,7 +183,7 @@ Pods come and go, and each new Pod gets a new address. Billing Service cannot tr
 
     A Service is a stable name and address in front of all Pods with matching labels. **Example:** `order-service` selects `app: order-service`.
 
-```yaml
+```yaml title="YAML manifest: Order Service Service"
 apiVersion: v1
 kind: Service
 metadata: {name: order-service}

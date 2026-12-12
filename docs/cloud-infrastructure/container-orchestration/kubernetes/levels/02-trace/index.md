@@ -50,7 +50,7 @@ You need [Level 1](../01-understand/index.md). **Example used in this lesson:** 
 
     etcd is the key-value store in which the API server keeps all cluster objects.
 
-```text
+```text title="Terminal: kubectl apply and its output"
 $ kubectl apply -f order-service.yaml
 deployment.apps/order-service created
 ```
@@ -86,7 +86,7 @@ sequenceDiagram
 
     A StatefulSet runs Pods with stable names (db-0, db-1) and their own storage claims, for databases and similar systems.
 
-```text
+```text title="Terminal: Deployment, ReplicaSet and Pods after the apply"
 $ kubectl get deploy,rs,pods
 deployment.apps/order-service          2/2
 replicaset.apps/order-service-7d9c5    2
@@ -121,7 +121,7 @@ pod/order-service-7d9c5-fghij          Running
 
     A resource request is the CPU and memory a container reserves. **Example:** `cpu: 250m` is a quarter of one CPU core.
 
-```yaml
+```yaml title="YAML: resource requests of the Order Service container"
 resources:
   requests: {cpu: 250m, memory: 128Mi}
 ```
@@ -197,7 +197,7 @@ sequenceDiagram
 
     A CNI (Container Network Interface) plugin gives each Pod an IP address and connects Pods across Nodes.
 
-```text
+```text title="Terminal: EndpointSlice of the Order Service"
 $ kubectl get endpointslices -l kubernetes.io/service-name=order-service
 NAME                  ADDRESSTYPE   PORTS   ENDPOINTS
 order-service-x7k2p   IPv4          8080    10.1.2.15,10.1.3.22
@@ -230,7 +230,7 @@ flowchart TD
 
     A probe is a check the kubelet runs regularly, for example an HTTP request. Startup, readiness and liveness probes have different effects.
 
-```yaml
+```yaml title="YAML: readiness and liveness probes"
 readinessProbe: {httpGet: {path: /ready, port: 8080}, periodSeconds: 5}
 livenessProbe:  {httpGet: {path: /healthz, port: 8080}, periodSeconds: 10}
 ```

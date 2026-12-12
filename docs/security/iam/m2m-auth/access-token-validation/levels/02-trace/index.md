@@ -49,7 +49,7 @@ You need [Level 1](../01-understand/index.md). **Example used in this lesson:** 
 
 Decoded, the example token looks like this:
 
-```json
+```json title="Decoded JWT access token: header and payload"
 {"alg": "RS256", "kid": "key-1", "typ": "at+jwt"}
 {"iss": "https://auth.example.com", "sub": "billing", "aud": "order-service",
  "iat": 1800000000, "exp": 1800000300, "scope": "orders.read", "jti": "a81f"}
@@ -82,7 +82,7 @@ Decoded, the example token looks like this:
 
 The issuer publishes it at a fixed address, for example `https://auth.example.com/.well-known/jwks.json`:
 
-```json
+```json title="JWKS document: the issuer's public keys"
 {"keys": [{"kty": "RSA", "kid": "key-1", "use": "sig", "alg": "RS256",
            "n": "u1Xc…(342 characters)…Qw", "e": "AQAB"}]}
 ```
@@ -151,7 +151,7 @@ The API refreshes its cached JWKS on a schedule, and once more when it sees an u
 
     Introspection is a call in which the API asks the issuer about a token. The answer says if it is active and what it allows.
 
-```http
+```http title="HTTP request: token introspection"
 POST /introspect HTTP/1.1
 Host: auth.example.com
 Authorization: Basic b3JkZXJzOkVYQU1QTEVfU0VDUkVU
@@ -199,7 +199,7 @@ flowchart TD
 
 With DPoP, the caller sends a fresh proof with every request. Decoded, a real proof looks like this:
 
-```json
+```json title="Decoded DPoP proof: header and payload"
 {"typ": "dpop+jwt", "alg": "ES256",
  "jwk": {"kty": "EC", "crv": "P-256", "x": "nyPifQoh…", "y": "n-tqXhGH…"}}
 {"htm": "GET", "htu": "https://orders.example.com/orders/42",

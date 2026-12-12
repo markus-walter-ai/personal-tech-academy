@@ -111,7 +111,7 @@ sequenceDiagram
 
 On AWS, the role's trust policy names GitHub as issuer and limits it to one repository and branch:
 
-```json
+```json title="AWS IAM trust policy: federation with GitHub"
 {"Effect": "Allow",
  "Principal": {"Federated": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"},
  "Action": "sts:AssumeRoleWithWebIdentity",

@@ -241,7 +241,7 @@ flowchart TD
 
 *How does a code change reach production?* The build publishes an image. A reviewed configuration change selects it, and the controller applies it.
 
-```yaml
+```yaml title="YAML: production configuration with an image digest (excerpt)"
 # config repository: production/order-service.yaml (excerpt)
 containers:
   - name: order-service

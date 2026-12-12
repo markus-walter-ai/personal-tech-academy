@@ -86,7 +86,7 @@ flowchart LR
 
 *What changes when responsibilities are separated?* The workflow calls modules with one purpose each, inside the same application.
 
-```python
+```python title="Python: create_order before and after separating responsibilities"
 # Before: one function does everything
 def create_order(req):
     validate(req); price = req.qty * 20; db.save(req, price); smtp.send(req.email)
@@ -122,7 +122,7 @@ A change to the email text now touches only `notifications`. You can test pricin
 
 *What does the workflow depend on?* Before, on the email provider. After, only on a notification interface.
 
-```python
+```python title="Python: notification interface and one provider adapter"
 class Notifications(Protocol):
     def order_confirmed(self, order_id: int, email: str) -> None: ...
 
@@ -159,7 +159,7 @@ The service saves order 42 and then waits for the email provider, which does not
 
 The service stores the order and the pending email in one transaction:
 
-```sql
+```sql title="SQL: save order 42 and its email job in one transaction"
 BEGIN;
 INSERT INTO orders (id, total_eur) VALUES (42, 40);
 INSERT INTO outbox (order_id, job) VALUES (42, 'send_confirmation');
@@ -202,7 +202,9 @@ sequenceDiagram
 
 *Why is the retry harmless?* The service finds the key and returns the existing order.
 
-```http
+The client sends the key in a request header. A retry sends the same request with the same key.
+
+```http title="HTTP request: create an order with an idempotency key"
 POST /orders HTTP/1.1
 Idempotency-Key: K123
 Content-Type: application/json
@@ -210,7 +212,9 @@ Content-Type: application/json
 {"item": "book", "total_eur": 40}
 ```
 
-```sql
+The service stores each key in a table named `idempotency`. A unique index allows only one row per caller, operation and key:
+
+```sql title="SQL (PostgreSQL): unique index on the idempotency table"
 CREATE UNIQUE INDEX one_result_per_key ON idempotency (caller, operation, key);
 ```
 

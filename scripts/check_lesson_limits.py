@@ -151,10 +151,15 @@ def check_text(text, level, label="lesson"):
         if columns > MAX_COLUMNS:
             problems.append(f"table with {columns} columns (max {MAX_COLUMNS})")
 
-    for lang, block in re.findall(r"```(\w*)\n(.*?)```", text, flags=re.S):
+    for lang, attrs, block in re.findall(r"^```(\w*)([^\n]*)\n(.*?)^```", text, flags=re.S | re.M):
+        if lang == "mermaid":
+            continue
         lines = len(block.rstrip("\n").splitlines())
-        if lang != "mermaid" and lines > MAX_CODE_LINES:
+        if lines > MAX_CODE_LINES:
             problems.append(f"code block with {lines} lines (max {MAX_CODE_LINES})")
+        if not re.search(r'title="[^"]+"', attrs):
+            first = block.strip().splitlines()[0][:40] if block.strip() else ""
+            problems.append(f"code block without title (what is it?): {first}")
 
     caveats = len(re.findall(r"\bnot a (?:production|real|usable|deployed)\b|\bfictional\b", core, flags=re.I))
     if caveats > 2:
