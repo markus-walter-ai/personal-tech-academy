@@ -1,0 +1,20 @@
+- id: tool-design-mcp-l4-interview
+  topic_id: tool-design-mcp
+  level: 4
+  type: interview
+  competency: implementation
+  question: Walk me through building and testing a production-ready MCP server for an internal API.
+  expected_concepts:
+  - concept: Task-shaped tools with docstrings and typed inputs and outputs
+    points: 1
+  - concept: Strict input validation and ToolError messages with next steps
+    points: 2
+  - concept: Idempotent changing tools with request IDs stored with the change
+    points: 2
+  - concept: In-process and stdio or HTTP tests
+    points: 1
+  - concept: 'Production: auth, Streamable HTTP, rate limits, logging'
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

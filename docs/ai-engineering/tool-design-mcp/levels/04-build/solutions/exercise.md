@@ -1,0 +1,5 @@
+# Exercise solution
+
+Add a TypedDict Cancellation(order_id: str, status: str) and a tool decorated with annotations ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=True). In the function: if request_id in orders.CHANGES return the stored result; order = check_order_id(order_id); if order status is shipped raise ToolError("Order 42 is already shipped. It cannot be cancelled; offer a return instead."); set order status to cancelled; store and return {order_id, status: cancelled}.
+
+Tests: call cancel_order for 43 and assert status cancelled; set the order status back by hand, call again with the same request_id and assert the stored result and that the status was not changed again; call for 42 and assert is_error and "already shipped" in the text. Note that tests share the in-memory store, so use fresh request IDs. Also update test_lists_both_tools_with_descriptions: it expects exactly two tools, so add cancel_order to the expected set. Result when this solution was run on 2026-12-12: 10 passed.

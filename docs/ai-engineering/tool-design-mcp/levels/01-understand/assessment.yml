@@ -1,0 +1,33 @@
+- id: tool-design-mcp-l1-sees
+  topic_id: tool-design-mcp
+  level: 1
+  type: quiz
+  competency: theory
+  question: Which three parts of a tool does the model see?
+  expected_concepts:
+  - concept: Name
+    points: 1
+  - concept: Description
+    points: 1
+  - concept: Input schema
+    points: 2
+  follow_up_questions:
+  - tool-design-mcp-l1-roles
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: tool-design-mcp-l1-roles
+  topic_id: tool-design-mcp
+  level: 1
+  type: quiz
+  competency: theory
+  question: Explain MCP host, MCP client and MCP server in one sentence each.
+  expected_concepts:
+  - concept: Host is the agent application
+    points: 1
+  - concept: Client is the connector inside the host, one per server
+    points: 1
+  - concept: Server offers tools, resources and prompts
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

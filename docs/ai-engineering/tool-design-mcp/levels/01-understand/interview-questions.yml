@@ -1,0 +1,18 @@
+- id: tool-design-mcp-l1-interview
+  topic_id: tool-design-mcp
+  level: 1
+  type: interview
+  competency: architecture
+  question: How do you design tools for an AI agent?
+  expected_concepts:
+  - concept: Few task-shaped tools instead of many small or generic ones
+    points: 2
+  - concept: Clear names, descriptions with when to use, typed validated inputs
+    points: 2
+  - concept: Short meaningful results and errors that say what to do next
+    points: 2
+  - concept: Least privilege and approval for changing tools; MCP for reuse
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

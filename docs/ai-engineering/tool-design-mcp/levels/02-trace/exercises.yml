@@ -1,0 +1,21 @@
+- id: tool-design-mcp-l2-trace
+  topic_id: tool-design-mcp
+  level: 2
+  title: Trace MCP calls with errors and a retry
+  competency: implementation
+  minutes: 20
+  objective: Trace tools/list and tools/call and classify errors
+  setup: No installation. Use the lab server order-service from Level 4 (orders 42 shipped, 43 in packing).
+  instructions:
+  - Write the tools/call request for the status of order 43 and the expected result.
+  - Write the result for order 999 and for a call to an unknown tool get_invoice.
+  - Write the two results of change_delivery_address(43, new address, req-7) when the host repeats the call after a timeout.
+  - Choose a transport for a single developer and for a shared company server, with one security rule each.
+  success_criteria:
+  - The status result has content and structuredContent with status in packing.
+  - Order 999 is a result with isError true and a helpful text; get_invoice is a JSON-RPC error.
+  - Both address change results are identical; the address changes once.
+  - stdio for local use; Streamable HTTP with authentication, Origin validation and localhost binding when local.
+  hints:
+  - 'Ask for each error: should the model see it, or is it a bug?'
+  solution_path: solutions/exercise.md

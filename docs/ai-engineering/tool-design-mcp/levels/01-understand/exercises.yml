@@ -1,0 +1,21 @@
+- id: tool-design-mcp-l1-redesign
+  topic_id: tool-design-mcp
+  level: 1
+  title: Redesign the tool set of a support agent
+  competency: architecture
+  minutes: 15
+  objective: Apply tool design rules and place features in MCP
+  setup: 'No installation. A support agent has these tools: query(sql), get_order, get_shipment, get_carrier, update(table, field, value).'
+  instructions:
+  - Name the problems of the current tool set.
+  - Design at most three task-shaped tools with name, description and inputs.
+  - Write one helpful error message for each tool.
+  - Say which of your items are MCP tools, which could be a resource, and which a prompt.
+  success_criteria:
+  - The generic SQL and update tools are removed.
+  - Each tool has a clear name, a description that says when to use it, and typed inputs.
+  - Error messages name the problem and the next step.
+  - Reading context such as an order view can be a resource; changing actions are tools.
+  hints:
+  - Start from the customer's questions, not from the database tables.
+  solution_path: solutions/exercise.md

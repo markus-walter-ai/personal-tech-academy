@@ -1,0 +1,20 @@
+- id: tool-design-mcp-l2-interview
+  topic_id: tool-design-mcp
+  level: 2
+  type: interview
+  competency: architecture
+  question: What happens on the wire when an agent uses a tool from an MCP server, and what can go wrong?
+  expected_concepts:
+  - concept: tools/list for discovery, tools/call per call
+    points: 2
+  - concept: Host translates between model format and MCP
+    points: 1
+  - concept: Tool errors as isError results vs JSON-RPC protocol errors
+    points: 2
+  - concept: Transport choice and its security rules
+    points: 1
+  - concept: Idempotent changing tools with request IDs; annotations are only hints
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

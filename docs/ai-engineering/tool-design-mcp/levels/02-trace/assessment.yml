@@ -1,0 +1,29 @@
+- id: tool-design-mcp-l2-errors
+  topic_id: tool-design-mcp
+  level: 2
+  type: quiz
+  competency: implementation
+  question: When does an MCP server return a result with isError true, and when a JSON-RPC error?
+  expected_concepts:
+  - concept: isError for tool execution failures the model should see
+    points: 2
+  - concept: JSON-RPC error for protocol problems such as an unknown tool
+    points: 2
+  follow_up_questions:
+  - tool-design-mcp-l2-transport
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: tool-design-mcp-l2-transport
+  topic_id: tool-design-mcp
+  level: 2
+  type: quiz
+  competency: architecture
+  question: Name the two MCP transports and one typical use of each.
+  expected_concepts:
+  - concept: stdio for a local server started by the host
+    points: 2
+  - concept: Streamable HTTP for a shared remote server
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
