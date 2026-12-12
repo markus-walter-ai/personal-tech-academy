@@ -1,4 +1,4 @@
-# Machine-to-Machine Authentication: Awareness
+# Machine-to-Machine Authentication: Understand
 
 ## What it is
 
@@ -286,7 +286,7 @@ sequenceDiagram
 ## Next steps
 
 - Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
-- Next level: [Understanding](../02-understanding/index.md): how token validation works, token formats such as JWT, and the AWS details.
+- Next level: [Trace](../02-understanding/index.md): how token validation works step by step, token formats such as JWT, and the AWS details.
 - Deep dives: [Shared secrets](../../shared-secrets/index.md) · [Access token validation](../../access-token-validation/index.md) · [Mutual TLS](../../mutual-tls/index.md) · [Workload identity](../../workload-identity/index.md)
 - The [reference system](../../../../../reference-system/index.md) describes the fictional online shop.
 

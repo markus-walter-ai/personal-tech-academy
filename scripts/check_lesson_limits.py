@@ -77,7 +77,7 @@ def check(path):
     secs = sections(text)
     names = [name for name, _ in secs]
 
-    first = "What you will build" if level == 3 else "What it is"
+    first = {3: "What you will build", 5: "What you will decide"}.get(level, "What it is")
     if not names or names[0] != first:
         problems.append(f"first section must be '{first}'")
     for name in REQUIRED:

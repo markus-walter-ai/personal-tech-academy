@@ -5,7 +5,7 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 |---|---|---|
 | KNO-01 | Markdown/Git als kanonische Wissensquelle, YAML-Metadaten | Inhalt ohne proprietäre Plattform lesbar |
 | KNO-02 | Rekursiver selbstähnlicher Knowledge Node mit Übersicht, stabiler ID und Kindern | Domäne, Thema und Detail haben denselben Vertrag |
-| KNO-03 | Fünf kumulative Lerntiefen, unabhängig von Baumtiefe | Level 1 Awareness, 2 Understanding, 3 Implementation, 4 Production, 5 Expertise; fehlende Stufen sichtbar |
+| KNO-03 | Fünf Lerntiefen als verzweigter Lernpfad, unabhängig von Baumtiefe | Level 1 Understand, 2 Trace, 3 Build, 4 Operate, 5 Decide (Ordner bleiben 01-awareness bis 05-expertise); Pfad 1 → 2 → 3 → 4 und 2 → 5; fehlende Stufen sichtbar |
 | KNO-04 | Eine kanonische Heimat pro Konzept, Querverweise statt Kopien | IDs eindeutig, alle Referenzen auflösbar |
 | KNO-05 | Typisierte Beziehungen parent, prerequisite mit Mindestlevel, related, alternative, used_by, implementation, extends | Graph prüft Eltern- und Voraussetzungspfad auf Zyklen |
 | KNO-06 | Automatische Übersichten, Breadcrumbs, Topic Explorer, Dependency Explorer, Backlinks, Level-Wechsel, Lernpfade, Volltextsuche | Neue Nodes ohne manuelle Navigationspflege sichtbar |
@@ -106,3 +106,4 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-37 | Hard readability limits | Level 1 core prose at most 1,500 words, Level 2 to 5 at most 2,500; sentences at most 20 words; at most 2 new terms per step and 10 per Level 1 page; no unused acronyms; diagrams at most 7 nodes; at most one warning box per step. Review records the counts. |
 | DID-38 | No known anti-patterns | No caveat overload, no term before its definition, no passing acronyms, no deeper-level material at Level 1, no repeated generic diagrams, no unconnected definition blocks (LEARNING_DESIGN.md section 4). |
 | DID-39 | Varied check questions | 5 to 8 hidden-answer questions per level page mixing recall, explain, predict, spot the mistake and transfer; every key idea tested; answers follow from the page. |
+| DID-40 | Branching level path with Decide after Trace | Level names, guiding questions, can-do outcomes and check types as in LEARNING_DESIGN.md section 7. Level 5 needs only Level 2; Build and Operate are an optional branch chosen per topic. Level 5 uses the Decide recipe with a decision map, decision guide, example ADR and scenario questions. |

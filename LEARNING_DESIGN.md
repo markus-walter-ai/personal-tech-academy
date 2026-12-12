@@ -24,7 +24,7 @@ Every theory level page (`levels/NN-name/index.md`) follows this shape. Use `tem
 | **Next steps** | Show where to go | Practice, quiz, interview files, next level, optional deep dives. |
 | **Sources** | Make claims checkable | Primary sources with date. Short. |
 
-Level 3 uses **What you will build** instead of **What it is**. The rest stays the same, and each step is a build step with command, expected output and cleanup.
+Level 3 uses **What you will build** instead of **What it is**; each step is a build step with command, expected output and cleanup. Level 5 uses **What you will decide** (see section 7).
 
 ### The step shape
 
@@ -117,17 +117,49 @@ Rules: every answer follows from the page. Answers are hidden (`??? question`) a
 - Prefer these diagram types: overview map (`flowchart LR`), sequence (`sequenceDiagram`), before/after (two small flowcharts or one SVG), state (`stateDiagram-v2`), comparison table.
 - Introduce all boxes in the text before or directly after the diagram.
 
-## 7. Depth per level
+## 7. Levels and learning path
 
-| Level | Name | The learner can ... |
-|---|---|---|
-| 1 | Awareness | explain what it is, why it exists, the main parts, and one simple example |
-| 2 | Understanding | trace the full mechanism with real data, internal components, failures and alternatives |
-| 3 | Implementation | build a small working example with setup, expected output and cleanup |
-| 4 | Production | operate it: diagnose failures, collect evidence, mitigate and verify |
-| 5 | Expertise | decide between alternatives with trade-offs, risks and tests |
+Each level answers one question and ends with something the learner can **do**. The levels are not a strict staircase. After Level 2 the path branches: an architect usually goes straight to **Decide**; **Build** and **Operate** are chosen per topic.
 
-Do not pull deeper material into a lower level. Link it as "Next level" or "Optional deep dive".
+```mermaid
+flowchart LR
+    L0[0 Map] --> L1[1 Understand] --> L2[2 Trace]
+    L2 --> L5[5 Decide]
+    L2 --> L3[3 Build] --> L4[4 Operate]
+    L4 -.->|deepens| L5
+```
+
+| Level | Name (folder) | Guiding question | The learner can ... | Check question type |
+|---|---|---|---|---|
+| 0 | Map (topic page `index.md`) | What is it and where does it fit? | say in two sentences what it is for, and name the alternatives | none, or one orientation question |
+| 1 | Understand (`01-awareness`) | How does it work in principle? | explain the mental model to a colleague at a whiteboard | explain, recall |
+| 2 | Trace (`02-understanding`) | What exactly happens, also when it fails? | trace a flow step by step with real data and predict failures | predict with concrete input |
+| 3 | Build (`03-implementation`) | How do I use it? | set up a small working example with expected output and cleanup | task with expected result |
+| 4 | Operate (`04-production`) | How do I keep it running? | diagnose failures, observe, secure, estimate cost | diagnose a given symptom |
+| 5 | Decide (`05-expertise`) | When do I use it, and when not? | justify an architecture decision with alternatives, trade-offs and risks | decide in a scenario and justify |
+
+Rules:
+
+- **Level 0 is the topic page.** It holds the map, so Level 1 can focus on one mental model and does not repeat the overview.
+- **Prerequisites:** 1 needs 0, 2 needs 1, 3 needs 2, 4 needs 3, **5 needs 2**. The knowledge engine enforces this path (`available_levels` may be `[1, 2, 5]`).
+- **Decide has two depths.** The core of Level 5 needs only Level 2. If Level 4 exists, Level 5 adds an optional section "With operations experience": running cost, real failure patterns, team effort. Many architecture mistakes come from underestimating operations.
+- **Interview marker:** Level 2 prepares for "Explain how X works". Level 5 prepares for "How would you decide between X and Y?". State the matching interview question in each level's `interview-questions.yml`.
+- Do not pull deeper material into a lower level. Link it as "Next level" or "Optional deep dive".
+- Folder names and IDs stay unchanged. Only the learner-facing names change. Rename page titles incrementally, for example "Machine-to-Machine Authentication: Understand".
+
+### Level 5 recipe: Decide
+
+Level 5 uses the same recipe with different content:
+
+| Part | Content |
+|---|---|
+| **What you will decide** | The decision in one sentence, for example "Token, mTLS or platform identity for service-to-service calls?" Plus a key-idea box. |
+| **Overview** | A decision map: the options and the 3 to 5 criteria that separate them. Numbered path. |
+| **Steps** | One step per criterion or option: when it fits, when not, cost and risk, with a small scenario. Same step shape (key idea, visual, example, quick check). |
+| **Putting it together** | A decision guide (table or flowchart) and a short example ADR (context, options, decision, consequences). |
+| **Check your understanding** | 5 to 8 scenario questions: "Team X has constraints Y. What do you choose and why?" Answers name the option and the deciding trade-off. |
+
+The learner's own goals choose the branch. See `target_path` in `profile/learning-goals.yml`.
 
 ## 8. Scope before writing
 
@@ -166,7 +198,8 @@ After a lesson the learner notes: which step was unclear, which term or arrow co
 | 4 Anti-patterns | DID-04, DID-07, DID-38 |
 | 5 Check questions | DID-08–10, DID-39 |
 | 6 Visuals | DID-06, DID-24, DID-27 |
-| 7 to 8 Depth and scope | DID-30, DID-32–35 |
+| 7 Levels and path | KNO-03, DID-40 |
+| 8 Scope | DID-30, DID-32–35 |
 | 9 Examples | DID-05, DID-26, DID-33 |
 | 10 Review | DID-11, DID-15, DID-28, DID-31 |
 

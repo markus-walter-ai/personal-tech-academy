@@ -79,7 +79,7 @@ class KnowledgeEngineTest(unittest.TestCase):
         self.assertIn("Original content.", alpha)
         self.assertIn("Backlinks", alpha)
         self.assertIn("[BETA](../beta/index.md)", alpha)
-        self.assertIn("Level 5 – Expertise – planned", alpha)
+        self.assertIn("Level 5 – Decide – planned", alpha)
         beta = (stage / "beta/index.md").read_text(encoding="utf-8")
         self.assertIn("../elsewhere/levels/02-understanding/index.md", beta)
         level = (stage / "elsewhere/levels/02-understanding/index.md").read_text(encoding="utf-8")
@@ -154,6 +154,21 @@ class KnowledgeEngineTest(unittest.TestCase):
 
     def test_non_cumulative_levels(self):
         self.topic("one", levels=(2,))
+        with self.assertRaisesRegex(KnowledgeError, "cumulative"):
+            self.scan()
+
+    def test_decide_branch_after_trace(self):
+        self.topic("one", levels=(1, 2, 5))
+        stage = generate(self.root, self.scan())
+        trace = (stage / "one/levels/02-understanding/index.md").read_text(encoding="utf-8")
+        self.assertIn("../05-expertise/index.md", trace)
+        self.assertIn("Next: Level 5 – Decide", trace)
+        self.assertNotIn("03-implementation", trace)
+        decide = (stage / "one/levels/05-expertise/index.md").read_text(encoding="utf-8")
+        self.assertIn("[Previous level](../02-understanding/index.md)", decide)
+
+    def test_decide_requires_trace(self):
+        self.topic("one", levels=(1, 5))
         with self.assertRaisesRegex(KnowledgeError, "cumulative"):
             self.scan()
 
