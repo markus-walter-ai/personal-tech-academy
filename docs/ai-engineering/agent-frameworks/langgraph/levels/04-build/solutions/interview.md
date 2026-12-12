@@ -1,0 +1,3 @@
+# Interview solution
+
+I write nodes as small functions that return state updates, with model outputs validated inside the node. I connect them with fixed and conditional edges and compile with a database-backed checkpointer. Approval nodes contain only the interrupt; the application stores the thread ID with the case and resumes with Command when the person answers. Nodes that call backends get retry policies for transient errors, and every side effect is idempotent, keyed by the thread ID. Tests run each path with a fresh thread, reset a fake backend, and include a restart test with a new graph object.

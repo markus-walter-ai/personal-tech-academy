@@ -1,0 +1,21 @@
+- id: langgraph-l2-trace
+  topic_id: langgraph
+  level: 2
+  title: Trace a paused and resumed run
+  competency: implementation
+  minutes: 20
+  objective: Predict state, interrupts and side effects of a LangGraph run
+  setup: 'No installation. Use the lab graph. Request: ''Change order 43 to Hill Street 3'', thread t9. The approve node is changed so that it logs ''asked'' to an external audit list before calling interrupt.'
+  instructions:
+  - Write the log state field after the first invoke.
+  - Write what the caller receives and what get_state(cfg).next returns.
+  - Write the log field and the audit list after Command(resume=True).
+  - Explain the audit result and how to fix it.
+  success_criteria:
+  - log is ['understand', 'lookup'] after the first invoke.
+  - The caller gets __interrupt__ with the question; next is ('approve',).
+  - Final log ends with approve, change; the audit list has 'asked' twice.
+  - 'Fix: move the audit write to another node or make it idempotent.'
+  hints:
+  - The interrupted node runs again from its start on resume.
+  solution_path: solutions/exercise.md

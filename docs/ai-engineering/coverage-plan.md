@@ -35,7 +35,7 @@ flowchart TD
 | [Agent security](agent-security/index.md) | concept | 1, 2, 4, 5 | available |
 | [Agent evaluation](agent-evaluation/index.md) | practice | 1, 2, 4, 5 | available |
 | [Agent operations](agent-operations/index.md) | practice | 1, 2, 4, 5 | available |
-| LangGraph | technology (under frameworks) | 2, 4 | planned |
+| [LangGraph](agent-frameworks/langgraph/index.md) | technology (under frameworks) | 1, 2, 4 | available |
 | Claude Agent SDK | technology (under frameworks) | 2, 4 | planned |
 
 ## Learning order

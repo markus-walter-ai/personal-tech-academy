@@ -1,0 +1,29 @@
+- id: langgraph-l4-threads
+  topic_id: langgraph
+  level: 4
+  type: quiz
+  competency: implementation
+  question: Why does every lab test use its own thread ID?
+  expected_concepts:
+  - concept: Threads keep saved state
+    points: 2
+  - concept: A shared ID would continue another test's run
+    points: 2
+  follow_up_questions:
+  - langgraph-l4-saver
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: langgraph-l4-saver
+  topic_id: langgraph
+  level: 4
+  type: quiz
+  competency: implementation
+  question: Why is InMemorySaver not suitable for production, and what do you use instead?
+  expected_concepts:
+  - concept: State is lost when the process ends
+    points: 2
+  - concept: Use a database-backed checkpointer
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

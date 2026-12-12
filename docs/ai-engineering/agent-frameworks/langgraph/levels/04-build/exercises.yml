@@ -1,0 +1,21 @@
+- id: langgraph-l4-notify
+  topic_id: langgraph
+  level: 4
+  title: Add a notification node that runs exactly once
+  competency: implementation
+  minutes: 30
+  objective: Extend the graph with an idempotent side-effect node and tests
+  setup: Lab in levels/04-build/lab with its venv; all 5 tests pass.
+  instructions:
+  - Add a SENT dictionary (thread ID -> message) and a notify node after change.
+  - notify stores the message only if the thread ID is not yet in SENT and appends 'notify' to log.
+  - Route change -> notify -> END.
+  - 'Write two tests: an approved run sends exactly one message; a refused run sends none.'
+  - Update the expected log in the existing approval test and run python -m pytest -q.
+  success_criteria:
+  - The approved run sends one message even though the graph pauses and resumes.
+  - A refused run sends nothing.
+  - All tests pass.
+  hints:
+  - Reset SENT in the test fixture.
+  solution_path: solutions/exercise.md

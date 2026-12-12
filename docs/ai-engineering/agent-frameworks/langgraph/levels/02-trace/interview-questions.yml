@@ -1,0 +1,18 @@
+- id: langgraph-l2-interview
+  topic_id: langgraph
+  level: 2
+  type: interview
+  competency: implementation
+  question: How does LangGraph implement human-in-the-loop and recovery, and what are the pitfalls?
+  expected_concepts:
+  - concept: State saved per step by the checkpointer under a thread
+    points: 2
+  - concept: interrupt returns a value to the caller; resume with Command
+    points: 2
+  - concept: Interrupted node replays; side effects before interrupt repeat
+    points: 2
+  - concept: Retry policies need idempotent nodes
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

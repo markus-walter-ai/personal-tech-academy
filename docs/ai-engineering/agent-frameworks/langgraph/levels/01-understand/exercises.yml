@@ -1,0 +1,21 @@
+- id: langgraph-l1-design
+  topic_id: langgraph
+  level: 1
+  title: Design a refund graph on paper
+  competency: architecture
+  minutes: 15
+  objective: Model a workflow as LangGraph state, nodes, edges and checkpoints
+  setup: 'No installation. Refund requests: read the request, check that the return arrived, refuse if not, otherwise ask a person to approve amounts above 100 euros, then pay the refund and confirm.'
+  instructions:
+  - List the state fields and which node sets each one.
+  - List the nodes and say which call a model, a tool or a person.
+  - Draw the edges, including conditional edges, as a table.
+  - Explain where a checkpointer is needed and why.
+  success_criteria:
+  - State includes request, order, return status, amount, approval, reply.
+  - Nodes include read, check return, approve, pay, refuse, confirm.
+  - Conditional edges after the return check and after the amount check.
+  - The checkpointer allows the pause for approval and recovery after a crash.
+  hints:
+  - Which step must wait for a person?
+  solution_path: solutions/exercise.md

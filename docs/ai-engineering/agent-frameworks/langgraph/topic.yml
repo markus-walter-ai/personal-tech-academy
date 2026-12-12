@@ -1,0 +1,22 @@
+id: langgraph
+title: LangGraph
+parent: agent-frameworks
+type: technology
+available_levels:
+- 1
+- 2
+- 4
+prerequisites:
+- topic_id: agent-frameworks
+  min_level: 1
+  for_level: 1
+- topic_id: agent-operations
+  min_level: 1
+  for_level: 2
+relations:
+- type: implementation
+  topic_id: agent-patterns
+tags:
+- ai
+- agents
+- python

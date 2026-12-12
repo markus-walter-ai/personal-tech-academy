@@ -1,0 +1,20 @@
+- id: langgraph-l4-interview
+  topic_id: langgraph
+  level: 4
+  type: interview
+  competency: implementation
+  question: How would you build and test a LangGraph workflow with approvals for production?
+  expected_concepts:
+  - concept: Small node functions returning updates; validated model outputs
+    points: 1
+  - concept: Fixed and conditional edges; compile with a durable checkpointer
+    points: 2
+  - concept: interrupt without prior side effects; resume by thread ID
+    points: 2
+  - concept: Retry policies for transient errors; idempotent side effects
+    points: 1
+  - concept: Tests per path with fresh threads and a fake backend
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md
