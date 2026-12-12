@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 1,
+  "files": {
+    "docs/security/iam/m2m-auth/mutual-tls/levels/01-understand/index.md": "fd9929c7a3ce9aa2ee6ada7fdfc70b84f2fd7407",
+    "docs/security/iam/m2m-auth/mutual-tls/levels/02-trace/index.md": "70c9a5d84b9af31cd16764616db1e1019bc7e891"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "mTLS L1 Step 1 now shows a real decoded client certificate (issuer, subject, SAN URI spiffe://shop/billing-service, validity, key usage) and a field table, answering 'what does a certificate look like'. mTLS L2 Step 3 shows how the verified identity becomes a permission with a 12-line authorize() function and its results."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Certificate fields taken from a certificate generated in the session with openssl (test CA 'Shop Internal CA'). authorize() executed against the getpeercert() structure returned by a real local mTLS handshake in Python: GET /orders/42 -> 200, DELETE /orders/42 -> 403, GET /reports/7 -> 403, no URI SAN -> 403."
+    },
+    "visuals": {
+      "status": "not_applicable",
+      "evidence": "No diagram changed; the new tables have 2 columns and the code block has 13 lines."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py: mTLS L1 4 steps/4 terms/648 words; mTLS L2 5 steps/3 terms/812 words; no failures."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "No sentence over 20 words (checker); terms unchanged."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "getpeercert() output verified in a real handshake: subject, issuer, notBefore/notAfter and subjectAltName as ('URI', ...) tuples; the handshake also showed that a CA without keyUsage is rejected by Python's default verification, consistent with RFC 5280 checks."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Existing check questions unchanged; the new example supports the question on mapping identities to permissions."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Names match the rest of the page (billing-service, Order Service, Shop Internal CA). IDs and paths unchanged. Relative links resolve."
+    }
+  },
+  "revisions": [
+    "Round 1: one new sentence over 20 words shortened."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "No new sources."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Local mTLS handshake with generated CA, server and client certificates in Python ssl; authorize() executed with the resulting peer certificate structure."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Zensical not installed; CI builds the site including the generated questions pages."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest 52 OK (new question bank test); knowledge_engine generates questions.md for every topic with levels."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Owner asked for these additions; review pending."
+    }
+  },
+  "limitations": [
+    "Self-review."
+  ]
+}

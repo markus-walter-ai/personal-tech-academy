@@ -102,7 +102,25 @@ Each signature covers all handshake messages so far. A replayed or altered hands
 
 *What may each identity do?* Only what the table grants; being trusted is not enough.
 
-The identity comes from a defined certificate field, for example a SAN entry like `spiffe://shop/billing-service`. If a gateway terminates mTLS, it must pass the identity to the backend over a protected path. The backend must block direct calls that bypass the gateway.
+The identity comes from a defined certificate field, here the Subject Alternative Name `spiffe://shop/billing-service`. After the handshake, Python's `getpeercert()` returns the verified certificate. The check is then a lookup:
+
+```python
+PERMISSIONS = {
+    "spiffe://shop/billing-service": {("GET", "/orders/")},
+    "spiffe://shop/reporting-job": {("GET", "/reports/")},
+}
+
+def authorize(peer_cert, method, path):
+    uris = [v for k, v in peer_cert.get("subjectAltName", ()) if k == "URI"]
+    if len(uris) != 1:
+        return 403
+    allowed = PERMISSIONS.get(uris[0], set())
+    if any(method == m and path.startswith(p) for m, p in allowed):
+        return 200
+    return 403
+```
+
+For Billing Service this returns 200 for `GET /orders/42`, but 403 for `DELETE /orders/42` and for `GET /reports/7`. If a gateway terminates mTLS, it passes the identity over a protected path. The backend blocks direct calls.
 
 ??? question "Quick check: Why is 'any certificate from our CA may call admin endpoints' dangerous?"
 

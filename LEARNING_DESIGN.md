@@ -33,10 +33,25 @@ Every step has the same five parts, in this order:
 1. **Title as a question.** Example: "Why is a shared secret not enough?"
 2. **Key idea.** One sentence in a `!!! tip "Key idea"` box. A reader who reads only the key ideas must get the full story of the lesson.
 3. **Explanation.** At most 150 words of plain prose. Introduce at most 2 new terms, each in a definition box directly before its first use.
-4. **One visual and one small example.** A diagram or a compact table, plus a concrete example with real values (a request, 3 to 10 lines of code or config, or a short scenario). Explain the visual in one or two sentences under it.
+4. **One visual and one minimal example.** A diagram or a compact table, plus a concrete example with real values (a request, 3 to 10 lines of code or config, or a short scenario). Explain the visual in one or two sentences under it. See the minimal-example rule below.
 5. **Quick check.** One collapsible question (`??? question`) with a short answer.
 
 Optional: one `!!! warning` box for the single most important limit or pitfall of this step. Never more than one.
+
+### The minimal-example rule
+
+Wherever possible and useful, show the real thing instead of describing it. Whenever a page names a concrete artifact, it shows a minimal, realistic instance of it:
+
+| The text names ... | Show ... |
+|---|---|
+| a message or request | the HTTP request or response, shortened |
+| a token, certificate or key | its decoded fields (for example from `openssl x509 -text` or a decoded JWT) |
+| a policy, rule or permission | the policy document or permission table |
+| a check or decision in code | the function, at most 15 lines, plus its result for two or three inputs |
+| a configuration | the few lines that matter |
+| a command | the command and its expected output |
+
+Rules: keep it minimal (only the lines that teach the point), use placeholders for secrets, use the same names and values as the rest of the page, and state the result. Prefer examples that were actually generated or executed; say so in the sources when they were. A mention without an example is acceptable only for recognition items.
 
 ## 3. Hard limits
 
@@ -91,7 +106,13 @@ Before: four flowcharts with the same shape: "Application → Service → OK? �
 
 After: each diagram answers a different question, stated in its caption. Example: "Which credential goes where?" is a sequence diagram with two requests.
 
-### 4.6 Definitions without connection
+### 4.6 Abstract without artifact
+
+Before: "The receiver maps the validated client identity to read permission." The reader never sees a certificate or the check.
+
+After: show the decoded certificate (issuer, subject, alternative name, validity, key usage) and the 12-line `authorize()` function with its results: 200 for `GET /orders/42`, 403 for `DELETE`.
+
+### 4.7 Definitions without connection
 
 Before: three definition boxes in a row, then a table.
 
@@ -107,7 +128,7 @@ Questions test understanding, not memory of phrases. Use a mix:
 - **Spot the mistake:** show a small wrong design or config and ask what is wrong.
 - **Transfer:** apply the idea to a slightly different situation.
 
-Rules: every answer follows from the page. Answers are hidden (`??? question`) and short (1 to 3 sentences). The YAML records (`assessment.yml`, `exercises.yml`, `interview-questions.yml`) stay canonical and keep their IDs. In-page questions may repeat their content in simpler form.
+Rules: every answer follows from the page. The knowledge engine collects all check questions, quiz, interview and exercise records of a topic on a generated page `questions.md` ("All questions") for self-testing; write questions so they also make sense there, out of context. Answers are hidden (`??? question`) and short (1 to 3 sentences). The YAML records (`assessment.yml`, `exercises.yml`, `interview-questions.yml`) stay canonical and keep their IDs. In-page questions may repeat their content in simpler form.
 
 ## 6. Visuals
 
@@ -246,7 +267,7 @@ After a lesson the learner notes: which step was unclear, which term or arrow co
 |---|---|
 | 2 Recipe, step shape | DID-01–03, DID-18–19, DID-29, DID-36 |
 | 3 Hard limits | DID-21, DID-37 |
-| 4 Anti-patterns | DID-04, DID-07, DID-38 |
+| 4 Anti-patterns | DID-04, DID-07, DID-38, DID-43 |
 | 5 Check questions | DID-08–10, DID-39 |
 | 6 Visuals | DID-06, DID-24, DID-27, DID-41 |
 | 7 Levels, path and topic kinds | KNO-03, DID-40, DID-42 |
