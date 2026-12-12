@@ -1,0 +1,15 @@
+- id: agent-frameworks-l3-interview
+  topic_id: agent-frameworks
+  level: 3
+  type: interview
+  competency: architecture
+  question: How would you choose between LangGraph, LangChain, Deep Agents, the Claude Agent SDK and the GitHub Copilot SDK?
+  expected_concepts:
+    - {concept: "First check whether a workflow is enough", points: 1}
+    - {concept: "Fixed steps and durable pauses point to LangGraph", points: 2}
+    - {concept: "Long tasks with files need a ready harness", points: 2}
+    - {concept: "Model and vendor policy decide between Deep Agents and the SDKs", points: 2}
+    - {concept: "Harnesses with shell or file tools run in a sandbox with limited tools", points: 1}
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

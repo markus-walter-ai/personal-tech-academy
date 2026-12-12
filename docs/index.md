@@ -38,6 +38,12 @@ Understand container orchestration from the first Pod to an enterprise platform.
 
     [Start the visual introduction](software-architecture/design-principles/levels/01-understand/index.md)
 
+- **AI Agent Frameworks**
+
+    Compare LangGraph, LangChain, Deep Agents, the Claude Agent SDK and the GitHub Copilot SDK with one support agent example.
+
+    [Open the topic](ai-engineering/agent-frameworks/index.md)
+
 - **Security and IAM**
 
     Explore identity, access management and the OAuth 2.0 foundation.
