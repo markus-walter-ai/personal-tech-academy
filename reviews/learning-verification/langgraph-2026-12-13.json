@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/agent-frameworks/index.md": "1f31f1dcdff08a25f5506d408196959907a74b66",
+    "docs/ai-engineering/agent-frameworks/langgraph/index.md": "a597c436e2b2ecfa473c5cdc044e93f2402c0260",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/01-understand/assessment.yml": "81c513a71f5ccf9d43d8a58374f35dbaaab516ff",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/01-understand/exercises.yml": "9d46cc820b25f3f83f563d549bbbf6afd84f3c61",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/01-understand/index.md": "d69ff82542a3da3c6c4df29b6abfe6737d24cb8a",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/01-understand/interview-questions.yml": "440ade9ffa56eae42cbd98b61f6f36c81a4eb2b0",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/01-understand/solutions/exercise.md": "faa17952baae9df2c2aca6e559ad3e3479157edb",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/01-understand/solutions/interview.md": "d9ee9cdd616a9666398f17fffba6345883a56aaf",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/01-understand/solutions/quiz.md": "ac04f2474912b5d736c3a05ae8484d9ce3fcff18",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/assessment.yml": "373b1c62972766ba233db8e5ecd8817f0219b0e7",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/exercises.yml": "61e3e65a4ea7c51e55ecf1f379943d6366631a78",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/index.md": "42ab4bf45152103e0bff9e3489e65f15b04185c9",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/interview-questions.yml": "62827ff6197dcaac200266ad737b933800e7fa02",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/solutions/exercise.md": "32c0be463510ade7c32eb727b310cfc22c638e1d",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/solutions/interview.md": "9cf4d28ec23f83b949a294c4d6b7af7a12e1fb0b",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/solutions/quiz.md": "5f76e9db01bd2224577da28d8cb3f9f2b41c25fb",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/assessment.yml": "b5ef04133b4964c1a3ecb01e824c659fd29a2187",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/exercises.yml": "ceb8637b343edc43bd7482533eccb6f2075129c9",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/index.md": "0816a68be5ab43de058ca4276fa4644af3d6d400",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/interview-questions.yml": "4649c80b1b1401201b75d884dff5eef4b60dc7e2",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/lab/graph.py": "a9caa354d2a6a69fd3f66768b9c88812c4fe9cc0",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/lab/requirements.txt": "8f4f49bdd95fe6fe5e33bbbb8b06328bcc875de6",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/lab/test_graph.py": "d209518ed1905e6e02e28138bc7152964c38fc38",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/solutions/exercise.md": "03a07b301147665a31077265bedcf61323c5414f",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/solutions/interview.md": "0f497b831e865b9decb340bcb7f8fa16b3e61b9d",
+    "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/solutions/quiz.md": "4470d5c7b2e196846fb26fb0adceba6a25ba8ecc",
+    "docs/ai-engineering/agent-frameworks/langgraph/topic.yml": "140d55cfc2d6648a58d56e6e00623ba766186508",
+    "docs/ai-engineering/coverage-plan.md": "e9651c425656e3342a77c4d8312ab39e77008206"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start: topic page and L1 open with 'What it is' (graphs of nodes and edges over shared state, saved after each step, pause and resume, any provider) and 'Overview' with the address-change graph and numbered path. L2 opens with the traced run; L4 with 'What you will build' and 'Overview'. L1 explains only the LangGraph mental model and links the framework comparison instead of repeating it."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L1: state field table, node/edge table, conditional edge table, checkpointer comparison, fit table. L2: State with reducer excerpt, approve node with interrupt, outputs from the lab run (interrupt value, get_state().next), resume table, retry policy excerpt, thread inspection. L4: executed lab excerpts for nodes, edges, pause/resume test, idempotent change node; test table."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Flowcharts <=5 nodes, sequences <=4 participants and <=8 messages; tables per step; captions as question and answer. check_diagrams pass."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits: L1 5 steps, 3 terms; L2 5 steps, 1 term; L4 5 steps; 5-6 final questions each."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Sentences <=20 words; terms defined before use: State, Node and edge, Checkpointer and thread; Reducer."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Verified by executing LangGraph 1.3.3 (langgraph-checkpoint 4.3.2): StateGraph, START, END, add_node, add_edge, add_conditional_edges with path list, compile(checkpointer=InMemorySaver()), Annotated reducer operator.add, interrupt returns __interrupt__ with Interrupt(value=...), get_state().next == ('approve',), Command(resume=...), RetryPolicy(max_attempts, initial_interval, retry_on), resume from a new graph object with the same saver, get_state_history. The replay of the interrupted node from its start was verified with a separate script (code before interrupt ran twice). LangGraph docs pages (overview, graph-api, interrupts, persistence, durable-execution) return HTTP 200."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Refund graph design exercise, paused-run trace exercise with the replay pitfall, notify-node build exercise (solution executed: 7 passed). Spot-the-mistake questions (InMemorySaver in production, side effect before interrupt, retry on every exception)."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New subtopic langgraph under agent-frameworks (levels 1, 2, 4). The plan listed 2, 4, which violates the level path (Trace requires Understand); Level 1 was added, the coverage plan row and learning plan (two new L1 tasks; titles capitalized) were updated. The framework overview's outdated 'not available yet' sentence was replaced with a link. Unique new IDs; no existing ID changed."
+    }
+  },
+  "revisions": [
+    "Round 1: two long sentences shortened.",
+    "Round 2: exercise solution executed in a lab copy (7 passed) and corrected to mention the retry test; plan levels corrected; all checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "LangGraph documentation pages return HTTP 200 on 2026-12-12; API behavior verified by execution instead of page text."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Lab executed: python -m pytest -q -> 5 passed (LangGraph 1.3.3, Python 3.12); python graph.py printed the interrupt and the final reply. Exercise solution executed in a copy: 7 passed. Not run in CI."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders all three levels; 13 warnings, same set as main. No browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest OK; knowledge_engine 31 topics; lesson limits all level pages; check_diagrams; check_reading_site; check_diagrams --site."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has done the lab yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "The lab uses no real model; the understand node is a regular expression.",
+    "Only InMemorySaver was run; database-backed checkpointers were not tested.",
+    "Lab pinned to LangGraph 1.3.3."
+  ]
+}

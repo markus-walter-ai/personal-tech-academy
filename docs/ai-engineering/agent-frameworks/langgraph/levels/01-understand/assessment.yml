@@ -1,0 +1,31 @@
+- id: langgraph-l1-concepts
+  topic_id: langgraph
+  level: 1
+  type: quiz
+  competency: theory
+  question: Explain state, node and conditional edge in LangGraph.
+  expected_concepts:
+  - concept: 'State: typed shared record of one run'
+    points: 1
+  - concept: 'Node: function that returns state updates'
+    points: 1
+  - concept: 'Conditional edge: function that picks the next node from the state'
+    points: 2
+  follow_up_questions:
+  - langgraph-l1-checkpointer
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: langgraph-l1-checkpointer
+  topic_id: langgraph
+  level: 1
+  type: quiz
+  competency: theory
+  question: What do a checkpointer and a thread ID add to a graph?
+  expected_concepts:
+  - concept: State saved after each step
+    points: 2
+  - concept: Thread ID names a run to pause, resume or recover
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

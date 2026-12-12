@@ -1,0 +1,18 @@
+- id: langgraph-l1-interview
+  topic_id: langgraph
+  level: 1
+  type: interview
+  competency: architecture
+  question: What is LangGraph and when would you use it?
+  expected_concepts:
+  - concept: Graph of nodes and edges over shared state
+    points: 2
+  - concept: Checkpoints enable pause, resume, recovery
+    points: 2
+  - concept: Fits controlled workflows, approvals, long runs; any model
+    points: 2
+  - concept: Not a ready harness with tools
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

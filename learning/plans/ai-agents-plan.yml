@@ -998,46 +998,92 @@
     "rationale": "Content exists."
   },
   {
-    "id": "agents-langgraph-l2-read",
+    "id": "agents-langgraph-l1-read",
     "topic_id": "langgraph",
-    "level": 2,
-    "title": "Langgraph Level 2 (trace): LangGraph graphs, checkpoints and interrupts",
+    "level": 1,
+    "title": "LangGraph Level 1 (understand): state, nodes, edges and checkpoints",
     "priority": "P1",
-    "status": "backlog",
-    "minutes": 40,
-    "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/index.md",
+    "status": "ready",
+    "minutes": 30,
+    "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/01-understand/index.md",
     "exercise_ids": [],
     "question_ids": [],
     "depends_on": [
       "agents-agent-operations-l5-practice"
     ],
+    "definition_of_done": "Explain state, nodes, edges and checkpoints with the address-change example, without the page.",
+    "rationale": "Content exists."
+  },
+  {
+    "id": "agents-langgraph-l1-practice",
+    "topic_id": "langgraph",
+    "level": 1,
+    "title": "LangGraph Level 1: exercise, quiz and interview",
+    "priority": "P1",
+    "status": "ready",
+    "minutes": 20,
+    "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/01-understand/index.md",
+    "exercise_ids": [
+      "langgraph-l1-design"
+    ],
+    "question_ids": [
+      "langgraph-l1-concepts",
+      "langgraph-l1-checkpointer",
+      "langgraph-l1-interview"
+    ],
+    "depends_on": [
+      "agents-langgraph-l1-read"
+    ],
+    "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
+    "rationale": "Content exists."
+  },
+  {
+    "id": "agents-langgraph-l2-read",
+    "topic_id": "langgraph",
+    "level": 2,
+    "title": "LangGraph Level 2 (trace): LangGraph graphs, checkpoints and interrupts",
+    "priority": "P1",
+    "status": "ready",
+    "minutes": 40,
+    "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/index.md",
+    "exercise_ids": [],
+    "question_ids": [],
+    "depends_on": [
+      "agents-langgraph-l1-practice"
+    ],
     "definition_of_done": "Explain or apply LangGraph graphs, checkpoints and interrupts at Level 2 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-langgraph-l2-practice",
     "topic_id": "langgraph",
     "level": 2,
-    "title": "Langgraph Level 2: exercise, quiz and interview",
+    "title": "LangGraph Level 2: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/02-trace/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "langgraph-l2-trace"
+    ],
+    "question_ids": [
+      "langgraph-l2-resume",
+      "langgraph-l2-reducer",
+      "langgraph-l2-interview"
+    ],
     "depends_on": [
       "agents-langgraph-l2-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-langgraph-l4-read",
     "topic_id": "langgraph",
     "level": 4,
-    "title": "Langgraph Level 4 (build): LangGraph graphs, checkpoints and interrupts",
+    "title": "LangGraph Level 4 (build): LangGraph graphs, checkpoints and interrupts",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 50,
     "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/index.md",
     "exercise_ids": [],
@@ -1046,24 +1092,30 @@
       "agents-langgraph-l2-practice"
     ],
     "definition_of_done": "Explain or apply LangGraph graphs, checkpoints and interrupts at Level 4 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-langgraph-l4-practice",
     "topic_id": "langgraph",
     "level": 4,
-    "title": "Langgraph Level 4: exercise, quiz and interview",
+    "title": "LangGraph Level 4: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-frameworks/langgraph/levels/04-build/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "langgraph-l4-notify"
+    ],
+    "question_ids": [
+      "langgraph-l4-threads",
+      "langgraph-l4-saver",
+      "langgraph-l4-interview"
+    ],
     "depends_on": [
       "agents-langgraph-l4-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-claude-agent-sdk-l2-read",

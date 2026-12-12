@@ -1,0 +1,29 @@
+- id: langgraph-l2-resume
+  topic_id: langgraph
+  level: 2
+  type: quiz
+  competency: implementation
+  question: What happens inside the interrupted node when a run resumes with Command(resume=value)?
+  expected_concepts:
+  - concept: The node runs again from its start
+    points: 2
+  - concept: interrupt returns the resume value
+    points: 2
+  follow_up_questions:
+  - langgraph-l2-reducer
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: langgraph-l2-reducer
+  topic_id: langgraph
+  level: 2
+  type: quiz
+  competency: implementation
+  question: Why does the lab's log field use operator.add as a reducer?
+  expected_concepts:
+  - concept: Without a reducer each update replaces the value
+    points: 2
+  - concept: With operator.add new items are appended
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
