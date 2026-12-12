@@ -1,17 +1,10 @@
-# Praktische Übungen
+# Exercise: Classify the artifacts
 
-## Artefakte einordnen (10 min)
+**Time:** 10 minutes. Paper or a text file; no installation.
 
-**Ziel:** Image, Container und Registry unterscheiden
+1. Classify registry, image, running process and persistent order data.
+2. For each, say where it lives and what happens when a container is replaced.
 
-**Setup:** Papier
+**Hint:** Build time is not run time.
 
-1. Ordne Registry, Image, laufenden Prozess und persistente Daten ein.
-
-**Erfolgskriterien**
-
-- Vier Begriffe getrennt erklärt
-
-**Hinweis:** Build ist nicht Runtime.
-
-[Lösung erst nach dem Versuch öffnen](solutions/exercise-1.md)
+[Read the solution after your attempt](solutions/exercise-1.md) · [Back to the lesson](index.md)

@@ -1,17 +1,10 @@
-# Praktische Übungen
+# Exercise: Assign errors to layers
 
-## Fehler zuordnen (10 min)
+**Time:** 10 minutes. Paper or a text file; no installation.
 
-**Ziel:** Netzwerkfehler unterscheiden
+1. Assign these errors: 'Could not resolve host', 'Connection refused', 'certificate has expired', 'HTTP 503'.
+2. Name the first thing to check for each.
 
-**Setup:** Papier
+**Hint:** Ask how far the request got before it failed.
 
-1. Ordne NXDOMAIN, Connection refused und HTTP 503 den Schichten zu.
-
-**Erfolgskriterien**
-
-- Drei Fehler plausibel eingeordnet
-
-**Hinweis:** Ein HTTP-Status setzt eine erreichte HTTP-Gegenstelle voraus.
-
-[Lösung erst nach dem Versuch öffnen](solutions/exercise-1.md)
+[Read the solution after your attempt](solutions/exercise-1.md) · [Back to the lesson](index.md)

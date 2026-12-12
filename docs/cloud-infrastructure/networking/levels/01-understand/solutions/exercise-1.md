@@ -1,3 +1,8 @@
-# Lösung: Fehler zuordnen
+# Exercise solution
 
-NXDOMAIN: Namensauflösung. Connection refused: Verbindungsaufbau. HTTP 503: HTTP-Dienst antwortet, kann Anfrage aber derzeit nicht bedienen.
+| Error | Layer | First check |
+|---|---|---|
+| Could not resolve host | DNS | spelling of the name, DNS records |
+| Connection refused | TCP | port, is the program running, firewall |
+| certificate has expired | TLS | certificate renewal |
+| HTTP 503 | HTTP | service health and logs |

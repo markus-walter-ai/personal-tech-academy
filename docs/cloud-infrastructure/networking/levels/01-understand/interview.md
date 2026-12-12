@@ -1,9 +1,5 @@
-# Interviewfragen
+# Interview question
 
-## Frage 1
+What does DNS do, and what does it not prove?
 
-Was macht DNS?
-
-4 min · 3 Punkte
-
-[Antwort und Bewertung](solutions/interview-1.md)
+[Read the model answer after your attempt](solutions/interview-1.md) · [Back to the lesson](index.md)

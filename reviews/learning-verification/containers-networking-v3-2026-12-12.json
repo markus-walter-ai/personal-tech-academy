@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/cloud-infrastructure/containers/index.md": "8fdd43fdf34c227f00a6f8b0e9a6170a5c328ee2",
+    "docs/cloud-infrastructure/containers/levels/01-understand/assessment.yml": "3d24735330b80e3ba45c2c4fa5189979a538a27c",
+    "docs/cloud-infrastructure/containers/levels/01-understand/exercises.yml": "9586402159e2852aa5008d9b048a50307ab430c9",
+    "docs/cloud-infrastructure/containers/levels/01-understand/index.md": "d16617a595de204199c34ba508c4955e2b3a5be1",
+    "docs/cloud-infrastructure/containers/levels/01-understand/interview-questions.yml": "e5652f5b341ebd544e97a01276a3f698d6f4e811",
+    "docs/cloud-infrastructure/containers/levels/01-understand/interview.md": "10b943499b35e96585ade3e85010a18411cf8f48",
+    "docs/cloud-infrastructure/containers/levels/01-understand/practice.md": "47fc2fb2568ae999711949da11c5510a88bfc1c7",
+    "docs/cloud-infrastructure/containers/levels/01-understand/quiz.md": "45cac7cade6ec4de805f688df4927e3912decf1d",
+    "docs/cloud-infrastructure/containers/levels/01-understand/solutions/exercise-1.md": "73d08be58a2b4022950e3a7d22b1a86649f73307",
+    "docs/cloud-infrastructure/containers/levels/01-understand/solutions/interview-1.md": "2864f46e6dc4a352d6795f19bd36a86d4ef63492",
+    "docs/cloud-infrastructure/containers/levels/01-understand/solutions/quiz-1.md": "c00739f7ded6db942d51451c9f53381b811c9d50",
+    "docs/cloud-infrastructure/containers/topic.yml": "e697107dcf453b7403b00b0e0b5aee315922fd0c",
+    "docs/cloud-infrastructure/networking/index.md": "68fc37acf2171a19e4bde80dcaf14d5c0ab1df41",
+    "docs/cloud-infrastructure/networking/levels/01-understand/assessment.yml": "e4a860181fba875ee6a1b9a25fd60be07113d9f1",
+    "docs/cloud-infrastructure/networking/levels/01-understand/exercises.yml": "f468714637ef3aec81f685c02c85460a50067bc6",
+    "docs/cloud-infrastructure/networking/levels/01-understand/index.md": "298f70035312bd55cab94cff85c93d7151fad560",
+    "docs/cloud-infrastructure/networking/levels/01-understand/interview-questions.yml": "497941628c0235a644819f2e0b1aeec11aba319b",
+    "docs/cloud-infrastructure/networking/levels/01-understand/interview.md": "b2dfbe7560cb96b0e2227575eb1dc516571a6161",
+    "docs/cloud-infrastructure/networking/levels/01-understand/practice.md": "12d1487d8730d1d0c57579838f151d5ab9665119",
+    "docs/cloud-infrastructure/networking/levels/01-understand/quiz.md": "23c01223e673699f9cae356dd6833c3229383dbd",
+    "docs/cloud-infrastructure/networking/levels/01-understand/solutions/exercise-1.md": "d5fcc85b7a47cc876877305d9ee603946227e6b1",
+    "docs/cloud-infrastructure/networking/levels/01-understand/solutions/interview-1.md": "332b6981c169f5b93974c347e631a271a41486d5",
+    "docs/cloud-infrastructure/networking/levels/01-understand/solutions/quiz-1.md": "97a3e32828f073a7965030001d643a0cec863549",
+    "docs/cloud-infrastructure/networking/topic.yml": "41185e450a61b359e5d126fa8594a4e8a3a64e07"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Both topics migrated from short German stubs to English v3 lessons. Containers key ideas: image vs container vs registry; tag moves, digest is fixed; containers share the kernel, VMs bring their own; config, secrets and data come from outside. Networking key ideas: DNS name to address; port selects the program over TCP; HTTP request and status; each error belongs to one step."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Networking uses real outputs captured in the session: getent hosts localhost, curl -v against a local Python HTTP server (request, 200 response, body), 'Could not resolve host' and 'Connection refused'. Containers shows a minimal Dockerfile, tag and digest references (digest value illustrative), and a docker run with an environment variable and a volume (not executed; no Docker daemon in the session)."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Mermaid only, within limits: LR flowcharts at most 3 nodes, TD flowcharts at most 4 nodes, sequences 3 participants and at most 5 messages; role classes used; tables at most 4 columns."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py: containers 4 steps/5 terms/617 words; networking 4 steps/5 terms/587 words; 5 final questions each. Topic pages with level table and quick reference."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "English throughout, including records, solutions and practice/quiz/interview pages; no sentence over 20 words."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Container facts per OCI image spec and Docker/Kubernetes image docs (digest immutability, shared kernel); networking facts per RFC 1034, 9293 and 9110 and the observed curl behavior."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Records keep their IDs with English wording: containers digest quiz, artifact exercise, container vs VM interview; networking 503 quiz, error assignment exercise, DNS interview. Each is answered by the lesson."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Topic titles changed to English (Container basics, Networking basics); IDs, paths and levels unchanged. Relative links resolve."
+    }
+  },
+  "revisions": [
+    "Round 1: two long sentences shortened; links to the generated questions page removed from legacy pages because it exists only in the build."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "Sources not fetched."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "curl and getent outputs captured from real local commands; container commands not executed (no Docker daemon)."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Checked on the published site after merge."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest 53 OK; knowledge_engine pass; check_lesson_limits pass on both pages."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Owner review pending."
+    }
+  },
+  "limitations": [
+    "Self-review."
+  ]
+}

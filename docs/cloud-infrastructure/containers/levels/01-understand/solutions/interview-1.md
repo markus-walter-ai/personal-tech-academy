@@ -1,10 +1,3 @@
-# Musterantwort
+# Interview solution
 
-Container isolieren Prozesse, teilen aber typischerweise den Hostkernel. Eine VM bringt einen eigenen Gastkernel mit.
-
-## Bewertungsrubrik
-
-- Gemeinsamer Hostkernel: 2 Punkte
-- Isolation: 1 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+Containers are isolated processes that share the host's kernel; namespaces and cgroups limit what they see and use. A virtual machine runs its own kernel on virtual hardware. Containers therefore start faster and pack more densely, while virtual machines give stronger isolation and allow a different kernel.

@@ -5,10 +5,10 @@
     "level": 1,
     "type": "quiz",
     "competency": "theory",
-    "question": "Warum ist ein Digest nützlich?",
+    "question": "Why is an image digest useful?",
     "expected_concepts": [
       {
-        "concept": "Inhaltsidentität",
+        "concept": "Identifies exact image content; unlike a tag it cannot move",
         "points": 2
       }
     ],
