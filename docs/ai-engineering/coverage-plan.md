@@ -34,7 +34,7 @@ flowchart TD
 | [Agent patterns](agent-patterns/index.md) | concept | 1, 2, 3 | available |
 | [Agent security](agent-security/index.md) | concept | 1, 2, 4, 5 | available |
 | [Agent evaluation](agent-evaluation/index.md) | practice | 1, 2, 4, 5 | available |
-| Agent operations | practice | 1, 2, 5 | planned |
+| [Agent operations](agent-operations/index.md) | practice | 1, 2, 4, 5 | available |
 | LangGraph | technology (under frameworks) | 2, 4 | planned |
 | Claude Agent SDK | technology (under frameworks) | 2, 4 | planned |
 
@@ -128,6 +128,7 @@ Essential items are taught in a lesson step with key idea, visual, example and c
 | Timeouts, retries and rate limits | Essential | Level 2, links to architecture resilience |
 | Durable execution and checkpoints | Essential | Level 2 |
 | Validate model output before use | Essential | Level 2 |
+| Build a runner with budget, retries, checkpoints and validation | Essential | Level 4 (added: Operate requires Build) |
 | Hosting: self-hosted or managed agent service | Essential | Level 5 |
 | Streaming progress to users | Recognition | Level 2 |
 

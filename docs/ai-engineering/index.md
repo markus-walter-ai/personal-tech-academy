@@ -22,6 +22,6 @@ AI engineering builds software that uses large language models as one part of a 
 | [Agent patterns](agent-patterns/index.md) | when to use a workflow pattern, an agent or several agents | 1, 2, 3 |
 | [Agent security](agent-security/index.md) | prompt injection, excessive agency and how to limit damage | 1, 2, 4, 5 |
 | [Agent evaluation](agent-evaluation/index.md) | how to test agents with eval sets and traces | 1, 2, 4, 5 |
-| Agent operations | budgets, retries, durable runs and hosting | 1, 2, 5 |
+| [Agent operations](agent-operations/index.md) | budgets, retries, durable runs and hosting | 1, 2, 4, 5 |
 
 *Why these topics?* They stay the same when you change the framework. The framework comparison alone does not teach them.

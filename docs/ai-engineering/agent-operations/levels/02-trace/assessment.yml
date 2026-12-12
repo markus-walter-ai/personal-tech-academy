@@ -1,0 +1,29 @@
+- id: agent-operations-l2-jitter
+  topic_id: agent-operations
+  level: 2
+  type: quiz
+  competency: implementation
+  question: Why does exponential backoff need jitter?
+  expected_concepts:
+  - concept: Many clients fail at the same moment
+    points: 2
+  - concept: Random spread avoids synchronized retries that overload again
+    points: 2
+  follow_up_questions:
+  - agent-operations-l2-ratelimit
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-operations-l2-ratelimit
+  topic_id: agent-operations
+  level: 2
+  type: troubleshooting
+  competency: troubleshooting
+  question: An agent gets 429 errors although the request rate is low. What are two likely causes?
+  expected_concepts:
+  - concept: Token per minute limits hit by long contexts
+    points: 2
+  - concept: Monthly spend cap reached
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

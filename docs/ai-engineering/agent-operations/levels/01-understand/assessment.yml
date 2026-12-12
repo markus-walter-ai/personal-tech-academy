@@ -1,0 +1,29 @@
+- id: agent-operations-l1-retry
+  topic_id: agent-operations
+  level: 1
+  type: quiz
+  competency: theory
+  question: Which errors should an agent retry, and which not?
+  expected_concepts:
+  - concept: 'Retry transient: 429, 529, timeouts'
+    points: 2
+  - concept: Do not retry 400 or 401
+    points: 2
+  follow_up_questions:
+  - agent-operations-l1-checkpoint
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-operations-l1-checkpoint
+  topic_id: agent-operations
+  level: 1
+  type: quiz
+  competency: theory
+  question: What is a checkpoint, and why does it need idempotent tools?
+  expected_concepts:
+  - concept: Saved progress so a restart continues
+    points: 2
+  - concept: Crash between change and save repeats the change; idempotency makes it safe
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

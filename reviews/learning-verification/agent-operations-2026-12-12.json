@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/agent-operations/index.md": "28bd157bd887721fa59404912bce60f34153c248",
+    "docs/ai-engineering/agent-operations/levels/01-understand/assessment.yml": "fc03bf5e0fa602232242ba37a39fdca2088d5c06",
+    "docs/ai-engineering/agent-operations/levels/01-understand/exercises.yml": "8d81b58ce2c6c9407810e4cafc1d7a944c74fc92",
+    "docs/ai-engineering/agent-operations/levels/01-understand/index.md": "c37b1baa721bd409566446d80424996b5afeb391",
+    "docs/ai-engineering/agent-operations/levels/01-understand/interview-questions.yml": "34508105901e0bce2493df158d493b9d5d28a4f9",
+    "docs/ai-engineering/agent-operations/levels/01-understand/solutions/exercise.md": "af9c915d7fae4d28e9b35c9214669a6c3714739f",
+    "docs/ai-engineering/agent-operations/levels/01-understand/solutions/interview.md": "ef2158092d7c4d7860df1f7d424128e0d364c841",
+    "docs/ai-engineering/agent-operations/levels/01-understand/solutions/quiz.md": "f931cc0b2d76d8023d084dde99dc3dd2e955f547",
+    "docs/ai-engineering/agent-operations/levels/02-trace/assessment.yml": "035ad8615a0f6c4009ef90158ad034ac7cb34658",
+    "docs/ai-engineering/agent-operations/levels/02-trace/exercises.yml": "dfe3c97eb1ec4be5ed8a1f6527ddeaa19075421f",
+    "docs/ai-engineering/agent-operations/levels/02-trace/index.md": "1e5f36c3c9fe4d51262d475f7e2f02a38b2ed0cd",
+    "docs/ai-engineering/agent-operations/levels/02-trace/interview-questions.yml": "7e4458e7c203f13dca15fedc06867ebd46b6aea5",
+    "docs/ai-engineering/agent-operations/levels/02-trace/solutions/exercise.md": "b5810e7aa850c51ea3ef4d42cf69a7c6db1cbfc3",
+    "docs/ai-engineering/agent-operations/levels/02-trace/solutions/interview.md": "be2e296720d9a684340139af9e6c7412980ff4e5",
+    "docs/ai-engineering/agent-operations/levels/02-trace/solutions/quiz.md": "ba13054b0107349e8e250636e4809ae9aefb1a22",
+    "docs/ai-engineering/agent-operations/levels/04-build/assessment.yml": "f9b13545f82be3a64ee8e5579293d4a3367694b0",
+    "docs/ai-engineering/agent-operations/levels/04-build/exercises.yml": "e6e48ce8e5cdc60563ddc0c1a53dc8d089ad42bb",
+    "docs/ai-engineering/agent-operations/levels/04-build/index.md": "6215117e7cf7ad11546a9c4d8b78b0f6a60f1b1c",
+    "docs/ai-engineering/agent-operations/levels/04-build/interview-questions.yml": "b27c9c8402c8448c5a2607f283848c155f2e99ee",
+    "docs/ai-engineering/agent-operations/levels/04-build/lab/requirements.txt": "e079f8a6038dd2dc8512967540f96ee0de172067",
+    "docs/ai-engineering/agent-operations/levels/04-build/lab/runner.py": "9d91146bea9de2bd8e0ef7af72776f2536d045dc",
+    "docs/ai-engineering/agent-operations/levels/04-build/lab/test_runner.py": "9e66675980d2c2e5fed0270ec777e4a2df077602",
+    "docs/ai-engineering/agent-operations/levels/04-build/solutions/exercise.md": "da3ab162dd57b95389d058b1550a212727c4acc6",
+    "docs/ai-engineering/agent-operations/levels/04-build/solutions/interview.md": "f66271aec72e884026bb9fbc06d24ec6ac6a30bb",
+    "docs/ai-engineering/agent-operations/levels/04-build/solutions/quiz.md": "afc4d12380f74d41bf5787bd2d5cf736eb9e3597",
+    "docs/ai-engineering/agent-operations/levels/05-operate/assessment.yml": "8a29e09e1360099fedc34f4354b2c7cdab0e6d1e",
+    "docs/ai-engineering/agent-operations/levels/05-operate/exercises.yml": "0bc50af4f34403f44ce1c3308a6860d3c1106b9e",
+    "docs/ai-engineering/agent-operations/levels/05-operate/index.md": "88cd24394043c172783013a1497831ad7e5941dd",
+    "docs/ai-engineering/agent-operations/levels/05-operate/interview-questions.yml": "85d88e26bbdfcd8fc595a1b325065e492231df43",
+    "docs/ai-engineering/agent-operations/levels/05-operate/solutions/exercise.md": "3e06de3fbbc4cce9ea737f2e28bbb3b9e738f795",
+    "docs/ai-engineering/agent-operations/levels/05-operate/solutions/interview.md": "8937631bc5159ca01a73a853a7cf1de70614bf93",
+    "docs/ai-engineering/agent-operations/levels/05-operate/solutions/quiz.md": "e7db44ac050ef8e15e31f59c1478bf963a73164c",
+    "docs/ai-engineering/agent-operations/topic.yml": "ea45b05f0f70a11920493cada1ad3aedc7a2c90d",
+    "docs/ai-engineering/coverage-plan.md": "3778637543a990672f172cfa03c380107034ef15",
+    "docs/ai-engineering/index.md": "ccd282352b0799736cb1b0ebf5442bf39e6c624f"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start: topic page and L1 open with 'What it is' (demo vs production; busy API, loops, crashes, unusable output; controls for reliability and cost) and 'Overview' with budget-retry-checkpoint-validation flow and numbered path. L2 opens with the traced controls; L4 with 'What you will build' and 'Overview'; L5 with 'What it is' and a hosting-capacity-cost-changes-outages flow. Same support agent example."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L1 tables: problems, budget limits, retry decision per HTTP status, checkpoint comparison, validation examples. L2: backoff table, rate limit headers, crash/resume sequence, validation table, streaming. L4: executed lab excerpts (Budget, with_retries, atomic checkpoint and run_steps, validate_decision). L5: hosting comparison, capacity arithmetic, cost controls, rollout stages, outage responses."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Flowcharts <=5 nodes, sequences <=4 participants and <=8 messages incl. notes; tables per step; captions as question and answer. check_diagrams pass."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits: L1 5 steps, 3 terms; L2 5 steps, 2 terms; L4 4 steps; L5 5 steps, 1 term; 5-6 final questions each."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Sentences <=20 words; terms defined before use: Budget, Transient error, Checkpoint; Exponential backoff with jitter, Durable execution; Managed agent service."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "From the local Claude API reference (claude-api skill, cached 2026-11) and doc pages that return HTTP 200: 429 rate_limit_error incl. monthly spend cap (enforced_spend_limit_reached), 529 overloaded_error, SDKs retry by default (max_retries default 2), do not wrap a custom retry loop, rate limit header families anthropic-ratelimit-requests/input-tokens/output-tokens with -limit/-remaining/-reset, structured outputs via output_config.format and strict tool use; Managed Agents beta: Anthropic runs the loop, container per session, cloud or self_hosted environments, runtime billing. LangGraph persistence page reachable. Temporal named only as an example of durable execution. Lab behavior verified by executed tests. Capacity numbers marked fictional. Claim about cached tokens and rate limits was weakened to 'check your provider's rules'."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Controls planning exercise, failure trace exercise, retry-after extension (solution executed: 7 passed), sales event capacity exercise. Spot-the-mistake and diagnose questions."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New topic agent-operations with levels 1, 2, 4, 5. The coverage plan said 1, 2, 5, which violates the level path (5 needs 4) and fails the knowledge engine; Level 4 was added, the plan row, domain page, essentials table and learning plan (two new L4 tasks, L5 dependency moved to L4) were updated. Unique new IDs; no existing ID changed."
+    }
+  },
+  "revisions": [
+    "Round 1: six long sentences shortened; unverified claim about cached tokens and rate limits weakened.",
+    "Round 2: exercise solution executed in a lab copy (7 passed); plan levels corrected; all checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Claude API errors, rate limits, structured outputs, Managed Agents overview, prompt caching and LangGraph persistence pages return HTTP 200 on 2026-12-12; facts taken from the local Claude API reference."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Lab executed: python -m pytest -q -> 6 passed (Python 3.12, pytest only). Exercise solution executed in a copy: 7 passed. Not run in CI."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders all four levels; 13 warnings, same set as main. No browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest OK; knowledge_engine 30 topics; lesson limits all level pages; check_diagrams; check_reading_site; check_diagrams --site."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has done the lab yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "The lab simulates errors and crashes; it was not run against a real API.",
+    "Managed Agents is in beta; its details may change.",
+    "The planned link to an architecture resilience topic is not possible yet; that topic does not exist."
+  ]
+}

@@ -1,0 +1,20 @@
+- id: agent-operations-l4-retry-after
+  topic_id: agent-operations
+  level: 4
+  title: Respect a server's retry-after hint
+  competency: implementation
+  minutes: 25
+  objective: Extend the retry helper to use a server-provided wait time, with a test
+  setup: Lab in levels/04-build/lab with its venv; all 6 tests pass.
+  instructions:
+  - Give TransientError an optional retry_after attribute in seconds.
+  - In with_retries, wait retry_after when it is set, otherwise use backoff with jitter.
+  - 'Write a test: the first error has retry_after 3, the second has none; with rng 0.5 the waits are [3.0, 1.0].'
+  - Run python -m pytest -q.
+  success_criteria:
+  - The server's hint wins over the computed backoff.
+  - Errors without a hint still use backoff.
+  - All tests pass.
+  hints:
+  - Use getattr(error, 'retry_after', None).
+  solution_path: solutions/exercise.md

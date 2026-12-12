@@ -1,0 +1,21 @@
+- id: agent-operations-l2-trace
+  topic_id: agent-operations
+  level: 2
+  title: Trace a run with failures
+  competency: implementation
+  minutes: 20
+  objective: Trace retries, a rate limit, a crash and a validation failure in one run
+  setup: 'No installation. Run for ''change the address of order 43, then email me'': model call 1 gets 529 twice then succeeds; the decision is valid; change_address succeeds; the process crashes before the checkpoint save; after restart, model call 2 returns ''Sure, I will email you'' instead of JSON.'
+  instructions:
+  - List each try of model call 1 with the wait before the next try (base 0.5 s, jitter factor 1.0).
+  - Explain what happens to change_address after the restart.
+  - Trace the validation of model call 2 and the next action.
+  - Name what the customer sees during the run if streaming is used.
+  success_criteria:
+  - Waits about 0.5 s and 1 s; success on try 3.
+  - Without a saved checkpoint the change runs again, but the request ID makes it harmless.
+  - Parsing fails; the model is asked again with the error, at most once or twice, or the case is handed over.
+  - Progress messages instead of a silent wait.
+  hints:
+  - Which mechanism covers the gap between change and checkpoint save?
+  solution_path: solutions/exercise.md

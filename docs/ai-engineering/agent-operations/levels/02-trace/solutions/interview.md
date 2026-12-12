@@ -1,0 +1,3 @@
+# Interview solution
+
+Overloads and rate limits are retried with exponential backoff and jitter by one layer, usually the SDK, with a cap on tries; I read the rate limit headers and queue bursts. Each step saves an atomic checkpoint, so after a crash the runner skips finished steps; the gap between a change and its save is covered by idempotent tools with request IDs. Model output is parsed, checked against allowed actions and values, and rejected if invalid; the model gets the error once or twice, then a person takes over. Streaming keeps users informed so they do not start duplicate sessions.
