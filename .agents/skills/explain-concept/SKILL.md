@@ -19,3 +19,8 @@ Follow orient-learner and templates/unit/learning-entry.md. Do not lead with a f
 ## Learning Design v3
 
 Teach one idea per step. Start with a one-sentence key idea, then explain in familiar words before the official term. Use the same actors and values in all steps. State a limit once, in the step's warning box; do not add disclaimers to every example. Follow the hard limits and anti-patterns in LEARNING_DESIGN.md sections 3 and 4.
+
+
+## Minimal examples (DID-43)
+
+Whenever the text names a request, token, certificate, policy, check in code, configuration or command, show a minimal realistic instance with its result (LEARNING_DESIGN.md, "The minimal-example rule"). Prefer generated or executed examples.

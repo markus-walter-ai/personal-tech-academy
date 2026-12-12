@@ -54,3 +54,8 @@ Before the eight dimensions, run the three tests in LEARNING_DESIGN.md section 1
 3. Limits test: count prose words of the core path, the longest sentences, new terms per step, warning boxes per step and diagram nodes. Check the step shape and the mix of check questions. A broken hard limit or a section 4 anti-pattern (caveat overload, term before definition, passing acronyms, too much at once, generic repeated diagrams, unconnected definitions) is a NEEDS_REVISION finding.
 
 Record the counts in structure and language evidence.
+
+
+## Minimal-example check (DID-43)
+
+List every concrete artifact the page names. Each essential one must appear as a minimal realistic instance with its result. A named but never shown artifact is a NEEDS_REVISION finding (anti-pattern 4.6).

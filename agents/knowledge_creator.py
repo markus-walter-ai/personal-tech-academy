@@ -433,6 +433,8 @@ def generate(provider, request, catalogue, root, learner=None):
         "Diagrams follow LEARNING_DESIGN.md section 6: caption question in italics, role classes from templates/diagrams/mermaid-classes.md, "
         "flowchart LR at most 4 nodes (otherwise TD), any flowchart at most 7 nodes, sequences at most 4 participants and 8 messages, "
         "tables at most 4 columns, code blocks at most 15 lines with expected output; link related topics with !!! abstract \"Deep dive: ...\" boxes. "
+        "Minimal-example rule: whenever the text names a request, token, certificate, policy, check in code, configuration or command, "
+        "show a minimal realistic instance (decoded fields, the few lines that matter) and its result. "
         "Limits: at most 1500 prose words, sentences at most 20 words, at most 10 new terms, no unused acronyms, "
         "no disclaimer on every example, no deeper-level material. The key-idea boxes alone must tell the whole story. "
         "The topic index.md is Level 0 (Map): What it is, Overview with the map and the level path. "

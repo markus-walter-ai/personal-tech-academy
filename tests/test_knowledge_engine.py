@@ -44,7 +44,9 @@ class KnowledgeEngineTest(unittest.TestCase):
     def assets(self, folder, tid, level):
         folder = folder / "levels" / f"{level:02d}-{LEVELS[level].lower()}"
         folder.mkdir(parents=True)
-        (folder / "index.md").write_text("# Lesson\n", encoding="utf-8")
+        (folder / "index.md").write_text(
+            '# Lesson\n\n??? question "Quick check: Is this a test?"\n\n    Yes, it is a fixture.\n',
+            encoding="utf-8")
         (folder / "solutions").mkdir()
         for filename, template in [
             ("exercises.yml", "exercises.yml"),
@@ -199,6 +201,19 @@ class KnowledgeEngineTest(unittest.TestCase):
         self.topic("umbrella", levels=(1, 2), level_model="overview")
         with self.assertRaisesRegex(KnowledgeError, "cumulative"):
             self.scan()
+
+    def test_question_bank_collects_all_questions(self):
+        self.topic("one", levels=(1, 2))
+        stage = generate(self.root, self.scan())
+        bank = (stage / "one/questions.md").read_text(encoding="utf-8")
+        self.assertIn('??? question "Quick check: Is this a test?"', bank)
+        self.assertIn("    Yes, it is a fixture.", bank)
+        self.assertIn("### Quiz and interview", bank)
+        self.assertIn("### Exercise:", bank)
+        self.assertIn("Level 2 – Trace", bank)
+        self.assertIn("[All questions of this topic](questions.md)", (stage / "one/index.md").read_text(encoding="utf-8"))
+        nav = tomllib.loads((self.root / "zensical.generated.toml").read_text(encoding="utf-8"))["project"]["nav"]
+        self.assertIn({"All questions": "one/questions.md"}, nav[1]["ONE"])
 
     def test_missing_level_asset(self):
         folder = self.topic("one", levels=(1,))

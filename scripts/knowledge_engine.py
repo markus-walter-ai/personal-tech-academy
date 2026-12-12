@@ -281,10 +281,55 @@ def prerequisites(k, topic, source, level=None):
     return rows or ["- No prerequisites listed."]
 
 
+QUESTION_BLOCK = re.compile(r'^\?\?\? question "([^"\n]+)"\n((?:\n|    [^\n]*\n)+)', re.M)
+
+
+def question_page(topic):
+    return topic.directory / "questions.md"
+
+
+def question_bank(k, topic, stage):
+    """One generated page per topic with every check question, quiz, interview and exercise."""
+    page = question_page(topic)
+    lines = [f"# {md(topic.data['title'])}: all questions", "",
+             "Every check question and practice task of this topic in one place. "
+             "Answer first, then open the answer.", "",
+             link(page, topic.page, "Back to the topic overview"), ""]
+    for level in sorted(topic.data["available_levels"]):
+        folder = topic.level_dir(level)
+        lines += [f"## {link(page, folder / 'index.md', label_level(topic, level))}", ""]
+        text = (stage / folder / "index.md").read_text(encoding="utf-8")
+        blocks = QUESTION_BLOCK.findall(text)
+        if blocks:
+            lines += ["### Check questions from the lesson", ""]
+            for title, body in blocks:
+                lines += [f'??? question "{title}"', "", body.strip("\n"), ""]
+        recorded = []
+        for filename in ("assessment.yml", "interview-questions.yml"):
+            recorded += read_yaml(stage / folder / filename)
+        if recorded:
+            lines += ["### Quiz and interview", ""]
+            for record in recorded:
+                question = str(record["question"]).replace('"', "'")
+                solution = link(page, folder / record["solution_path"], "Full answer")
+                lines += [f'??? question "{question}"', "", "    An answer should cover:", ""]
+                lines += [f"    - {md(c['concept'])}" for c in record["expected_concepts"]]
+                lines += ["", f"    {solution}", ""]
+        for record in read_yaml(stage / folder / "exercises.yml"):
+            lines += [f"### Exercise: {md(record['title'])} ({record['minutes']} min)", "",
+                      md(record["objective"]).rstrip(".") + ".", ""]
+            lines += [f"{n}. {md(step)}" for n, step in enumerate(record["instructions"], 1)]
+            lines += ["", '??? question "Success criteria"', ""]
+            lines += [f"    - {md(c)}" for c in record["success_criteria"]]
+            lines += ["", "    " + link(page, folder / record["solution_path"], "Full solution"), ""]
+    return lines
+
+
 def topic_overview(k, topic):
     page = topic.page
     lines = ["## Navigation and related knowledge", "", breadcrumb(k, topic, page),
              "", "### Learning levels", "", *level_links(topic, page),
+             "", f"- {link(page, question_page(topic), 'All questions of this topic')}",
              "", "### Prerequisites", "", *prerequisites(k, topic, page),
              "", "### Subtopics", ""]
     lines += [f"- {link(page, k.topics[x].page, k.topics[x].title)}"
@@ -306,7 +351,9 @@ def topic_overview(k, topic):
 def level_overview(k, topic, level):
     page = topic.level_dir(level) / "index.md"
     lines = ["## Learning navigation", "", breadcrumb(k, topic, page), "",
-             *level_links(topic, page), "", "### Learning prerequisites", "",
+             *level_links(topic, page), "",
+             f"- {link(page, question_page(topic), 'All questions of this topic')}", "",
+             "### Learning prerequisites", "",
              *prerequisites(k, topic, page, level)]
     parents = level_parents(topic.data)
     parent = parents[level]
@@ -338,6 +385,9 @@ def build_navigation(k, stage):
             page = topic.level_dir(level) / "index.md"
             included.add(page)
             items.append({label_level(topic, level): page.as_posix()})
+        if topic.data["available_levels"]:
+            included.add(question_page(topic))
+            items.append({"All questions": question_page(topic).as_posix()})
         items.extend(section(child) for child in k.children(tid))
         return {topic.title: items}
 
@@ -385,6 +435,11 @@ def generate(root, k):
         append_page(stage, topic.page, topic_overview(k, topic))
         for level in sorted(topic.data["available_levels"]):
             append_page(stage, topic.level_dir(level) / "index.md", level_overview(k, topic, level))
+        if topic.data["available_levels"]:
+            target = stage / question_page(topic)
+            if target.exists():
+                raise KnowledgeError(f"{topic.id}: questions.md is generated; remove the source file")
+            target.write_text("\n".join(question_bank(k, topic, stage)) + "\n", encoding="utf-8")
     home = Path("index.md")
     lines = ["## Topic map", ""]
     for tid in k.roots():

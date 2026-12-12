@@ -48,12 +48,26 @@ You need only general knowledge of HTTPS. **Example used in this lesson:** Billi
 
     A certificate is a signed document that binds a public key to a name. **Example:** "this public key belongs to orders.example.com".
 
-| | Who proves identity? | How |
-|---|---|---|
-| normal HTTPS | server only | certificate plus private key proof |
-| client in normal HTTPS | nobody | (password or token later, inside HTTP) |
+This is what Billing Service's certificate contains, shortened from `openssl x509 -text`:
 
-*Who proves what in normal HTTPS?* Only the server. The client stays anonymous at the connection level.
+```text
+Issuer:      CN = Shop Internal CA
+Subject:     O = Shop, CN = billing-service
+Not Before:  Dec 12 2026    Not After: Jan 11 2027
+Public Key:  RSA 2048 bit
+Subject Alternative Name:  URI:spiffe://shop/billing-service
+Extended Key Usage:        TLS Web Client Authentication
+Signature:   sha256WithRSAEncryption (by Shop Internal CA)
+```
+
+| Field | Means |
+|---|---|
+| Issuer | who signed it (the CA) |
+| Subject, Alternative Name | whose identity it is |
+| Not Before, Not After | when it is valid |
+| Extended Key Usage | what it may be used for (here: client) |
+
+*What does a certificate say?* Who it belongs to, who vouches for it, when it is valid and what it may be used for. In normal HTTPS only the server shows one.
 
 ??? question "Quick check: Is the private key sent during the handshake?"
 
