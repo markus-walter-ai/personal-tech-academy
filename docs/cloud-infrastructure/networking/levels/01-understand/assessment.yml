@@ -5,19 +5,19 @@
     "level": 1,
     "type": "quiz",
     "competency": "theory",
-    "question": "Beweist HTTP 503 einen DNS-Fehler?",
+    "question": "Does HTTP 503 prove a DNS error?",
     "expected_concepts": [
       {
-        "concept": "Nein",
+        "concept": "No",
         "points": 1
       },
       {
-        "concept": "HTTP-Antwort erhalten",
+        "concept": "An HTTP answer arrived, so DNS and TCP worked",
         "points": 2
       }
     ],
     "follow_up_questions": [],
-    "estimated_minutes": 4,
+    "estimated_minutes": 3,
     "solution_path": "solutions/quiz-1.md"
   }
 ]

@@ -1,9 +1,5 @@
-# Wissensprüfung
+# Quiz
 
-## Frage 1
+Does HTTP 503 prove a DNS error?
 
-Beweist HTTP 503 einen DNS-Fehler?
-
-4 min · 3 Punkte
-
-[Antwort und Bewertung](solutions/quiz-1.md)
+[Read the answer after your attempt](solutions/quiz-1.md) · [Back to the lesson](index.md)

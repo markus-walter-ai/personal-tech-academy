@@ -1,9 +1,3 @@
-# Musterantwort
+# Quiz solution
 
-Ein Digest identifiziert den konkreten Image-Inhalt; Tags können auf andere Inhalte zeigen.
-
-## Bewertungsrubrik
-
-- Inhaltsidentität: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+A digest is a SHA-256 fingerprint of the image content. It always means exactly the same bytes. A tag such as `:1.4` or `:latest` can be moved to new content by a later push, so a deployment by digest runs exactly what was tested.

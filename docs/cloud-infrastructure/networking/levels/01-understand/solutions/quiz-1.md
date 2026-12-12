@@ -1,10 +1,3 @@
-# Musterantwort
+# Quiz solution
 
-Nein. Eine HTTP-Gegenstelle antwortet; die Ursache kann etwa ein nicht verfügbares Backend sein.
-
-## Bewertungsrubrik
-
-- Nein: 1 Punkte
-- HTTP-Antwort erhalten: 2 Punkte
-
-Teilpunkte nur für inhaltlich nachvollziehbare Aussagen. Fehlende Konzepte markieren; keine Kompetenz allein aus diesem Ergebnis ableiten.
+No. A 503 is an HTTP status code, so the client resolved the name, connected and received an answer. The server says the service is not available.

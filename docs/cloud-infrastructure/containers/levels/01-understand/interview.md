@@ -1,9 +1,5 @@
-# Interviewfragen
+# Interview question
 
-## Frage 1
+Why are containers not virtual machines?
 
-Warum sind Container keine VMs?
-
-4 min · 3 Punkte
-
-[Antwort und Bewertung](solutions/interview-1.md)
+[Read the model answer after your attempt](solutions/interview-1.md) · [Back to the lesson](index.md)

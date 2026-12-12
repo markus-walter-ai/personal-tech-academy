@@ -5,19 +5,19 @@
     "level": 1,
     "type": "interview",
     "competency": "theory",
-    "question": "Warum sind Container keine VMs?",
+    "question": "Why are containers not virtual machines?",
     "expected_concepts": [
       {
-        "concept": "Gemeinsamer Hostkernel",
+        "concept": "Containers share the host kernel",
         "points": 2
       },
       {
-        "concept": "Isolation",
-        "points": 1
+        "concept": "Isolation at process level versus own kernel in a VM",
+        "points": 2
       }
     ],
     "follow_up_questions": [],
-    "estimated_minutes": 4,
+    "estimated_minutes": 5,
     "solution_path": "solutions/interview-1.md"
   }
 ]

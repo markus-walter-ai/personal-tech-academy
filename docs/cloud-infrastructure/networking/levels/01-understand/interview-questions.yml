@@ -5,15 +5,15 @@
     "level": 1,
     "type": "interview",
     "competency": "theory",
-    "question": "Was macht DNS?",
+    "question": "What does DNS do, and what does it not prove?",
     "expected_concepts": [
       {
-        "concept": "Namensauflösung",
+        "concept": "Translates names into IP addresses",
         "points": 2
       },
       {
-        "concept": "Kein Beweis für Dienstgesundheit",
-        "points": 1
+        "concept": "A successful lookup does not prove the service is healthy",
+        "points": 2
       }
     ],
     "follow_up_questions": [],

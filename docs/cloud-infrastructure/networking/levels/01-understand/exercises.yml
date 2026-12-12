@@ -3,19 +3,21 @@
     "id": "networking-l1-exercise-1",
     "topic_id": "networking",
     "level": 1,
-    "title": "Fehler zuordnen",
-    "competency": "theory",
+    "title": "Assign errors to layers",
+    "competency": "troubleshooting",
     "minutes": 10,
-    "objective": "Netzwerkfehler unterscheiden",
-    "setup": "Papier",
+    "objective": "Assign network errors to DNS, TCP, TLS or HTTP",
+    "setup": "Paper or a text file; no installation.",
     "instructions": [
-      "Ordne NXDOMAIN, Connection refused und HTTP 503 den Schichten zu."
+      "Assign these errors: 'Could not resolve host', 'Connection refused', 'certificate has expired', 'HTTP 503'.",
+      "Name the first thing to check for each."
     ],
     "success_criteria": [
-      "Drei Fehler plausibel eingeordnet"
+      "DNS, TCP, TLS and HTTP are assigned correctly",
+      "Each error has a plausible first check"
     ],
     "hints": [
-      "Ein HTTP-Status setzt eine erreichte HTTP-Gegenstelle voraus."
+      "Ask how far the request got before it failed."
     ],
     "solution_path": "solutions/exercise-1.md"
   }

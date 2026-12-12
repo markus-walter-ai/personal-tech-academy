@@ -1,9 +1,5 @@
-# Wissensprüfung
+# Quiz
 
-## Frage 1
+Why is an image digest useful?
 
-Warum ist ein Digest nützlich?
-
-4 min · 2 Punkte
-
-[Antwort und Bewertung](solutions/quiz-1.md)
+[Read the answer after your attempt](solutions/quiz-1.md) · [Back to the lesson](index.md)

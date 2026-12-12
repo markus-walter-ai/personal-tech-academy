@@ -3,19 +3,21 @@
     "id": "containers-l1-exercise-1",
     "topic_id": "containers",
     "level": 1,
-    "title": "Artefakte einordnen",
+    "title": "Classify the artifacts",
     "competency": "theory",
     "minutes": 10,
-    "objective": "Image, Container und Registry unterscheiden",
-    "setup": "Papier",
+    "objective": "Tell image, container, registry and persistent data apart",
+    "setup": "Paper or a text file; no installation.",
     "instructions": [
-      "Ordne Registry, Image, laufenden Prozess und persistente Daten ein."
+      "Classify registry, image, running process and persistent order data.",
+      "For each, say where it lives and what happens when a container is replaced."
     ],
     "success_criteria": [
-      "Vier Begriffe getrennt erklärt"
+      "All four items are explained separately",
+      "Persistent data is placed outside the container"
     ],
     "hints": [
-      "Build ist nicht Runtime."
+      "Build time is not run time."
     ],
     "solution_path": "solutions/exercise-1.md"
   }
