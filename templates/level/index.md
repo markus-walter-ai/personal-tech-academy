@@ -1,38 +1,121 @@
-# {{topic}} – Level {{level}}
-
-Use English and WRITING_STANDARD.md. Insert visible definition boxes with templates/unit/definition.md when new technical terms first matter. Keep all explanations needed for the learning goal on this page.
-
-Start with orientation before any scenario. Apply templates/unit/learning-entry.md.
+<!--
+Level page template (LEARNING_DESIGN.md v3). Replace every {{...}}. Delete these comments.
+Limits: Level 1 at most 1,500 words of prose; at most 2 new terms per step; sentences at most 20 words;
+one warning box per step at most; diagrams at most 7 nodes. Level 3: rename "What it is" to "What you will build"
+and make every step a build step (command, expected output, explanation, cleanup).
+-->
+# {{Topic}}: {{Level name}}
 
 ## What it is
-Give a direct general definition, why the topic matters and where it is used. Do not start with fictional actors or code.
+
+{{3 to 5 short sentences. What is it, in familiar words? Why does it exist? Where do you meet it in real systems? No acronyms, no fictional actors, no code.}}
+
+!!! tip "Key idea"
+
+    {{The whole topic in one sentence.}}
+
 ## Overview
-Give a small meaningful map of approaches or components with plain meanings and relationships. State a short reading path, time and prerequisites. A contents list is not a concept overview.
-## Worked example: {{descriptive_name}}
-Explicitly label the example (fictional or runnable), its purpose, actors and initial state. Only then use the reference-system problem.
-## How it works
-Explain one idea at a time. Define terms before substantial use. Use small examples, diagrams and clear actors and actions.
-## Example and limits
-Show a worked example, failure cases and common mistakes.
+
+{{One sentence that introduces the map.}}
+
+```mermaid
+flowchart LR
+    A[{{Part 1}}] --> B[{{Part 2}}]
+    B --> C[{{Part 3}}]
+```
+
+*{{The question this diagram answers, for example: "Which parts work together?"}}*
+
+- **{{Part 1}}:** {{one sentence}}
+- **{{Part 2}}:** {{one sentence}}
+- **{{Part 3}}:** {{one sentence}}
+
+**Your path through this lesson** ({{total}} minutes, no installation needed)
+
+1. {{Step 1 title}} ({{n}} min)
+2. {{Step 2 title}} ({{n}} min)
+3. {{Step 3 title}} ({{n}} min)
+
+{{One line: what you need to know before (or "nothing beyond general software development").}}
+
+{{If the page uses an example: label it once here. Example: "Example used in this lesson: two services in a fictional online shop. Billing Service wants to read orders from Order Service."}}
+
+## Step 1: {{Question-shaped title}}
+
+!!! tip "Key idea"
+
+    {{One sentence.}}
+
+{{Explanation, at most 150 words. Short paragraphs. Place each definition box directly before the first sentence that needs it.}}
+
+!!! note "Definition: {{Term}}"
+
+    {{One or two plain sentences.}} **Example:** {{concrete example}}
+
+{{Visual: a diagram or a compact table.}}
+
+*{{The question this visual answers.}}* {{One or two sentences that explain the arrows or rows.}}
+
+{{Small example with real values: a request, 3 to 10 lines of code or config, or a short scenario.}}
+
+!!! warning "{{Optional: the one most important limit or pitfall}}"
+
+    {{One or two sentences. Delete the box if there is no important limit.}}
+
+??? question "Quick check: {{question}}"
+
+    {{Short answer, 1 to 3 sentences.}}
+
+## Step 2: {{Question-shaped title}}
+
+{{Same shape as Step 1.}}
+
+## Step 3: {{Question-shaped title}}
+
+{{Same shape as Step 1.}}
+
+## Putting it together
+
+```mermaid
+sequenceDiagram
+    participant A as {{Actor A}}
+    participant B as {{Actor B}}
+    A->>B: {{action}}
+    B-->>A: {{result}}
+```
+
+*{{The question this diagram answers.}}*
+
+**You can now:**
+
+- {{observable outcome 1}}
+- {{observable outcome 2}}
+- {{observable outcome 3}}
+
 ## Check your understanding
-Give in-page questions and answers that the reader can reveal after a first attempt.
-## Summary
-Connect the concepts and state the observable outcomes.
-## Optional practice and next steps
-Link exercises, interview questions, assessment, deeper units and the next level. Preserve all IDs.
+
+{{5 to 8 questions. Mix recall, explain, predict (with concrete input), spot the mistake, transfer. Every step's key idea is tested at least once. Every answer follows from this page.}}
+
+??? question "1. {{Recall question}}"
+
+    {{Answer.}}
+
+??? question "2. {{Predict question with a concrete input}}"
+
+    {{Answer.}}
+
+??? question "3. {{Spot the mistake: small wrong design or config}}"
+
+    {{Answer.}}
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Next level: [{{Level name}}](../{{NN-name}}/index.md): {{what it adds, one line}}
+- {{Optional deep dives, one line each.}}
+
 ## Sources
-Primary sources, date, scope and untested examples.
 
-Acceptance: the reader can understand the core material without following a link. Review sentence length and definition coverage.
+Checked {{YYYY-MM-DD}}. {{Scope, for example: standards and official documentation; examples are not executed.}}
 
-Presentation: follow VISUAL_DESIGN.md. Use native cards only for navigation and summaries. Keep the actual explanation visible. Use templates/unit/interactive-example.md for a suitable registered model; always preserve a static example. Do not add arbitrary scripts or external dependencies.
-
-Concrete examples: for relevant architecture principles and patterns, apply DID-26. Insert the generic example first, followed by the AWS mapping using templates/unit/concrete-technology-example.md. Keep the same scenario. Record exceptions explicitly. Include verified sources and limits.
-
-Diagrams (DID-27): choose templates/unit/diagram-mermaid.md for simple flows and sequences or templates/unit/diagram-svg.md for important explanatory figures. Prefer templates/unit/diagram-compare-svg.md for before/after comparisons. Add local SVG assets, alt text, caption and explanatory prose; validate source and built references and review actual rendering.
-
-Pre-commit gate (DID-28 / RES-10): review the complete resulting content with verify-learning-content. Check a concrete minimal worked example where the page teaches a concept, learner comprehension, visual explanation, structure, technical accuracy and transfer. Repair blocking findings before committing. Save the final evidence receipt using templates/review/learning-verification.json; never copy placeholder evidence as a pass.
-
-DID-29–31: Keep optional exhaustive comparisons and provider configuration in labeled reference units when they interrupt the core reading. For Level 3, use "What you will build" in place of "What it is" and introduce the lab after "Overview". Review the opening in isolation; all core assessment answers must follow from the core page.
-
-DID-32–35: Use the scope plan to select essentials. After the overview, derive the problem from a concrete baseline before the correction. Use the technology-deep-dive template for independent essential Level 2 subjects; do not make a deep dive mandatory for every name in the overview.
+- [{{Source title}}]({{https://...}})

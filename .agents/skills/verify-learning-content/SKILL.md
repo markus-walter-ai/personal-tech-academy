@@ -44,3 +44,13 @@ Read only the actual topic/level opening through its concept overview and readin
 ## Essential-depth gate (DID-32–35)
 
 Load verify-depth-and-coverage and the scope plan. A core objective is not explained by a name, definition alone or external link. For every current-level essential, identify the actual core section, explain its mechanism, trace a concrete worked example and result, and state a real failure or limit. Check the baseline-to-solution progression where relevant and transfer. Verify that only selected essential technologies promise depth, and recognition/deferred items are clearly labeled. Store section-specific evidence in structure and consistency; missing essential evidence or false depth claims block READY. Review the current level, not hypothetical future levels.
+
+## Learning Design v3 checks (DID-36–39)
+
+Before the eight dimensions, run the three tests in LEARNING_DESIGN.md section 10 and record the counts:
+
+1. Key idea test: read only the key-idea boxes in order and write the story they tell. Missing or broken story blocks READY.
+2. Cold-start test: as above (DID-29–31).
+3. Limits test: count prose words of the core path, the longest sentences, new terms per step, warning boxes per step and diagram nodes. Check the step shape and the mix of check questions. A broken hard limit or a section 4 anti-pattern (caveat overload, term before definition, passing acronyms, too much at once, generic repeated diagrams, unconnected definitions) is a NEEDS_REVISION finding.
+
+Record the counts in structure and language evidence.

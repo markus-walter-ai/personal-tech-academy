@@ -97,3 +97,12 @@ Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustän
 | DID-33 | Derive the problem before introducing the solution | Labeled minimal baseline, intended result, actual failure, simplest correction, remaining limit and reason for the next mechanism. Do not invent a failure or claim every newer option is better. |
 | DID-34 | Real depth for essential concepts | Each selected technology has level-appropriate mechanism, actors, concrete input/action/result, failure or limitation, alternatives and check. Level 2 includes technical sequence/data and lifecycle; runnable and production depth are separate. No claim of depth from a glossary row. |
 | DID-35 | Depth and coverage gate | Plan names current-level essentials and recognition/deferred items. Review evidence maps each essential to a real section, mechanism, worked example/result and failure/limit. Missing coverage blocks READY; comparisons use a consistent scenario. Do not require exhaustive deep dives. |
+
+## Lesson recipe requirements (DID-36–39, Learning Design v3)
+
+| ID | Requirement | Acceptance |
+|---|---|---|
+| DID-36 | Fixed lesson recipe and step shape | Each theory level page has What it is, Overview (map diagram and numbered path), 3 to 6 steps, Putting it together, Check your understanding, Next steps, Sources. Each step has a question title, one-sentence key idea, short explanation, one visual, one concrete example and one quick check. Key ideas alone tell the story. |
+| DID-37 | Hard readability limits | Level 1 core prose at most 1,500 words, Level 2 to 5 at most 2,500; sentences at most 20 words; at most 2 new terms per step and 10 per Level 1 page; no unused acronyms; diagrams at most 7 nodes; at most one warning box per step. Review records the counts. |
+| DID-38 | No known anti-patterns | No caveat overload, no term before its definition, no passing acronyms, no deeper-level material at Level 1, no repeated generic diagrams, no unconnected definition blocks (LEARNING_DESIGN.md section 4). |
+| DID-39 | Varied check questions | 5 to 8 hidden-answer questions per level page mixing recall, explain, predict, spot the mistake and transfer; every key idea tested; answers follow from the page. |

@@ -25,3 +25,13 @@ Before any commit or push, hand the complete draft and referenced examples/diagr
 Apply orient-learner (DID-29–31). Topic and theory level begin with What it is and Overview. A Level 3 lab begins with What you will build and Overview. Explicitly introduce fictional or real examples and all actors. Split long historical/provider catalogues into optional units, preserve knowledge, and keep the core self-contained.
 
 DID-33–35: Apply derive-problem and create-technology-deep-dive. Show intended result, baseline failure, correction and remaining limit after orientation. Teach the selected essentials with mechanism, example result and failure/limit. Do not equate catalogue entries with a deep dive. Compare alternatives with compare-technologies.
+
+## Learning Design v3: lesson recipe (takes precedence)
+
+Write every theory level page with templates/level/index.md and LEARNING_DESIGN.md v3:
+
+1. Plan first: list candidate ideas and sort them into essential (3 to 6 at Level 1), recognition and deferred. Order the essentials so that each builds on the previous one. Write one key-idea sentence per essential. If the key ideas alone do not tell the story, re-plan before writing.
+2. Write "What it is" (3 to 5 plain sentences plus a key-idea box) and "Overview" (one map diagram with at most 7 boxes, one sentence per box, numbered path with minutes).
+3. Write one step per essential, always in the step shape: question title, key idea, at most 150 words, at most 2 definition boxes placed directly before first use, one visual with caption question, one small concrete example, at most one warning box, one quick check.
+4. Finish with "Putting it together", "Check your understanding" (5 to 8 mixed questions, see design-assessments), "Next steps" and "Sources".
+5. Count before handing over: prose words, sentence length, terms per step, warning boxes, diagram nodes. Fix every broken limit in LEARNING_DESIGN.md section 3. Remove the anti-patterns in section 4.
