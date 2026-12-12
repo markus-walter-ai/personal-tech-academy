@@ -2,18 +2,35 @@
 
 ## What it is
 
-Workload identity gives a running application or job a distinct identity. A trusted platform can issue temporary credentials to that workload instead of requiring a permanent secret in its configuration.
+Workload identity means that the platform running a program gives it an identity and temporary credentials, so the program stores no permanent key. Federation extends this across systems, for example when AWS trusts a GitHub Actions job. Examples are ECS task roles, Kubernetes service accounts and CI OIDC tokens. This is a technology topic within [M2M Authentication](../index.md).
+
+!!! tip "Key idea"
+
+    The platform vouches for the program at runtime; a trust policy says who gets the identity, a permission policy what it may do.
 
 ## Overview
 
-A runtime identifies a workload, an issuer or credential service creates a short-lived credential, and a target verifies it under an explicit trust and permission policy. Federation means the target trusts an identity from another system under defined conditions. AWS roles and Kubernetes ServiceAccounts are examples.
+| Level | Guiding question | Time |
+|---|---|---|
+| [1 Understand](levels/01-understand/index.md) | How does a platform supply identity, and what is federation? | 15 min |
+| [2 Trace](levels/02-trace/index.md) | How do trust and permission policies, SigV4 and Kubernetes federation work? | 30 min |
 
-Start with [Level 1](levels/01-understand/index.md) (10–15 min), then [Level 2](levels/02-trace/index.md) (20–30 min). Basic HTTP is enough to start. Levels 3–5 are not yet available for this topic. To compare with other approaches, use [M2M Authentication, Decide](../levels/03-decide/index.md).
+*Which levels exist?* Understand and Trace. To compare workload identity with other approaches, use [M2M Authentication, Decide](../levels/03-decide/index.md).
 
-## Small example (fictional)
+## Quick reference
 
-A trusted runtime supplies Billing Service temporary credentials. Billing uses them to authenticate a read request to a compatible API. The target checks the assigned identity's read permission. The caller needs fresh credentials after expiry; no permanent API key is required in source code.
+| Platform | Identity | Typical target |
+|---|---|---|
+| Amazon ECS | task role | AWS APIs, API Gateway with IAM |
+| Kubernetes | projected service account token | cluster API, cloud via federation |
+| GitHub Actions | OIDC token | cloud roles via federation |
+
+| Symptom | First check |
+|---|---|
+| no credentials | role assignment, trust policy |
+| 403 with fresh credentials | permission policy, explicit deny |
+| exchange denied | issuer, subject, audience |
 
 ## Sources
 
-[ECS task IAM roles](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html); [AWS temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html); [API Gateway IAM authorization](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html); [Kubernetes ServiceAccounts for Pods](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/). Consulted for service behavior, not a deployed system. Consulted 2026-12-09.
+Checked 2026-12-12. [ECS task roles](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html), [AWS temporary credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html), [Kubernetes service accounts](https://kubernetes.io/docs/concepts/security/service-accounts/), [GitHub Actions OIDC with AWS](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services).

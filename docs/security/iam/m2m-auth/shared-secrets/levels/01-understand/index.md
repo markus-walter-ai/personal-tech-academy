@@ -1,75 +1,210 @@
-# Shared secrets: API keys and HTTP Basic — Understand
+# Shared secrets: Understand
 
 ## What it is
 
-A shared secret is a credential known to a caller and checked by a receiver. It is the simplest way to identify a backend caller when no separate token issuer exists.
+A shared secret is a value that both the caller and the receiver know. The caller sends it with each request, and the receiver checks it. API keys and HTTP Basic are the two common forms. They are the simplest way for one program to identify itself to another, and many vendor APIs still require them.
+
+!!! tip "Key idea"
+
+    Whoever presents the secret counts as the caller, so the secret must stay secret and each caller needs its own.
 
 ## Overview
 
-The caller holds a secret. The receiver has a trusted record for that secret and a permission rule. HTTP Basic sends a name and password; an API key commonly sends a single random value. Neither proves possession of a separate private key.
+```mermaid
+flowchart LR
+    B[Caller] -->|request + secret| O[Receiver]
+    O -->|look up| R[Registry]
+    class B caller
+    class O service
+    class R infra
+    classDef caller fill:#fff3df,stroke:#a65a0a,color:#172b46
+    classDef service fill:#eaf2ff,stroke:#2864b7,color:#172b46
+    classDef infra fill:#f1f5f9,stroke:#64748b,color:#172b46
+```
 
-**Goal:** Distinguish a registered API key from HTTP Basic and explain why HTTPS and separate permissions are necessary. **Time:** 10–15 min. Basic HTTP; no installation.
+*Who takes part?* The caller sends the secret, the receiver checks it against its registry of known callers.
 
-## Worked example: an individual API key
+- **Caller:** holds the secret and sends it with every request.
+- **Receiver:** checks the secret and the caller's permission.
+- **Registry:** the receiver's list of known secrets and their rights.
 
-This is fictional. Billing Service needs to read order 42. Order Service holds a registry that maps the caller's key to read permission. An unknown caller has no key.
+**Your path through this lesson** (15 minutes, no installation needed)
+
+1. How does an API key identify a caller? (4 min)
+2. How does HTTP Basic differ? (3 min)
+3. Why does every caller need its own key? (4 min)
+4. Where should the secret live? (4 min)
+
+You need only general knowledge of HTTP. **Example used in this lesson:** in a fictional online shop, Billing Service reads order 42 from Order Service.
+
+## Step 1: How does an API key identify a caller?
+
+!!! tip "Key idea"
+
+    The receiver looks up the presented key and returns data only if the key is known and allows the request.
 
 !!! note "Definition: API key"
 
-    An API key is a provider-defined credential for an API. It can identify a registered client. It is not necessarily an OAuth token.
+    An API key is a long random string that a provider gives to one calling program. It identifies that program.
 
 ```http
 GET /orders/42 HTTP/1.1
-Host: orders.example.invalid
-X-API-Key: EXAMPLE_KEY
+Host: orders.example.com
+X-API-Key: EXAMPLE_KEY_BILLING
 ```
 
-The key shown is a placeholder. Order Service finds the key's registration and checks its permission. Billing gets order 42; an unknown key receives 401 in this design. A valid key without read permission receives 403.
+| Request | Result |
+|---|---|
+| known key with read permission | 200, order 42 |
+| unknown or missing key | 401 |
+| known key without read permission | 403 |
 
-```mermaid
-flowchart TD
-    B[Billing Service] -->|GET with registered key| O[Order Service]
-    O -->|Check key and read permission| R[Credential registry]
-    R -->|Read allowed| O
-    O -->|200 order 42| B
-```
+*What does the receiver decide?* 401 means unknown caller; 403 means known caller without the right.
 
-*The receiver checks a local registration.* No separate token issuer is needed.
+??? question "Quick check: Billing Service sends a valid key that only allows writes. What does a GET return?"
 
-## How does HTTP Basic differ?
+    403. The caller is known, but it may not read.
+
+## Step 2: How does HTTP Basic differ?
+
+!!! tip "Key idea"
+
+    HTTP Basic sends a name and a password in a standard header, encoded but not encrypted.
 
 !!! note "Definition: HTTP Basic"
 
-    HTTP Basic uses an Authorization header containing a Base64-encoded user name and password.
+    HTTP Basic is a standard HTTP scheme. The header carries `name:password`, encoded with Base64.
 
-For example, the fictional pair demo:pass becomes ZGVtbzpwYXNz. Base64 represents bytes as text; it is not encryption.
+The pair `demo:pass` becomes `ZGVtbzpwYXNz`:
 
 ```http
 Authorization: Basic ZGVtbzpwYXNz
 ```
 
-The server decodes the pair and verifies the password. Use HTTPS (HTTP over Transport Layer Security) in both approaches. A copied secret can be used until disabled or expired. Give each service a separate credential, and check its permission for each operation.
+| | API key | HTTP Basic |
+|---|---|---|
+| what is sent | one random value | name and password |
+| header | provider-defined, for example `X-API-Key` | standard `Authorization` |
+| typical use | vendor and partner APIs | older services, internal tools |
 
-### Optional AWS mapping
+*How do the two forms differ?* Mainly in format. Both send a reusable secret with every request.
 
-An application on Amazon Elastic Container Service (ECS) can retrieve a vendor API key from AWS Secrets Manager, a service that stores secrets. The receiving vendor still validates the key. AWS API Gateway usage-plan keys are for usage tracking and throttling; AWS advises against using them as the sole access-control mechanism. A supported authorizer or IAM is needed instead.
+!!! warning "Base64 is not encryption"
 
-## Limits
+    Anyone can decode `ZGVtbzpwYXNz` back to `demo:pass`. Only HTTPS protects the secret on the way.
 
-A direct key is simple for a small integration. It becomes difficult to manage when many receivers share the same secret. A secret store reduces accidental exposure, not the ability to reuse a leaked credential.
+??? question "Quick check: Does Base64 protect a Basic password?"
+
+    No. Base64 is reversible encoding. HTTPS protects the connection.
+
+## Step 3: Why does every caller need its own key?
+
+!!! tip "Key idea"
+
+    Separate keys give separate identity, separate rights and separate revocation.
+
+Imagine Billing Service and Reporting Job share one key. Then Order Service cannot tell them apart. If the key leaks, you must break both callers to stop the attacker.
+
+| | One shared key | One key per caller |
+|---|---|---|
+| who called? | unknown | clear from the key |
+| different rights | impossible | per key |
+| after a leak | all callers break | only one key is replaced |
+
+*What does a separate key buy you?* Clear logs, least privilege and a small blast radius.
+
+??? question "Quick check: Two jobs share one key, and one job is retired. What is the problem?"
+
+    You cannot disable the retired job's access without also stopping the other job.
+
+## Step 4: Where should the secret live?
+
+!!! tip "Key idea"
+
+    Keep secrets out of code and logs, in a secret manager that only the calling program may read.
+
+!!! note "Definition: Secret manager"
+
+    A secret manager is a service that stores secrets encrypted and gives them only to allowed programs. **Example:** AWS Secrets Manager, HashiCorp Vault.
+
+| Place | Verdict |
+|---|---|
+| source code or repository | never: anyone with read access has the key |
+| URL query string | never: URLs end up in logs |
+| plain config file on a server | risky: easy to copy |
+| secret manager, read at startup | good |
+
+*Where may a secret live?* Only where few programs can read it and nothing writes it to logs.
+
+=== "Generic"
+
+    The calling program reads the key from the secret manager at startup and keeps it in memory.
+
+=== "AWS"
+
+    On Amazon ECS, the task role may read exactly one secret in AWS Secrets Manager. Note: API Gateway usage-plan keys track usage; AWS advises against using them as the only access control.
+
+??? question "Quick check: Does a secret manager stop a leaked key from working?"
+
+    No. It reduces the chance of a leak. A leaked key works until the receiver disables it.
+
+## Putting it together
+
+```mermaid
+sequenceDiagram
+    participant S as Secret manager
+    participant B as Billing Service
+    participant O as Order Service
+    S-->>B: 1. key (at startup)
+    B->>O: 2. GET /orders/42 + key (HTTPS)
+    Note over O: key known? read allowed?
+    O-->>B: 3. 200, 401 or 403
+```
+
+*What happens from storage to answer?* The key comes from the secret manager, travels over HTTPS and is checked by the receiver.
+
+**You can now:**
+
+- explain how an API key and HTTP Basic identify a caller
+- predict 200, 401 or 403 for a request with a key
+- explain why every caller needs its own key
+- say where a secret may and may not live
 
 ## Check your understanding
 
-Does Base64 protect a Basic password?
+??? question "1. What is the difference between 401 and 403 for an API key?"
 
-??? question "Show the answer"
+    401: the key is unknown or missing. 403: the key is known but lacks the permission.
 
-    No; Base64 is reversible encoding. HTTPS protects the connection.
+??? question "2. Spot the mistake: GET https://orders.example.com/orders/42?api_key=EXAMPLE_KEY"
 
-## Practice and next step
+    The key is in the URL. URLs are written to logs and histories, so the key leaks. Send it in a header.
 
-[Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml). Continue to [Level 2](../02-trace/index.md).
+??? question "3. Why does HTTP Basic need HTTPS?"
+
+    Base64 is only encoding. Without HTTPS, anyone on the network path can read the password.
+
+??? question "4. Why give each caller a different key?"
+
+    Separate identity, permissions and revocation. One compromised key then affects only one caller.
+
+??? question "5. Transfer: a vendor API accepts only a key. Your job runs on ECS. Where do you keep the key?"
+
+    In AWS Secrets Manager, readable only by the job's task role. Never in code or the image.
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Next level: [Trace](../02-trace/index.md): key storage, the check step by step, rotation and leaks.
+- Hands-on: [Build](../04-build/index.md): check and rotate keys in Python.
+- Overview: [M2M Authentication](../../index.md) compares shared secrets with the other approaches.
 
 ## Sources
 
-[RFC 7617: Basic HTTP Authentication](https://www.rfc-editor.org/rfc/rfc7617) (2015); [OWASP REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html); [AWS API Gateway usage plans](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html); [ECS secret storage](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html). Consulted 2026-12-09. Examples are conceptual, not deployed.
+Checked 2026-12-12. Standards and official documentation; examples are not executed.
+
+- [RFC 7617, The Basic HTTP Authentication Scheme](https://www.rfc-editor.org/rfc/rfc7617)
+- [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
+- [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+- [AWS API Gateway usage plans](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html)
+- [Amazon ECS: pass sensitive data to a container](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html)

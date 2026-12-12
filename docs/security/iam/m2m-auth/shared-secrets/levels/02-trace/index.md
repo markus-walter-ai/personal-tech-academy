@@ -1,89 +1,249 @@
-# Shared secrets: API keys and HTTP Basic — Trace
+# Shared secrets: Trace
 
 ## What it is
 
-A shared secret is a credential known to a caller and checked by a receiver. It is the simplest way to identify a backend caller when no separate token issuer exists.
+Level 1 showed that a receiver checks a key against its registry. This level traces that check in detail. You see what the receiver stores and in which order it checks a request. You also learn how to rotate a key and what to do after a leak. All examples use the same request: Billing Service reads order 42.
+
+!!! tip "Key idea"
+
+    A safe key check stores no secret, checks in a fixed order and lets two keys overlap during rotation.
 
 ## Overview
 
-The caller holds a secret. The receiver has a trusted record for that secret and a permission rule. HTTP Basic sends a name and password; an API key commonly sends a single random value. Neither proves possession of a separate private key.
+```mermaid
+flowchart TD
+    R[Request with key] --> L[Look up key ID]
+    L --> V[Verify secret]
+    V --> P[Check permission]
+    P --> A[200]
+    L -.->|unknown, disabled| X[401]
+    V -.->|wrong| X
+    P -.->|missing| F[403]
+    class A ok
+    class X,F fail
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
+    classDef fail fill:#fff0ee,stroke:#b42318,color:#172b46
+```
 
-**Goal:** Trace lookup, permission checks, credential storage, rotation and the failure of a copied key. **Time:** 20–30 min. Level 1 is recommended. No installation; conceptual examples only.
+*In which order does the receiver check?* Find the record, verify the secret, then check the permission.
 
-## Worked example: protect and rotate a read-only key
+**Your path through this lesson** (25 minutes, no installation needed)
 
-This example uses fictional services. Billing Service calls Order Service. A credential registry maps a nonsecret identifier, billing-k1, to a verifier, read permission, expiry and enabled state. The actual random secret is never printed. A verifier is a stored value used to check a presented credential.
+1. What does the receiver store? (5 min)
+2. How is one request checked? (5 min)
+3. How does rotation work? (6 min)
+4. What do you do when a key leaks? (5 min)
+5. Where do shared secrets reach their limits? (4 min)
 
-!!! note "Definition: Rotation"
+You need [Level 1](../01-understand/index.md). **Example used in this lesson:** Billing Service holds the key `billing-k1.EXAMPLE_SECRET_1`.
 
-    Rotation replaces a credential with a new one and retires the old credential in a controlled manner.
+## Step 1: What does the receiver store?
 
-A possible key format is an identifier followed by a random secret. The identifier selects the registry row; it does not prove identity. The receiver checks the secret against the stored verifier. A high-entropy secret can be checked using a suitably designed hash or keyed verifier. Human passwords require an appropriate password hashing function. Avoid designing a custom credential protocol.
+!!! tip "Key idea"
+
+    The receiver stores a key ID, a verifier and metadata, but never the secret itself.
+
+A good key has two parts: a non-secret key ID and a random secret. The ID finds the record. The secret proves possession.
+
+!!! note "Definition: Verifier"
+
+    A verifier is a value derived from the secret that lets the receiver check it without storing it. **Example:** the SHA-256 hash of a random secret.
+
+```json
+{"key_id": "billing-k1", "verifier": "5f1c…e9", "client": "billing",
+ "scopes": ["orders.read"], "active": true, "expires": "2027-06-30"}
+```
+
+| Field | Purpose |
+|---|---|
+| `key_id` | find the record, safe to log |
+| `verifier` | check the secret |
+| `scopes` | what the key may do |
+| `active`, `expires` | turn the key off without deleting it |
+
+*Why each field?* Together they allow checks, rights and controlled retirement.
+
+!!! warning "Random keys and passwords are different"
+
+    A fast hash is fine for long random keys. Human-chosen passwords need a slow password hash such as Argon2 or bcrypt.
+
+??? question "Quick check: Why is the key ID safe to log, but not the secret?"
+
+    The ID alone grants nothing. The secret is what an attacker could reuse.
+
+## Step 2: How is one request checked?
+
+!!! tip "Key idea"
+
+    Each check rejects early or passes on, and the secret comparison takes the same time for every input.
 
 ```mermaid
 sequenceDiagram
     participant B as Billing Service
     participant O as Order Service
-    participant R as Credential registry
-    B->>O: GET /orders/42 with key
-    O->>R: Look up key ID and verify secret
-    R-->>O: Active, read permission
-    O->>O: Check operation and order permission
-    O-->>B: 200, order 42
+    participant R as Registry
+    B->>O: 1. GET /orders/42, key billing-k1.…
+    O->>R: 2. look up billing-k1
+    R-->>O: 3. record: active, orders.read
+    Note over O: compare verifier, check scope
+    O-->>B: 4. 200, order 42
 ```
 
-*Identity and permission are separate checks.* An active key that lacks read permission is denied (403 in this example).
+*Who does what?* Order Service reads the record and does all checks itself.
 
-## What happens during rotation?
+The comparison uses a constant-time function. A normal string comparison stops at the first wrong character. An attacker could measure that and guess the secret step by step.
 
-| Stage | Registry | Caller |
-| --- | --- | --- |
-| Before | k1 active | Uses k1 |
-| Overlap | k1 and k2 active | Receives and switches to k2 |
-| After verification | k1 disabled, k2 active | Uses k2 |
+| Input | Fails at | Result |
+|---|---|---|
+| `billing-k1.EXAMPLE_SECRET_1` | nothing | 200 |
+| `billing-k9.anything` | look-up | 401 |
+| `billing-k1.wrong` | secret | 401 |
+| valid key, `DELETE` | permission | 403 |
 
-Suppose the caller changes to k2 at 10:02. It succeeds. At 10:05 the operator disables k1. A request using k1 then fails. If k1 is known to be compromised, disable it promptly; do not extend overlap simply for convenience.
+*Where does each request stop?* Identity problems give 401; only the permission check gives 403.
 
-The receiver stores credential metadata and verifier securely. The caller must protect the original secret. Never put it in code, URLs, or logs. Use a constant-time comparison where appropriate, rate-limit failures, and use an established security library. Log a nonsecret key identifier and failure class, not the value.
+??? question "Quick check: Why should the 401 for an unknown ID and for a wrong secret look the same to the caller?"
 
-### Optional AWS mapping
+    Different messages would tell an attacker which key IDs exist.
 
-Billing Service runs on ECS. Its task role can read only the named secret in AWS Secrets Manager. The software development kit (SDK) retrieves the value. The Order Service or vendor still owns the key registry and rotation contract.
+## Step 3: How does rotation work?
+
+!!! tip "Key idea"
+
+    Register the new key first, switch the caller, and disable the old key last.
+
+!!! note "Definition: Rotation"
+
+    Rotation replaces a credential with a new one and retires the old one in a controlled way.
+
+| Time | Registry | Billing Service | Result |
+|---|---|---|---|
+| 10:00 | k1 active, k2 added | uses k1 | 200 |
+| 10:02 | k1 and k2 active | switches to k2 | 200 |
+| 10:05 | k1 disabled | uses k2 | 200 |
+| 10:06 | k1 disabled | old copy uses k1 | 401 |
+
+*What happens at each moment?* The overlap from 10:00 to 10:05 prevents downtime. After 10:05, only k2 works.
+
+Secret storage and the receiver's registry are two places. Updating the value in the secret manager alone does not change the receiver. Also, a container that read the key at startup keeps the old value until it restarts.
+
+??? question "Quick check: What happens to k1 after it is disabled?"
+
+    The receiver rejects k1, even if a caller still has it.
+
+## Step 4: What do you do when a key leaks?
+
+!!! tip "Key idea"
+
+    Disable a leaked key at once, issue a new one, and trace its use by key ID.
+
+A key can leak through a log file, a repository or a screenshot. There is no overlap in that case.
 
 ```mermaid
 flowchart TD
-    S[Secrets Manager] -->|Current key| B[Billing Service on ECS]
-    B -->|HTTPS GET with key| O[Order Service]
-    O -->|200 if key and permission valid| B
+    L[Leak found] --> D[Disable key at once]
+    D --> N[Issue new key]
+    N --> I[Search logs by key ID]
+    class L fail
+    class D,N ok
+    classDef fail fill:#fff0ee,stroke:#b42318,color:#172b46
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
 ```
 
-*Secret storage is separate from authentication.* Rotating the stored value alone does not update a remote vendor registry. The operator must coordinate both sides. A secret injected into an ECS environment variable at startup does not automatically update in an existing task.
-
-## Compare and diagnose
-
-HTTP Basic sends a name and password each time; a random API key can be scoped to a machine integration. Neither requires a separate token issuer. Both rely on protecting copyable credentials. Use the vendor-supported method where necessary. For independent backend APIs, evaluate short-lived OAuth tokens or workload identity instead.
+*In which order do you react?* Stop the damage first, restore service second, investigate third.
 
 | Symptom | First check |
-| --- | --- |
-| 401 after rotation | Caller still uses old key, registry state, expiry |
-| 403 with valid key | Read permission and object access rule |
-| Secret appears in log | Disable or rotate; investigate affected systems |
-| One key used by every job | Split identity and reduce permissions |
+|---|---|
+| 401 after rotation | caller still uses the old key, registry state, expiry |
+| 403 with a valid key | scopes of the key, rules for this object |
+| key appears in a log | disable, rotate, check what was accessed |
+| one key used by every job | split into one key per caller |
 
-Do not fix a 401 by logging the secret or turning off validation. Use the expected key identifier and version in diagnostic records.
+*What do you check first?* The table maps typical symptoms to the first place to look.
+
+??? question "Quick check: A key appears in a public repository. Do you wait for the planned rotation?"
+
+    No. Disable it immediately, then issue a new key and investigate.
+
+## Step 5: Where do shared secrets reach their limits?
+
+!!! tip "Key idea"
+
+    Shared secrets are simple, but every copy works and every receiver must manage every key.
+
+| Situation | Better choice |
+|---|---|
+| vendor accepts only keys | keep keys, protect and rotate them |
+| many callers and many APIs | short-lived OAuth tokens |
+| caller runs on a cloud platform | workload identity, no stored secret |
+| copies must be useless | mutual TLS |
+
+*When should you move on from keys?* When scale, platform support or the damage of a copy make another approach better.
+
+!!! abstract "Deep dive: compare all approaches"
+
+    [M2M Authentication, Decide](../../../levels/03-decide/index.md) compares shared secrets with tokens, mutual TLS and platform identity.
+
+??? question "Quick check: Why do keys get hard to manage with ten APIs and ten callers?"
+
+    Every API must store and rotate a key for every caller it serves, which can mean up to 100 records.
+
+## Putting it together
+
+```mermaid
+sequenceDiagram
+    participant Op as Operator
+    participant O as Order Service
+    participant B as Billing Service
+    Op->>O: 1. add k2 (k1 still active)
+    Op->>B: 2. deliver k2 via secret manager
+    B->>O: 3. GET with k2: 200
+    Op->>O: 4. disable k1
+```
+
+*How does a safe rotation run?* Add, deliver, switch, disable, always in this order.
+
+**You can now:**
+
+- describe the registry record and why it holds a verifier
+- trace a key check and predict 200, 401 or 403
+- run a rotation with overlap and react to a leak
+- name when another approach fits better
 
 ## Check your understanding
 
-What happens to k1 after it is disabled?
+??? question "1. Why does the receiver store a verifier instead of the key?"
 
-??? question "Show the answer"
+    A leaked registry then contains no usable keys. The receiver can still check a presented key.
 
-    The receiver rejects k1, even if the caller still has it.
+??? question "2. Predict: at 10:03 Billing Service still uses k1. What happens?"
 
-## Practice and next step
+    200. Both keys are active during the overlap until 10:05.
 
-[Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml). Return to the [M2M technology map](../../../index.md). No independent implementation lab is claimed for this topic.
+??? question "3. Spot the mistake: if stored == presented: allow()"
+
+    A normal comparison can leak timing, and it suggests the plain key is stored. Store a verifier and compare in constant time.
+
+??? question "4. How can a team rotate a vendor key without exposing it in logs?"
+
+    Register a replacement and distribute it through the secret manager. Switch and verify the caller, retire the old key, and log only the key ID.
+
+??? question "5. Transfer: how would you limit the damage of a key that cannot be rotated quickly?"
+
+    Give it the narrowest scopes, an expiry date, rate limits and monitoring by key ID.
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Hands-on: [Build](../04-build/index.md): implement exactly this check and rotation in Python.
+- Overview: [M2M Authentication, Decide](../../../levels/03-decide/index.md)
 
 ## Sources
 
-[RFC 7617: Basic HTTP Authentication](https://www.rfc-editor.org/rfc/rfc7617) (2015); [OWASP REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html); [AWS API Gateway usage plans](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html); [ECS secret storage](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html). Consulted 2026-12-09. Examples are conceptual, not deployed.
+Checked 2026-12-12. Standards and official documentation; examples are not executed.
+
+- [RFC 7617, The Basic HTTP Authentication Scheme](https://www.rfc-editor.org/rfc/rfc7617)
+- [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
+- [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [Python hmac.compare_digest](https://docs.python.org/3/library/hmac.html#hmac.compare_digest)
+- [AWS Secrets Manager rotation](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html)

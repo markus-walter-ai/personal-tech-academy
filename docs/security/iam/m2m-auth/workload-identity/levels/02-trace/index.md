@@ -1,96 +1,236 @@
-# Workload identity and federation — Trace
+# Workload identity: Trace
 
 ## What it is
 
-Workload identity gives a running application or job a distinct identity. A trusted platform can issue temporary credentials to that workload instead of requiring a permanent secret in its configuration.
+Level 1 showed that the platform supplies temporary credentials. This level traces how. You see the two policies behind every workload identity and follow an ECS task from credentials to a signed request. Then you trace Kubernetes federation and diagnose typical failures.
+
+!!! tip "Key idea"
+
+    A trust policy decides who may receive an identity, and a permission policy decides what that identity may do.
 
 ## Overview
 
-A runtime identifies a workload, an issuer or credential service creates a short-lived credential, and a target verifies it under an explicit trust and permission policy. Federation means the target trusts an identity from another system under defined conditions. AWS roles and Kubernetes ServiceAccounts are examples.
+```mermaid
+flowchart TD
+    W[Workload] --> T{Trust policy:<br/>may it get the role?}
+    T -->|yes| C[Temporary credentials]
+    C --> P{Permission policy:<br/>may it do this?}
+    P -->|yes| OK[Request allowed]
+    T -.->|no| X[No credentials]
+    P -.->|no| F[403]
+    class OK ok
+    class X,F fail
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
+    classDef fail fill:#fff0ee,stroke:#b42318,color:#172b46
+```
 
-**Goal:** Trace AWS IAM role credentials and request signing, Kubernetes projected tokens and federated trust boundaries. **Time:** 20–30 min. Level 1 is recommended. No installation; conceptual examples only.
+*Which two gates does a workload pass?* First the trust policy, which hands out credentials, then the permission policy, which allows the action.
 
-## Worked example: separate the trust rule from the permission rule
+**Your path through this lesson** (30 minutes, no installation needed)
 
-Billing Service is a fictional application. It runs on a platform and needs read-only access to Order Service. The platform knows which task it starts. A trust rule permits that task to receive a role; a permission rule grants only GET access.
+1. What do the two policies decide? (5 min)
+2. How does an ECS task get and use credentials? (8 min)
+3. What is the difference between task role and execution role? (4 min)
+4. How does Kubernetes federation work? (7 min)
+5. How do you diagnose failures? (6 min)
 
-!!! note "Definition: Trust and permission policies"
+You need [Level 1](../01-understand/index.md). **Example used in this lesson:** Billing Service runs on Amazon ECS. It reads order 42 through API Gateway with IAM authorization.
 
-    A trust policy describes who may use an identity or assume a role. A permission policy describes what that identity may do.
+## Step 1: What do the two policies decide?
 
-The runtime supplies temporary credentials. The caller does not need to store a permanent shared key. The receiver verifies the credential and checks the requested operation. It denies a request for deletion.
+!!! tip "Key idea"
 
-### AWS example: ECS, IAM and SigV4
+    Trust and permission are separate rules, and both must allow the request.
 
-The task role grants application code its AWS permissions. An ECS role trust policy permits the ECS tasks service (ecs-tasks.amazonaws.com) to assume the role, subject to configured conditions. The task definition associates the role with the task. Limit who may assign or pass the role, and grant only the needed execute-api:Invoke action on the read route. The task execution role is different: ECS uses it for activities such as pulling container images. Do not give the application the execution role's duties.
+!!! note "Definition: Trust policy"
 
-AWS Security Token Service (STS) issues temporary AWS credentials. They consist of an access key ID, secret access key, session token and expiry. The secret access key remains confidential. The software development kit (SDK) obtains the task-role credentials from its supported credential provider and renews them as required. The application signs the API request using a supported SigV4 signer.
+    A trust policy says who may use an identity or assume a role. **Example:** "ECS tasks may assume the role billing-task".
+
+!!! note "Definition: Permission policy"
+
+    A permission policy says what an identity may do. **Example:** "billing-task may call GET /orders/*".
+
+```json
+{"Effect": "Allow", "Action": "execute-api:Invoke",
+ "Resource": "arn:aws:execute-api:eu-central-1:123456789012:abc123/*/GET/orders/*"}
+```
+
+| Policy | Question | Too broad means |
+|---|---|---|
+| trust | who may get the role? | other workloads can become Billing |
+| permission | what may the role do? | Billing can do more than read |
+
+*What goes wrong if a policy is too broad?* A loose trust policy lets others take the identity; a loose permission policy gives it too much power.
+
+??? question "Quick check: The permission policy allows only GET. Billing sends DELETE. Result?"
+
+    403. The identity is valid, but the permission policy does not allow the action.
+
+## Step 2: How does an ECS task get and use credentials?
+
+!!! tip "Key idea"
+
+    The SDK fetches credentials from ECS and signs each request; the gateway checks signature and policy.
+
+!!! note "Definition: Request signing (SigV4)"
+
+    AWS Signature Version 4 is a way to sign an HTTP request with temporary credentials. The secret key never travels; only the signature does.
 
 ```mermaid
 sequenceDiagram
-    participant E as ECS credential provider
+    participant E as ECS credentials
     participant B as Billing Service
-    participant G as API Gateway IAM
+    participant G as API Gateway
     participant O as Order Service
-    B->>E: Obtain task credentials
-    E-->>B: Temporary key, session token, expiry
-    B->>G: SigV4-signed GET /orders/42
-    G->>G: Verify signature and invoke permission
-    G->>O: Forward permitted GET
-    O-->>G: Order 42
-    G-->>B: 200
+    B->>E: 1. get task credentials
+    E-->>B: 2. key ID, secret, session token, expiry
+    B->>G: 3. SigV4-signed GET /orders/42
+    G->>O: 4. forward after signature and policy check
+    O-->>B: 5. 200 (via gateway)
 ```
 
-*The session token is one part of signing credentials, not an OAuth bearer token.* A SigV4 request authenticates to an AWS-compatible endpoint. API Gateway invokes an IAM-protected HTTP route only if the caller has the required execute-api permission. The role does not make an arbitrary third-party API understand AWS credentials.
+*Who checks what?* API Gateway verifies the signature and the invoke permission; Order Service checks business rules.
 
-Consider an illustrative credential expiring at 12:05. At 12:04 a correctly signed request may pass. After expiry, the credential is no longer usable. The provider should obtain fresh credentials. An explicit deny or missing route permission still prevents access even with fresh credentials.
+The temporary credentials have four parts: access key ID, secret access key, session token and expiry. The session token is not an OAuth bearer token. It only works together with a valid signature.
 
-## Kubernetes and federation
+??? question "Quick check: Is an AWS STS session token an OAuth bearer access token?"
 
-!!! note "Definition: ServiceAccount"
+    No. It accompanies the temporary access key and secret, which are used for request signing.
 
-    A Kubernetes ServiceAccount represents a workload identity within a cluster. A Pod can use a projected, time-limited ServiceAccount token.
+## Step 3: What is the difference between task role and execution role?
 
-A Pod is the unit in which Kubernetes runs one or more containers. Its projected token can have a specific audience (the expected receiver). The receiving system verifies the issuer, signature, audience and other required claims. The receiver can then map the identity to a permission policy or exchange it for its own credentials if the trust relationship permits it.
+!!! tip "Key idea"
+
+    The task role is for your application code; the execution role is for ECS itself.
+
+| Role | Used by | For |
+|---|---|---|
+| task role | your application | calling AWS APIs and IAM-protected routes |
+| task execution role | the ECS agent | pulling images, writing logs, reading startup secrets |
+
+*Who uses which role?* Your code never needs the execution role's rights.
+
+!!! warning "Do not merge the roles"
+
+    Giving the application the execution role's rights, or the other way round, widens what a compromised container can do.
+
+??? question "Quick check: Billing Service cannot call API Gateway, but its image starts fine. Which role do you check?"
+
+    The task role. Image pulling uses the execution role, which works.
+
+## Step 4: How does Kubernetes federation work?
+
+!!! tip "Key idea"
+
+    A Pod trades a short-lived audience-bound token for target credentials at a service that trusts the cluster.
+
+!!! note "Definition: Projected service account token"
+
+    A projected service account token is a short-lived token that Kubernetes puts into a Pod. It names the Pod's service account and an audience.
+
+```mermaid
+sequenceDiagram
+    participant K as Kubernetes
+    participant B as Billing Pod
+    participant F as Credential service
+    participant T as Target API
+    K-->>B: 1. token, aud: credential service
+    B->>F: 2. exchange token
+    Note over F: issuer, subject, audience trusted?
+    F-->>B: 3. temporary target credentials
+    B->>T: 4. authenticated request
+```
+
+*Where is trust decided?* At the credential service, which checks issuer, subject and audience before it issues anything.
+
+A token for the Kubernetes API is not automatically valid elsewhere. The credential service must trust the cluster's issuer and restrict which service account gets which identity. CI systems use the same pattern with OIDC tokens.
+
+??? question "Quick check: Trace the exchange of a Pod's projected token."
+
+    The Pod presents its token to an explicitly trusted exchange service. Issuer, subject and audience must match, and target credentials are issued only under policy.
+
+## Step 5: How do you diagnose failures?
+
+!!! tip "Key idea"
+
+    Find out whether the workload got no credentials, expired credentials or credentials without the right permission.
+
+Assume Billing's credentials expire at 12:05. At 12:04 a signed request passes. After 12:05 the old credentials fail, and the SDK must already hold fresh ones.
+
+| Symptom | First check |
+|---|---|
+| no credentials at all | role assignment, trust policy, credential provider |
+| fresh credentials, still 403 | permission policy, route, explicit deny |
+| fails right after expiry | SDK renewal, clock, configuration |
+| federated exchange denied | expected issuer, subject, audience, trust conditions |
+| all workloads share one role | split roles by needed actions |
+
+*Which symptom points where?* Missing credentials point to trust; 403 points to permission.
+
+??? question "Quick check: An explicit deny exists for the route. Do fresh credentials help?"
+
+    No. An explicit deny always wins over an allow.
+
+## Putting it together
 
 ```mermaid
 flowchart TD
-    K[Kubernetes token issuer] -->|Token for configured audience| B[Billing Pod]
-    B -->|Federated identity proof| F[Trusted credential service]
-    F -->|Temporary target credentials| B
-    B -->|Authenticated read request| O[Target API]
+    A[Assign role to task] --> T[Trust policy allows ECS]
+    T --> C[SDK gets credentials]
+    C --> S[SigV4-signed request]
+    S --> P{Permission policy}
+    P -->|allow| OK[200]
+    P -->|deny| X[403]
+    class OK ok
+    class X fail
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
+    classDef fail fill:#fff0ee,stroke:#b42318,color:#172b46
 ```
 
-*The exchange is a separate step, not an automatic property of ServiceAccounts.* A token issued for the Kubernetes API is not automatically suitable for a cloud provider or Order Service. The receiver must explicitly trust the issuer and restrict which workload can obtain which identity. CI jobs can use the same federation idea with OpenID Connect identity tokens; configure the trust conditions to restrict repository, job or deployment context.
+*What has to be right end to end?* Role assignment, trust policy, credential renewal, signature and permission policy.
 
-## Compare and diagnose
+**You can now:**
 
-| Issue | First check |
-| --- | --- |
-| No task credentials | Runtime identity assignment and credential provider |
-| Fresh AWS credential cannot call API | Role policy, target route, signature and explicit deny |
-| Expired credential | Refresh, time and SDK configuration |
-| Federated exchange denied | Expected issuer, subject, audience and trust conditions |
-| All workloads share one role | Separate roles according to their required actions |
-
-Do not copy a temporary key into a source file to fix a runtime credential error. Use the supported provider and inspect nonsecret identity and permission information. Avoid broad trust rules and prevent workloads from obtaining the credentials of other workloads.
-
-## When to choose this approach
-
-It is a strong option for supported cloud services or trusted container environments. OAuth remains useful across APIs that do not support the platform's credential system. mTLS can complement either. Workload identity describes credential sourcing and identity lifecycle, not a single request protocol.
+- separate trust policy from permission policy
+- trace ECS credentials and a SigV4-signed request
+- tell the task role from the execution role
+- trace a Kubernetes federation exchange
+- diagnose missing, expired and unauthorized credentials
 
 ## Check your understanding
 
-Is an AWS STS session token an OAuth bearer access token?
+??? question "1. What is the difference between an ECS task role and the task execution role?"
 
-??? question "Show the answer"
+    The task role gives the application its permissions. ECS uses the execution role for things like pulling images and writing logs.
 
-    No. It accompanies the temporary AWS access key and secret used for request signing.
+??? question "2. Predict: a Pod sends a token whose audience is the Kubernetes API to the cloud credential service. Result?"
 
-## Practice and next step
+    The exchange is denied. The audience does not name the credential service.
 
-[Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml). Return to the [M2M technology map](../../../index.md). No independent implementation lab is claimed for this topic.
+??? question "3. Spot the mistake: the trust policy lets any principal in the account assume billing-task."
+
+    Other workloads or people can take Billing's identity. Restrict the trust policy to the ECS tasks service and needed conditions.
+
+??? question "4. Why can a SigV4 request not be replayed for long?"
+
+    The signature includes a timestamp and the request details. AWS rejects old or altered signatures.
+
+??? question "5. Transfer: a GitHub Actions job deploys to AWS. Which two policies do you write?"
+
+    A trust policy that accepts GitHub's OIDC issuer for this repository and branch. A permission policy with only the deployment actions.
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Overview: [M2M Authentication, Decide](../../../levels/03-decide/index.md): when platform identity is the right choice.
 
 ## Sources
 
-[ECS task IAM roles](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html); [AWS temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html); [API Gateway IAM authorization](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html); [Kubernetes ServiceAccounts for Pods](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/). Consulted for service behavior, not a deployed system. Consulted 2026-12-09. Examples are conceptual, not deployed.
+Checked 2026-12-12. Official documentation; examples are not executed.
+
+- [Amazon ECS task IAM roles](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html)
+- [Amazon ECS task execution IAM role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html)
+- [AWS Signature Version 4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html)
+- [AWS temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html)
+- [API Gateway IAM authorization](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html)
+- [Kubernetes service account token projection](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/)
