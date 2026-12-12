@@ -1,0 +1,18 @@
+- id: agent-evaluation-l2-interview
+  topic_id: agent-evaluation
+  level: 2
+  type: interview
+  competency: implementation
+  question: How do you grade agent runs, and how do you know the grades are right?
+  expected_concepts:
+  - concept: Outcome grading on final state, path checks for rules
+    points: 2
+  - concept: Model grader with rubric, reasoning, fixed verdict
+    points: 2
+  - concept: pass@k vs pass^k depending on use case
+    points: 1
+  - concept: Read transcripts; calibrate with human grades
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

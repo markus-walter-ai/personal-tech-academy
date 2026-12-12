@@ -1,0 +1,29 @@
+- id: agent-evaluation-l4-gate
+  topic_id: agent-evaluation
+  level: 4
+  type: quiz
+  competency: implementation
+  question: How does a regression gate decide, and why does it need a tolerance?
+  expected_concepts:
+  - concept: Compares current score with a stored baseline
+    points: 2
+  - concept: Tolerance absorbs normal run-to-run variation of real models
+    points: 2
+  follow_up_questions:
+  - agent-evaluation-l4-judge
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-evaluation-l4-judge
+  topic_id: agent-evaluation
+  level: 4
+  type: quiz
+  competency: implementation
+  question: Why does the lab's judge treat an unparseable verdict as a failure?
+  expected_concepts:
+  - concept: The harness must never guess
+    points: 2
+  - concept: A grader that ignores the format is unreliable and should be visible
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

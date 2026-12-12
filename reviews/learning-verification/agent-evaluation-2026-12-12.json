@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/agent-evaluation/index.md": "1f4ced3206af0c7799586878c247a52e1b62f8d2",
+    "docs/ai-engineering/agent-evaluation/levels/01-understand/assessment.yml": "8aa6f4b5f51ca890dfcaea07e2d77187aae30e70",
+    "docs/ai-engineering/agent-evaluation/levels/01-understand/exercises.yml": "897c430988111b54d79a88839c1ce60cca915cf3",
+    "docs/ai-engineering/agent-evaluation/levels/01-understand/index.md": "6d0c07a6d8d1f0a2848b073876698f9d58434eb5",
+    "docs/ai-engineering/agent-evaluation/levels/01-understand/interview-questions.yml": "c9ba45b0d47cebca688a439373ebccc99e2f72ea",
+    "docs/ai-engineering/agent-evaluation/levels/01-understand/solutions/exercise.md": "7029cb6ccf80eb9b2e479c0210d2750ed26cba4b",
+    "docs/ai-engineering/agent-evaluation/levels/01-understand/solutions/interview.md": "4f0c431bb9ef815133c2c7a78b7731b49e7600bc",
+    "docs/ai-engineering/agent-evaluation/levels/01-understand/solutions/quiz.md": "42ce4a10e54932071000cc1e7aa041d28adacaa0",
+    "docs/ai-engineering/agent-evaluation/levels/02-trace/assessment.yml": "a8aa4572a332f19c7384d2161291c17467554850",
+    "docs/ai-engineering/agent-evaluation/levels/02-trace/exercises.yml": "b87d0c84e4d804e37efb1dc30e9d4111eead03c1",
+    "docs/ai-engineering/agent-evaluation/levels/02-trace/index.md": "87bd8b6f9a6369ed863a5997e1d805ebad29531b",
+    "docs/ai-engineering/agent-evaluation/levels/02-trace/interview-questions.yml": "1894c5f2a401bfcb6b96d5b8e63fc0b2a0748730",
+    "docs/ai-engineering/agent-evaluation/levels/02-trace/solutions/exercise.md": "4bd3c0945aac7f555f8d956193a4a131b563b7ae",
+    "docs/ai-engineering/agent-evaluation/levels/02-trace/solutions/interview.md": "11983961f66727d959775fa70702ebd42343ad6b",
+    "docs/ai-engineering/agent-evaluation/levels/02-trace/solutions/quiz.md": "8074622c73efc359655b799ea6a5d1dbd77a8999",
+    "docs/ai-engineering/agent-evaluation/levels/04-build/assessment.yml": "110191abc2d5a9b6c016b6576a056c3cf32b6617",
+    "docs/ai-engineering/agent-evaluation/levels/04-build/exercises.yml": "c5db6174b0efe20cdfc57c9b6800899338ae2ad2",
+    "docs/ai-engineering/agent-evaluation/levels/04-build/index.md": "e8963e732c17fc9bb91fd5f8c39e1b3f92d645a6",
+    "docs/ai-engineering/agent-evaluation/levels/04-build/interview-questions.yml": "26379fdc5982ff9a1b1ed805116609bca66fe90f",
+    "docs/ai-engineering/agent-evaluation/levels/04-build/lab/evals.py": "8a6a214abafd6ab48cf2d5ad3047dabdee79666b",
+    "docs/ai-engineering/agent-evaluation/levels/04-build/lab/requirements.txt": "e079f8a6038dd2dc8512967540f96ee0de172067",
+    "docs/ai-engineering/agent-evaluation/levels/04-build/lab/test_evals.py": "22a275cdbfc34cdadaa034fd25ad26f57d25ee5d",
+    "docs/ai-engineering/agent-evaluation/levels/04-build/solutions/exercise.md": "5b3f49f609d2b63cb7b48683c2d773a6e6248be5",
+    "docs/ai-engineering/agent-evaluation/levels/04-build/solutions/interview.md": "2c97f3241d79ae63cf266e8f735cb4537131bc0c",
+    "docs/ai-engineering/agent-evaluation/levels/04-build/solutions/quiz.md": "26da51d6700835eb313cffab15422be8ddd8b514",
+    "docs/ai-engineering/agent-evaluation/levels/05-operate/assessment.yml": "b58f78f85e50d82ac9ea607a317fd395036e576e",
+    "docs/ai-engineering/agent-evaluation/levels/05-operate/exercises.yml": "034561d3071c84c30c9d375afb1216dc5cca2239",
+    "docs/ai-engineering/agent-evaluation/levels/05-operate/index.md": "9a02230de0a7f60ad5a1b389f3b98bc7fb39e1ee",
+    "docs/ai-engineering/agent-evaluation/levels/05-operate/interview-questions.yml": "9a2ac4b78abf3df1ef4b221b5d6382c537051e6a",
+    "docs/ai-engineering/agent-evaluation/levels/05-operate/solutions/exercise.md": "7fa7a7bda4e83af184fd6dc1fcbfc48c73ac5dde",
+    "docs/ai-engineering/agent-evaluation/levels/05-operate/solutions/interview.md": "a55274a116a87f5781d3b950784b33deece219ad",
+    "docs/ai-engineering/agent-evaluation/levels/05-operate/solutions/quiz.md": "326dcba3411289bb6360ae233f8be62ba21d8e41",
+    "docs/ai-engineering/agent-evaluation/topic.yml": "b7fa27323702e01aabf3bc5405173047475f6b70",
+    "docs/ai-engineering/coverage-plan.md": "44c2c66ae9dfd6a8e40e836e49ef4293b6dbb6c5",
+    "docs/ai-engineering/index.md": "12621923b45c4050594595f89a351d215891f424"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start: topic page and L1 open with 'What it is' (eval = repeatable test on fixed tasks; agents vary, so run several times and grade) and 'Overview' with the task-run-grade-compare flow and numbered path. L2 opens with the traced task; L4 with 'What you will build' and 'Overview'; L5 with 'What it is' and a trace-metrics-quality-evals cycle. Same support agent example."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L1: tables for problems, terms, task sources, grader types, eval types. L2: transcript/state comparison, grader table, rubric prompt, pass@k/pass^k formulas with numbers, transcript diagnosis table. L4: executed lab excerpts (Task/Trial, grade, run_suite and scores, judge, regression_gate) and a CI workflow sketch labeled not run. L5: span/attribute table, metrics and alerts, quality signals, diagnosis and feedback tables."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Flowcharts <=5 nodes, one decision flowchart, one sequence with 4 participants and 6 messages; tables per step; captions as question and answer. check_diagrams pass."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits: L1 5 steps, 3 terms; L2 5 steps, 2 terms; L4 5 steps; L5 5 steps, 1 term; 5-6 final questions each."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Sentences <=20 words; terms defined before use: Task, Trial, LLM as judge; Transcript, pass@k and pass^k; Span."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Definitions of task, trial, grader, transcript, outcome; grader strengths/weaknesses; 20-50 tasks from real failures; grade outcomes not rigid paths; capability vs regression pass rates; pass@k and pass^k with the 0.75^3 = 42% example; read transcripts - all from 'Demystifying evals for AI agents' (2026-01-09, fetched 2026-12-12). pass^k introduced by tau-bench (arXiv 2406.12045, abstract fetched). LLM grading tips (rubric, reasoning, fixed format) from Claude docs page (partly read; summary). OpenTelemetry GenAI names verified in the semantic-conventions-genai repository via GitHub API: invoke_agent, execute_tool, gen_ai.operation.name, gen_ai.agent.name, gen_ai.request.model, gen_ai.usage.input_tokens/output_tokens, gen_ai.tool.name, gen_ai.tool.call.id; status Development. Lab numbers (5 of 8, pass@8 1.0, pass^8 0.5) from the executed run."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Eval set design exercise, trial grading exercise with pass@k/pass^k, harness extension exercise (solution executed: 7 passed), production regression diagnosis exercise. Spot-the-mistake and diagnose questions."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New topic agent-evaluation (levels 1, 2, 4, 5; prerequisites agent-loop L1 and L2; related agent-security, agent-patterns). Unique new IDs; no existing ID changed. Domain page, coverage plan and learning plan updated."
+    }
+  },
+  "revisions": [
+    "Round 1: four long sentences shortened.",
+    "Round 2: exercise solution executed in a lab copy (7 passed); all checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Anthropic evals article, tau-bench abstract and Claude docs page fetched 2026-12-12; OpenTelemetry GenAI repository files read via GitHub API."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Lab executed: python -m pytest -q -> 6 passed (Python 3.12, pytest only). Exercise solution executed in a copy: 7 passed. The CI workflow sketch was not run. Not run in CI."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders all four levels; 13 warnings, same set as main. No browser review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest OK; knowledge_engine 29 topics; lesson limits all level pages; check_diagrams; check_reading_site; check_diagrams --site."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has done the lab yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "The lab uses a fake agent and a fake judge; no real model was evaluated.",
+    "The Claude docs evaluation page was only partly read.",
+    "OpenTelemetry GenAI conventions are in Development; names may change.",
+    "Alert values in Level 5 are fictional."
+  ]
+}

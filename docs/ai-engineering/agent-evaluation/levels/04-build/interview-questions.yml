@@ -1,0 +1,18 @@
+- id: agent-evaluation-l4-interview
+  topic_id: agent-evaluation
+  level: 4
+  type: interview
+  competency: implementation
+  question: How would you build an eval pipeline for an agent and put it into CI?
+  expected_concepts:
+  - concept: Tasks with outcome checks against a clean test state
+    points: 2
+  - concept: Code graders, wrapped model grader, k trials, pass^k
+    points: 2
+  - concept: Baseline and tolerance as a gate on PRs; full set nightly
+    points: 2
+  - concept: Secrets and cost control in CI
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

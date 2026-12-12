@@ -1,0 +1,20 @@
+- id: agent-evaluation-l4-summary
+  topic_id: agent-evaluation
+  level: 4
+  title: Add a failure summary per grader
+  competency: implementation
+  minutes: 25
+  objective: Extend the harness with a per-grader failure report and a test
+  setup: Lab in levels/04-build/lab with its venv; all 6 tests pass.
+  instructions:
+  - Add failure_summary(agent, tasks, k) to evals.py.
+  - Return task id -> grader name -> number of failed trials.
+  - 'Write a test: for change-address-43 with k = 8, the outcome grader fails 3 times and the other graders 0 times.'
+  - Run python -m pytest -q.
+  success_criteria:
+  - The summary counts failures per task and grader.
+  - The test uses the fixed seeds and passes.
+  - All tests pass.
+  hints:
+  - Reuse grade() and loop over seeds 0 to k-1.
+  solution_path: solutions/exercise.md

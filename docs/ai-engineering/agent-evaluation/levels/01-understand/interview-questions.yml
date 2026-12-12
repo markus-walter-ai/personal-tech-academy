@@ -1,0 +1,18 @@
+- id: agent-evaluation-l1-interview
+  topic_id: agent-evaluation
+  level: 1
+  type: interview
+  competency: architecture
+  question: How do you start evaluating an AI agent?
+  expected_concepts:
+  - concept: Small set of real tasks from failures and manual checks
+    points: 2
+  - concept: Outcome-based success criteria
+    points: 2
+  - concept: Code, model and human graders
+    points: 1
+  - concept: Several trials; capability vs regression sets
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

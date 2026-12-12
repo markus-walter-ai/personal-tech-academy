@@ -1,0 +1,21 @@
+- id: agent-evaluation-l5-diagnose
+  topic_id: agent-evaluation
+  level: 5
+  title: Diagnose a production regression from traces
+  competency: troubleshooting
+  minutes: 25
+  objective: Use metrics and traces to find a cause and feed it back into the evals
+  setup: 'No installation. After release v2 on Monday: cost per session +45%, p95 latency +60%, tool error rate unchanged, repeat contacts +10%. Traces show v2 sessions have 9 turns on average (v1: 5), with repeated get_order_status calls.'
+  instructions:
+  - Name the most likely cause.
+  - List the traces and attributes you compare.
+  - Decide on immediate action.
+  - Write two eval tasks that would have caught this before release.
+  success_criteria:
+  - 'Cause: more turns from repeated calls, likely a prompt or tool description change in v2.'
+  - 'Comparison by agent version: turns, input tokens, execute_tool spans.'
+  - Roll back or fix v2 quickly because quality and cost suffer.
+  - Tasks with a call budget and a status outcome.
+  hints:
+  - Tool errors are unchanged, so the backend is probably fine.
+  solution_path: solutions/exercise.md

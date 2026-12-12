@@ -683,7 +683,7 @@
     "level": 1,
     "title": "Agent evaluation Level 1 (understand): eval sets, grading, regression runs and tracing",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-evaluation/levels/01-understand/index.md",
     "exercise_ids": [],
@@ -692,7 +692,7 @@
       "agents-agent-security-l5-practice"
     ],
     "definition_of_done": "Explain or apply eval sets, grading, regression runs and tracing at Level 1 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-evaluation-l1-practice",
@@ -700,16 +700,22 @@
     "level": 1,
     "title": "Agent evaluation Level 1: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-evaluation/levels/01-understand/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-evaluation-l1-set"
+    ],
+    "question_ids": [
+      "agent-evaluation-l1-terms",
+      "agent-evaluation-l1-graders",
+      "agent-evaluation-l1-interview"
+    ],
     "depends_on": [
       "agents-agent-evaluation-l1-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-evaluation-l2-read",
@@ -717,7 +723,7 @@
     "level": 2,
     "title": "Agent evaluation Level 2 (trace): eval sets, grading, regression runs and tracing",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 40,
     "content_path": "docs/ai-engineering/agent-evaluation/levels/02-trace/index.md",
     "exercise_ids": [],
@@ -726,7 +732,7 @@
       "agents-agent-evaluation-l1-practice"
     ],
     "definition_of_done": "Explain or apply eval sets, grading, regression runs and tracing at Level 2 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-evaluation-l2-practice",
@@ -734,16 +740,22 @@
     "level": 2,
     "title": "Agent evaluation Level 2: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-evaluation/levels/02-trace/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-evaluation-l2-grade"
+    ],
+    "question_ids": [
+      "agent-evaluation-l2-passk",
+      "agent-evaluation-l2-path",
+      "agent-evaluation-l2-interview"
+    ],
     "depends_on": [
       "agents-agent-evaluation-l2-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-evaluation-l4-read",
@@ -751,7 +763,7 @@
     "level": 4,
     "title": "Agent evaluation Level 4 (build): eval sets, grading, regression runs and tracing",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 50,
     "content_path": "docs/ai-engineering/agent-evaluation/levels/04-build/index.md",
     "exercise_ids": [],
@@ -760,7 +772,7 @@
       "agents-agent-evaluation-l2-practice"
     ],
     "definition_of_done": "Explain or apply eval sets, grading, regression runs and tracing at Level 4 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-evaluation-l4-practice",
@@ -768,16 +780,22 @@
     "level": 4,
     "title": "Agent evaluation Level 4: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-evaluation/levels/04-build/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-evaluation-l4-summary"
+    ],
+    "question_ids": [
+      "agent-evaluation-l4-gate",
+      "agent-evaluation-l4-judge",
+      "agent-evaluation-l4-interview"
+    ],
     "depends_on": [
       "agents-agent-evaluation-l4-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-evaluation-l5-read",
@@ -785,7 +803,7 @@
     "level": 5,
     "title": "Agent evaluation Level 5 (operate): eval sets, grading, regression runs and tracing",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 50,
     "content_path": "docs/ai-engineering/agent-evaluation/levels/05-operate/index.md",
     "exercise_ids": [],
@@ -794,7 +812,7 @@
       "agents-agent-evaluation-l4-practice"
     ],
     "definition_of_done": "Explain or apply eval sets, grading, regression runs and tracing at Level 5 with the support agent example, without the page.",
-    "rationale": "Planned content; the path is the intended location and does not exist yet."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-evaluation-l5-practice",
@@ -802,16 +820,22 @@
     "level": 5,
     "title": "Agent evaluation Level 5: exercise, quiz and interview",
     "priority": "P1",
-    "status": "backlog",
+    "status": "ready",
     "minutes": 30,
     "content_path": "docs/ai-engineering/agent-evaluation/levels/05-operate/index.md",
-    "exercise_ids": [],
-    "question_ids": [],
+    "exercise_ids": [
+      "agent-evaluation-l5-diagnose"
+    ],
+    "question_ids": [
+      "agent-evaluation-l5-spans",
+      "agent-evaluation-l5-quality",
+      "agent-evaluation-l5-interview"
+    ],
     "depends_on": [
       "agents-agent-evaluation-l5-read"
     ],
     "definition_of_done": "Exercise answered and compared with the solution; open gaps noted.",
-    "rationale": "Active recall; IDs are added when the level exists."
+    "rationale": "Content exists."
   },
   {
     "id": "agents-agent-operations-l1-read",

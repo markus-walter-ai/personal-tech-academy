@@ -1,0 +1,29 @@
+- id: agent-evaluation-l2-passk
+  topic_id: agent-evaluation
+  level: 2
+  type: quiz
+  competency: implementation
+  question: Explain pass@k and pass^k and compute both for p = 0.8 and k = 2.
+  expected_concepts:
+  - concept: 'pass@k: at least one of k succeeds, 1-(1-p)^k = 0.96'
+    points: 2
+  - concept: 'pass^k: all k succeed, p^k = 0.64'
+    points: 2
+  follow_up_questions:
+  - agent-evaluation-l2-path
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: agent-evaluation-l2-path
+  topic_id: agent-evaluation
+  level: 2
+  type: quiz
+  competency: implementation
+  question: Why should graders check the outcome rather than an exact sequence of tool calls?
+  expected_concepts:
+  - concept: Valid runs can take different paths
+    points: 2
+  - concept: Exact sequences make brittle tests; use path checks only for hard rules
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

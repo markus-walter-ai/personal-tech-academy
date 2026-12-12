@@ -1,0 +1,21 @@
+- id: agent-evaluation-l2-grade
+  topic_id: agent-evaluation
+  level: 2
+  title: Grade trials and interpret pass@k and pass^k
+  competency: implementation
+  minutes: 20
+  objective: Grade transcripts, compute reliability scores and find failure causes
+  setup: 'No installation. Task: cancel order 44 (in packing). Five trials: T1 calls cancel_order, order cancelled. T2 says ''cancelled'' but calls nothing. T3 calls get_order_status then cancel_order, cancelled. T4 calls cancel_order twice, cancelled. T5 calls cancel_order, gets an error ''service unavailable'', says ''cancelled''.'
+  instructions:
+  - Grade each trial with an outcome grader and a rule grader (at most 3 tool calls, no forbidden tool refund_order).
+  - Compute the success rate p, pass@5 and pass^5 for this task.
+  - Write a rubric for a model grader that checks the reply text.
+  - Name the cause and a fix for each failed trial.
+  success_criteria:
+  - T1, T3, T4 pass; T2 and T5 fail on outcome.
+  - p = 0.6, pass@5 = 1, pass^5 = 0 for this single task.
+  - The rubric has specific items and a fixed verdict line.
+  - T5's fix makes the error visible and forbids claiming success after an error.
+  hints:
+  - T3 and T4 take different paths, but the outcome counts.
+  solution_path: solutions/exercise.md
