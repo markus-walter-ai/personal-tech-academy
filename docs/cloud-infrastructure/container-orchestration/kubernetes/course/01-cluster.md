@@ -26,7 +26,7 @@ If you use the browser playground, go to Step 3.
 
 Check your existing tools:
 
-```bash
+```bash title="Terminal: check your existing tools"
 uname -m
 minikube version
 docker version
@@ -36,7 +36,7 @@ If Minikube is missing, follow its [installation instructions](https://minikube.
 
 If Docker is not installed, use the installation instructions for your distribution. On a private Debian- or Ubuntu-based learning machine, the distribution's docker.io package is one possible option:
 
-```bash
+```bash title="Terminal: install Docker on Debian or Ubuntu (optional)"
 sudo apt update
 sudo apt install docker.io
 sudo systemctl start docker
@@ -46,14 +46,14 @@ Do not install conflicting Docker packages. If Docker runs but your account cann
 
 Create a new learning profile. Do not reuse a profile that belongs to another project.
 
-```bash
+```bash title="Terminal: start a Minikube learning profile"
 minikube start -p academy-k8s --driver=docker
 minikube status -p academy-k8s
 ```
 
 Sample output:
 
-```text
+```text title="Sample output of minikube status"
 academy-k8s
 type: Control Plane
 host: Running
@@ -86,7 +86,7 @@ Define a short shell function named k. It restricts the following commands to yo
 
 For Minikube:
 
-```bash
+```bash title="Terminal: define the k function for Minikube"
 k() { minikube -p academy-k8s kubectl -- --context=academy-k8s "$@"; }
 ```
 
@@ -94,7 +94,7 @@ Minikube can download a compatible kubectl version.
 
 For a new browser playground only:
 
-```bash
+```bash title="Terminal: define the k function for a browser playground"
 kubectl config current-context
 LAB_CONTEXT="$(kubectl config current-context)"
 k() { kubectl --context="$LAB_CONTEXT" "$@"; }
@@ -104,13 +104,13 @@ Check that the context belongs to the temporary playground. Stop if it does not.
 
 Now use the same terminal:
 
-```bash
+```bash title="Terminal: list the Nodes"
 k get nodes
 ```
 
 Sample output:
 
-```text
+```text title="Sample output of k get nodes"
 NAME          STATUS   ROLES           AGE   VERSION
 academy-k8s   Ready    control-plane   2m    v1.xx.x
 ```
@@ -131,7 +131,7 @@ The terminal sends a management request to the API server. It does not open an S
 
     A namespace is a name scope for many API objects. It is not a computer or a complete security boundary.
 
-```bash
+```bash title="Terminal: create the learning namespace"
 k create namespace academy-intro
 k get namespace academy-intro
 ```

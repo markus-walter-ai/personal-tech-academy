@@ -41,7 +41,7 @@ You need [Level 1](../01-understand/index.md). **Example used in this lesson:** 
 
     The token endpoint is the address of the authorization server that issues tokens. **Example:** `https://auth.example.com/token`
 
-```http
+```http title="HTTP request: token request with client credentials"
 POST /token HTTP/1.1
 Host: auth.example.com
 Authorization: Basic YmlsbGluZzpFWEFNUExFX1NFQ1JFVA==
@@ -50,7 +50,7 @@ Content-Type: application/x-www-form-urlencoded
 grant_type=client_credentials&scope=orders.read
 ```
 
-```json
+```json title="HTTP response body: the access token (JSON)"
 {"access_token": "EXAMPLE_TOKEN", "token_type": "Bearer",
  "expires_in": 300, "scope": "orders.read"}
 ```
@@ -89,13 +89,13 @@ grant_type=client_credentials&scope=orders.read
 
 With `private_key_jwt`, the client signs a short JWT and sends it instead of a secret. Decoded, a real assertion looks like this:
 
-```json
+```json title="Decoded JWT: client assertion header and payload"
 {"alg": "RS256", "typ": "client-authentication+jwt", "kid": "billing-1"}
 {"iss": "billing", "sub": "billing", "aud": "https://auth.example.com",
  "iat": 1800000000, "exp": 1800000060, "jti": "b7e2c1"}
 ```
 
-```http
+```http title="HTTP request: token request with private_key_jwt"
 POST /token HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
 
@@ -176,7 +176,7 @@ sequenceDiagram
 
 The exchange request in step 1 is a normal token request with these form fields, shown one per line:
 
-```text
+```text title="Form fields: token exchange request"
 grant_type=urn:ietf:params:oauth:grant-type:token-exchange
 subject_token=EXAMPLE_ALICE_TOKEN
 subject_token_type=urn:ietf:params:oauth:token-type:access_token
@@ -184,7 +184,7 @@ audience=billing-service
 scope=invoices.read
 ```
 
-```json
+```json title="Decoded token payload: delegated token for Billing Service"
 {"sub": "alice", "act": {"sub": "customer-backend"},
  "aud": "billing-service", "scope": "invoices.read", "exp": 1800000300}
 ```

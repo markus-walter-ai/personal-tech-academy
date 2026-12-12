@@ -47,7 +47,7 @@ You need only general knowledge of HTTP. **Example used in this lesson:** in a f
 
     An API key is a long random string that a provider gives to one calling program. It identifies that program.
 
-```http
+```http title="HTTP request: API call with an API key"
 GET /orders/42 HTTP/1.1
 Host: orders.example.com
 X-API-Key: EXAMPLE_KEY_BILLING
@@ -77,7 +77,7 @@ X-API-Key: EXAMPLE_KEY_BILLING
 
 The pair `demo:pass` becomes `ZGVtbzpwYXNz`:
 
-```http
+```http title="HTTP header: Basic authentication"
 Authorization: Basic ZGVtbzpwYXNz
 ```
 

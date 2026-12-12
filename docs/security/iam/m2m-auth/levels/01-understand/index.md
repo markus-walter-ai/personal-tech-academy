@@ -108,7 +108,7 @@ The simplest proof is a secret that both sides know. Order Service gives Billing
 
 Billing Service now sends its key in a header:
 
-```http
+```http title="HTTP request: API call with an API key"
 GET /orders/42 HTTP/1.1
 Host: orders.example.com
 X-API-Key: EXAMPLE_KEY_BILLING
@@ -160,7 +160,7 @@ sequenceDiagram
 
 The answer in step 2 looks like this:
 
-```json
+```json title="HTTP response body: the access token (JSON)"
 {
   "access_token": "EXAMPLE_TOKEN",
   "token_type": "Bearer",

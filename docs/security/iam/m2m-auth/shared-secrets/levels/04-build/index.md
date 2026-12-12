@@ -32,7 +32,7 @@ You need [Level 2](../02-trace/index.md), Python 3.11 or later and basic Python.
 
 Set up once, from a local copy of this repository:
 
-```sh
+```sh title="Terminal: set up the lab"
 cd docs/security/iam/m2m-auth/shared-secrets/levels/04-build/lab
 python3 -m venv .venv
 source .venv/bin/activate
@@ -53,7 +53,7 @@ A key has two parts: `billing-k1` is the key ID, `EXAMPLE_SECRET_1` is the secre
 
 File [keys.py](lab/keys.py), core part:
 
-```python
+```python title="Python: check_key in keys.py"
 def check_key(presented, needed_scope):
     key_id, _, secret = (presented or "").partition(".")
     record = REGISTRY.get(key_id)
@@ -88,7 +88,7 @@ def check_key(presented, needed_scope):
 
 Keys must change regularly and at once after a leak. If you replace a key in one go, the caller fails until it has the new one.
 
-```python
+```python title="Python: rotate a key without downtime"
 add_key("billing-k2", "EXAMPLE_SECRET_2", "billing", {"orders.read"})
 # both keys work now; Billing Service switches to billing-k2
 disable_key("billing-k1")
@@ -109,7 +109,7 @@ sequenceDiagram
 
 Run `python keys.py`. The last two lines show the new key working and the old key rejected:
 
-```text
+```text title="Output of python keys.py"
 (200, 'billing')
 (401, None)
 ```
@@ -130,7 +130,7 @@ Run `python keys.py`. The last two lines show the new key working and the old ke
 
 File [app.py](lab/app.py) uses Flask, a small Python web framework:
 
-```python
+```python title="Python: Flask endpoint in app.py"
 @app.get("/orders/<int:order_id>")
 def read_order(order_id):
     status, client = check_key(request.headers.get("X-API-Key"), "orders.read")

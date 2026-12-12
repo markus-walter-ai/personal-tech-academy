@@ -36,7 +36,7 @@ The OAuth grant describes how access is obtained. Client credentials suits the a
 
 With a confidential client registered for orders.read, Billing sends this conceptual request over HTTPS:
 
-```http
+```http title="HTTP request: token request with client credentials (conceptual)"
 POST /token HTTP/1.1
 Authorization: Basic <encoded-client-credentials>
 Content-Type: application/x-www-form-urlencoded
@@ -56,7 +56,7 @@ The authorization server checks the client and scope. It returns an access token
 
 The following decoded payload is illustrative data, not a real token. The issuer creates it at an assumed time of 1,800,000,000 seconds since the Unix epoch.
 
-```json
+```json title="Decoded token payload: illustrative access token"
 {
   "iss": "https://issuer.example.invalid",
   "sub": "billing-service",

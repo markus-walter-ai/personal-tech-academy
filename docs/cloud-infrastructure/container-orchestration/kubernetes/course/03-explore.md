@@ -8,7 +8,7 @@ Use the learning context from Lesson 1 and the order-demo Deployment from Lesson
 
 ## Step 1 – Inspect the objects
 
-```bash
+```bash title="Terminal: inspect the Deployment, ReplicaSet and Pod"
 k -n academy-intro get deployment,replicaset,pod
 k -n academy-intro describe deployment order-demo
 k -n academy-intro logs deployment/order-demo --tail=20
@@ -16,7 +16,7 @@ k -n academy-intro logs deployment/order-demo --tail=20
 
 Sample output:
 
-```text
+```text title="Sample output of k get deployment,replicaset,pod"
 deployment.apps/order-demo        1/1
 replicaset.apps/order-demo-abc    1
 pod/order-demo-abc-x2abc          1/1 Running
@@ -42,7 +42,7 @@ The API server receives management requests. etcd stores API data. The scheduler
 
     Reconciliation is the repeated process of checking the current state against the desired state. A controller acts on a difference.
 
-```bash
+```bash title="Terminal: scale to three Pods"
 k -n academy-intro scale deployment order-demo --replicas=3
 k -n academy-intro rollout status deployment/order-demo --timeout=120s
 k -n academy-intro get pods -o wide
@@ -63,7 +63,7 @@ This shows the change in the required count. Other components assign and start t
 
 Select one of your three order-demo Pods. Replace POD_NAME with its actual name. Do this only in your own temporary cluster.
 
-```bash
+```bash title="Terminal: delete one Pod and watch the replacement"
 k -n academy-intro delete pod POD_NAME
 k -n academy-intro get pods -w
 ```
@@ -91,7 +91,7 @@ The next problem is stable network access. Follow [Level 4](../levels/04-build/i
 
 If you are finished with this starter application:
 
-```bash
+```bash title="Terminal: remove the starter application"
 k -n academy-intro delete deployment order-demo
 ```
 

@@ -5,7 +5,7 @@
 3. With `issue({"scope": "orders.write"})`, `test_read` fails: the API returns 403, not 200. The token is valid, but it lacks `orders.read`.
 4. A possible new test:
 
-```python
+```python title="Python: test for a token with another audience"
 def test_other_audience():
     assert check_token(token({"aud": "inventory-service"}), KEY.public_key(), "orders.read")[0] == 401
 ```

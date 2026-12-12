@@ -49,7 +49,7 @@ A good key has two parts: a non-secret key ID and a random secret. The ID finds 
 
     A verifier is a value derived from the secret that lets the receiver check it without storing it. **Example:** the SHA-256 hash of a random secret.
 
-```json
+```json title="Stored key record (JSON)"
 {"key_id": "billing-k1", "verifier": "5f1c…e9", "client": "billing",
  "scopes": ["orders.read"], "active": true, "expires": "2027-06-30"}
 ```

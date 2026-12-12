@@ -52,14 +52,14 @@ You need [Level 1](../01-understand/index.md). **Example used in this lesson:** 
 
 Trust policy of the role `billing-task`:
 
-```json
+```json title="AWS IAM trust policy of the role billing-task"
 {"Effect": "Allow", "Principal": {"Service": "ecs-tasks.amazonaws.com"},
  "Action": "sts:AssumeRole"}
 ```
 
 Permission policy of the same role:
 
-```json
+```json title="AWS IAM permission policy of the role billing-task"
 {"Effect": "Allow", "Action": "execute-api:Invoke",
  "Resource": "arn:aws:execute-api:eu-central-1:123456789012:abc123/*/GET/orders/*"}
 ```
@@ -102,7 +102,7 @@ sequenceDiagram
 
 The signed request carries the signature, not the secret. Computed for this lesson with example credentials:
 
-```http
+```http title="HTTP request: signed with temporary AWS credentials"
 GET /prod/orders/42 HTTP/1.1
 Host: abc123.execute-api.eu-central-1.amazonaws.com
 X-Amz-Date: 20261212T143000Z
@@ -131,7 +131,7 @@ The temporary credentials have four parts: access key ID, secret access key, ses
 
 Both roles appear in the task definition:
 
-```json
+```json title="ECS task definition: task role and execution role (excerpt)"
 {"family": "billing",
  "taskRoleArn": "arn:aws:iam::123456789012:role/billing-task",
  "executionRoleArn": "arn:aws:iam::123456789012:role/billing-execution",
@@ -173,7 +173,7 @@ sequenceDiagram
 
 The Pod asks for the token in its specification:
 
-```yaml
+```yaml title="YAML: Pod with a projected service account token"
 volumes:
   - name: cloud-token
     projected:

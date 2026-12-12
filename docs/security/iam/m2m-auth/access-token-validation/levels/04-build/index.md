@@ -32,7 +32,7 @@ You need [Level 2](../02-trace/index.md), Python 3.11 or later and basic Python.
 
 Set up once, from a local copy of this repository:
 
-```sh
+```sh title="Terminal: set up the lab"
 cd docs/security/iam/m2m-auth/access-token-validation/levels/04-build/lab
 python3 -m venv .venv
 source .venv/bin/activate
@@ -51,7 +51,7 @@ python -m pip install -r requirements.txt
 
 Order Service needs only the issuer's public key. File [check_jwt.py](lab/check_jwt.py):
 
-```python
+```python title="Python: check_token in check_jwt.py"
 def check_token(token, public_key, needed_scope):
     try:
         claims = jwt.decode(
@@ -85,7 +85,7 @@ flowchart TD
 
 Run `python check_jwt.py`. It creates a test key pair and tokens, then prints:
 
-```text
+```text title="Output of python check_jwt.py"
 (200, 'billing')
 (403, 'billing')
 (401, None)
@@ -105,7 +105,7 @@ Run `python -m pytest -q test_check_jwt.py`. Expected: `3 passed`.
 
 File [order_api.py](lab/order_api.py) wraps the check in a FastAPI endpoint, a Python web framework. It also checks the token type `at+jwt` and returns the standard `WWW-Authenticate` header on errors.
 
-```python
+```python title="Python: FastAPI endpoint in order_api.py"
 @app.get("/orders/{order_id}")
 def read_order(order_id: int, authorization: str = Header(default="")):
     scheme, _, token = authorization.partition(" ")
@@ -139,7 +139,7 @@ Now break it on purpose. In `test_read`, change `issue()` to `issue({"scope": "o
 
 So far a test helper signed the tokens. A real authorization server, here Keycloak, issues them after it checks the client secret. Only the key source changes in Order Service:
 
-```python
+```python title="Python: load public keys from the Keycloak JWKS address"
 from jwt import PyJWKClient
 
 issuer = "http://localhost:8080/realms/academy"

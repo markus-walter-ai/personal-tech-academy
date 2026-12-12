@@ -58,4 +58,4 @@ Record the counts in structure and language evidence.
 
 ## Minimal-example check (DID-43)
 
-List every concrete artifact the page names. Each essential one must appear as a minimal realistic instance with its result. A named but never shown artifact is a NEEDS_REVISION finding (anti-pattern 4.6).
+List every concrete artifact the page names. Each essential one must appear as a minimal realistic instance with its result. A named but never shown artifact is a NEEDS_REVISION finding (anti-pattern 4.6). A code block without a title that says what it is (request, command, file, decoded token, output) is also a NEEDS_REVISION finding.

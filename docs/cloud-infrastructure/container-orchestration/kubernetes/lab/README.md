@@ -10,7 +10,7 @@ Install Docker, kind and a compatible kubectl version. See the [kind quick start
 
 From the repository, open this lab directory. Run:
 
-```bash
+```bash title="Terminal: run the automated lab"
 bash run.sh
 ```
 

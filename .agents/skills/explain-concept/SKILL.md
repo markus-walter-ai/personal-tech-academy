@@ -23,4 +23,4 @@ Teach one idea per step. Start with a one-sentence key idea, then explain in fam
 
 ## Minimal examples (DID-43)
 
-Whenever the text names a request, token, certificate, policy, check in code, configuration or command, show a minimal realistic instance with its result (LEARNING_DESIGN.md, "The minimal-example rule"). Prefer generated or executed examples.
+Whenever the text names a request, token, certificate, policy, check in code, configuration or command, show a minimal realistic instance with its result (LEARNING_DESIGN.md, "The minimal-example rule"). Prefer generated or executed examples. Give every code block a title that names the artifact and what it shows (LEARNING_DESIGN.md section 6, rule 8).

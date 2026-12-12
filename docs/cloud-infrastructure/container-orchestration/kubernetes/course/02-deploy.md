@@ -16,7 +16,7 @@ Use the verified learning context and the shell function k from Lesson 1. You wi
 
     An image contains application files and the information needed to start the application.
 
-```bash
+```bash title="Terminal: check the cluster and namespace"
 k get nodes
 k get namespace academy-intro
 k -n academy-intro create deployment order-demo --image=nginx:1.28.0-alpine
@@ -32,7 +32,7 @@ If the Deployment already exists from your earlier attempt, inspect it instead o
 
     A Pod is a unit that Kubernetes assigns to one Node. It contains one or more related containers.
 
-```bash
+```bash title="Terminal: wait for the Deployment and list it"
 k -n academy-intro rollout status deployment/order-demo --timeout=120s
 k -n academy-intro get deployments
 k -n academy-intro get pods -o wide
@@ -40,7 +40,7 @@ k -n academy-intro get pods -o wide
 
 Sample output, with illustrative names and addresses:
 
-```text
+```text title="Sample output of k get deployments"
 NAME         READY   UP-TO-DATE   AVAILABLE
 order-demo   1/1     1            1
 
@@ -62,7 +62,7 @@ The dotted arrow shows management. The Deployment is not the container.
 
 If the rollout fails, inspect the events:
 
-```bash
+```bash title="Terminal: inspect Pod events after a failed rollout"
 k -n academy-intro describe pods -l app=order-demo
 ```
 
@@ -76,7 +76,7 @@ ImagePullBackOff can indicate an image download problem. Pending can indicate a 
 
 In terminal A, run:
 
-```bash
+```bash title="Terminal A: forward a local port to the Deployment"
 k -n academy-intro port-forward --address 127.0.0.1 deployment/order-demo 8080:80
 ```
 
@@ -84,7 +84,7 @@ Sample output: Forwarding from 127.0.0.1:8080 -> 80.
 
 Keep terminal A open. In a second terminal on the same host, run:
 
-```bash
+```bash title="Terminal B: send an HTTP request to the forwarded port"
 curl -i http://127.0.0.1:8080/
 ```
 

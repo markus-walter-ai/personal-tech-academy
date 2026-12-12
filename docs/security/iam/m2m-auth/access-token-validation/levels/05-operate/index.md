@@ -61,7 +61,7 @@ The authorization server rotates its signing key in three phases:
 
 The same overlap works for a client secret: the server accepts two secrets for a while. Billing Service switches. Then the old secret is deleted.
 
-```json
+```json title="JWKS document: old and new key during rotation"
 {"keys": [{"kid": "key-2026-12", "kty": "RSA", "n": "...", "e": "AQAB"},
           {"kid": "key-2027-01", "kty": "RSA", "n": "...", "e": "AQAB"}]}
 ```
@@ -84,7 +84,7 @@ Two causes appear again and again.
 
 With skew, the API can see a fresh token as expired. A **leeway** of a few seconds tolerates this:
 
-```python
+```python title="Python: jwt.decode with leeway"
 claims = jwt.decode(token, key, algorithms=["RS256"],
                     issuer=ISSUER, audience=AUDIENCE, leeway=30)
 ```
@@ -111,7 +111,7 @@ The PyJWKClient from Level 4 fetches the JWKS once more when a `kid` is unknown.
 
 Billing Service should not request a new token for every call. It reuses the token until shortly before it expires:
 
-```python
+```python title="Python: token cache in Billing Service"
 def get_token():
     if time.time() < cache["expires_at"] - 60:
         return cache["token"]
@@ -168,7 +168,7 @@ flowchart TD
 
 A useful log line names the reason and the token's identity, never the token itself:
 
-```json
+```json title="Log line: failed authentication (JSON)"
 {"event": "auth_failed", "status": 401, "reason": "invalid_audience",
  "client_id": "billing", "kid": "key-2027-01", "jti": "a81f", "aud": "inventory-service"}
 ```
