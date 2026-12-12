@@ -257,7 +257,17 @@ Run the existing gate (verify-learning-content, receipt, CI). In addition, check
 
 Report what you counted. A self-review is not a learner test; never claim one.
 
-## 11. Feedback
+## 11. Study aids on the site
+
+The site adds these automatically; authors only follow the recipe:
+
+- **Summary:** the knowledge engine puts the key-idea boxes of a level page into a collapsed "Summary" box under the title. This is why every key idea must stand on its own.
+- **Glossary:** the engine collects every `Definition:` box into one Glossary page, grouped by term, with a link to where it is taught.
+- **All questions:** one generated page per topic (section 5).
+- **Review mode:** a button hides everything except headings, key ideas, the summary and questions.
+- **Self-check:** under each answer the reader marks "I knew it" or "Repeat later"; a counter shows progress, and "Only questions to repeat" hides known ones. Marks stay in the reader's browser (localStorage) and are never sent anywhere.
+
+## 12. Feedback
 
 After a lesson the learner notes: which step was unclear, which term or arrow confused him, which question he could not answer. Fix the source text. Do not only add more text.
 
@@ -274,6 +284,7 @@ After a lesson the learner notes: which step was unclear, which term or arrow co
 | 8 Scope | DID-30, DID-32–35 |
 | 9 Examples | DID-05, DID-26, DID-33 |
 | 10 Review | DID-11, DID-15, DID-28, DID-31 |
+| 11 Study aids | DID-08, DID-44 |
 
 ## Reference lesson
 

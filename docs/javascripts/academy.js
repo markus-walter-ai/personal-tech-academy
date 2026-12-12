@@ -1,4 +1,4 @@
-/* Small, offline teaching widgets. No storage, network requests or personal data. */
+/* Small, offline teaching widgets and study aids. No network requests. Self-check marks stay in this browser only (localStorage). */
 (function () {
   "use strict";
   const replicaCount = (replicas, utilization, target) => {
@@ -9,9 +9,15 @@
   };
   const fits = (node, request) => node.cpu >= request.cpu && node.memory >= request.memory;
   const podCount = (desired, missing) => desired - (missing ? 1 : 0);
+  // Self-check summary: states maps question title -> "known" | "open".
+  const summarize = (titles, states) => {
+    let known = 0, open = 0;
+    titles.forEach(t => { if (states[t] === "known") known++; else if (states[t] === "open") open++; });
+    return { known, open, untried: titles.length - known - open, total: titles.length };
+  };
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { replicaCount, fits, podCount };
+    module.exports = { replicaCount, fits, podCount, summarize };
   }
   if (typeof document === "undefined") return;
 
@@ -112,8 +118,68 @@
     range(controls, "Target CPU utilization", 20, 90, 5, target, "%", n => { target = n; draw(); });
     draw();
   }
+
+  // Study aids (LEARNING_DESIGN.md): review mode and self-check on pages with key ideas or questions.
+  const storeKey = () => "academy:selfcheck:" + location.pathname;
+  function load() { try { return JSON.parse(localStorage.getItem(storeKey()) || "{}"); } catch (_) { return {}; } }
+  function save(states) { try { localStorage.setItem(storeKey(), JSON.stringify(states)); } catch (_) { /* storage unavailable */ } }
+  function study() {
+    const article = document.querySelector("article.md-content__inner") || document.querySelector("article");
+    if (!article || article.dataset.academyStudy === "true") return;
+    const questions = [...article.querySelectorAll("details.question")];
+    const hasIdeas = article.querySelector(".admonition.tip") !== null;
+    if (!questions.length && !hasIdeas) return;
+    article.dataset.academyStudy = "true";
+    const titles = questions.map(d => (d.querySelector("summary") || d).textContent.trim());
+    let states = load();
+    const bar = el("div", "academy-study-bar");
+    const score = el("span", "academy-study-score");
+    const refresh = () => {
+      const s = summarize(titles, states);
+      score.textContent = s.total ? "Self-check: " + s.known + " of " + s.total + " known, " + s.open + " to repeat" : "";
+      questions.forEach((d, i) => { d.dataset.selfcheck = states[titles[i]] || ""; });
+    };
+    if (hasIdeas) {
+      const review = el("button", "academy-study-button", "Review mode");
+      review.type = "button";
+      review.setAttribute("aria-pressed", "false");
+      review.addEventListener("click", () => {
+        const on = article.classList.toggle("academy-review");
+        review.setAttribute("aria-pressed", String(on));
+        review.textContent = on ? "Show full page" : "Review mode";
+      });
+      bar.append(review);
+    }
+    if (questions.length) {
+      const repeat = el("button", "academy-study-button", "Only questions to repeat");
+      repeat.type = "button";
+      repeat.setAttribute("aria-pressed", "false");
+      repeat.addEventListener("click", () => {
+        const on = article.classList.toggle("academy-repeat");
+        repeat.setAttribute("aria-pressed", String(on));
+      });
+      const reset = el("button", "academy-study-button", "Reset");
+      reset.type = "button";
+      reset.addEventListener("click", () => { states = {}; save(states); refresh(); });
+      bar.append(repeat, reset, score);
+      questions.forEach((d, i) => {
+        const marks = el("div", "academy-selfcheck");
+        [["known", "I knew it"], ["open", "Repeat later"]].forEach(([value, label]) => {
+          const b = el("button", "academy-study-button", label);
+          b.type = "button";
+          b.addEventListener("click", () => { states[titles[i]] = value; save(states); refresh(); d.open = false; });
+          marks.append(b);
+        });
+        d.append(marks);
+      });
+    }
+    const title = article.querySelector("h1");
+    if (title) title.after(bar); else article.prepend(bar);
+    refresh();
+  }
   const widgets = { reconciliation, scheduler, hpa };
   function init() {
+    try { study(); } catch (_) { /* study aids are optional */ }
     document.querySelectorAll("[data-academy-widget]").forEach(box => {
       if (box.dataset.academyReady === "true") return;
       const render = widgets[box.dataset.academyWidget];

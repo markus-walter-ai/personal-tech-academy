@@ -106,3 +106,17 @@
   .md-typeset p, .md-typeset li { max-width: none; }
   .md-typeset .admonition.tip > p { font-size: .9rem; }
 }
+
+/* Study aids: summary, review mode and self-check (academy.js). */
+.md-typeset .academy-study-bar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .2rem 0 1rem; }
+.md-typeset .academy-study-button { font: inherit; font-size: .72rem; font-weight: 650; padding: .35rem .7rem; border-radius: 1rem;
+  border: 1px solid var(--academy-border); background: var(--academy-surface); color: inherit; cursor: pointer; min-height: 2rem; }
+.md-typeset .academy-study-button[aria-pressed="true"] { background: var(--md-primary-fg-color, #2563eb); color: var(--md-primary-bg-color, #fff); }
+.md-typeset .academy-study-button:focus-visible { outline: 2px solid var(--md-accent-fg-color, #2563eb); outline-offset: 2px; }
+.md-typeset .academy-study-score { font-size: .72rem; color: var(--academy-muted); }
+.md-typeset .academy-selfcheck { display: flex; gap: .4rem; margin: .4rem 0 .8rem; }
+.md-typeset details.question[data-selfcheck="known"] > summary::after { content: "  \2713  known"; color: #18794e; font-weight: 600; }
+.md-typeset details.question[data-selfcheck="open"] > summary::after { content: "  \21BB  repeat"; color: #a65a0a; font-weight: 600; }
+.md-typeset.academy-repeat details.question[data-selfcheck="known"] { display: none; }
+/* Review mode: only title, headings, key ideas, the summary and questions stay visible. */
+.md-typeset.academy-review > *:not(h1):not(h2):not(.academy-study-bar):not(.admonition.tip):not(details.question):not(details.abstract) { display: none; }

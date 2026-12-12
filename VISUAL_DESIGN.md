@@ -56,7 +56,7 @@ The first approved models are:
 - scheduler: CPU and memory requests compared with available Node resources;
 - hpa: simplified desired replica calculation.
 
-These models do not execute Kubernetes operations. State their limits. Do not treat model results as measurements of a real cluster. Keep a complete static explanation available if JavaScript fails or is disabled. Never send input to a server or store personal learning records in the site.
+These models do not execute Kubernetes operations. State their limits. Do not treat model results as measurements of a real cluster. Keep a complete static explanation available if JavaScript fails or is disabled. Never send input to a server or store personal learning records in the site or the repository. The only exception is the self-check marks of the study aids, which stay in the reader's own browser (localStorage) and can be reset there.
 
 Use templates/unit/interactive-example.md and the shared academy.css and academy.js assets. Reuse an existing model only when its semantics fit the concept. New model types require a reviewed implementation and tests. Authors must not embed arbitrary executable JavaScript in a chapter.
 

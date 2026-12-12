@@ -281,6 +281,61 @@ def prerequisites(k, topic, source, level=None):
     return rows or ["- No prerequisites listed."]
 
 
+KEY_IDEA = re.compile(r'^!!! tip "Key idea"\n\n((?:    [^\n]*\n?)+)', re.M)
+DEFINITION = re.compile(r'^!!! note "Definition: ([^"\n]+)"\n\n((?:    [^\n]*\n|\n(?=    ))+)', re.M)
+
+
+def block_text(body):
+    return " ".join(line.strip() for line in body.splitlines() if line.strip())
+
+
+def key_idea_summary(text):
+    """Collect (section, key idea) pairs in page order."""
+    pairs = []
+    for match in KEY_IDEA.finditer(text):
+        before = text[:match.start()]
+        heading = re.findall(r"^## (.+)$", before, re.M)
+        pairs.append((heading[-1].strip() if heading else "Page", block_text(match.group(1))))
+    return pairs
+
+
+def insert_summary(path):
+    """Prepend a collapsible summary of the key ideas right after the page title."""
+    text = path.read_text(encoding="utf-8")
+    pairs = key_idea_summary(text)
+    if len(pairs) < 2 or not text.startswith("# "):
+        return
+    title, rest = text.split("\n", 1)
+    lines = ['??? abstract "Summary: the key ideas of this page"', ""]
+    def label(section):
+        section = re.sub(r"^Step \d+:\s*", "", section)
+        return section if section.endswith("?") else section + "."
+    lines += [f"    {n}. **{md(label(section))}** {idea}" for n, (section, idea) in enumerate(pairs, 1)]
+    path.write_text(title + "\n\n" + "\n".join(lines) + "\n" + rest, encoding="utf-8")
+
+
+def glossary(k, stage):
+    """One generated page with every definition box, grouped by term."""
+    page = Path("_academy/glossary.md")
+    terms = {}
+    for tid in k.sorted_ids(k.topics):
+        topic = k.topics[tid]
+        pages = [(topic.page, topic.data["title"])] + [
+            (topic.level_dir(n) / "index.md", f"{topic.data['title']}, {label_level(topic, n)}")
+            for n in sorted(topic.data["available_levels"])]
+        for source, label in pages:
+            text = (stage / source).read_text(encoding="utf-8")
+            for term, body in DEFINITION.findall(text):
+                terms.setdefault(term.strip(), []).append((block_text(body), source, label))
+    lines = ["# Glossary", "",
+             "Every term defined in a lesson, with its plain-language definition and where it is taught.", ""]
+    for term in sorted(terms, key=str.lower):
+        lines += [f"## {md(term)}", ""]
+        for definition, source, label in terms[term]:
+            lines += [f"{definition}", "", f"*Taught in:* {link(page, source, label)}", ""]
+    return lines
+
+
 QUESTION_BLOCK = re.compile(r'^\?\?\? question "([^"\n]+)"\n((?:\n|    [^\n]*\n)+)', re.M)
 
 
@@ -391,7 +446,9 @@ def build_navigation(k, stage):
         items.extend(section(child) for child in k.children(tid))
         return {topic.title: items}
 
+    included.add(Path("_academy/glossary.md"))
     nav = [{"Home": "index.md"}, *(section(tid) for tid in k.roots()),
+           {"Glossary": "_academy/glossary.md"},
            {"Dependency Explorer": "_academy/dependencies.md"}]
     other = sorted(p.relative_to(stage) for p in stage.rglob("*.md")
                    if p.relative_to(stage) not in included
@@ -434,6 +491,7 @@ def generate(root, k):
         topic = k.topics[tid]
         append_page(stage, topic.page, topic_overview(k, topic))
         for level in sorted(topic.data["available_levels"]):
+            insert_summary(stage / topic.level_dir(level) / "index.md")
             append_page(stage, topic.level_dir(level) / "index.md", level_overview(k, topic, level))
         if topic.data["available_levels"]:
             target = stage / question_page(topic)
@@ -468,6 +526,7 @@ def generate(root, k):
             f"{md(k.topics[t].title)} L{n}" for t, n in sorted(missing)) if missing else ""
         lines.append(f"- {link(page, topic.level_dir(level) / 'index.md', topic.title + ' L' + str(level))}{status}")
     (stage / page).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (stage / "_academy/glossary.md").write_text("\n".join(glossary(k, stage)) + "\n", encoding="utf-8")
     payload = {
         "version": 1,
         "nodes": [{"id": t.id, "title": t.title, "path": t.page.as_posix(),

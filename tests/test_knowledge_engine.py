@@ -215,6 +215,22 @@ class KnowledgeEngineTest(unittest.TestCase):
         nav = tomllib.loads((self.root / "zensical.generated.toml").read_text(encoding="utf-8"))["project"]["nav"]
         self.assertIn({"All questions": "one/questions.md"}, nav[1]["ONE"])
 
+    def test_summary_and_glossary(self):
+        folder = self.topic("one", levels=(1,))
+        (folder / "levels/01-understand/index.md").write_text(
+            '# Lesson\n\n## What it is\n\n!!! tip "Key idea"\n\n    First idea.\n\n'
+            '## Step 1: Why?\n\n!!! tip "Key idea"\n\n    Second idea.\n\n'
+            '!!! note "Definition: Widget"\n\n    A widget is a small part.\n',
+            encoding="utf-8")
+        stage = generate(self.root, self.scan())
+        page = (stage / "one/levels/01-understand/index.md").read_text(encoding="utf-8")
+        self.assertTrue(page.startswith('# Lesson\n\n??? abstract "Summary: the key ideas of this page"'))
+        self.assertIn("1. **What it is.** First idea.", page)
+        self.assertIn("2. **Why?** Second idea.", page)
+        glossary = (stage / "_academy/glossary.md").read_text(encoding="utf-8")
+        self.assertIn("## Widget", glossary)
+        self.assertIn("A widget is a small part.", glossary)
+
     def test_missing_level_asset(self):
         folder = self.topic("one", levels=(1,))
         (folder / "levels/01-understand/exercises.yml").unlink()
