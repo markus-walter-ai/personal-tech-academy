@@ -1,49 +1,105 @@
-# Machine-to-Machine Authentication — Trace
+# Machine-to-Machine Authentication: Trace
 
 ## What it is
 
-Token validation means checking whether a credential is trustworthy, still valid and intended for the receiving system. In Level 1, an application obtained an access token and used it to call a protected API. Now we ask how the API decides whether to trust the token, how token types differ, and when a different method is useful.
+Level 1 showed the idea: a caller trades its secret for a token and shows the token to the API. This level traces the same flow with real requests and real data. You follow one token from its creation to the decision of the API. At each step you learn what can go wrong and what the caller then sees.
 
-You can read this page without opening the catalogue. Basic HTTP and the idea of an access token are enough to start.
+!!! tip "Key idea"
+
+    An API trusts a token only after it has checked the signature and every important claim, in a fixed order.
 
 ## Overview
 
-There are four different questions about a token. Do not mix their answers.
+The flow has three phases. Each phase can fail in its own way.
 
-| Question | Meaning | Example |
-| --- | --- | --- |
-| Purpose | What does the credential allow? | Access token for an API |
-| Format | How is its data represented? | JWT or opaque |
-| Presentation | What does the caller present? | Bearer token or token bound to a key |
-| Issuance | How does the caller get it? | OAuth Client Credentials |
+```mermaid
+flowchart LR
+    A[1. Get a token] --> B[2. Read the token]
+    B --> C[3. Check the token]
+    C --> D{Valid and allowed?}
+    D -->|yes| E[200]
+    D -->|no| F[401 or 403]
+```
 
-A JSON Web Token (JWT) is a format. A bearer token is a presentation method: the caller presents the token itself. OAuth is a framework that defines how to obtain and use access tokens. These concepts can be combined.
+*Where can a request fail?* In every phase: the token request, the token content or the checks.
 
-One further question is whose identity the token represents. An app-only Client Credentials token is not automatically a user token. If Billing needs the user and the calling service, use an appropriate delegated token or independently verified service and user context. A token's client_id may identify the OAuth client that obtained it; it does not prove which process presents a bearer token. See the [IAM identity contexts](../../../index.md) and [OAuth Token Exchange](../../../authorization/oauth2/levels/02-trace/index.md).
+- **Get a token:** Billing Service asks the authorization server for a token.
+- **Read the token:** the token carries statements about the caller.
+- **Check the token:** Order Service verifies these statements before it answers.
 
-**Reading path:** 25–40 min. Learn token validation first, then stronger proof and alternative methods. Use the [authentication catalogue](units/authentication-catalogue.md) for all historical methods and detailed comparisons.
+**Your path through this lesson** (35 minutes, no installation needed)
 
-## Worked example: one access token
+1. How does the caller get a token? (6 min)
+2. What is inside the token? (6 min)
+3. How does the API check the token? (10 min)
+4. What if the API cannot read the token? (6 min)
+5. What if someone copies the token? (7 min)
 
-This is the same fictional example as Level 1. Billing Service is the caller. Order Service is the protected API. An authorization server grants Billing Service read access to order 42 for five minutes. It must not grant deletion.
+You need Level 1. **Example used in this lesson:** the same fictional online shop. Billing Service reads order 42 from Order Service.
+
+## Step 1: How does the caller get a token?
+
+!!! tip "Key idea"
+
+    The caller sends its client ID and secret to the token endpoint and receives a short-lived access token.
+
+Billing Service is registered at the authorization server. It has a client ID and a client secret. It asks for the scope `orders.read`.
+
+!!! note "Definition: Token endpoint"
+
+    The token endpoint is the address of the authorization server that issues access tokens. **Example:** `https://auth.example.com/token`
+
+!!! note "Definition: Client Credentials grant"
+
+    The Client Credentials grant is the OAuth 2.0 flow for an application that gets a token for itself. No user is involved.
+
+```http
+POST /token HTTP/1.1
+Host: auth.example.com
+Authorization: Basic YmlsbGluZzpFWEFNUExFX1NFQ1JFVA==
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&scope=orders.read
+```
+
+The `Basic` header carries `billing:EXAMPLE_SECRET` in Base64. Base64 is an encoding, not encryption, so HTTPS is mandatory.
+
+| Answer from the server | Meaning |
+|---|---|
+| 200 with `access_token`, `expires_in: 300` | token issued for 5 minutes |
+| 401 `invalid_client` | wrong client ID or secret |
+| 400 `invalid_scope` | the client may not request this scope |
+
+*What can the token request return?* A token, or an error that names the reason.
+
+Deep dive: [OAuth 2.0, Level 2](../../../authorization/oauth2/levels/02-trace/index.md) shows other ways to authenticate the client. One example is a signed assertion instead of a secret.
+
+??? question "Quick check: The server answers 400 invalid_scope. What should Billing Service change?"
+
+    Its requested scope. The client is known, but it is not allowed to request that scope.
+
+## Step 2: What is inside the token?
+
+!!! tip "Key idea"
+
+    A JWT access token carries signed claims: issuer, caller, target API, lifetime and rights.
+
+Most authorization servers issue JSON Web Tokens. A JWT has three parts, separated by dots: header, payload and signature.
+
+!!! note "Definition: JSON Web Token (JWT)"
+
+    A JWT is a compact, signed token format. Anyone can decode its content. Only the signature proves who created it and that nobody changed it.
 
 !!! note "Definition: Claim"
 
-    A claim is a statement in a token, such as the issuer, intended recipient or expiry time.
+    A claim is one statement inside a token. **Example:** `"aud": "order-service"` states which API the token is for.
 
-!!! note "Definition: JWT and opaque token"
-
-    A JSON Web Token (JWT) represents claims in a structured format. A signed JWT enables integrity and origin checks. An opaque token is a value whose meaning cannot be read directly by the API.
-
-## How the API validates a token
-
-### Signed JWT: local validation
-
-A signed JWT can contain the following illustrative claims. This is decoded data, not a real token.
+Decoded, the example token looks like this:
 
 ```json
+{"alg": "RS256", "kid": "key-2026-12", "typ": "at+jwt"}
 {
-  "iss": "https://issuer.example.invalid",
+  "iss": "https://auth.example.com",
   "sub": "billing-service",
   "aud": "order-service",
   "iat": 1800000000,
@@ -52,169 +108,215 @@ A signed JWT can contain the following illustrative claims. This is decoded data
 }
 ```
 
-| Claim | Question |
-| --- | --- |
-| iss (issuer) | Who issued it? |
-| sub (subject) | Which identity is represented? |
-| aud (audience) | Which API is it for? |
-| iat / exp | When was it issued and when does it expire? |
-| scope | What operations are granted? |
+| Claim | Question it answers |
+|---|---|
+| `iss` | Who issued the token? |
+| `sub` | Who is the caller? |
+| `aud` | Which API may accept it? |
+| `iat`, `exp` | When was it issued, when does it expire (seconds since 1970)? |
+| `scope` | What may the caller do? |
+| header `kid` | Which key signed it? |
 
-The API checks the signature using a trusted verification key. It checks issuer, audience, expiry and the expected token profile. Only then does it check scope. Reading the token is not the same as validating it. A token profile specifies the claims and rules for a particular token type.
+*What does each claim answer?* Together they describe caller, target, lifetime and rights.
 
-!!! note "Definition: JWKS"
+!!! warning "Readable does not mean trusted"
 
-    A JSON Web Key Set (JWKS) is a set of keys. An API can retrieve trusted public signing keys from its configured issuer. The issuer keeps its private signing key secret.
+    Anyone can create a token with these claims. The API may use them only after it has verified the signature.
+
+??? question "Quick check: Is the content of a signed JWT secret?"
+
+    No. A signed JWT is only encoded. Anyone who has it can read the claims.
+
+## Step 3: How does the API check the token?
+
+!!! tip "Key idea"
+
+    The API checks the signature first, then issuer, audience, expiry and type, and the scope last.
+
+Order Service knows its issuer, `https://auth.example.com`. It loads the issuer's public keys once and caches them.
+
+!!! note "Definition: JSON Web Key Set (JWKS)"
+
+    A JWKS is a list of public keys that an issuer publishes. The API uses the `kid` from the token header to pick the right key.
 
 ```mermaid
 sequenceDiagram
-    participant A as Authorization Server
     participant B as Billing Service
     participant O as Order Service
-    A-->>B: Signed token
-    A-->>O: Trusted public keys (retrieved separately)
-    B->>O: GET /orders/42 with token
-    O->>O: Verify signature, claims and scope
+    participant A as Authorization server
+    A-->>O: JWKS (loaded once, cached)
+    B->>O: GET /orders/42 + token
+    Note over O: signature, iss, aud, exp, typ
+    Note over O: then scope orders.read
     O-->>B: 200, order 42
 ```
 
-*The API uses the public key to verify; it does not need the issuer's private key.* In this example, the token expires at 1,800,000,300 seconds since the Unix epoch. At 1,800,000,100, it can be accepted if all checks pass. At 1,800,000,301, it is expired. A token for inventory-service fails the audience check even before expiry.
+*Who needs which key?* The issuer signs with its private key. The API verifies with the public key from the JWKS.
 
-### Opaque token: ask a trusted server
+The API uses a fixed list of allowed algorithms. It never takes the algorithm from the token alone. Now predict the result. The token expires at `1800000300`.
+
+| Request | Failing check | Result |
+|---|---|---|
+| At `1800000100`, all claims correct | none | 200 |
+| At `1800000400` | `exp` | 401 |
+| `aud` is `inventory-service` | audience | 401 |
+| Signed by an unknown key | signature | 401 |
+| `DELETE` with scope `orders.read` | scope | 403 |
+
+*Which check fails first?* Identity checks give 401. Only a valid token reaches the scope check, which gives 403.
+
+Deep dive: [Token validation, Level 2](../../access-token-validation/levels/02-trace/index.md) covers key rotation and every claim in detail.
+
+??? question "Quick check: Why does a token for inventory-service fail at Order Service?"
+
+    Its audience names another API. Otherwise a token for one service could be replayed at another.
+
+## Step 4: What if the API cannot read the token?
+
+!!! tip "Key idea"
+
+    For an opaque token, the API must ask the authorization server if the token is still active.
+
+Some servers issue tokens that are only random strings. The API cannot read anything from them.
 
 !!! note "Definition: Token introspection"
 
-    Introspection lets a protected API ask an authorization server about the status and properties of an access token.
+    Introspection is a call in which the API asks the authorization server about a token. The answer says if it is active and what it allows.
 
-The opaque token contains no claims the API can read directly. Order Service sends it to a configured introspection endpoint using its own authentication. The server may respond with active=true and scope=orders.read. Order Service checks that the token is for this resource and permits the request.
+```http
+POST /introspect HTTP/1.1
+Host: auth.example.com
+Authorization: Basic b3JkZXJzOkVYQU1QTEVfU0VDUkVU
+Content-Type: application/x-www-form-urlencoded
+
+token=EXAMPLE_OPAQUE_TOKEN
+```
+
+The answer could be `{"active": true, "scope": "orders.read", "client_id": "billing"}`. Order Service authenticates itself for this call.
+
+| | Local JWT check | Introspection |
+|---|---|---|
+| Extra call per request | no | yes (or a short cache) |
+| Issuer down | still works with cached keys | requests fail |
+| Revoked token | valid until `exp` | rejected at once |
+
+*What do you trade?* Speed and independence against fast revocation.
+
+??? question "Quick check: A token was revoked one minute ago. Which approach rejects it first?"
+
+    Introspection. A locally checked JWT stays valid until it expires.
+
+## Step 5: What if someone copies the token?
+
+!!! tip "Key idea"
+
+    A bearer token works for anyone who holds it; a sender-constrained token also needs proof of a private key.
+
+Level 1 called most access tokens bearer tokens. Whoever copies one can use it until `exp`. A short lifetime limits the damage, but does not prevent it.
+
+!!! note "Definition: Sender-constrained token"
+
+    A sender-constrained token is bound to a key of the caller. The API accepts it only with proof that the caller holds this key.
+
+```mermaid
+flowchart LR
+    T[Copied token] --> X{Key proof?}
+    X -->|bearer: not needed| Y[Accepted]
+    X -->|bound: missing| N[Rejected]
+```
+
+*Why is a copied bound token useless?* The attacker has the token, but not the private key.
+
+Two standards do this. With **mutual TLS**, the token is bound to the client certificate. With **DPoP**, the caller signs a small proof for each request:
+
+```http
+GET /orders/42 HTTP/1.1
+Authorization: DPoP EXAMPLE_TOKEN
+DPoP: EXAMPLE_SIGNED_PROOF_FOR_GET_/orders/42
+```
+
+Deep dive: [Mutual TLS, Level 2](../../mutual-tls/levels/02-trace/index.md) explains certificates and the handshake.
+
+??? question "Quick check: Does a sender-constrained token replace HTTPS?"
+
+    No. HTTPS still protects the connection. The key proof adds protection against a copied token.
+
+## Putting it together
 
 ```mermaid
 sequenceDiagram
     participant B as Billing Service
+    participant A as Authorization server
     participant O as Order Service
-    participant A as Authorization Server
-    B->>O: GET /orders/42 with opaque token
-    O->>A: Authenticated token introspection
-    A-->>O: Active, audience, scope
-    O->>O: Check target and permission
+    B->>A: POST /token (client ID + secret)
+    A-->>B: JWT access token, 300 s
+    B->>O: GET /orders/42 + token
+    Note over O: verify signature with JWKS
+    Note over O: iss, aud, exp, typ, then scope
     O-->>B: 200, order 42
 ```
 
-*The API obtains token information from the trusted server.* An inactive token is rejected. Signed JWTs can also be introspected.
+*What happens from secret to answer?* The secret buys a token. The API trusts the token only after all checks pass.
 
-| Local JWT validation | Introspection |
-| --- | --- |
-| Usually no remote check per request | Remote check or controlled cache |
-| Cached keys can work during an issuer outage | Fresh checks may fail during an outage |
-| A revoked token may remain valid until expiry | Revocation can be reflected in the response; caching delays changes |
+!!! info "Optional: what this looks like on AWS"
 
-### Optional AWS mapping
+    Amazon Cognito can act as the authorization server. An API Gateway HTTP API can use a JWT authorizer. It checks signature, issuer, audience, expiry and scope before it forwards the request. Order Service still checks which orders the caller may read.
 
-Cognito issues an access token. API Gateway HTTP API JWT authorizer checks signature, issuer, audience (or client_id if aud is absent), time claims and configured route scope. The route requires orders/read. It forwards a permitted GET to Order Service. Prevent bypass and keep business authorization in the application. API Gateway JWT authorizers are not general opaque-token introspection endpoints.
+**You can now:**
 
-```mermaid
-flowchart TD
-    C[Cognito] -->|Token| B[Billing Service]
-    B -->|GET with token| G[API Gateway]
-    G -->|Verified GET| O[Order Service]
-```
-
-*The gateway performs token checks before the application receives the request.*
-
-## What if a token is stolen?
-
-!!! note "Definition: Bearer token"
-
-    A valid bearer token can be presented by whoever possesses it. The API does not require a separate key proof.
-
-!!! note "Definition: Proof of possession"
-
-    The caller proves that it controls a key. With a sender-constrained token, the API also checks the connection between that key and the token.
-
-If someone copies a bearer token, they may use it while it remains valid. A sender-constrained token alone is insufficient. The caller also needs the corresponding key proof.
-
-Two examples are mutual TLS certificate-bound tokens and DPoP (Demonstrating Proof of Possession). DPoP uses a signed proof associated with the HTTP request. The API checks the token binding, method, URI, time and replay conditions. The detailed catalogue explains more.
-
-```mermaid
-sequenceDiagram
-    participant B as Billing Service
-    participant A as Authorization Server
-    participant O as Order Service
-    B->>A: Token request and key proof
-    A-->>B: Token bound to key
-    B->>O: Token and request proof
-    O->>O: Verify token, key binding and proof
-    O-->>B: 200 if authorized
-```
-
-*The token alone cannot satisfy the key proof.* This is a conceptual DPoP-style sequence. It does not replace HTTPS.
-
-## How do I choose an approach?
-
-Start with what the receiving system supports. Then consider credential lifetime, permission granularity, trust boundary and operating effort.
-
-| Situation | Approach to evaluate |
-| --- | --- |
-| Standard protected backend API | OAuth Client Credentials |
-| Services with a certificate infrastructure | Mutual TLS, possibly combined with OAuth |
-| Legacy Windows domain service | Kerberos service tickets |
-| ECS workload calling IAM-protected AWS API | ECS task role and SigV4 request signing |
-| CI job calling cloud API | Federated workload identity rather than a stored permanent key |
-| Older vendor system that only accepts an API key | Narrowly scoped key, protected and rotated; plan migration if possible |
-
-For AWS IAM, temporary credentials comprise an access key ID, secret access key and session token. The client uses them to sign its API request. This is not an OAuth bearer token. AWS checks the signature and IAM permission. The API must support AWS authorization.
-
-```mermaid
-flowchart TD
-    R[ECS task role] -->|Temporary credentials| B[Billing Service]
-    B -->|Signed GET| G[API Gateway IAM]
-    G -->|Permitted GET| O[Order Service]
-```
-
-*The same fictional GET succeeds with a different trust mechanism.*
-
-## Common mistakes
-
-Do not trust a JWT just because its claims are readable. Do not accept a token for the wrong API. Do not use an employee's permanent password or personal token for scheduled machine work. Do not disable certificate checks or place bearer tokens in URLs and logs.
-
-Read the [authentication catalogue](units/authentication-catalogue.md) for detailed token purposes, protocol history (Basic, Digest, NTLM, Kerberos, OAuth 1.0, SAML and others), signing methods and specific anti-patterns.
+- write the token request and name its three typical answers
+- explain each claim in a JWT access token
+- list the checks of the API in order and predict 200, 401 or 403
+- compare local JWT checks with introspection
+- explain why a sender-constrained token resists copying
 
 ## Check your understanding
 
-1. Can an opaque token be a bearer token?
-2. Why does a token for inventory-service fail at order-service?
-3. What is the difference between a local JWT check and introspection?
-4. Why is a copied DPoP-bound token alone insufficient?
-5. Which method fits a legacy Windows domain service? Which fits an ECS task using IAM?
+??? question "1. Which party verifies the signature of a JWT access token, and with which key?"
 
-??? question "Show the answers"
+    The protected API. It uses the issuer's public key from the JWKS, selected by the `kid` in the header.
 
-    1. Yes. Opaque describes format; bearer describes presentation.
-    2. Its audience does not match the receiving API.
-    3. Local validation uses trusted signing keys and claims. Introspection asks a trusted server about token state and properties.
-    4. The caller also needs the bound key proof. The API must check binding and replay conditions.
-    5. Kerberos is a domain-oriented option. ECS task role credentials with SigV4 fit the IAM-protected API.
+??? question "2. The token has exp 1800000300. The request arrives at 1800000301. What happens?"
 
-## Choose a deeper chapter
+    Order Service returns 401. The token has expired, and Billing Service must request a new one.
 
-The [technology map](../../index.md) links the five essential subjects to their own Levels 1 and 2. For this chapter, the comparison and validation flow are sufficient; the individual deep dives are optional. The historical catalogue is not a mandatory reading list.
+??? question "3. Spot the mistake: an API decodes the JWT, reads scope orders.read and allows the request. What is missing?"
 
-## Next step
+    The signature and the identity checks. Anyone can forge readable claims; only a verified signature, issuer, audience and expiry make them trustworthy.
 
-[Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml). Then [implement the validation checks](../04-build/index.md).
+??? question "4. Can an opaque token be a bearer token?"
+
+    Yes. Opaque describes the format. Bearer describes how the token is presented.
+
+??? question "5. Why does a valid token with scope orders.read get 403 for DELETE, and not 401?"
+
+    The token passed all identity checks, so the caller is known. Only the permission is missing.
+
+??? question "6. Your API must reject revoked tokens within seconds. Which check fits better?"
+
+    Introspection, or very short token lifetimes. A locally checked JWT stays valid until it expires.
+
+??? question "7. An attacker copies a DPoP-bound token from a log file. Why can he not use it?"
+
+    He also needs a fresh proof signed with the caller's private key. He does not have that key.
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Next level, architect path: [Decide](../03-decide/index.md): which approach fits which situation.
+- Next level, hands-on path: [Build](../04-build/index.md): implement these checks in Python.
+- Deep dives: [OAuth 2.0](../../../authorization/oauth2/index.md) · [Token validation](../../access-token-validation/index.md) · [Mutual TLS](../../mutual-tls/index.md)
+- Lookup: [authentication catalogue](units/authentication-catalogue.md) with older and special methods.
 
 ## Sources
 
-Additional protocol references: [SASL RFC 4422](https://www.rfc-editor.org/rfc/rfc4422), [SCRAM RFC 5802](https://www.rfc-editor.org/rfc/rfc5802), [SSH authentication RFC 4252](https://www.rfc-editor.org/rfc/rfc4252), [SAML OAuth profile RFC 7522](https://www.rfc-editor.org/rfc/rfc7522), [S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html), [Azure SAS](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview).
+Checked 2026-12-12. Standards; examples are not executed.
 
-Standards and vendor documentation consulted 2026-12-09; examples are conceptual.
-
-- [OAuth 2.0 RFC 6749](https://www.rfc-editor.org/rfc/rfc6749), [Bearer RFC 6750](https://www.rfc-editor.org/rfc/rfc6750), [Security BCP RFC 9700](https://www.rfc-editor.org/rfc/rfc9700).
-- [JWT RFC 7519](https://www.rfc-editor.org/rfc/rfc7519), [JWT BCP RFC 8725](https://www.rfc-editor.org/rfc/rfc8725), [JWT access token RFC 9068](https://www.rfc-editor.org/rfc/rfc9068).
-- [Introspection RFC 7662](https://www.rfc-editor.org/rfc/rfc7662), [Revocation RFC 7009](https://www.rfc-editor.org/rfc/rfc7009), [JWT client assertion RFC 7523](https://www.rfc-editor.org/rfc/rfc7523), [Token exchange RFC 8693](https://www.rfc-editor.org/rfc/rfc8693), [Device grant RFC 8628](https://www.rfc-editor.org/rfc/rfc8628).
-- [mTLS RFC 8705](https://www.rfc-editor.org/rfc/rfc8705), [DPoP RFC 9449](https://www.rfc-editor.org/rfc/rfc9449), [HTTP Message Signatures RFC 9421](https://www.rfc-editor.org/rfc/rfc9421).
-- [Basic RFC 7617](https://www.rfc-editor.org/rfc/rfc7617), [Digest RFC 7616](https://www.rfc-editor.org/rfc/rfc7616), [Kerberos RFC 4120](https://www.rfc-editor.org/rfc/rfc4120), [OAuth 1.0 RFC 5849](https://www.rfc-editor.org/rfc/rfc5849), [Cookies RFC 6265](https://www.rfc-editor.org/rfc/rfc6265), [NTLM overview](https://learn.microsoft.com/en-us/windows-server/security/kerberos/ntlm-overview), [SAML Core 2.0](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf).
-- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html), [GitHub PATs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
-- [Kubernetes service accounts](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/), [SPIFFE concepts](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/).
-- [Cognito resource servers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html), [API Gateway JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html), [API Gateway IAM](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html), [ECS task roles](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html), [AWS temporary credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html).
-
+- [RFC 6749, OAuth 2.0: client authentication and Client Credentials](https://www.rfc-editor.org/rfc/rfc6749#section-4.4)
+- [RFC 6750, Bearer token usage](https://www.rfc-editor.org/rfc/rfc6750)
+- [RFC 7519, JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519) and [RFC 8725, JWT best current practice](https://www.rfc-editor.org/rfc/rfc8725)
+- [RFC 9068, JWT profile for access tokens](https://www.rfc-editor.org/rfc/rfc9068)
+- [RFC 7517, JSON Web Key](https://www.rfc-editor.org/rfc/rfc7517)
+- [RFC 7662, Token introspection](https://www.rfc-editor.org/rfc/rfc7662)
+- [RFC 9449, DPoP](https://www.rfc-editor.org/rfc/rfc9449) and [RFC 8705, Mutual TLS for OAuth](https://www.rfc-editor.org/rfc/rfc8705)
+- [API Gateway JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html)

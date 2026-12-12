@@ -1,0 +1,25 @@
+- id: m2m-auth-l5-quiz
+  topic_id: m2m-auth
+  level: 5
+  type: troubleshooting
+  competency: production
+  question: "How do you rotate a token signing key without failing requests?"
+  expected_concepts:
+    - {concept: "Publish the new key in the JWKS before signing with it", points: 2}
+    - {concept: "Switch signing to the new key", points: 1}
+    - {concept: "Remove the old key only after the longest token lifetime", points: 2}
+  follow_up_questions: [m2m-auth-l5-failclosed]
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: m2m-auth-l5-failclosed
+  topic_id: m2m-auth
+  level: 5
+  type: troubleshooting
+  competency: production
+  question: "Introspection times out. What must the API do, and why?"
+  expected_concepts:
+    - {concept: "Reject the request (fail closed), for example 401 or 503", points: 2}
+    - {concept: "Allowing it would turn an outage into a security hole", points: 2}
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

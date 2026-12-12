@@ -1,0 +1,19 @@
+- id: m2m-auth-l3-exercise
+  topic_id: m2m-auth
+  level: 3
+  title: "Write an ADR for a payment integration"
+  competency: architecture
+  minutes: 20
+  objective: "Apply the five decision questions and record the decision as an ADR"
+  setup: "No installation. Scenario: an order service on Kubernetes calls a new internal payment service. A copied credential must not allow payments. Later, an external payment provider that accepts only API keys is called by the payment service."
+  instructions:
+    - "Answer the five decision questions for the call from order service to payment service."
+    - "Answer them again for the call from payment service to the external provider."
+    - "Write one ADR with context, options, decision and consequences for both calls."
+  success_criteria:
+    - "The external call uses an API key because the receiver decides, stored in a secret manager and rotated."
+    - "The internal call uses proof of a private key (mutual TLS, for example through a service mesh, or DPoP) plus an authorization rule that allows only the order service."
+    - "Consequences name the ongoing work, for example certificate renewal and key rotation."
+  hints:
+    - "Start with Step 1: what does each receiver accept?"
+  solution_path: solutions/exercise.md

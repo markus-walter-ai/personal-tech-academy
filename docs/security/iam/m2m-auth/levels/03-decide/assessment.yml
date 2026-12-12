@@ -1,0 +1,25 @@
+- id: m2m-auth-l3-quiz
+  topic_id: m2m-auth
+  level: 3
+  type: architecture
+  competency: architecture
+  question: "A batch job on Amazon ECS reads files from S3. A colleague proposes an access key in an environment variable. What do you choose instead, and why?"
+  expected_concepts:
+    - {concept: "ECS task role as platform identity", points: 2}
+    - {concept: "Temporary credentials, no long-lived secret to store or leak", points: 2}
+    - {concept: "Least-privilege IAM policy for the bucket", points: 1}
+  follow_up_questions: [m2m-auth-l3-scale]
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: m2m-auth-l3-scale
+  topic_id: m2m-auth
+  level: 3
+  type: architecture
+  competency: architecture
+  question: "Why do API keys stop scaling when many services call many APIs?"
+  expected_concepts:
+    - {concept: "Every API must store and rotate a key per caller", points: 2}
+    - {concept: "Central issuance needs one secret per caller and short-lived tokens with scopes", points: 2}
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

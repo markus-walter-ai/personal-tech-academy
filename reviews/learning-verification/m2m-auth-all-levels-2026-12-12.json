@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/security/iam/m2m-auth/index.md": "4209530aa72dae02389c7d9befe1da4556eadf7f",
+    "docs/security/iam/m2m-auth/levels/02-trace/assessment.yml": "de01a758c17fd5f44c99d7f84291f51c79541a25",
+    "docs/security/iam/m2m-auth/levels/02-trace/exercises.yml": "0367b12a71ae7105a558c7bc6e381c2c2eccb4c0",
+    "docs/security/iam/m2m-auth/levels/02-trace/index.md": "b28e5e2a251f769c128c6c0f55f05598b20cc504",
+    "docs/security/iam/m2m-auth/levels/02-trace/solutions/exercise.md": "5b60f364b23094e22c85c9507e1d4567e9463490",
+    "docs/security/iam/m2m-auth/levels/02-trace/solutions/quiz.md": "13dcc18eaa9ad702004ee4d49fe15b2e9c80da4d",
+    "docs/security/iam/m2m-auth/levels/03-decide/assessment.yml": "86c5bbf41626dc4be4dcc2d046f685a80c8b9de1",
+    "docs/security/iam/m2m-auth/levels/03-decide/exercises.yml": "493c4c04e1876bd6c3f30427adea5d704657452f",
+    "docs/security/iam/m2m-auth/levels/03-decide/index.md": "fba47ea95940cf27c547fe579508b58dcb361c83",
+    "docs/security/iam/m2m-auth/levels/03-decide/interview-questions.yml": "5aab7f65c2474fb6e51aef0ff01d9c409cf784aa",
+    "docs/security/iam/m2m-auth/levels/03-decide/solutions/exercise.md": "f3265be728f8ddc67dbeb9e69ec13533e89178fc",
+    "docs/security/iam/m2m-auth/levels/03-decide/solutions/interview.md": "4fe112879b53512b19d08175fda8c9599b44fa6d",
+    "docs/security/iam/m2m-auth/levels/03-decide/solutions/quiz.md": "08ac51cd027b546bc16f05a5813af9fe9eae5f92",
+    "docs/security/iam/m2m-auth/levels/04-build/exercises.yml": "07f6c646322a7f951c253adf71dd7cf20259ecc3",
+    "docs/security/iam/m2m-auth/levels/04-build/index.md": "403fdabc627a482f24da11daafaa855fc9be7d03",
+    "docs/security/iam/m2m-auth/levels/04-build/lab/stage1_api_key.py": "6db8da6ce049f64c4a4eeb14ae0550c574096b11",
+    "docs/security/iam/m2m-auth/levels/04-build/lab/stage2_jwt.py": "e8e13c04287a3fa34ee6402fdf9c2034c016d177",
+    "docs/security/iam/m2m-auth/levels/04-build/lab/test_stages.py": "c548602e6858ec07a4d60c8db95975778e2abfe8",
+    "docs/security/iam/m2m-auth/levels/04-build/solutions/exercise.md": "e10022b052e3b097b42e109dc77ac17ed94661bf",
+    "docs/security/iam/m2m-auth/levels/05-operate/assessment.yml": "1e6d5822a7c5d65fe1b30736bb609b1eb920b4ce",
+    "docs/security/iam/m2m-auth/levels/05-operate/exercises.yml": "f3e8c6b9b378444369d92b5bdd6fc5b1864884ad",
+    "docs/security/iam/m2m-auth/levels/05-operate/index.md": "afa6f72cc9b94d2e421b8ea0530ea77cc11cc664",
+    "docs/security/iam/m2m-auth/levels/05-operate/interview-questions.yml": "51cf19b6226ca2bbb0dfd62aca80c45092323fc9",
+    "docs/security/iam/m2m-auth/levels/05-operate/solutions/exercise.md": "36c5ec9c5b30e25445890cec342ebe3c79a0dd75",
+    "docs/security/iam/m2m-auth/levels/05-operate/solutions/interview.md": "ea9deaa3fc626eaddf638b4c4c6794f8f0cad1ba",
+    "docs/security/iam/m2m-auth/levels/05-operate/solutions/quiz.md": "d1edfbad55174b0c03872d482d01ee809cefe1c5",
+    "docs/security/iam/m2m-auth/topic.yml": "cb284430a122829c9210e0aca4b011a10fc080cb"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Key idea test per level (read only the tip boxes): L2 trace: token request, signed claims, signature then claims then scope, introspection for opaque tokens, key proof against copies. L3 decide: receiver limits, platform identity first, central issuance for scale, key proof for high damage, team can operate. L4 build: hash-based key check, one decode call plus scope, HTTP status mapping, JWKS from real issuer. L5 operate: overlap rotation, leeway and refetch, caches but fail closed, fixed diagnosis order, signals by reason. Cold-start: each page's What it is/What you will decide/What you will build plus Overview answer what, why, parts and path. Topic page (Level 0) gives map, level path, deep dives and quick reference."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L2: token request with Basic header (decoded billing:EXAMPLE_SECRET verified), decoded JWT with iss/sub/aud/iat/exp/scope, prediction table at exp 1800000300. L3: receiver table, platform table, 6 services up to 30 directed key pairs, damage table, example ADR. L4: stage1 and stage2 code executed in session with printed outputs (200, 403, 401) and 4 passing tests. L5: three-phase rotation table with JWKS sample, leeway snippet, token cache snippet, structured log line, incident sequence."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Mermaid only, each with italic caption question; at most 7 nodes per diagram per check_lesson_limits. Topic page: proof map and level path. L2: three phases, JWKS sequence, bearer vs bound, end-to-end sequence. L3: decision question chain and decision guide flowchart. L4: stage chain, decode-to-status flow, real-issuer sequence. L5: four-job loop, 401 diagnosis tree, incident sequence. Rendering not inspected in a browser."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py passes for all five M2M levels: L2 5 steps/7 terms/1111 words, L3 5 steps/2 terms/982 words with What you will decide, L4 4 steps/1 term/907 words with What you will build, L5 5 steps/3 terms/1018 words, each with key idea, visual, example and quick check per step and 6 to 7 final questions. Mechanism details stay in deep dives (OAuth 2.0, token validation, mTLS, workload identity, shared secrets) and are linked, not repeated. Optional AWS boxes and the Keycloak unit are labeled optional."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "No sentence over 20 words (checker). Terms defined in boxes before use: token endpoint, Client Credentials grant, JWT, claim, JWKS, token introspection, sender-constrained token, workload identity, central issuance, hash, key rotation, clock skew, fail closed. No disclaimer phrases; examples labeled once per page."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Token request and Basic client authentication per RFC 6749 2.3.1 and 4.4; JWT access token claims and typ at+jwt per RFC 9068; bearer errors per RFC 6750; introspection fields per RFC 7662; DPoP header per RFC 9449; mTLS binding per RFC 8705. PyJWT behaviors verified by execution (fixed algorithms list, issuer/audience pinning, alg none rejected) and by reading PyJWT 2.15 source (PyJWKClient refetches once on unknown kid with 30 s cooldown). AWS statements limited to task roles, IAM authorization and JWT authorizers per linked docs."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Each level ends with mixed questions: predict (L2 exp 1800000301, L4 different key, L5 clock 2 min behind), spot the mistake (L2 decode-only, L3 mTLS without authorization, L4 algorithm from header, L5 fail open), transfer (L3 GitHub Actions OIDC, L4 DELETE test, L5 overlap for certificates). New L3 and L5 records (quiz, exercise, interview) with solutions; L2 and L4 exercises updated to the new content, IDs unchanged."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "topic.yml available_levels [1, 2, 3, 4, 5]; knowledge engine validates all records and paths. Same actors and values across levels (Billing Service, Order Service, auth.example.com, order 42, 300 s tokens). Existing IDs kept (m2m-auth-l2-*, m2m-auth-l4-*); new IDs m2m-auth-l2-order, m2m-auth-l3-*, m2m-auth-l5-*. All relative links in docs resolve (scripted check: 0 broken). Deep dives unchanged; they keep their older structure."
+    }
+  },
+  "revisions": [
+    "Round 1: limits checker found long sentences in L2 (6), L4 (1) and L5 (4) and two-sentence key ideas; shortened. Corrected the clock-skew answer in L5 to 2.5 minutes (skew plus leeway).",
+    "Round 2: all five levels pass the limits check; links, engine, diagrams and tests pass."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "Source URLs not fetched in this session; standards and docs cited from known stable locations."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Lab stage1_api_key.py and stage2_jwt.py executed with printed outputs matching the lesson; pytest test_stages.py 4 passed (PyJWT 2.15, cryptography 50). FastAPI tests (test_order_api.py) not run here because FastAPI is not installed; unchanged code passed earlier. Keycloak stage not live-tested."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Zensical not installed; CI builds the site. A static preview was generated separately."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "python -m unittest discover -s tests: 47 OK; scripts/knowledge_engine.py: 21 topics; scripts/check_diagrams.py: pass; check_lesson_limits.py: all five M2M levels pass."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "Owner will review the example topic."
+    }
+  },
+  "limitations": [
+    "Self-review in the authoring session.",
+    "Deep dives (shared secrets, OAuth 2.0, token validation, mTLS, workload identity) still use the older structure.",
+    "FastAPI and Keycloak lab stages not executed in this session."
+  ]
+}
