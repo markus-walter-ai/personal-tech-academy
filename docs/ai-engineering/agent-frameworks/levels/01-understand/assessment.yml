@@ -1,0 +1,25 @@
+- id: agent-frameworks-l1-who-runs
+  topic_id: agent-frameworks
+  level: 1
+  type: quiz
+  competency: theory
+  question: In an agent, who runs a tool, and what does the model return?
+  expected_concepts:
+    - {concept: "The program runs the tool", points: 2}
+    - {concept: "The model returns tool name and inputs as data", points: 2}
+  follow_up_questions: [agent-frameworks-l1-families]
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: agent-frameworks-l1-families
+  topic_id: agent-frameworks
+  level: 1
+  type: quiz
+  competency: theory
+  question: Which two families of agent frameworks exist, and where do LangGraph and the Claude Agent SDK belong?
+  expected_concepts:
+    - {concept: "Building blocks where you design the flow", points: 1}
+    - {concept: "Ready harness with built-in tools that you configure", points: 1}
+    - {concept: "LangGraph is building blocks; Claude Agent SDK is a ready harness", points: 2}
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

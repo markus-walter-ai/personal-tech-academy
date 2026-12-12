@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/agent-frameworks/index.md": "f4b4d7c256c75f252cbf707d82ef1e61929e0141",
+    "docs/ai-engineering/agent-frameworks/levels/01-understand/assessment.yml": "e355a3091d4ee37618a041099b43260053856f6c",
+    "docs/ai-engineering/agent-frameworks/levels/01-understand/exercises.yml": "2e3c2712416e3436f9c43f6c30a5e1bf81bf78b7",
+    "docs/ai-engineering/agent-frameworks/levels/01-understand/index.md": "d1e42dcba33b277f093cfed45f4be0f5e8c2b0ea",
+    "docs/ai-engineering/agent-frameworks/levels/01-understand/interview-questions.yml": "954460587d13c400a179a0428c04daa485879eaf",
+    "docs/ai-engineering/agent-frameworks/levels/01-understand/solutions/exercise.md": "e776476d0fa7aa63c74aa3dce8637cb6cf77671a",
+    "docs/ai-engineering/agent-frameworks/levels/01-understand/solutions/interview.md": "1870df02073d5611a41553d695f9e5342c37ec04",
+    "docs/ai-engineering/agent-frameworks/levels/01-understand/solutions/quiz.md": "17c697f6450b735e415cda2cbee7a2ae8245e907",
+    "docs/ai-engineering/agent-frameworks/levels/03-decide/assessment.yml": "b5787d95413c64c2d484a0707eef6413f12abca9",
+    "docs/ai-engineering/agent-frameworks/levels/03-decide/exercises.yml": "4a1d69d65a0cea057e1927963eb6a4fbe04d212f",
+    "docs/ai-engineering/agent-frameworks/levels/03-decide/index.md": "a8c4e28f9b59f10e5d0faaa5341ea9db58b75fed",
+    "docs/ai-engineering/agent-frameworks/levels/03-decide/interview-questions.yml": "63b97dffbdde32a3f454ba02d0e16f77837c80e7",
+    "docs/ai-engineering/agent-frameworks/levels/03-decide/solutions/exercise.md": "d13ca34be5bfa97e2c868e5fe91f23889701ba56",
+    "docs/ai-engineering/agent-frameworks/levels/03-decide/solutions/interview.md": "06a48c3d615db4c3744fb2c6047a62c73792451e",
+    "docs/ai-engineering/agent-frameworks/levels/03-decide/solutions/quiz.md": "fb0901c9357c08c7e8349edfddaa45d2b219d05a",
+    "docs/ai-engineering/agent-frameworks/topic.yml": "77884ed68bdc832eb0351639f189d25e092fb791",
+    "docs/ai-engineering/index.md": "73c91cdabe6251e08011bd4ac152120a8017392f",
+    "docs/ai-engineering/topic.yml": "1aa49188a16f9063e13fed681be2782f64f877c6",
+    "docs/index.md": "6287850f877e17003f900200ce2a0a69d7328aca"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start, from the opening alone: L1 'What it is' defines an agent in neutral words (model decides, program runs the function, loop) before any framework name; 'Overview' shows the loop diagram and a numbered 5-step path with minutes. L3 opens with 'What you will decide' (five candidates, five questions, ADR) and a decision map. Topic page uses 'What it is' and 'Overview'. One example throughout: support agent reading order 42 from the Order Service."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Same support-agent tool in every framework: LangChain create_agent (L1 step 4), Claude Agent SDK permission options (L1 step 5), LangGraph two-step graph with checkpointer (L3 step 2), Deep Agents with interrupt_on (L3 step 3), Copilot SDK define_tool + create_session (L3 step 4), Claude Agent SDK @tool + create_sdk_mcp_server + query (L3 step 5). All titled and marked 'not executed'; all <=15 lines."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Mermaid only: loop flowchart (5 nodes), sequence with 4 participants and 8 messages, family flowchart (5 nodes), L3 decision map and decision guide (<=7 nodes); each followed by an italic question-and-answer caption. Role classes from templates/diagrams/mermaid-classes.md. check_diagrams.py pass (no new SVG)."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py on all 25 level pages: pass. L1: 5 steps, 9 terms, 1160 core words, 6 questions. L3: 5 steps, 6 terms, 1255 core words, 7 questions. Each step: question title, Key idea tip, <=2 definitions before use, one visual, quick check. Overview topic with levels 1 and 3 like m2m-auth; engine validates 23 topics."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Sentences <=20 words (checker); English; terms defined in Definition boxes before use (Agent, Tool, Agent loop, State, Graph, Agent harness, MCP, Subagent, Human-in-the-loop; L3: Workflow, Checkpoint, Durable execution, Context window, BYOK, Sandbox)."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Checked against official docs fetched 2026-12-12: LangGraph 'does not prescribe prompts or agent architecture', persistence/HITL/streaming; LangChain create_agent(model, tools, system_prompt, middleware, checkpointer), HumanInTheLoopMiddleware; Deep Agents built on LangChain + LangGraph runtime, write_todos opt-in since v0.7, file backends, execute only with sandbox backends, task subagents, interrupt_on; Claude Agent SDK runs the Claude Code binary, allowed_tools/disallowed_tools/permission_mode semantics, @tool + create_sdk_mcp_server, mcp__<server>__<tool> naming, Commercial Terms, API-key auth for third-party products; Copilot SDK GA, rename to Microsoft Copilot SDK, six languages, subscription or BYOK, in-process runtime without crash isolation by default, default first-party tools like --allow-all, PermissionHandler, define_tool with Pydantic. Round 1 fixed: 'allowed_tools' described as auto-approve, not a whitelist; Copilot planning claim kept only because the repo states it replaces own orchestration for planning, tool calls and file edits."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "L1 questions include spot-the-mistake (prompt as permission) and a provider-choice scenario; L3 has seven scenario questions (coding agent, bank approval flow, oversized Deep Agents choice, .NET/Go with Copilot, in-process risk, cheap switch, multi-provider research). Exercises: L1 trace and risk classification; L3 ADR for two agents. Answers revealed separately."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New IDs agent-frameworks-l1-*/l3-* unique (engine). No existing ID or path changed. New domain ai-engineering with English index; home page card added. Same structure as the m2m-auth overview topic."
+    }
+  },
+  "revisions": [
+    "Round 1: limits fixed (4 long sentences L1; Step 2 visual, 3 long sentences and two 16-line code blocks L3); YAML flow mappings quoted after engine schema error; technical claims re-read against the fetched docs.",
+    "Round 2: full chapter re-read (topic page, L1, L3, assets); all checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "All sources are official documentation pages and the official SDK repositories, linked with check date 2026-12-12."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "No framework was installed and no example was executed; all code blocks are labeled 'not executed'. Exact call shapes of Copilot create_session and Deep Agents interrupt_on are taken from docs summaries, not from a run."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local zensical build renders both levels under site/ai-engineering/agent-frameworks/levels/. No browser review at desktop/tablet width."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "unittest discover -s tests OK; knowledge_engine 23 topics; check_lesson_limits all level pages pass; check_diagrams pass; zensical build 13 warnings: 12 as on main plus the same known generated 'All questions' link on the new domain page ai-engineering/index.md; check_reading_site and check_diagrams --site pass."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has read the chapter yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author; no separate verifier context.",
+    "Examples not executed; framework APIs change quickly, so re-check before Level 2 work.",
+    "No Level 2 to 5 per framework yet; pros and cons rest on documentation, not on measured cost or performance.",
+    "Known engine issue: generated domain pages link to a missing questions.md (now also for ai-engineering)."
+  ]
+}

@@ -1,0 +1,25 @@
+- id: agent-frameworks-l3-workflow
+  topic_id: agent-frameworks
+  level: 3
+  type: architecture
+  competency: architecture
+  question: A refund must always pass a fraud check and then a human approval, and must continue after a restart. Which framework fits and why?
+  expected_concepts:
+    - {concept: "LangGraph fixes the order of steps as a graph", points: 2}
+    - {concept: "Checkpoints with a durable store allow pause and resume", points: 2}
+  follow_up_questions: [agent-frameworks-l3-vendor]
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: agent-frameworks-l3-vendor
+  topic_id: agent-frameworks
+  level: 3
+  type: quiz
+  competency: architecture
+  question: How do LangChain, the Claude Agent SDK and the GitHub Copilot SDK differ in model choice and access?
+  expected_concepts:
+    - {concept: "LangChain supports many providers with your own API key", points: 1}
+    - {concept: "Claude Agent SDK uses Claude models with a Claude API key", points: 1}
+    - {concept: "Copilot SDK needs a Copilot subscription or BYOK", points: 2}
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

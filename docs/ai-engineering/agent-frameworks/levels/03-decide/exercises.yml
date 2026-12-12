@@ -1,0 +1,20 @@
+- id: agent-frameworks-l3-exercise
+  topic_id: agent-frameworks
+  level: 3
+  title: Write an ADR for two agents
+  competency: architecture
+  minutes: 25
+  objective: Apply the five decision questions and record the choice as an ADR
+  setup: "No installation. Scenario: the shop team wants (a) a code-review agent that reads the repository, runs the tests and comments on pull requests, and (b) an order agent that answers customers. The team uses Claude and one other model provider. Developers have GitHub Copilot."
+  instructions:
+    - Answer the five decision questions for the code-review agent.
+    - Answer them again for the order agent.
+    - Write one ADR with context, options, decision and consequences for both agents.
+    - Name how each agent is contained and which tools it may not use.
+  success_criteria:
+    - The code-review agent uses a ready harness (Claude Agent SDK, or Copilot SDK for Copilot users) in a container with limited tools.
+    - The order agent uses LangChain create_agent or a LangGraph flow with approval for changes, so the provider can change.
+    - Consequences name the vendor tie, the sandbox work and how tools stay reusable, for example as MCP servers.
+  hints:
+    - Start with Step 1. Does each task need an agent at all?
+  solution_path: solutions/exercise.md

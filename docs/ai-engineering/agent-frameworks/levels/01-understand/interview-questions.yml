@@ -1,0 +1,14 @@
+- id: agent-frameworks-l1-interview
+  topic_id: agent-frameworks
+  level: 1
+  type: interview
+  competency: theory
+  question: What is an AI agent, and what does an agent framework do for you?
+  expected_concepts:
+    - {concept: "The model chooses tools in a loop and decides when it is done", points: 2}
+    - {concept: "The program runs the tools and returns results", points: 1}
+    - {concept: "The framework provides loop, tool schemas, state and approvals", points: 2}
+    - {concept: "Limits on risky tools belong in code, not only in the prompt", points: 1}
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md
