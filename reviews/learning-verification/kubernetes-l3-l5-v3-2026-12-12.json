@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/03-decide/index.md": "f397128cdc03ea9f2781a55415f1625d80a07338",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/04-build/index.md": "bc48c796f93fcea8163e9918149346329e8244bf",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/04-build/lab/web.yml": "89d3d9d3d0db5adcb793249c1cbb0c640fd3f278",
+    "docs/cloud-infrastructure/container-orchestration/kubernetes/levels/05-operate/index.md": "7b0e986644689ac9da3a5e5f62163cfbcabb172a"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start from opening only. L3 'What you will decide': decide clusters, operator, data location and locations for many applications; map orders the six decisions with targets first; path lists six steps. L4 'What you will build': deploy academy-web, test through Service, scale, break and roll back; path and lab label name the NGINX stand-in. L5 'What it is': keep applications useful, measure, investigate, scale, survive loss, limit permissions; map splits incident handling (steps 1-3) from prevention (4-6). Key-idea story L3: targets -> clusters by failure/trust -> managed covers control plane only -> data needs own tested backup -> zones before regions -> Git, review, controller. L4: safe context -> labels connect objects -> ready Pods plus real request -> controller matches count -> rolling update protects -> Secret only encoded. L5: customer numbers -> read before acting -> no ready endpoints gives 503 -> HPA needs room -> PDB only planned evictions -> RBAC and NetworkPolicy."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Example labels in each Overview (fictional company with Order Service; academy-web lab; Order Service in production with 10:00 release). L3: 12:00 failure with RPO/RTO arithmetic, shared-cluster network rule scenario, API removal scenario, etcd-only restore with empty order list, 4 Pods in 2 zones arithmetic, digest config excerpt. L4: every step has commands with expected output; manifest excerpt plus full lab/web.yml; scale/delete output; failed rollout output; Base64 example verified locally (echo -n EXAMPLE_PASSWORD | base64 = RVhBTVBMRV9QQVNTV09SRA==). L5: before/after SLI table, read-only commands, EndpointSlice ready conditions and log line, HPA calculation ceil(6*75/50)=9 with manifest, PDB manifest with eviction table, NetworkPolicy manifest with allowed/blocked table."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Mermaid only, no new SVG. Each diagram answers one caption question: L3 decision order, cluster split, delivery path; L4 step order, sequence of who reacted; L5 operator map, incident chain (fail class on 503), alarm-to-prevention sequence. TD flowcharts at most 7 nodes, sequences at most 4 participants and 5 messages; tables at most 4 columns (checker). Role classes from templates/diagrams/mermaid-classes.md. L5 HPA widget and static fallback kept for check_reading_site.py."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits.py passes all three: L3 6 steps/10 terms/1686 core words; L4 6 steps/9 terms/1216; L5 6 steps/10 terms/1333; 7 final questions each (old pages: 2,4,3 questions and failed the recipe). L3 follows the Decide recipe: decision map, one step per criterion, decision guide table, example ADR, scenario questions, optional 'With operations experience' (Level 5 exists). L4 Build steps each have command, expected output and cleanup where relevant; final cleanup in Putting it together. Essentials per level have section, mechanism, worked result and limit (warning boxes or failure rows). Recognition/deferred: canary and progressive delivery, admission policy and ResourceQuota (from old L3), port-forward and EndpointSlice inspection detail (old L4), topology spread YAML (old L5) moved out of core; sources still link them."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "No sentence over 20 words (checker); at most 2 definition boxes per step, each before first use (round 1 moved Region/Availability zone boxes above their first use in L3 step 5). Acronyms expanded at first use: RTO, RPO, ADR (L3); SLI, SLO, HPA, PDB, RBAC (L5). L5 does not rely on L3 terms (zone explained inside the Failure domain box), respecting path 2-4-5. One example label per page, no repeated disclaimers."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Checked against official Kubernetes docs on 2026-12-12 via fetch: HPA formula ceil(current*current/target), utilization relative to requests, no action without request; PDB limits voluntary evictions only, direct Pod deletion bypasses it, involuntary loss not prevented; Deployment rolling update defaults 25%/25%, maxUnavailable 0 needs maxSurge > 0, rollout undo to previous revision; Secret data is base64 and unencrypted in etcd by default; NetworkPolicy has no effect without a supporting plugin. Readiness removes Pods from Service traffic per the probes page. Round 1 fixed: L5 incident chain contradicted rolling-update semantics (now: v2 became ready, then leaked connections make all readiness probes fail); 0 ready Pods vs 80% success contradiction (now 0%); EndpointSlice output replaced by ready conditions because unready endpoints stay listed; L3 availability wording."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Answered each final question from the page before reading answers. Records remain answerable: kubernetes-l3-quiz-1 (L3 step 4), l3-quiz-2 (L3 question 7), l3-interview-1 (step 2), l3-interview-2 (steps 1 and 4), l3-exercise-1 (all steps plus ADR); l4-quiz-1 (step 2 table, question 4), l4-quiz-2 (step 6), l4-interview-1 (question 1, step 3), l4-interview-2 (step 2), l4-exercise-1/2 (steps 3-5); l5-quiz-1 (step 4 table), l5-quiz-2 (step 6), l5-interview-1 (step 2), l5-interview-2 (step 5), l5-exercise-1 (steps 2-3), l5-exercise-2 (step 4 and 5)."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Paths and IDs unchanged; assessment, exercise, interview YAML, practice/quiz/interview pages and solutions untouched; topic.yml available_levels unchanged. Names consistent with L1/L2 (Order Service, Billing Service not needed, academy-web and academy-intro kept from old L4, k shell function from course/01-cluster.md). All relative links resolve (scripted check). No inbound anchor links to old numbered sections."
+    }
+  },
+  "revisions": [
+    "Round 1 (self-review): shortened 11 sentences over 20 words; added a visual to L4 step 4; L3 moved definitions before first use and fixed availability wording; L4 added apply output, corrected 'both objects', removed untaught OOMKilled from an answer, mentioned probes and Service in the full file; L5 rewrote the incident chain, aligned SLI numbers, replaced misleading EndpointSlice output.",
+    "Round 2 (self-review): re-read L5 step 3 in context, fixed caption wording; all checks pass."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Six central claims fetched from kubernetes.io on 2026-12-12 (HPA, disruptions, Deployment, Secret, NetworkPolicy, EndpointSlice); all confirmed, readiness-to-traffic claim relies on the probes page cited in L2."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "No Kubernetes cluster available in this session; commands and outputs are illustrations, stated in each page's Sources. lab/web.yml is the unchanged manifest from the previous L4 page."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Built HTML generated locally without errors for the three pages; no browser review at desktop, tablet or phone width."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "Run locally with the CI commands: unittest discover -s tests (53 tests OK); check_lesson_limits.py on the three pages pass; check_diagrams.py and --site site pass; knowledge_engine.py validated 21 topics, 39 edges; zensical build succeeded with 12 warnings, identical to main (pre-existing questions.md links), none from these pages; check_reading_site.py verified the L5 HPA widget and fallback; lab/web.yml copied to the built site. node widget tests not run locally (node not installed); CI runs them."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has read the new pages."
+    }
+  },
+  "limitations": [
+    "Self-review by the author; the independent verifier agent was stopped before it returned findings.",
+    "kubernetes-l5-exercise-1 still describes 503 rising to 20% with no ready Pods; the page now uses 0% for internal consistency. The exercise record was left unchanged to keep its content stable.",
+    "Reference system page (German) states port 8000 for the Order Service while Kubernetes L2 uses 8080; not changed in this PR."
+  ]
+}

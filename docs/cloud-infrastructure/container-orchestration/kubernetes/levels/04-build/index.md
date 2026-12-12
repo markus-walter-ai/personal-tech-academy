@@ -1,336 +1,363 @@
-# Level 4 – Deploy, test and update an application
+# Kubernetes: Build
 
-You know how Kubernetes starts a Pod. Now you will describe an application in YAML, deploy it and test it. You will also change its replica count and recover from a failed update.
+## What you will build
 
-You can read all examples without a cluster. To execute them, use a dedicated learning cluster. Never use a production context. The example uses NGINX as a small HTTP application. It stands in for the future Python Order Service. The existing automated lab uses the same HTTP pattern but a different name.
+You deploy a small web application to your own learning cluster and test it like a real service. You write the Deployment and Service, send a real HTTP request through the Service and scale the application. Then you break an update on purpose and roll it back. Every step has a command, the expected output and the cleanup.
 
-## 1. Prepare a safe environment
+!!! tip "Key idea"
 
-!!! note "Definition: Context"
+    You change a manifest, Kubernetes moves the cluster to it, and you check the result with a real request.
 
-    A kubectl context selects a cluster, a user and usually a namespace.
-
-!!! note "Definition: Namespace"
-
-    A namespace separates the names of many API objects. It does not provide complete isolation.
-
-
-Use the [cluster setup lesson](../../course/01-cluster.md) if you do not have a cluster. That lesson defines a shell function named k. The function uses only your learning context. Use the same terminal for the commands in this chapter.
-
-```bash
-k get nodes
-k get namespace academy-intro
-```
-
-Expected result: a Node with status Ready and a namespace named academy-intro with status Active. Stop if the context or namespace is not your own learning environment.
-
-If you used the starter course, its Deployment is named order-demo. This chapter uses academy-web instead. Keep them separate. Do not use any existing resource that belongs to another person.
-
-## 2. Write a Deployment
-
-!!! note "Definition: Declarative configuration"
-
-    Declarative configuration describes the required result instead of a sequence of actions.
-
-    **Example:** Set replicas to 2. Kubernetes decides how to start two Pods.
-
-
-Create a file named web.yml with this content. The first object describes the application. The second object describes its network entry point.
-
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: academy-web
-  namespace: academy-intro
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: academy-web
-  template:
-    metadata:
-      labels:
-        app: academy-web
-    spec:
-      automountServiceAccountToken: false
-      containers:
-        - name: web
-          image: nginx:1.28.0-alpine
-          ports:
-            - name: http
-              containerPort: 80
-          resources:
-            requests:
-              cpu: 50m
-              memory: 32Mi
-            limits:
-              cpu: 200m
-              memory: 128Mi
-          readinessProbe:
-            httpGet:
-              path: /
-              port: http
-            periodSeconds: 3
-          livenessProbe:
-            httpGet:
-              path: /
-              port: http
-            periodSeconds: 10
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: academy-web
-  namespace: academy-intro
-spec:
-  selector:
-    app: academy-web
-  ports:
-    - port: 80
-      targetPort: http
-  type: ClusterIP
-```
-
-This is a learning manifest, not a production security baseline. The image tag is an illustrative version. A tag can change; production should use approved images and verified digests.
-
-### Read the manifest
-
-The Deployment requires two Pods. Its selector matches the label app: academy-web. The template gives each new Pod that label. Both objects use the same namespace. The Service independently selects matching Pods.
-
-The container is named web. The named port http refers to port 80. The Service uses targetPort: http to find that port. The field containerPort does not expose a port outside the cluster.
-
-!!! note "Definition: Resource request"
-
-    A resource request tells Kubernetes how much CPU or memory a container needs for scheduling and resource allocation.
-
-!!! note "Definition: Resource limit"
-
-    A resource limit sets a boundary for container resource use. CPU limits can cause throttling. Memory limits can cause the kernel to kill a process.
-
-
-The example requests 50m CPU and 32Mi memory per container. It limits CPU to 200m and memory to 128Mi. These are illustrative values. Use measurements to select production values.
-
-!!! note "Definition: Readiness probe"
-
-    A readiness probe checks whether a container can receive normal traffic.
-
-!!! note "Definition: Liveness probe"
-
-    A liveness probe checks whether a container needs a restart.
-
-!!! note "Definition: Startup probe"
-
-    A startup probe gives a slow application time to start before readiness and liveness checks begin.
-
-
-The two configured probes request the root path of the web server. The startup probe is not necessary for this small example. For a slow application, set startup timing based on measurements.
-
-The option automountServiceAccountToken: false prevents the default automatic token mount for these Pods. The web server does not need to call the Kubernetes API.
-
-## 3. Submit the configuration
-
-First ask the API to validate the manifest without storing it.
-
-```bash
-k apply --dry-run=server -f web.yml
-```
-
-A server-side dry run checks the operation against the API server. It is not a test of the running application.
-
-```bash
-k apply -f web.yml
-k -n academy-intro rollout status deployment/academy-web --timeout=120s
-k -n academy-intro get deployment,pods,svc
-```
-
-Sample output, with shortened Pod names:
-
-```text
-deployment.apps/academy-web    2/2
-pod/academy-web-abc-001        1/1 Running
-pod/academy-web-abc-002        1/1 Running
-service/academy-web           ClusterIP   10.96.5.20   80/TCP
-```
-
-Names and addresses vary. The two Pods should become ready. If they do not, use describe to check the events before you change anything.
+## Overview
 
 ```mermaid
 flowchart TD
-    File[web.yml] -->|apply| API[API server]
-    API -.-> D[Deployment]
-    D -.-> P1[Pod 1]
-    D -.-> P2[Pod 2]
-    Client --> S[Service]
-    S --> P1
-    S --> P2
+    S1[1. Safe environment] --> S2[2. Manifest]
+    S2 --> S3[3. Deploy and test]
+    S3 --> S4[4. Scale and recover]
+    S4 --> S5[5. Failed update]
+    S5 --> S6[6. Configuration]
 ```
 
-Dotted arrows represent management. Solid arrows from the client represent network access.
+*How do the steps build on each other?* All steps use the same Deployment, `academy-web`, in the namespace `academy-intro`.
 
-## 4. Test the actual Service
+- **Safe environment:** you confirm that every command reaches your learning cluster only.
+- **Manifest:** a file that declares two web server Pods and a Service.
+- **Deploy and test:** you apply the file and send an HTTP request through the Service.
+- **Scale and recover:** you change the Pod count and delete a Pod.
+- **Failed update:** you deploy a broken image and roll back.
+- **Configuration:** you see how a Secret stores its value.
 
-!!! note "Definition: EndpointSlice"
+**Your path through this lesson** (60 minutes, with a learning cluster)
 
-    An EndpointSlice records backend addresses, ports and conditions for a Service.
+1. Is your environment safe? (8 min)
+2. What does the manifest declare? (12 min)
+3. Do the Pods start and does the Service answer? (12 min)
+4. What happens when you scale or lose a Pod? (8 min)
+5. How do you recover from a failed update? (12 min)
+6. How do you add configuration safely? (8 min)
 
+You need [Level 2](../02-trace/index.md) and a learning cluster from the [cluster setup lesson](../../course/01-cluster.md). That lesson defines a shell function `k`, which runs `kubectl` with your learning context only. **Lab used in this lesson:** an NGINX web server named `academy-web`. It stands in for the Order Service, because it needs no build step.
 
-First inspect the endpoint information.
+## Step 1: Is your environment safe?
 
-```bash
-k -n academy-intro get endpointslices -l kubernetes.io/service-name=academy-web
-k -n academy-intro get pods -l app=academy-web -o wide
+!!! tip "Key idea"
+
+    Check the cluster and namespace before every lab, so that no command can reach a production cluster.
+
+`kubectl` can hold access to several clusters at once. The active context decides which one receives your commands.
+
+!!! note "Definition: Context"
+
+    A kubectl context names a cluster, a user and usually a namespace. **Example:** `minikube`.
+
+!!! note "Definition: Namespace"
+
+    A namespace is a named group of objects inside one cluster. **Example:** `academy-intro` holds all objects of this lab.
+
+```text
+$ k get nodes
+NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   12m   v1.34.0
+$ k get namespace academy-intro
+NAME            STATUS   AGE
+academy-intro   Active   10m
 ```
 
-Compare the endpoint addresses to the Pod addresses. For the actual HTTP test, create a temporary client Pod. It uses the learning image to obtain wget.
+| Check | Expected | If not |
+|---|---|---|
+| Node name | your learning cluster | stop and fix the context |
+| Namespace | `academy-intro`, Active | create it as in the setup lesson |
 
-```bash
-k -n academy-intro run http-check --image=nginx:1.28.0-alpine --restart=Never --command -- sh -ec 'wget -qO- http://academy-web/ | grep -q nginx'
-k -n academy-intro wait --for=jsonpath='{.status.phase}'=Succeeded pod/http-check --timeout=120s
-k -n academy-intro get pod http-check
-k -n academy-intro delete pod http-check
+*When is it safe to continue?* Only when both rows match. Names and versions on your machine can differ.
+
+!!! warning "Never run this lab in a shared or production context"
+
+    The lab deletes Pods on purpose. Use a cluster that only you use.
+
+??? question "Quick check: `k get nodes` shows ten Nodes named `prod-eu-…`. What do you do?"
+
+    Stop. You are connected to the wrong cluster. Switch to your learning context before any other command.
+
+## Step 2: What does the manifest declare?
+
+!!! tip "Key idea"
+
+    The manifest declares the result, and labels connect the Deployment, its Pods and the Service.
+
+Download [web.yml](lab/web.yml) into your working folder. It holds two objects: a Deployment and a Service. You do not list actions such as "start a Pod". You declare the result, and the controllers from Level 2 reach it.
+
+!!! note "Definition: Declarative configuration"
+
+    Declarative configuration describes the result you want, not the steps to get there. **Example:** `replicas: 2`.
+
+!!! note "Definition: Resource limit"
+
+    A resource limit is the most CPU or memory a container may use. Above its memory limit, the container is killed.
+
+```yaml
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: academy-web}
+  template:
+    metadata:
+      labels: {app: academy-web}
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.28.0-alpine
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {cpu: 200m, memory: 128Mi}
 ```
 
-The request travels through the Service from inside the cluster. The check succeeds only if wget returns the expected page content. The client Pod should finish with phase Succeeded. If the wait fails, inspect the client Pod and its logs before deleting it. If http-check already exists, use a different name or remove only your own completed check.
+*Which lines matter most?* The label `app: academy-web` must match in the selector and in the Pod template. The full file adds the probes from Level 2 and a Service that selects Pods by the same label.
 
-To view the web page from your own machine, use a temporary local port forward in one terminal:
+| Field | Used by | Effect |
+|---|---|---|
+| `requests` | scheduler | picks a Node with enough free capacity |
+| `limits` | container runtime | slows down CPU use, kills on too much memory |
+| `readinessProbe` | kubelet | adds the Pod to the Service only when ready |
 
-```bash
-k -n academy-intro port-forward --address 127.0.0.1 service/academy-web 8080:80
+The file also sets `automountServiceAccountToken: false`. The web server never calls the Kubernetes API, so it gets no API token.
+
+??? question "Quick check: What is the difference between a request and a limit?"
+
+    The scheduler uses the request to place the Pod. The limit caps use: too much CPU is slowed down, too much memory kills the container.
+
+## Step 3: Do the Pods start and does the Service answer?
+
+!!! tip "Key idea"
+
+    A Deployment is working only when its Pods are ready and a real request through the Service returns the page.
+
+First let the API server check the file without storing it (`--dry-run=server`). Then apply it and wait until the rollout is complete.
+
+```text
+$ k apply --dry-run=server -f web.yml
+deployment.apps/academy-web created (server dry run)
+service/academy-web created (server dry run)
+$ k apply -f web.yml
+deployment.apps/academy-web created
+service/academy-web created
+$ k -n academy-intro rollout status deployment/academy-web --timeout=120s
+deployment "academy-web" successfully rolled out
 ```
 
-In a second terminal on the same host, run `curl -i http://127.0.0.1:8080/`. Expect HTTP 200 and the NGINX page. Stop the forward with Ctrl+C. Port forwarding selects a Pod through the API path. It does not test the normal Service network path, which is why we use the client Pod first.
+Now test from inside the cluster. A temporary client Pod calls the Service by its name.
 
-## 5. Change the number of Pods
+```text
+$ k -n academy-intro run http-check --image=nginx:1.28.0-alpine \
+    --restart=Never --command -- sh -ec 'wget -qO- http://academy-web/ | grep -q nginx'
+$ k -n academy-intro wait --for=jsonpath='{.status.phase}'=Succeeded pod/http-check --timeout=120s
+pod/http-check condition met
+$ k -n academy-intro delete pod http-check
+```
+
+| You see | First check |
+|---|---|
+| Pod `Pending` | events and resource requests: `k -n academy-intro describe pod POD_NAME` |
+| `ImagePullBackOff` | image name and registry access |
+| `Running`, not ready | readiness probe events |
+| no endpoints | Service selector against Pod labels |
+
+*What does each symptom point to?* Run `describe` before you change anything.
+
+??? question "Quick check: The Deployment exists, but the client Pod fails. Name two likely causes."
+
+    The Pods are not ready yet, or the Service selector does not match the Pod labels. Check readiness and `k -n academy-intro get endpointslices`.
+
+## Step 4: What happens when you scale or lose a Pod?
+
+!!! tip "Key idea"
+
+    You change only the desired count, and the controller creates or replaces Pods until the count matches.
 
 !!! note "Definition: Horizontal scaling"
 
-    Horizontal scaling changes the number of application instances.
+    Horizontal scaling changes the number of Pod copies. **Example:** from 2 to 3 replicas.
 
-
-```bash
-k -n academy-intro scale deployment academy-web --replicas=3
-k -n academy-intro rollout status deployment/academy-web --timeout=120s
-k -n academy-intro get pods -l app=academy-web
+```text
+$ k -n academy-intro scale deployment academy-web --replicas=3
+$ k -n academy-intro get pods -l app=academy-web
+NAME                           READY   STATUS
+academy-web-6d4b8c7f9-2xkqp    1/1     Running
+academy-web-6d4b8c7f9-8hj4m    1/1     Running
+academy-web-6d4b8c7f9-tq7vn    1/1     Running
+$ k -n academy-intro delete pod academy-web-6d4b8c7f9-2xkqp
+$ k -n academy-intro get pods -l app=academy-web
+academy-web-6d4b8c7f9-8hj4m    1/1     Running
+academy-web-6d4b8c7f9-tq7vn    1/1     Running
+academy-web-6d4b8c7f9-w5n2r    0/1     ContainerCreating
 ```
 
-You changed the desired state from two to three. The controller creates a new Pod. The Service can find the new endpoint after it becomes ready.
+| Your action | Desired | Running before | Controller does |
+|---|---|---|---|
+| scale to 3 | 3 | 2 | creates 1 Pod |
+| delete one Pod | 3 | 2 | creates 1 Pod (`w5n2r`) |
 
-If Git still contains replicas: 2, the next apply can change the count back. For normal delivery, update the source manifest too. Do not confuse an experiment with a durable configuration change.
+*What did the controller do?* Both times it compared desired with running and created one Pod. Your Pod names will differ.
 
-Try a recovery experiment in your lab. Select one of the Pods from the output. Replace POD_NAME with its actual name.
+!!! warning "The file still says 2"
 
-```bash
-k -n academy-intro delete pod POD_NAME
-k -n academy-intro get pods -w
-```
+    The next `k apply -f web.yml` sets the count back to 2. For a lasting change, edit the file.
 
-Observe the replacement Pod. Stop the watch with Ctrl+C when three Pods are ready. Check the new name and the Deployment status. Three Pods on one Node do not protect against a Node failure.
+??? question "Quick check: All three Pods run on one Node. Does that protect against a Node failure?"
 
-## 6. Understand updates and rollback
+    No. All copies fail together. Copies must be spread over several Nodes.
+
+## Step 5: How do you recover from a failed update?
+
+!!! tip "Key idea"
+
+    A rolling update keeps old Pods until new ones are ready, so a broken image stops only the update.
 
 !!! note "Definition: Rolling update"
 
-    A rolling update replaces Pods in stages so that old and new versions can exist at the same time.
-
-!!! note "Definition: maxSurge"
-
-    maxSurge limits how many extra Pods a Deployment can create during an update.
-
-!!! note "Definition: maxUnavailable"
-
-    maxUnavailable limits how many desired replicas may be unavailable during an update.
-
-
-For three desired replicas, maxSurge: 1 allows up to one additional non-terminating replica during a normal update. maxUnavailable: 0 requires the controller to preserve the desired available count as it manages the update. These settings are not a guarantee of application availability.
-
-In your learning cluster, set these values:
-
-```bash
-k -n academy-intro patch deployment academy-web --type=merge -p '{"spec":{"strategy":{"type":"RollingUpdate","rollingUpdate":{"maxSurge":1,"maxUnavailable":0}}}}'
-k -n academy-intro rollout history deployment/academy-web
-```
-
-Now simulate a failed release with an intentionally invalid image tag.
-
-```bash
-k -n academy-intro set image deployment/academy-web web=nginx:does-not-exist
-k -n academy-intro rollout status deployment/academy-web --timeout=60s
-k -n academy-intro get pods -l app=academy-web
-k -n academy-intro describe pods -l app=academy-web
-```
-
-The wait should time out if the new tag cannot be downloaded. Events should identify the image failure. Existing healthy replicas can continue to serve traffic. Exact behavior depends on resources and the current rollout.
+    A rolling update replaces Pods in small batches. Old and new versions run side by side for a short time.
 
 !!! note "Definition: Rollback"
 
-    A rollback restores an earlier Deployment revision. It does not undo external changes such as a database migration.
+    A rollback returns a Deployment to an earlier revision. It does not undo changes outside Kubernetes, such as a database migration.
 
+Set the update rule: `maxSurge: 1` allows one extra Pod during the update. `maxUnavailable: 0` keeps all 3 old Pods until a new one is ready. Then deploy an image that does not exist.
 
-```bash
-k -n academy-intro rollout undo deployment/academy-web
-k -n academy-intro rollout status deployment/academy-web --timeout=120s
-k -n academy-intro get pods -l app=academy-web
+```text
+$ k -n academy-intro patch deployment academy-web --type=merge \
+    -p '{"spec":{"strategy":{"rollingUpdate":{"maxSurge":1,"maxUnavailable":0}}}}'
+$ k -n academy-intro set image deployment/academy-web web=nginx:does-not-exist
+$ k -n academy-intro rollout status deployment/academy-web --timeout=60s
+Waiting for deployment "academy-web" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+$ k -n academy-intro rollout undo deployment/academy-web
+deployment.apps/academy-web rolled back
 ```
 
-Verify the image, available replicas and HTTP response again. An undo command alone is not evidence that the application has recovered.
+| Pod | Image | State during the failed update |
+|---|---|---|
+| 3 old Pods | `nginx:1.28.0-alpine` | Running, ready, serve traffic |
+| 1 new Pod | `nginx:does-not-exist` | `ImagePullBackOff`, gets no traffic |
 
-## 7. Add configuration safely
+*Why does the service keep working?* The new Pod never became ready, so no old Pod was removed. After the rollback, repeat the HTTP check from step 3.
+
+??? question "Quick check: What does `maxUnavailable: 0` guarantee during this update?"
+
+    The controller removes no old Pod until a new Pod is ready. With a broken image, the old Pods keep serving.
+
+## Step 6: How do you add configuration safely?
+
+!!! tip "Key idea"
+
+    A ConfigMap holds normal settings and a Secret holds sensitive values, but a Secret is only encoded, not encrypted.
 
 !!! note "Definition: ConfigMap"
 
-    A ConfigMap stores non-secret configuration that a Pod can use.
+    A ConfigMap stores settings, such as a log level, that Pods read as files or environment variables.
 
 !!! note "Definition: Secret"
 
-    A Secret stores sensitive data such as a credential. Access controls and storage protection are still necessary.
+    A Secret stores sensitive values, such as a password. Its access must be restricted with permissions.
 
+Create a Secret as output only (`--dry-run=client`), so nothing reaches the cluster. Look at how it stores the value.
 
-Base64 is a reversible encoding. It is not encryption. Do not put real passwords, tokens or Secret values in this public learning repository. Use an approved secret-management process in production.
-
-## 8. Recognize common failures
-
-| Observation | First action |
-|---|---|
-| Pending | Check Pod events and resource requests. |
-| ImagePullBackOff | Check the image name, registry and access. |
-| CrashLoopBackOff | Check the previous container logs and exit reason. |
-| Running, not Ready | Check readiness and application dependencies. |
-| No matching endpoints | Compare the Service selector and Pod labels. |
-
-Use `k -n academy-intro describe pod POD_NAME` for events and state. Use `k -n academy-intro logs POD_NAME --previous` for logs from a previous container instance, if one exists.
-
-## 9. Complete the lab
-
-The [automated kind lab](../../lab/README.md) provides another route. It creates its own cluster and namespace, performs an HTTP check, scales and checks recovery. The GitHub Actions workflow is optional. Its result proves that a script ran, not that you understand the steps.
-
-To remove only this chapter's resources:
-
-```bash
-k delete -f web.yml
+```text
+$ k create secret generic db-login --from-literal=password=EXAMPLE_PASSWORD \
+    --dry-run=client -o yaml | grep password
+  password: RVhBTVBMRV9QQVNTV09SRA==
+$ echo RVhBTVBMRV9QQVNTV09SRA== | base64 -d
+EXAMPLE_PASSWORD
 ```
 
-If you changed the filename, use the actual filename. Do not delete the starter course or unrelated namespaces. Stop or delete the learning cluster when you no longer need it.
+| Object | Holds | Safe in Git? |
+|---|---|---|
+| ConfigMap | log level, feature switches | yes |
+| Secret | passwords, keys | no, Base64 is reversible |
 
-??? question "Why can a Service have no usable endpoints even when the Deployment exists?"
+*Where may each object live?* Anyone who reads the Secret file reads the password. Use a secret manager for real values.
 
-    The Pods may not be ready. The Service selector may not match their labels. The Deployment object alone does not prove that the application can receive traffic.
+??? question "Quick check: Why must you not commit a real Secret file to Git?"
 
-??? question "What is the difference between a request and a limit?"
+    Base64 is an encoding that anyone can reverse with one command. The real password would be readable for everyone with access to the repository.
 
-    The scheduler uses requests to decide where a Pod fits. Limits restrict resource use. CPU use can be throttled; excessive memory use can lead to process termination.
+## Putting it together
 
-You complete Level 4 when you can deploy from a manifest, explain its fields, verify an HTTP request, scale and demonstrate recovery. Keep your evidence private. Reading the sample commands is not a practical test.
+```mermaid
+sequenceDiagram
+    participant You
+    participant A as API server
+    participant D as Deployment controller
+    participant P as Pods
+    You->>A: 1. apply web.yml
+    D->>P: 2. create 2 ready Pods
+    You->>P: 3. HTTP check through Service
+    You->>A: 4. scale, break, roll back
+    D->>P: 5. replace Pods to match
+```
 
-[Exercises](practice.md) · [Interview questions](interview.md) · [Quiz](quiz.md) · [Level 5](../05-operate/index.md)
+*What did you change, and who reacted?* You changed only the desired state. The controller changed the Pods each time.
+
+Clean up only this lab's objects:
+
+```text
+$ k delete -f web.yml
+deployment.apps "academy-web" deleted
+service "academy-web" deleted
+```
+
+Stop or delete the learning cluster when you no longer need it. The [automated kind lab](../../lab/README.md) runs similar steps as a script.
+
+**You can now:**
+
+- deploy an application from a manifest and explain its labels, requests and limits
+- prove with a real HTTP request that a Service reaches ready Pods
+- scale a Deployment and watch it replace a lost Pod
+- recover from a failed update with a rollback
+- explain why a Secret file does not belong in Git
+
+## Check your understanding
+
+??? question "1. How does a Service find its Pods?"
+
+    By its label selector. Kubernetes lists the matching, ready Pods in an EndpointSlice, and the Service sends traffic to those addresses.
+
+??? question "2. Predict: you set `replicas: 3` with `k scale`, then run `k apply -f web.yml` with `replicas: 2`. How many Pods run?"
+
+    Two. The apply sets the desired state back to the value in the file.
+
+??? question "3. Spot the mistake: the selector says `app: web`, the Pod template label says `app: academy-web`."
+
+    The labels do not match. The API server rejects a Deployment whose selector does not match its template. A Service with this selector would find no endpoints.
+
+??? question "4. Which probe decides whether a Pod receives Service traffic?"
+
+    The readiness probe. A failing liveness probe restarts the container instead.
+
+??? question "5. Predict: `maxSurge: 1`, `maxUnavailable: 0`, 3 replicas, broken image. How many Pods serve traffic?"
+
+    Three old Pods. The one new Pod never becomes ready, so no old Pod is removed.
+
+??? question "6. Transfer: a new version changed the database schema. Does `rollout undo` restore the old schema?"
+
+    No. A rollback restores only the Deployment revision. Plan schema changes that work with both versions.
+
+??? question "7. A container with a 128Mi memory limit uses 200Mi. What happens?"
+
+    The container is killed for using too much memory. Kubernetes then restarts it.
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Next level: [Operate](../05-operate/index.md): diagnose incidents, scale with measurements and protect the cluster.
+- Optional: [automated kind lab](../../lab/README.md)
 
 ## Sources
 
-Primary references, accessed 2026-12-08. Examples are original teaching models. They use stable Kubernetes APIs. Check your cluster version before execution.
+Checked 2026-12-12. Official Kubernetes documentation. Command outputs are shortened illustrations; they were not produced on a live cluster in this session. Names, ages and versions on your cluster differ.
 
-- [Kubernetes Basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/)
 - [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 - [Services](https://kubernetes.io/docs/concepts/services-networking/service/)
-- [Resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
-- [Probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
+- [Resource management for Pods and containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+- [Liveness, readiness and startup probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)
+- [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) and [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
 - [Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)

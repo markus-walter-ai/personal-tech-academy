@@ -1,0 +1,54 @@
+# Kubernetes Level 4 (Build) learning manifest.
+# Apply only in your own learning cluster, namespace academy-intro.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: academy-web
+  namespace: academy-intro
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: academy-web
+  template:
+    metadata:
+      labels:
+        app: academy-web
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: nginx:1.28.0-alpine
+          ports:
+            - name: http
+              containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: academy-web
+  namespace: academy-intro
+spec:
+  selector:
+    app: academy-web
+  ports:
+    - port: 80
+      targetPort: http
+  type: ClusterIP

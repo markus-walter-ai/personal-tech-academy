@@ -1,222 +1,176 @@
-# Level 5 – Operate Kubernetes in production
+# Kubernetes: Operate
 
-A running Pod is not enough. Customers need a working application. When an application fails, you need to find the cause, restore the service and verify the result.
+## What it is
 
-Imagine that our Order Service runs in production. It uses three Pods and a database. At 10:00, a new version goes live. At 10:05, customers report HTTP 503 errors. How do you find the problem?
+Operating Kubernetes means keeping applications useful for customers after they are deployed. You notice failures from what customers see, find the cause from evidence and restore the service. You also scale before load becomes a problem and survive planned maintenance and lost machines. Finally, you limit what each person and each Pod is allowed to do.
 
-This chapter explains how to investigate incidents, plan capacity and protect the application. You can study all scenarios without a cluster. Use only a dedicated test cluster for experiments.
+!!! tip "Key idea"
 
-## 1. Start with the customer
+    Measure what customers see, act on evidence, and design capacity and permissions so that one failure stays small.
 
-!!! note "Definition: Incident"
-
-    An incident is an event that disrupts a service or threatens its normal operation.
-
-!!! note "Definition: Service Level Indicator (SLI)"
-
-    An SLI is a measurement of a service's behavior.
-
-    **Example:** The percentage of valid Order API requests that return a successful response.
-
-!!! note "Definition: Service Level Objective (SLO)"
-
-    An SLO is a target for an SLI over a specified period.
-
-    **Example:** At least 99.9% of valid requests succeed over 30 days.
-
-
-The goal is not to make all Pods green. The goal is to restore the customer's ability to use the service.
-
-Our fictional example starts with these measurements:
-
-| Measurement | Before release | After release |
-|---|---:|---:|
-| HTTP error rate | 0.1% | 20% |
-| Ready Pods | 3 | 0 |
-| Requests per second | 100 | 100 |
-
-The HTTP error rate increased. The traffic did not increase. The release time suggests a possible cause. It does not prove that the release caused the failure.
-
-!!! note "Definition: Observability"
-
-    Observability is the ability to understand a system's behavior from its outputs. Common outputs are metrics, logs and traces.
-
-!!! note "Definition: Metrics"
-
-    Metrics are numerical measurements over time.
-
-    **Example:** Request rate, error rate and memory use.
-
-!!! note "Definition: Logs"
-
-    Logs are records of events from a program or system.
-
-!!! note "Definition: Trace"
-
-    A trace records the path of a request through a system. It can show which component caused a delay.
-
-
-Use these signals together. A graph may show a problem. Logs may explain it. A trace may locate the slow component.
-
-## 2. Investigate before changing anything
-
-!!! note "Definition: Mitigation"
-
-    Mitigation is an action that reduces the impact of an incident. It does not necessarily remove the original cause.
-
-!!! note "Definition: Root cause analysis (RCA)"
-
-    Root cause analysis examines why an incident happened and how to reduce the chance of recurrence.
-
-
-In production, use the authorized incident process. Check permissions, scope and change approval before taking action. The commands below are read-only illustrations. Replace LAB_CONTEXT with the name of your verified test context.
-
-```bash
-kubectl --context LAB_CONTEXT -n academy-intro get deployments,pods,services
-kubectl --context LAB_CONTEXT -n academy-intro get events --sort-by=.metadata.creationTimestamp
-kubectl --context LAB_CONTEXT -n academy-intro get endpointslices
-```
-
-Start with the overall state. Then inspect a specific Pod.
-
-```bash
-kubectl --context LAB_CONTEXT -n academy-intro describe pod POD_NAME
-kubectl --context LAB_CONTEXT -n academy-intro logs POD_NAME --tail=100
-kubectl --context LAB_CONTEXT -n academy-intro logs POD_NAME --previous --tail=100
-```
-
-The last command reads logs from the previous container instance if one exists. If the Pod has several containers, specify the relevant container with -c.
-
-Events can show scheduling problems and failed health checks. Logs can show application exceptions. Do not copy production credentials or customer information into public notes.
+## Overview
 
 ```mermaid
 flowchart TD
-    A[Customer reports errors] --> B[Check SLI and recent changes]
-    B --> C[Check Pods and events]
-    C --> D[Check logs and endpoints]
-    D --> E[Select a mitigation]
-    E --> F[Verify customer recovery]
-    F --> G[Investigate root cause]
+    M[1. Customer measurement] --> I[2. Investigate safely]
+    I --> W[3. Worked incident]
+    W --> S[4. Scale with metrics]
+    S --> F[5. Survive Node loss]
+    F --> P[6. Limit permissions]
+    class M ok
+    classDef ok fill:#e9f8ef,stroke:#18794e,color:#172b46
 ```
 
-The arrows show a possible investigation order. You may repeat a step when new evidence becomes available.
+*What does an operator do, from alarm to prevention?* The first three steps handle an incident. The last three prevent the next one.
 
-## 3. Understand common failure states
+- **Customer measurement:** numbers that show whether customers can use the service.
+- **Investigate safely:** read evidence before you change anything.
+- **Worked incident:** one real chain from a bad release to HTTP 503 errors.
+- **Scale with metrics:** let Kubernetes add Pods, and know when that does not help.
+- **Survive Node loss:** keep enough Pods during maintenance and failures.
+- **Limit permissions:** control API access and network traffic.
 
-!!! note "Definition: CrashLoopBackOff"
+**Your path through this lesson** (55 minutes, no installation needed)
 
-    CrashLoopBackOff indicates that Kubernetes is delaying another container restart after repeated failures.
+1. How do you know customers are affected? (8 min)
+2. How do you investigate without making it worse? (10 min)
+3. Why do customers get 503 when Pods are Running? (10 min)
+4. Why does scaling not always add capacity? (10 min)
+5. How do you survive maintenance and Node loss? (9 min)
+6. Who may do what, and who may talk to whom? (8 min)
 
-!!! note "Definition: ImagePullBackOff"
+You need [Level 4](../04-build/index.md). **Example used in this lesson:** the fictional Order Service runs in production with three Pods and a database. At 10:00 a new version goes live. At 10:05 customers report errors.
 
-    ImagePullBackOff indicates that Kubernetes cannot obtain an image and waits before another attempt.
+## Step 1: How do you know customers are affected?
 
-!!! note "Definition: OOMKilled"
+!!! tip "Key idea"
 
-    OOM means out of memory. OOMKilled indicates that the system killed a container process because of a memory condition.
+    Watch numbers that describe what customers experience, not only whether Pods are green.
 
+All Pods can show `Running` while every order fails. So the first signal must come from the customer side: how many requests succeed, and how fast.
 
-These words identify symptoms. They do not always identify the root cause.
+!!! note "Definition: Service level indicator (SLI)"
 
-| Observation | Possible cause | Evidence to examine |
+    An SLI is a measured number that shows how well a service works for its users. **Example:** the share of order requests that succeed.
+
+!!! note "Definition: Service level objective (SLO)"
+
+    An SLO is a target for an SLI over a period. **Example:** 99.9% of valid order requests succeed over 30 days.
+
+| Measurement | 09:55, before release | 10:05, after release |
 |---|---|---|
-| Pending, no Node | Insufficient requested resources or placement constraints | Scheduling events |
-| ImagePullBackOff | Wrong image, unavailable registry or denied access | Events and image reference |
-| CrashLoopBackOff | Application exits or repeated probe failures | Previous logs and termination state |
-| OOMKilled | Memory limit or memory pressure | Last container state and memory metrics |
-| Running, not Ready | Failed readiness probe | Conditions, probe events and logs |
-| HTTP 503 | Gateway or application cannot serve a request | Gateway logs, Service endpoints and application logs |
+| Successful requests | 99.9% | 0% |
+| Ready Pods | 3 | 0 |
+| Requests per second | 100 | 100 |
 
-A restart can temporarily hide the original symptom. It can also make a failure worse. Find the evidence first.
+*What changed, and what did not?* Errors rose while traffic stayed the same. So extra load is not the cause; the release at 10:00 is the first suspect.
 
-## 4. Worked incident: HTTP 503 after a release
+??? question "Quick check: All Pods are Running, but the success rate fell to 0%. Is the service healthy?"
 
-Assume the new Order Service version fails its readiness check. The application tries to connect to a database with an incorrect configuration.
+    No. The SLI shows that every customer request fails. Pod status alone does not show customer impact.
 
-The kubelet reports that the Pods are not ready. The EndpointSlices show no ready endpoints. The gateway has no suitable backend. It returns HTTP 503.
+## Step 2: How do you investigate without making it worse?
+
+!!! tip "Key idea"
+
+    Read the state, events and logs first, then choose the smallest action that reduces customer impact.
+
+Restarting Pods at random can destroy evidence and make an outage worse. Read first. All commands below only read.
+
+!!! note "Definition: Mitigation"
+
+    A mitigation reduces customer impact quickly, without necessarily removing the cause. **Example:** roll back to the last working version.
+
+!!! note "Definition: Root cause analysis"
+
+    Root cause analysis finds why an incident happened and what change prevents it next time. It starts after the service works again.
+
+```text
+$ kubectl -n orders get deployment,pods
+$ kubectl -n orders get events --sort-by=.metadata.creationTimestamp
+$ kubectl -n orders describe pod POD_NAME
+$ kubectl -n orders logs POD_NAME --previous --tail=50
+```
+
+The last command reads the logs of the previous, crashed container.
+
+| Pod shows | Meaning | Look at |
+|---|---|---|
+| `CrashLoopBackOff` | container starts and exits again and again | `logs --previous`, exit code |
+| `OOMKilled` | container used more memory than its limit | memory limit and usage |
+| `Running`, not ready | readiness probe fails | probe events, application logs |
+| `Pending` | no Node has room | scheduling events, requests |
+
+*Which evidence belongs to which symptom?* The status names the symptom. The logs and events show the cause.
+
+??? question "Quick check: A Pod is in CrashLoopBackOff. Which command shows why the container exited?"
+
+    `kubectl logs POD_NAME --previous`. It shows the output of the crashed container, not the new one that is starting.
+
+## Step 3: Why do customers get 503 when Pods are Running?
+
+!!! tip "Key idea"
+
+    If no Pod passes its readiness probe, the Service has no ready endpoints, and the gateway answers 503.
+
+Back to the Order Service. Version 2 became ready at 10:00, so the rollout replaced all old Pods. But version 2 never returns its database connections. At 10:05 the database refuses new connections. Every readiness probe checks the database, so all Pods fail it at once.
 
 ```mermaid
-flowchart LR
-    R[New release] --> C[Incorrect DB configuration]
-    C --> P[Readiness checks fail]
+flowchart TD
+    R[Release at 10:00] --> C[Connections never returned]
+    C --> P[Readiness probe fails]
     P --> E[No ready endpoints]
     E --> G[Gateway returns 503]
+    class G fail
+    classDef fail fill:#fff0ee,stroke:#b42318,color:#172b46
 ```
 
-This is one possible chain of events. An actual 503 does not prove that there are no ready endpoints.
+*How does one bug become customer errors?* Each box causes the next. This is one possible chain; a 503 can have other causes.
 
-Check the evidence in this order:
+```text
+$ kubectl -n orders get endpointslices -l kubernetes.io/service-name=order-service \
+    -o jsonpath='{.items[*].endpoints[*].conditions.ready}'
+false false false
+$ kubectl -n orders logs order-service-5f6d8-abcde --tail=1
+ERROR database refused connection: too many connections
+```
 
-1. Compare the release time with the error rate.
-2. Check the Deployment revision and available replica count.
-3. Check Pod readiness conditions and events.
-4. Read the relevant application logs.
-5. Check the Service selector and EndpointSlices.
-6. Verify whether the database is reachable.
+All three endpoints are listed, but none is ready, so the Service sends no traffic. The log names the cause. Mitigation: roll back to version 1, if version 2 did not change the database schema. Then check the success rate again. Root cause analysis adds a load test that holds traffic for longer than five minutes.
 
-Suppose the evidence confirms that version 2 uses an invalid configuration. An authorized rollback to version 1 may restore the service. First check whether version 2 changed the database schema. A rollback of a Deployment cannot undo that change.
+??? question "Quick check: After the rollback, all Pods are ready. Can you close the incident?"
 
-After mitigation, measure the error rate again. Check the endpoint count and perform a safe functional request. An accepted rollout command is not enough.
+    Not yet. First check that the customer success rate is back to normal. Then do the root cause analysis.
 
-Record the cause and the conditions that allowed it. For example, add a configuration validation test and a staged release check. Verify that the new test detects the same fault.
+## Step 4: Why does scaling not always add capacity?
 
-??? question "The Pods are Running. Can you close the incident?"
+!!! tip "Key idea"
 
-    No. Check readiness, network access and the customer-facing SLI. The application can run and still return errors.
-
-## 5. Scale with measurements
+    The autoscaler adds Pods when CPU use is high, but they help only if Nodes and the database have room.
 
 !!! note "Definition: Horizontal Pod Autoscaler (HPA)"
 
-    An HPA changes the replica count of a workload based on configured metrics.
+    An HPA changes the replica count of a Deployment from a metric. **Example:** CPU use relative to the CPU request.
 
-!!! note "Definition: Metrics API"
+!!! note "Definition: Node autoscaling"
 
-    A Metrics API provides measurements to components such as the HPA. A resource metrics provider is necessary for CPU-based autoscaling.
+    Node autoscaling adds or removes Nodes. It works separately from the HPA, which only changes the Pod count.
 
+Example: six Order Pods each request 200m CPU and use 150m. That is 75% of the request. The HPA target is 50%.
 
-Suppose six Order Pods request 200m CPU each. They use 150m CPU each on average. The average CPU utilization relative to requests is 75%.
-
-You configure an HPA target of 50%. The simplified calculation is:
-
-`desired replicas = ceil(current replicas × current utilization / target utilization)`
-
-`ceil(6 × 75 / 50) = 9`
-
-The desired result is nine replicas. The actual algorithm also considers limits, missing metrics, readiness, tolerance and scaling behavior.
+`desired = ceil(current replicas × current use / target) = ceil(6 × 75 / 50) = 9`
 
 ```yaml
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
-metadata:
-  name: order-service
+metadata: {name: order-service, namespace: orders}
 spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: order-service
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: order-service}
   minReplicas: 3
   maxReplicas: 12
   metrics:
     - type: Resource
-      resource:
-        name: cpu
-        target:
-          type: Utilization
-          averageUtilization: 50
+      resource: {name: cpu, target: {type: Utilization, averageUtilization: 50}}
 ```
-
-This illustrative manifest needs an existing Deployment and a working resource metrics API. Each relevant container needs a CPU request for the utilization calculation. Do not apply it to the starter NGINX lab without adapting the name and namespace.
-
-An HPA can request nine Pods. It cannot provide nine suitable execution slots by itself. If Nodes lack resources, new Pods can stay Pending.
-
-!!! note "Definition: Node autoscaling"
-
-    Node autoscaling changes the cluster's Node capacity. It is separate from changing the number of Pods.
-
-
-Also check database capacity. Nine Order Pods can send more requests to the same database. Extra Pods do not fix every bottleneck.
-
 
 <div class="academy-widget" data-academy-widget="hpa">
   <h3>Try it: HPA calculation</h3>
@@ -225,128 +179,170 @@ Also check database capacity. Nine Order Pods can send more requests to the same
   <p class="academy-caption">Simplified learning model. No real cluster operation.</p>
 </div>
 
-## 6. Plan for maintenance and failure
+| The HPA wants 9 Pods, but | Result |
+|---|---|
+| Nodes have no free capacity | new Pods stay `Pending` until Node autoscaling adds a Node |
+| containers have no CPU request | no utilization value, the HPA does nothing |
+| the database is the bottleneck | 9 Pods send more load to the same database |
 
-!!! note "Definition: Failure domain"
+*Why can more Pods fail to help?* The HPA only changes a number. Room on Nodes and in the database must exist too.
 
-    A failure domain is a group of resources that can fail together.
+??? question "Quick check: Six Pods use 75% of their CPU requests, the target is 50%. How many Pods does the HPA request?"
 
-    **Example:** One physical host or one availability zone.
+    Nine, from ceil(6 × 75 / 50). Check that the Nodes and the database can handle nine.
 
-!!! note "Definition: Availability zone"
+## Step 5: How do you survive maintenance and Node loss?
 
-    An availability zone is a provider-defined location with a degree of failure isolation.
+!!! tip "Key idea"
+
+    A disruption budget slows down planned evictions, but only Pods spread over several failure domains survive a sudden loss.
 
 !!! note "Definition: PodDisruptionBudget (PDB)"
 
-    A PDB limits certain voluntary Pod evictions through the Eviction API. It does not protect against every failure.
+    A PDB sets how many Pods must stay available during planned evictions. **Example:** a Node is drained for maintenance.
 
+!!! note "Definition: Failure domain"
 
-For six healthy Order Pods, a PDB with minAvailable: 4 can permit two voluntary evictions under suitable conditions. If only four healthy Pods remain, the budget can block another voluntary eviction.
+    A failure domain is a group of machines that can fail together. **Example:** one Node, or one zone (a separate data center of a cloud region).
 
 ```yaml
 apiVersion: policy/v1
 kind: PodDisruptionBudget
-metadata:
-  name: order-service
+metadata: {name: order-service, namespace: orders}
 spec:
   minAvailable: 4
   selector:
-    matchLabels:
-      app: order-service
+    matchLabels: {app: order-service}
 ```
 
-A PDB does not prevent a direct Pod deletion or a sudden Node failure. Deployment rolling updates have their own update strategy. Do not treat a PDB as a guarantee of application uptime.
+With six healthy Pods, this budget allows two planned evictions at a time. With four left, it blocks the next one until a replacement is ready.
 
-!!! note "Definition: Topology spread constraints"
+| Event | Does the PDB help? |
+|---|---|
+| Node drained for an upgrade | yes, evictions wait for the budget |
+| Node loses power | no, its Pods are gone at once |
+| Someone deletes a Pod directly | no, direct deletion skips the budget |
 
-    Topology spread constraints guide Pod placement across groups of Nodes, such as zones or hosts.
+*Which events does the budget control?* Only planned evictions. Against sudden loss, spread Pods over zones and keep spare capacity.
 
+!!! warning "A PDB is not an availability guarantee"
 
-Three Pods on one Node share one failure domain. Spread the Pods over suitable Nodes when you need protection from a Node failure. Plan enough capacity to continue after losing a domain.
+    If all six Pods run on one Node, a single power failure stops the service, whatever the budget says.
 
-```mermaid
-flowchart TD
-    subgraph A[Zone A]
-      P1[Order Pod 1]
-      P2[Order Pod 2]
-    end
-    subgraph B[Zone B]
-      P3[Order Pod 3]
-      P4[Order Pod 4]
-    end
-    S[Service] --> P1
-    S --> P2
-    S --> P3
-    S --> P4
-```
+??? question "Quick check: Can a PDB prevent the sudden loss of a Node?"
 
-This diagram shows four Pods in two zones. If Zone A fails, two Pods can remain. They need enough capacity to handle the required load. The database and network path also need suitable failure protection.
+    No. It only limits planned evictions. Spreading Pods and spare capacity protect against sudden failures.
 
-## 7. Protect the cluster and the application
+## Step 6: Who may do what, and who may talk to whom?
 
-!!! note "Definition: Role-Based Access Control (RBAC)"
+!!! tip "Key idea"
 
-    RBAC grants permissions to use the Kubernetes API through roles and bindings.
+    Role-based access control limits who may change objects in the API, and network policies limit which Pods may connect.
 
-!!! note "Definition: ServiceAccount"
+Namespaces only group objects. They do not restrict anything by themselves. Two separate controls do that. Each Pod also runs under an identity for the API, called a ServiceAccount. Give it only the permissions it needs.
 
-    A ServiceAccount provides an identity for processes that run in Pods and need to access the Kubernetes API.
+!!! note "Definition: Role-based access control (RBAC)"
+
+    RBAC grants API permissions through roles. **Example:** the Order team may update Deployments in `orders`, but nothing in other namespaces.
 
 !!! note "Definition: NetworkPolicy"
 
-    A NetworkPolicy controls selected network connections to or from Pods. The cluster network implementation must support its enforcement.
+    A NetworkPolicy allows selected network connections to or from Pods. It works only if the network plugin supports it.
 
-!!! note "Definition: Least privilege"
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: order-service-ingress, namespace: orders}
+spec:
+  podSelector: {matchLabels: {app: order-service}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: gateway}}
+      ports: [{port: 8080}]
+```
 
-    Least privilege means granting only the permissions that an identity needs for its task.
+| Connection to Order Service | Result |
+|---|---|
+| gateway Pod, port 8080 | allowed |
+| any other Pod in `orders` | blocked |
+| same rule, plugin without policy support | allowed, the rule has no effect |
 
+*Who may connect?* Only the gateway. Test both an allowed and a blocked connection, because an unsupported plugin ignores the policy silently.
 
-Use a dedicated identity for each application that needs API access. Do not give the Order Service administrative permissions. If it does not need the Kubernetes API, disable automatic token mounting where appropriate.
+??? question "Quick check: You create a NetworkPolicy, but blocked Pods can still connect. What is a likely cause?"
 
-Namespaces separate names. RBAC controls API access. NetworkPolicy controls supported network traffic. These controls solve different problems. A namespace alone is not a strong security boundary.
+    The cluster's network plugin does not enforce network policies. The object exists, but nothing applies it.
 
-For the Order Service, allow only required communication. For example, allow its database connection and required DNS access. Test both allowed and denied connections. A NetworkPolicy object without a supporting network implementation does not enforce the policy.
+## Putting it together
 
-Use approved images and identify production images by verified digest when possible. A digest identifies image content. A tag can point to different content over time. Do not store credentials in Git. Plan how to rotate credentials and audit privileged actions.
+```mermaid
+sequenceDiagram
+    participant C as Customers
+    participant O as Operator
+    participant K as Kubernetes
+    C->>O: 1. success rate falls to 0%
+    O->>K: 2. read events, logs, endpoints
+    O->>K: 3. roll back to version 1
+    C->>O: 4. success rate back to 99.9%
+    O->>K: 5. add test, HPA, PDB, policies
+```
 
-## 8. Production checklist and self-check
+*What happens from alarm to prevention?* The operator measures, reads evidence, mitigates, confirms with customers, then prevents the next incident.
 
-Before a release, check the following:
+**You can now:**
 
-- The new version has meaningful readiness checks.
-- There is enough capacity for the rollout.
-- The application can tolerate mixed versions during the update.
-- The rollback and database migration plans are compatible.
-- The team can observe customer-facing errors and latency.
-- The responsible team knows how to restore the application.
+- detect customer impact with an SLI and judge it against an SLO
+- investigate an incident with read-only commands and pick a mitigation
+- trace a 503 from a bad release to missing endpoints
+- calculate an HPA result and name what limits it
+- explain what a PDB, RBAC and a NetworkPolicy do and do not protect
 
-??? question "Six Pods use 75% of their CPU requests. The target is 50%. How many Pods does the simplified HPA calculation request?"
+## Check your understanding
 
-    Nine. Check the real HPA limits and metrics. Also check Node capacity and database capacity.
+??? question "1. What is the difference between mitigation and root cause analysis?"
 
-??? question "Can a PDB prevent the sudden loss of a Node?"
+    Mitigation reduces customer impact now, for example by a rollback. Root cause analysis later finds why it happened and prevents it next time.
 
-    No. It limits certain voluntary evictions. Use placement, capacity and recovery design for unexpected failures.
+??? question "2. Predict: the readiness probe of every Order Pod fails. What does a customer receive through the gateway?"
 
-??? question "What is the difference between mitigation and root cause analysis?"
+    HTTP 503. The Service has no ready endpoints, so the gateway has no backend.
 
-    Mitigation reduces the current impact. Root cause analysis investigates the cause and leads to preventive actions.
+??? question "3. Spot the mistake: 'The Pods restart constantly, so we restart them again until it works.'"
 
-You complete this level when you can investigate two different incidents, select a justified mitigation and verify recovery. You should also be able to explain HPA, PDB and security limits. A simulated incident is useful practice. Production competence requires actual evidence.
+    Restarting destroys evidence and fixes nothing. Read `logs --previous` and the events first, then fix the cause.
 
-[Exercises](practice.md) · [Interview questions](interview.md) · [Quiz](quiz.md) · [Level 3](../03-decide/index.md)
+??? question "4. The HPA wants 9 Pods, but 3 new Pods stay Pending. Why?"
+
+    The Nodes have no free capacity for their requests. Node autoscaling or more Nodes must add room.
+
+??? question "5. Why can an HPA do nothing even though CPU use is high?"
+
+    The containers may have no CPU request, so no utilization exists. Or the HPA has already reached `maxReplicas`.
+
+??? question "6. Transfer: all Order Pods run in one zone with a PDB of minAvailable 4. The zone fails. What happens?"
+
+    All Pods stop. A PDB only controls planned evictions; spreading over zones protects against this.
+
+??? question "7. Does creating a NetworkPolicy always block traffic?"
+
+    No. Only a network plugin that supports policies enforces it. Test a blocked connection to be sure.
+
+## Next steps
+
+- Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
+- Architect path: [Decide](../03-decide/index.md), including the optional part "With operations experience".
+- Reference: [Kubernetes knowledge overview](../../knowledge.md)
 
 ## Sources
 
-Primary references accessed 2026-12-08. All scenarios and numerical values are illustrative. No production operation was performed.
+Checked 2026-12-12. Official Kubernetes documentation. Scenarios, numbers and command outputs are teaching illustrations; no production or live-cluster operation was performed.
 
-- [Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)
-- [Probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
-- [Resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+- [Debug running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) and [Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)
+- [Liveness, readiness and startup probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)
 - [Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)
 - [Disruptions](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/)
-- [Topology spread](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)
-- [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
-- [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
+- [Topology spread constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)
+- [Using RBAC authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
+- [Network policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 - [Service accounts](https://kubernetes.io/docs/concepts/security/service-accounts/)
