@@ -1,0 +1,20 @@
+id: event-driven-architecture
+title: Event-Driven Architecture
+parent: software-architecture
+type: pattern
+available_levels:
+- 1
+- 2
+- 3
+prerequisites:
+- topic_id: architecture-design-principles
+  min_level: 1
+  for_level: 1
+relations:
+- type: related
+  topic_id: order-service-reference
+tags:
+- architecture
+- aws
+- events
+- messaging

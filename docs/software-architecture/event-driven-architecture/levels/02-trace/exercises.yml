@@ -1,0 +1,21 @@
+- id: event-driven-architecture-l2-failure-trace
+  topic_id: event-driven-architecture
+  level: 2
+  title: Trace four failures
+  competency: troubleshooting
+  minutes: 25
+  objective: Predict the result of failures and name the protection
+  setup: No installation. A hotel publishes `RoomBooked`. The cleaning service reads it from its own SQS queue and creates one cleaning job per booking.
+  instructions:
+  - 'Case A: the cleaning service is down for two hours. Describe what happens.'
+  - 'Case B: the same message arrives twice. Describe the result with and without protection.'
+  - 'Case C: the booking is saved, then the hotel service crashes before it publishes. Name the repair.'
+  - 'Case D: `BookingCancelled` arrives before `RoomBooked`. Name one protection.'
+  success_criteria:
+  - 'A: messages wait in the queue, nothing is lost within the retention period.'
+  - 'B: two jobs without protection, one job with a unique booking number.'
+  - 'C: transactional outbox.'
+  - 'D: version number or ordered delivery per booking.'
+  hints:
+  - For each case, ask where the message is right now.
+  solution_path: solutions/exercise.md
