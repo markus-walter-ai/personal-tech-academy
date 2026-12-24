@@ -2,7 +2,7 @@
 
 This page is the plan for the architecture principles curriculum. It lists which topics and levels exist, which are planned and what each one will teach. It is a planning page, not a lesson. Start learning with [Level 1](levels/01-understand/index.md).
 
-Status on 2026-12-12: only the overview topic's Level 1 exists. Every other row is **planned**.
+Status on 2026-12-12: only the overview topic's Level 1 exists. Every other row is **planned**. The separate topic event-driven architecture was added on 2026-12-24.
 
 ## Topic map
 
@@ -49,7 +49,8 @@ Essential items are taught in a lesson step with key idea, visual, example and c
 | The same principle in different contexts: backend and embedded | Essential | Level 3, plus optional unit |
 | Combining families, for example idempotency with an outbox | Essential | Level 3 |
 | Architecture decision record | Essential | Level 3 |
-| Architecture styles: modular monolith, microservices, event-driven | Deferred | later topic |
+| Architecture style: event-driven | Linked | [Event-driven architecture](../event-driven-architecture/index.md), Levels 1 to 3 |
+| Architecture styles: modular monolith, microservices | Deferred | later topic |
 
 ### Modularity
 

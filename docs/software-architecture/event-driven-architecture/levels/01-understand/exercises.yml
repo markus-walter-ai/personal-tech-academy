@@ -1,0 +1,21 @@
+- id: event-driven-architecture-l1-redesign
+  topic_id: event-driven-architecture
+  level: 1
+  title: Turn direct calls into events
+  competency: architecture
+  minutes: 20
+  objective: Separate commands, events and direct calls in one process
+  setup: No installation. A library system registers a new member. It then calls the card printer, the newsletter service and the statistics service directly. The member sees the new member number on the page.
+  instructions:
+  - Name the event that the registration should publish.
+  - Draw the bus, the receivers and their queues.
+  - Mark the part that stays a direct answer to the member.
+  - Name one disadvantage of your design.
+  success_criteria:
+  - The event name uses the past tense.
+  - Each of the three receivers has its own queue.
+  - The member number comes back directly.
+  - One real price is named, for example a delay or harder tracing.
+  hints:
+  - Which information does the member need before leaving the page?
+  solution_path: solutions/exercise.md

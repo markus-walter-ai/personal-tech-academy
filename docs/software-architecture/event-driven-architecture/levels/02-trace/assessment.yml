@@ -1,0 +1,29 @@
+- id: event-driven-architecture-l2-redelivery
+  topic_id: event-driven-architecture
+  level: 2
+  type: quiz
+  competency: troubleshooting
+  question: A worker creates an invoice and crashes before it deletes the SQS message. What happens, and what prevents a second invoice?
+  expected_concepts:
+  - concept: The message becomes visible again after the visibility timeout
+    points: 2
+  - concept: An idempotent worker with a unique order number ignores the duplicate
+    points: 2
+  follow_up_questions:
+  - event-driven-architecture-l2-outbox
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: event-driven-architecture-l2-outbox
+  topic_id: event-driven-architecture
+  level: 2
+  type: quiz
+  competency: architecture
+  question: Which failure does a transactional outbox repair, and which one does it not repair?
+  expected_concepts:
+  - concept: Repairs a crash between saving the order and publishing the event
+    points: 2
+  - concept: Does not prevent duplicates, so receivers must be idempotent
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

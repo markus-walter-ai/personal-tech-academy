@@ -1,0 +1,29 @@
+- id: event-driven-architecture-l1-command-event
+  topic_id: event-driven-architecture
+  level: 1
+  type: quiz
+  competency: theory
+  question: What is the difference between a command and an event? Give one example of each.
+  expected_concepts:
+  - concept: A command tells one known receiver what to do
+    points: 2
+  - concept: An event states a fact that already happened, and receivers decide how to react
+    points: 2
+  follow_up_questions:
+  - event-driven-architecture-l1-bus-queue
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md
+- id: event-driven-architecture-l1-bus-queue
+  topic_id: event-driven-architecture
+  level: 1
+  type: quiz
+  competency: architecture
+  question: Why does each receiver often get its own queue behind the event bus?
+  expected_concepts:
+  - concept: The bus distributes, the queue stores until the receiver has time
+    points: 2
+  - concept: A slow or failed receiver does not affect the others
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 2
+  solution_path: solutions/quiz.md

@@ -1,0 +1,31 @@
+- id: event-driven-architecture-l3-three-questions
+  topic_id: event-driven-architecture
+  level: 3
+  type: quiz
+  competency: architecture
+  question: Which three questions separate a direct call, a queue and an event bus?
+  expected_concepts:
+  - concept: Does the caller need the answer now?
+    points: 2
+  - concept: How many receivers react, and must work wait in a backlog?
+    points: 2
+  - concept: What must happen when a part fails?
+    points: 2
+  follow_up_questions:
+  - event-driven-architecture-l3-stream-or-queue
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: event-driven-architecture-l3-stream-or-queue
+  topic_id: event-driven-architecture
+  level: 3
+  type: quiz
+  competency: architecture
+  question: Three teams read machine sensor data and sometimes process last week again. Why is a stream better than a queue?
+  expected_concepts:
+  - concept: Reading from a stream does not delete records, so several readers can use them
+    points: 2
+  - concept: Records stay for the retention period and can be read again
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

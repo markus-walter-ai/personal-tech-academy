@@ -1,0 +1,18 @@
+- id: event-driven-architecture-l2-interview
+  topic_id: event-driven-architecture
+  level: 2
+  type: interview
+  competency: interview
+  question: Explain how you make sure that every saved order gets exactly one invoice in an event-driven system.
+  expected_concepts:
+  - concept: Outbox writes order and event in one transaction
+    points: 2
+  - concept: Queue keeps the message until the worker deletes it
+    points: 2
+  - concept: Idempotent worker with a unique key
+    points: 2
+  - concept: Dead-letter queue with an alarm for messages that keep failing
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 6
+  solution_path: solutions/interview.md

@@ -1,0 +1,22 @@
+- id: event-driven-architecture-l3-charging-decision
+  topic_id: event-driven-architecture
+  level: 3
+  title: Decide the architecture for a charging network
+  competency: architecture
+  minutes: 35
+  objective: Choose and justify a solution for each part of one system
+  setup: No installation. A company runs 5,000 charging stations. Drivers start charging with an app and wait for the release. Stations send power values every ten seconds. When charging ends, billing, the driver app and energy statistics must react. Different teams own these three.
+  instructions:
+  - Choose a solution for the release, the power values and the end of charging.
+  - For each part, name the deciding reason and one rejected option.
+  - Name the price of each choice.
+  - Write a short decision record for the end of charging, with a revisit signal.
+  success_criteria:
+  - 'Release: direct call, because the driver waits.'
+  - 'Power values: stream with the station as partition key.'
+  - 'End of charging: event bus with one queue per team.'
+  - The record names idempotent billing and a measurable or clear revisit signal.
+  hints:
+  - Treat the three parts as three separate decisions.
+  - What happens if billing receives the end of charging twice?
+  solution_path: solutions/exercise.md

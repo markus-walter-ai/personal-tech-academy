@@ -1,0 +1,18 @@
+- id: event-driven-architecture-l3-interview
+  topic_id: event-driven-architecture
+  level: 3
+  type: interview
+  competency: interview
+  question: How would you decide between a direct call, SQS, EventBridge, Kinesis and Step Functions?
+  expected_concepts:
+  - concept: 'Starts from the situation: answer now, number of receivers, data type, undo'
+    points: 2
+  - concept: Maps each service to the property that decides
+    points: 2
+  - concept: Combines services, for example EventBridge with one SQS queue per receiver
+    points: 2
+  - concept: Names prices and says when none of them is needed
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 7
+  solution_path: solutions/interview.md

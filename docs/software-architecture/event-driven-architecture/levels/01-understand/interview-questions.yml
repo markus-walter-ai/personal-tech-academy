@@ -1,0 +1,18 @@
+- id: event-driven-architecture-l1-interview
+  topic_id: event-driven-architecture
+  level: 1
+  type: interview
+  competency: interview
+  question: You could build the same function with direct calls. Why would you use events?
+  expected_concepts:
+  - concept: Same function, but the sender does not know its receivers
+    points: 2
+  - concept: New receivers and failed receivers do not affect the sender
+    points: 2
+  - concept: 'Price: harder tracing and eventual consistency'
+    points: 2
+  - concept: Not worth it for one team with a small system
+    points: 2
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

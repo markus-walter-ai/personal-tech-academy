@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/software-architecture/design-principles/coverage-plan.md": "6739f500b09590d09750ddf4fecb1416a875c3b0",
+    "docs/software-architecture/event-driven-architecture/index.md": "023c4d42cdc8062de575dfc969b3537bbf98dc44",
+    "docs/software-architecture/event-driven-architecture/levels/01-understand/assessment.yml": "ba7cfb2506653b3f64d044a11c0696fc4ffe50c1",
+    "docs/software-architecture/event-driven-architecture/levels/01-understand/exercises.yml": "2fd86d148fe0cfe093f609c7289de2922bcd9e02",
+    "docs/software-architecture/event-driven-architecture/levels/01-understand/index.md": "89baad70df78e023e1f8839b1328b53c0d70bdd4",
+    "docs/software-architecture/event-driven-architecture/levels/01-understand/interview-questions.yml": "7e7a59a8b9645388f53844a384ca852b19881068",
+    "docs/software-architecture/event-driven-architecture/levels/01-understand/solutions/exercise.md": "510d91935255b8b917b03a938e0f0f95559b6aa5",
+    "docs/software-architecture/event-driven-architecture/levels/01-understand/solutions/interview.md": "66dd5af124381f541ec92dd0e1c0acd0bb0da69b",
+    "docs/software-architecture/event-driven-architecture/levels/01-understand/solutions/quiz.md": "a13f70d15ebe8d525354f38c17c92831333f512e",
+    "docs/software-architecture/event-driven-architecture/levels/02-trace/assessment.yml": "a3bf52bc0d792b0e92bde97865741ad8d5936b8f",
+    "docs/software-architecture/event-driven-architecture/levels/02-trace/exercises.yml": "ccf412b819d4006a62e3303b9d24e5ca5422a2b4",
+    "docs/software-architecture/event-driven-architecture/levels/02-trace/index.md": "1f2e3a97ddd130731fa63afae50d470bbcf11a44",
+    "docs/software-architecture/event-driven-architecture/levels/02-trace/interview-questions.yml": "d9eca96f974cc51bad6425074398a379e5714440",
+    "docs/software-architecture/event-driven-architecture/levels/02-trace/solutions/exercise.md": "bbaf8d8d6afe10e0fedae7687e8e7ed406b93839",
+    "docs/software-architecture/event-driven-architecture/levels/02-trace/solutions/interview.md": "577584cf0d6802ad5716a61ee99b7e76fd9add4b",
+    "docs/software-architecture/event-driven-architecture/levels/02-trace/solutions/quiz.md": "19b608b5f86f0022a5aab6a72a23103aa7beaf8c",
+    "docs/software-architecture/event-driven-architecture/levels/03-decide/assessment.yml": "9eaf934e553610607ab4419ded7dd0d60d7d101d",
+    "docs/software-architecture/event-driven-architecture/levels/03-decide/exercises.yml": "49193875762235e73dd8138b3eb4598aec6c81be",
+    "docs/software-architecture/event-driven-architecture/levels/03-decide/index.md": "0856786aca3bf2807cdd3a9cd672e1e54e10c333",
+    "docs/software-architecture/event-driven-architecture/levels/03-decide/interview-questions.yml": "b03fde5d76cd36eaa24f84be288f8fe6a7aa9f1b",
+    "docs/software-architecture/event-driven-architecture/levels/03-decide/solutions/exercise.md": "1c28553938dbc1ac335d8648f22d7c9226ed0d03",
+    "docs/software-architecture/event-driven-architecture/levels/03-decide/solutions/interview.md": "d91ade607e8df5d79976bc2f78640bfba343024d",
+    "docs/software-architecture/event-driven-architecture/levels/03-decide/solutions/quiz.md": "25e85655b19fb8a2facaab318a8b6e1bc4ebc973",
+    "docs/software-architecture/event-driven-architecture/topic.yml": "988a418db5d4f6ad9a01cc04c389eb0612c30e24",
+    "docs/software-architecture/index.md": "fe8f76ee96e59a0da3295828d0a76ef698fb6b9a"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start: topic page and L1 open with What it is (services announce facts instead of giving orders) and Overview (direct call, queue, event). L3 opens with the decision, a two-question decision map and six numbered scenarios. Key ideas read in order tell the story: fact vs task, bus, queue per receiver, price, failures, choice."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "L1: OrderPlaced JSON, order 42. L2: event plus event pattern with three inputs and results, queue setting, idempotent worker with output, outbox SQL, version check with results. L3: each scenario has situation, diagram, option table, price and change trigger; example decision record."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "14 Mermaid diagrams, at most 7 nodes, each with a question caption. All 14 rendered with Mermaid in headless Chrome at 360 px card width and inspected; the four-team diagram was narrowed afterwards with line breaks."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits passes: L1 4 steps, 5 terms, 712 words; L2 5 steps, 5 terms, 808 words; L3 6 steps, 3 terms, 1056 words; 5, 6 and 7 final questions."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "All core sentences at most 20 words by script. Terms defined in the step that uses them. SQS, SNS, AWS and FIFO expanded at first use."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Checked 2026-12-24 against AWS documentation: SQS at-least-once, visibility timeout default 30 s, retention 4 to 14 days, maxReceiveCount; EventBridge at-least-once, classic bus without ordering, new custom event bus with ordered delivery per event group and recommended for new applications; Kinesis retention 24 h to 365 days, order per shard; outbox duplicates; saga orchestration and choreography limits. Arithmetic: 600-200 per minute for 10 minutes is 4,000 jobs and 20 minutes to drain; 0.999^4 is 99.6%; 10,000/5 s is 2,000 per second."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Exercises use new domains (library, hotel, charging network). L3 final questions add four new decisions: thumbnails, photo fan-out, address display, account opening."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "New topic event-driven-architecture under software-architecture, levels 1 to 3, prerequisite architecture-design-principles L1. New unique IDs, none changed. Domain page and coverage plan link it. AWS mapping of design principles is linked, not repeated."
+    }
+  },
+  "revisions": [
+    "Round 1: EventBridge statement corrected to distinguish the classic bus from the newer custom event bus; step minutes aligned with the total; SNS expanded.",
+    "Round 2: rendered review showed a too wide four-team diagram; labels were broken into two lines and checks rerun."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "AWS decision guides, EventBridge, SQS, Kinesis, S3 and prescriptive guidance pages read or found through search on 2026-12-24."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "The Python snippets were executed with SQLite and match the shown output; JSON blocks parse. SQL and AWS settings were not run."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Mermaid diagrams rendered in headless Chrome. The full Zensical site was not built locally because the package is not installed; CI builds it."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "54 unit tests, 4 widget tests, lesson limits, check_diagrams and knowledge_engine (33 topics) pass locally."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner test."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "Scenario numbers are examples; architecture choices are the author's reasoning, not measured results.",
+    "No AWS resources were deployed. Service prices are not compared.",
+    "No learning-plan tasks were added."
+  ]
+}
