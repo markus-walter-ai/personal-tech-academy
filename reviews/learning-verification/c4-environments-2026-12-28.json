@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 1,
+  "files": {
+    "docs/software-architecture/specs-for-agents/architecture-documentation/c4-deployment/index.md": "db9d2255cf530098c0398ef90bc5111fe6d820e9",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/c4-deployment/topic.yml": "613b9ee356f86875911d626089d28c6004172ef0",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/index.md": "2b194f26135c35ae6b6ac12b00022b988e0573fd",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/levels/01-understand/index.md": "f8732eeec3e872fffae11bd527179e0e511b148b"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "The page answers its reader question: a table of differences, one diagram for production, one for test, and E2E explained as a kind of test."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Complete E2E test in four steps, configuration for two environments, both deployment diagrams of the same shop."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Three diagrams inspected at 390 px. In two of them an arrow touches the cluster label; the label stays readable."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "New free-form topic, visible in the navigation. Topic page and lesson link to it and keep only a short summary."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Short sentences; Environment and End-to-end test are defined before use."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "One environment per diagram: c4model.com. Similar environments: 12factor.net. Few end-to-end tests: Practical Test Pyramid. Synchronous standby without read traffic: Amazon RDS documentation. Account isolation: AWS whitepaper."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Four questions, including green tests with missing mails and a mistake that needs two copies."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Same Order Service and Mail Service as in the lesson. AWS details moved from the lesson to this page."
+    }
+  },
+  "revisions": [
+    "Owner feedback: the former text explained only the number of copies."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "C4 page and AWS whitepaper read as pages; 12factor, test pyramid and RDS checked through search excerpts of the original pages."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "The E2E test and configuration are illustrations and were not run."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Chromium at 390 px."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "Unit tests, content rules, engine, build and site checks pass locally."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "The owner has not read the new page yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "The AWS setup was not deployed; the ECS, load balancer and Secrets Manager roles were not looked up again."
+  ]
+}

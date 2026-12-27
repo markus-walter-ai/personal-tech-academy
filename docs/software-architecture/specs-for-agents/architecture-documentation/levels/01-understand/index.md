@@ -201,9 +201,9 @@ The picture answers a question that level 2 cannot answer. One copy of the Order
 
 This diagram is not a fifth zoom level. C4 lists it as a supporting diagram. In arc42 it belongs to chapter 7.
 
-??? info "Optional: the same picture on AWS"
+!!! abstract "Deep dive: C4 Deployment"
 
-    The cluster can be Amazon ECS, the database server Amazon RDS and the load balancer an Application Load Balancer. AWS icons are allowed, but explain each one in a legend.
+    [Production, test and E2E](../../c4-deployment/index.md) shows a diagram for each environment, data and partners, end-to-end tests and an AWS example.
 
 ??? question "Quick check: The team adds a third copy of the Order Service in production. Which picture changes?"
 
