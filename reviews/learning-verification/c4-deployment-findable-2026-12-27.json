@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/software-architecture/specs-for-agents/architecture-documentation/index.md": "8175c812a4be0a5e56e302a9dc427fa0feb7a006",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/levels/01-understand/index.md": "c5d0368c8e04367ceddff24500a5decefa128020"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "The topic page itself now says what a deployment diagram adds to a container picture."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Two Order Service copies in a cluster and one database on its own server."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Diagram and table inspected at 390 px."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Short explanation on the topic page, full explanation in Step 4, linked in both table rows."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Step 4 now names the C4 deployment diagram in its heading. An ambiguous sentence was rewritten."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Same facts as Step 4, checked against c4model.com/diagrams/deployment."
+    },
+    "transfer": {
+      "status": "not_applicable",
+      "evidence": "The questions stay in the lesson."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Old anchor of Step 4 kept, so earlier links still work."
+    }
+  },
+  "revisions": [
+    "Owner could not find the explanation on the linked page: added it there and renamed the heading.",
+    "Rewrote an ambiguous sentence about failures."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "No new source; C4 page read on 2026-12-27."
+    },
+    "runtime": {
+      "status": "not_applicable",
+      "evidence": "Nothing to run."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Topic page inspected in Chromium at 390 px."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "Unit tests, content rules, engine, build and site checks pass locally."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "The owner reported the missing explanation; the new version is not yet read by him."
+    }
+  },
+  "limitations": [
+    "Self-review by the author."
+  ]
+}
