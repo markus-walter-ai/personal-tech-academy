@@ -1,0 +1,14 @@
+id: c4-deployment
+title: "C4 Deployment: Production, Test and E2E"
+parent: architecture-documentation
+type: practice
+available_levels: []
+reader_question: What runs where in test and production, and where do end-to-end tests run?
+prerequisites:
+- topic_id: architecture-documentation
+  min_level: 1
+relations: []
+tags:
+- architecture
+- documentation
+- testing

@@ -36,31 +36,20 @@ The [overview topic](../index.md) shows how this fits with specs, contracts and 
 | System context | Who uses the system, and which systems are its neighbors? |
 | Container | Which applications and data stores exist? |
 | Component | Which parts are inside one application? |
-| [Deployment](#c4-deployment-diagram-where-does-it-run) | On which servers or cloud services does it all run? |
+| [Deployment](c4-deployment/index.md) | On which servers or cloud services does it all run? |
 
 ## C4 deployment diagram: where does it run?
 
-A container picture says: "There is an Order Service and a database." A **deployment diagram** adds: "In production, two copies of the Order Service run in a cluster. The database runs once, on its own server."
+A container picture shows which applications exist. A **deployment diagram** shows where they run in one environment, such as test or production. Environments differ in more than the number of copies:
 
-```mermaid
-flowchart TD
-    subgraph C[Container cluster]
-        O1[Order Service<br/>copy 1]
-        O2[Order Service<br/>copy 2]
-    end
-    subgraph S[Database server]
-        D[(Order database)]
-    end
-    C -->|stores orders| S
-    class O1,O2,D service
-    classDef service fill:#eaf2ff,stroke:#2864b7,color:#172b46
-```
+| | Test | Production |
+|---|---|---|
+| Users | team and end-to-end tests | real customers |
+| Data | invented | real |
+| External partners | fake | real |
+| Copies | 1 per service | 2 or more per service |
 
-*What runs where in production?* The large boxes are the places. C4 calls them deployment nodes. The small boxes are the running applications and data stores.
-
-You use this picture to find weak points. If one copy of the Order Service fails, the other one continues. If the database fails, all orders stop. Draw one picture per environment, for example production and test.
-
-[Read the full explanation](levels/01-understand/index.md#step-4-what-does-a-c4-deployment-diagram-show) with the load balancer, a comparison of three environments and an AWS example.
+**[Read: C4 Deployment for production, test and E2E](c4-deployment/index.md)** with a diagram for each environment, the place of end-to-end tests and an AWS example.
 
 ## Quick reference: the twelve arc42 chapters
 
@@ -72,7 +61,7 @@ You use this picture to find weak points. If one copy of the Order Service fails
 | 4 Solution strategy | the main ideas | |
 | 5 Building block view | the parts | C4 container, component |
 | 6 Runtime view | important flows | sequence diagram |
-| 7 Deployment view | where it runs | [C4 deployment diagram](#c4-deployment-diagram-where-does-it-run) |
+| 7 Deployment view | where it runs | [C4 deployment diagram](c4-deployment/index.md) |
 | 8 Crosscutting concepts | rules for all parts | |
 | 9 Architectural decisions | why | [decision records](../decision-records/index.md) |
 | 10 Quality requirements | measurable targets | [specs](../spec-driven-development/index.md) |
