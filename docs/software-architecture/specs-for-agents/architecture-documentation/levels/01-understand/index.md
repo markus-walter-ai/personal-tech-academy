@@ -27,12 +27,13 @@ flowchart TD
 
 *What does each aid give you?* The outline orders the content. The zoom levels order the pictures. The tool stores pictures as text.
 
-**Your path through this lesson** (20 minutes, no installation needed)
+**Your path through this lesson** (25 minutes, no installation needed)
 
 1. How do you draw a system without chaos? (6 min)
 2. Which chapters does your document need? (5 min)
 3. How do you store diagrams as text? (5 min)
-4. How do you keep the document small and true? (4 min)
+4. Where does the system run? (5 min)
+5. How do you keep the document small and true? (4 min)
 
 You need nothing beyond general software development.
 
@@ -89,7 +90,7 @@ Start with five chapters. They answer the first questions of every new reader.
 
 *Where does a picture belong?* Context goes to chapter 3, containers to chapter 5.
 
-Add chapter 7 when the place where the system runs matters. Add chapter 11 when you know risks.
+Add chapter 7 when the place where the system runs matters. [Step 4](#step-4-where-does-the-system-run) shows its picture. Add chapter 11 when you know risks.
 
 ??? question "Quick check: Where do you describe the steps from order to mail?"
 
@@ -149,7 +150,64 @@ Rel(o, m, "orders.created")
 
     The reviewer sees exactly which line changed. A PNG shows only a new picture.
 
-## Step 4: How do you keep the document small and true?
+## Step 4: Where does the system run?
+
+!!! tip "Key idea"
+
+    A deployment diagram shows on which infrastructure your containers run, for one environment.
+
+The container picture shows which applications exist. It does not show how many copies run, or where. This matters when a server fails, when load grows, or when you plan costs.
+
+!!! note "Definition: C4 deployment diagram"
+
+    A C4 deployment diagram places the containers from level 2 on real infrastructure. It describes one environment, for example production.
+
+!!! note "Definition: Deployment node"
+
+    A deployment node is a place where a container runs. **Example:** a server, a cloud service or a cluster. Nodes can lie inside each other.
+
+```mermaid
+flowchart TD
+    L[Load balancer]
+    subgraph C[Container cluster]
+        O1[Order Service<br/>copy 1]
+        O2[Order Service<br/>copy 2]
+    end
+    subgraph S[Database server]
+        D[(Order database)]
+    end
+    L -->|HTTPS| O1
+    L -->|HTTPS| O2
+    C -->|stores orders| S
+    class L infra
+    class O1,O2,D service
+    classDef service fill:#eaf2ff,stroke:#2864b7,color:#172b46
+    classDef infra fill:#f1f5f9,stroke:#64748b,color:#172b46
+```
+
+*Where does each part run in production?* The large boxes are deployment nodes. The load balancer only supports the system, so C4 calls it an infrastructure node.
+
+The picture answers a question that level 2 cannot answer. One copy of the Order Service may fail. The database exists only once, so its failure stops all orders.
+
+| Environment | Order Service | Database |
+|---|---|---|
+| Production | 2 copies in a cluster | own server |
+| Test | 1 copy in a cluster | small shared server |
+| Laptop | 1 copy in Docker | in Docker |
+
+*Why one picture per environment?* The containers stay the same, but their number and place change.
+
+This diagram is not a fifth zoom level. C4 lists it as a supporting diagram. In arc42 it belongs to chapter 7.
+
+??? info "Optional: the same picture on AWS"
+
+    The cluster can be Amazon ECS, the database server Amazon RDS and the load balancer an Application Load Balancer. AWS icons are allowed, but explain each one in a legend.
+
+??? question "Quick check: The team adds a third copy of the Order Service in production. Which picture changes?"
+
+    Only the deployment diagram for production. The container picture stays the same, because no new application exists.
+
+## Step 5: How do you keep the document small and true?
 
 !!! tip "Key idea"
 
@@ -205,6 +263,7 @@ sequenceDiagram
 - place a box on the right C4 zoom level
 - choose the first five arc42 chapters
 - write a container picture as text
+- show where the containers run in one environment
 - decide what to leave out
 
 ## Check your understanding
@@ -233,6 +292,10 @@ sequenceDiagram
 
     The system context with users and neighbors. Then the containers: the app, the cloud service and its data store.
 
+??? question "7. The container picture shows one Order Service. The deployment diagram shows two. Is one of them wrong?"
+
+    No. The container picture shows that the application exists. The deployment diagram shows how many copies run in one environment.
+
 ## Next steps
 
 - Practice: [Exercise](exercises.yml) · [Quiz](assessment.yml) · [Interview](interview-questions.yml)
@@ -245,5 +308,6 @@ Checked 2026-12-27. The PlantUML example was not rendered.
 
 - [arc42 overview of the twelve sections](https://arc42.org/overview)
 - [C4 model: diagrams](https://c4model.com/diagrams) and [container](https://c4model.com/abstractions/container)
+- [C4 model: deployment diagram](https://c4model.com/diagrams/deployment)
 - [Mermaid: C4 diagrams](https://mermaid.js.org/syntax/c4.html)
 - [C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML)
