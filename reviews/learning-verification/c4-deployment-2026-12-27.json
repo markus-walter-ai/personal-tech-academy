@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/software-architecture/specs-for-agents/architecture-documentation/index.md": "9043b30c4918413c51a34e8961c9f895352ee27b",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/levels/01-understand/index.md": "3e9558ce1c3b7843f079cbb83cc18d386ceeabec"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "New Step 4 answers where the containers run and why level 2 cannot show it."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Production with two Order Service copies and one database, compared with test and laptop."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Deployment diagram rendered at 390 px. Round 1: arrows crossed the database label; one arrow between the nodes replaces them."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Existing level page, now 5 steps, about 1,000 core words. Topic page row 7 links to the new step."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Two definition boxes; lesson limits report no hint."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Checked against c4model.com/diagrams/deployment: one environment, nested deployment nodes, infrastructure nodes, supporting diagram, legend for icons."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Quick check with a third copy and question 7 on two pictures with different counts."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Same Order Service and order database as in the container picture; arc42 chapter 7 linked."
+    }
+  },
+  "revisions": [
+    "Replaced two arrows that crossed a label."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "C4 page read on 2026-12-27. The AWS service names in the optional box were not looked up again."
+    },
+    "runtime": {
+      "status": "not_applicable",
+      "evidence": "Nothing to run."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "New diagram inspected in Chromium at 390 px."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "Unit tests, content rules, engine, build and site checks pass locally."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has read it yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author."
+  ]
+}

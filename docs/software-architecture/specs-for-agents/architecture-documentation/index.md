@@ -25,7 +25,7 @@ flowchart TD
 
 | Level | Guiding question | Time |
 |---|---|---|
-| [1 Understand](levels/01-understand/index.md) | How do you describe a system with few pages and few pictures? | 20 min |
+| [1 Understand](levels/01-understand/index.md) | How do you describe a system with few pages and few pictures? | 25 min |
 
 The [overview topic](../index.md) shows how this fits with specs, contracts and decisions.
 
@@ -39,7 +39,7 @@ The [overview topic](../index.md) shows how this fits with specs, contracts and 
 | 4 Solution strategy | the main ideas | |
 | 5 Building block view | the parts | C4 container, component |
 | 6 Runtime view | important flows | sequence diagram |
-| 7 Deployment view | where it runs | C4 deployment |
+| 7 Deployment view | where it runs | [C4 deployment diagram](levels/01-understand/index.md#step-4-where-does-the-system-run) |
 | 8 Crosscutting concepts | rules for all parts | |
 | 9 Architectural decisions | why | [decision records](../decision-records/index.md) |
 | 10 Quality requirements | measurable targets | [specs](../spec-driven-development/index.md) |
