@@ -1,4 +1,5 @@
 <!--
+Optional format for large topics. CONTENT_RULES.md has priority; the limits below are recommendations.
 Level page template (LEARNING_DESIGN.md v3). Replace every {{...}}. Delete these comments.
 Limits: Level 1 at most 1,500 words of prose; at most 2 new terms per step; sentences at most 20 words;
 one warning box per step at most; diagrams at most 7 nodes. Level 4 (Build): rename "What it is" to "What you will build"

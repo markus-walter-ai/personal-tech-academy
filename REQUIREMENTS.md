@@ -1,4 +1,7 @@
 # Anforderungen
+
+> [CONTENT_RULES.md](CONTENT_RULES.md) hat Vorrang für alle Inhalte (Entscheidung des Owners, 2026-12-27). Plattform-Anforderungen (KNO, RES, PLN, ASM, OPS) gelten weiter. Ausnahmen: Lerntiefen (KNO-03), Templates je Stufe (KNO-07) sowie Übungen und Fragen je Stufe (ASM-01, ASM-02) sind ein Angebot. Alle DID-Anforderungen sind Empfehlungen; ihre IDs bleiben für ältere Reviews erhalten.
+
 Entwurf zur Freigabe. IDs bleiben stabil. Alle Kriterien beschreiben Sollzustände, keine Testergebnisse.
 
 | ID | Anforderung | Akzeptanzkriterium |

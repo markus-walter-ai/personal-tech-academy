@@ -84,7 +84,7 @@ class KnowledgeEngineTest(unittest.TestCase):
         self.assertIn("Original content.", alpha)
         self.assertIn("Backlinks", alpha)
         self.assertIn("[BETA](../beta/index.md)", alpha)
-        self.assertIn("Level 3 – Decide – planned", alpha)
+        self.assertNotIn("planned", alpha)
         beta = (stage / "beta/index.md").read_text(encoding="utf-8")
         self.assertIn("../elsewhere/levels/02-trace/index.md", beta)
         level = (stage / "elsewhere/levels/02-trace/index.md").read_text(encoding="utf-8")
@@ -231,10 +231,62 @@ class KnowledgeEngineTest(unittest.TestCase):
         self.assertIn("## Widget", glossary)
         self.assertIn("A widget is a small part.", glossary)
 
-    def test_missing_level_asset(self):
-        folder = self.topic("one", levels=(1,))
-        (folder / "levels/01-understand/exercises.yml").unlink()
+    def test_level_records_are_optional_but_not_empty(self):
+        folder = self.topic("one", levels=(1,)) / "levels/01-understand"
+        for name in ("exercises.yml", "assessment.yml", "interview-questions.yml"):
+            (folder / name).unlink()
+        stage = generate(self.root, self.scan())
+        bank = (stage / "one/questions.md").read_text(encoding="utf-8")
+        self.assertIn("Is this a test?", bank)
+        self.assertNotIn("### Exercise:", bank)
+        (folder / "exercises.yml").write_text("", encoding="utf-8")
         with self.assertRaisesRegex(KnowledgeError, "Missing or empty file"):
+            self.scan()
+
+    def free(self, tid, text, **kwargs):
+        folder = self.topic(tid, **kwargs)
+        path = folder / "topic.yml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data["reader_question"] = "How does it work?"
+        path.write_text(yaml.safe_dump(data), encoding="utf-8")
+        (folder / "index.md").write_text(text, encoding="utf-8")
+        return folder
+
+    def test_free_form_topic_with_extra_page(self):
+        folder = self.free("free", '# Free\n\n!!! note "Definition: Gadget"\n\n    A gadget is small.\n\n'
+                           '??? question "Why?"\n\n    Because.\n')
+        (folder / "details.md").write_text('# More details\n\n??? question "How?"\n\n    Like this.\n',
+                                           encoding="utf-8")
+        self.topic("two", levels=(1,), prerequisites=[{"topic_id": "free"}])
+        k = self.scan()
+        self.assertIn((("free", 0), ("two", 1)), list(k.learning.edges))
+        stage = generate(self.root, k)
+        page = (stage / "free/index.md").read_text(encoding="utf-8")
+        self.assertNotIn("Learning levels", page)
+        self.assertIn("[All questions of this topic](questions.md)", page)
+        bank = (stage / "free/questions.md").read_text(encoding="utf-8")
+        self.assertIn('"Why?"', bank)
+        self.assertIn('"How?"', bank)
+        self.assertIn("## Gadget", (stage / "_academy/glossary.md").read_text(encoding="utf-8"))
+        nav = tomllib.loads((self.root / "zensical.generated.toml").read_text(encoding="utf-8"))["project"]["nav"]
+        self.assertIn({"More details": "free/details.md"}, nav[1]["FREE"])
+        self.assertIn("[FREE](../free/index.md)", (stage / "two/index.md").read_text(encoding="utf-8"))
+        order = (stage / "_academy/dependencies.md").read_text(encoding="utf-8")
+        self.assertNotIn("missing content", order)
+
+    def test_free_form_page_without_questions_and_prerequisite_cycle(self):
+        self.free("free", "# Free\n\nText.\n")
+        stage = generate(self.root, self.scan())
+        self.assertFalse((stage / "free/questions.md").exists())
+        self.free("free", "# Free\n", prerequisites=[{"topic_id": "other"}])
+        self.free("other", "# Other\n", prerequisites=[{"topic_id": "free"}])
+        with self.assertRaisesRegex(KnowledgeError, "Cyclic learning"):
+            self.scan()
+
+    def test_prerequisite_level_must_match_the_format(self):
+        self.free("free", "# Free\n")
+        self.topic("two", levels=(1,), prerequisites=[{"topic_id": "free", "min_level": 1}])
+        with self.assertRaisesRegex(KnowledgeError, "omit min_level"):
             self.scan()
 
     def test_unknown_follow_up(self):

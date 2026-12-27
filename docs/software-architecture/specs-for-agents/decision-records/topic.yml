@@ -2,8 +2,8 @@ id: decision-records
 title: Architecture Decision Records
 parent: specs-for-agents
 type: practice
-available_levels:
-- 1
+available_levels: []
+reader_question: How do I record a technical decision so that it still helps in two years?
 prerequisites: []
 relations:
 - type: related

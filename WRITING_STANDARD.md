@@ -1,5 +1,7 @@
 # Academy writing standard
 
+> [CONTENT_RULES.md](CONTENT_RULES.md) has priority. This guide is a recommendation. The language of new content is English.
+
 Default language: English. Use the same language for lessons, diagrams, exercises, questions, solutions, glossary entries and new agent-generated learning tasks. Existing German material can remain during migration. Do not mark it as migrated until it is reviewed.
 
 ## Simplified Technical English (STE) inspired style

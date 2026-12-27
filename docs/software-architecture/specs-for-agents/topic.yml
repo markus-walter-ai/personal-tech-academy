@@ -16,7 +16,6 @@ prerequisites:
   min_level: 1
   for_level: 3
 - topic_id: decision-records
-  min_level: 1
   for_level: 3
 relations:
 - type: related

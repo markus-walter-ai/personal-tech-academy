@@ -1,6 +1,7 @@
 # Personal Tech Academy
 AI-assisted technical knowledge base and adaptive learning platform.
 
+- [Content rules: Must, Should, Free](CONTENT_RULES.md)
 - [Requirements](REQUIREMENTS.md)
 - [Architecture](ARCHITECTURE.md)
 - [Learning Design](LEARNING_DESIGN.md)

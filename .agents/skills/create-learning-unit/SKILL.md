@@ -3,6 +3,8 @@ name: create-learning-unit
 description: create learning unit for Personal Tech Academy.
 ---
 # create-learning-unit
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md and LEARNING_DESIGN.md first.
 1. Use templates/unit/index.md and LEARNING_DESIGN.md; stable unit filename and ID.
 2. Link prior unit, course index and next unit; include objective, time, problem, explanation, example, FAQ, check and answer.

@@ -1,4 +1,6 @@
-# Learning Design v3
+# Learning Design v3: the level format
+
+> [CONTENT_RULES.md](CONTENT_RULES.md) has priority. This guide describes one optional format for large topics. Its recipe, limits and blocking findings are recommendations for work requested in a chat. The automated pilot still enforces them.
 
 **v3 replaces all v2.x text.** It keeps what worked (orientation first, levels, reference system, generic before AWS, pre-commit review) and adds one fixed lesson recipe with hard limits. The DID IDs in REQUIREMENTS.md stay valid. If an older skill, template or note conflicts with this file, this file wins.
 
@@ -140,7 +142,7 @@ Pick the type by the question the diagram answers:
 
 | Question | Diagram type | Mermaid |
 |---|---|---|
-| What are the parts? | map | `flowchart TD` (or `LR` with at most 4 nodes) |
+| What are the parts? | map | `flowchart TD` (or `LR` with at most 3 nodes) |
 | Who sends what, in which order? | sequence | `sequenceDiagram` |
 | What changes with the new idea? | before/after | two small flowcharts, or one curated SVG |
 | Which option fits? | decision tree | `flowchart TD` with `{question}` nodes |
@@ -153,7 +155,7 @@ Pick the type by the question the diagram answers:
 1. **One question per diagram.** Write it as the italic caption directly under the diagram, then explain it in one or two sentences.
 2. **Fixed roles and colors.** Use the class names from `templates/diagrams/mermaid-classes.md` in flowcharts: `caller` (orange), `service` (blue), `authority` (purple), `infra` (grey), `fail` (red), `ok` (green). Never use color as the only signal; the label says it too.
 3. **Fixed names.** The same actor has the same name in every diagram and in the text of all levels.
-4. **Phone first.** A left-to-right flowchart has at most 4 nodes; otherwise use top-down. Any flowchart has at most 7 nodes. A sequence has at most 4 participants and 8 messages, numbered in the label when order matters. Tables have at most 4 columns.
+4. **Phone first.** A left-to-right flowchart has at most 3 nodes; otherwise use top-down. Any flowchart has at most 7 nodes. A sequence has at most 3 participants and 8 messages, numbered in the label when order matters. Tables have at most 4 columns.
 5. **Show failure.** Mark failure paths: `alt` blocks in sequences, the `fail` class in flowcharts.
 6. **Grow, do not restart.** When steps build on each other, reuse the previous diagram and add the new part, marked with a class or the label "new".
 7. **Short labels.** At most 4 words per node; no sentences inside boxes.

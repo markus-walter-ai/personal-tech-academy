@@ -65,8 +65,7 @@
           }
         },
         "required": [
-          "topic_id",
-          "min_level"
+          "topic_id"
         ]
       }
     },
@@ -103,6 +102,11 @@
         "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
       },
       "uniqueItems": true
+    },
+    "reader_question": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The question this topic answers. Required for a free-form topic (no levels) that teaches; navigation nodes omit it."
     },
     "level_model": {
       "type": "string",

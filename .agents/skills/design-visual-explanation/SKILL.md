@@ -3,6 +3,8 @@ name: design-visual-explanation
 description: design visual explanation for Personal Tech Academy.
 ---
 # design-visual-explanation
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md and LEARNING_DESIGN.md first.
 1. Show only already introduced components, add one layer at a time.
 2. Choose Mermaid or curated SVG using DID-27; label arrows, distinguish control/data paths, explain boundaries and direction in prose.

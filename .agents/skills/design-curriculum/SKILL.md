@@ -3,6 +3,8 @@ name: design-curriculum
 description: design curriculum for Personal Tech Academy.
 ---
 # design-curriculum
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md and LEARNING_DESIGN.md first.
 1. Define target learner and observable outcomes for each level.
 2. Map concepts and prerequisite order; split into 10–30 minute units, one main question each.

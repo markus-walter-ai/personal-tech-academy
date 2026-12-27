@@ -36,7 +36,7 @@ flowchart TD
 | Step | Read | You can afterwards ... |
 |---|---|---|
 | 1 | [Level 1 Understand](levels/01-understand/index.md) (20 min) | explain which knowledge an agent needs and how it finds it |
-| 2 | The four subtopics, Level 1 (20 min each) | read and write a small example of each format |
+| 2 | The four subtopics above (10 to 20 min each) | read and write a small example of each format |
 | 3 | [Level 3 Decide](levels/03-decide/index.md) (35 min) | choose a repository structure and tools for your team |
 
 What the model sees in one request is a different question. [Context engineering](../../ai-engineering/context-engineering/index.md) explains it.

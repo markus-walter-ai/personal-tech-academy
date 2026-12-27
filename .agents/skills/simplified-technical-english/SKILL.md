@@ -4,6 +4,8 @@ description: Write and review English learning content in the Academy's ASD-STE1
 ---
 # Simple technical English
 
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
+
 Read WRITING_STANDARD.md before writing or editing learning material. English is the default.
 - Prefer active voice, familiar precise words and one idea per sentence.
 - Target 20 words for instructions and 25 for descriptions.
