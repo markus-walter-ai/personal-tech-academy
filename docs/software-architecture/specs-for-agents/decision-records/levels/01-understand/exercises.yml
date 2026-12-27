@@ -1,0 +1,21 @@
+- id: decision-records-l1-exercise
+  topic_id: decision-records
+  level: 1
+  title: Write and replace a decision record
+  competency: theory
+  minutes: 15
+  objective: Write a complete record and supersede it correctly
+  setup: No installation. Use a text editor and the fictional online shop.
+  instructions:
+  - 'Write a record for this decision: the shop stores orders in PostgreSQL and not in files.'
+  - Name two options and at least one disadvantage of your choice.
+  - Two years later the shop moves to a managed database service. Write the first lines of the new record.
+  - Change the status of the old record.
+  success_criteria:
+  - The context names facts, not opinions.
+  - The consequences contain a disadvantage.
+  - The new record names the old one, and the old one names the new one.
+  - The text of the old decision is unchanged.
+  hints:
+  - Which fact forced the decision?
+  solution_path: solutions/exercise.md

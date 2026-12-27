@@ -1,0 +1,20 @@
+- id: spec-driven-development-l1-exercise
+  topic_id: spec-driven-development
+  level: 1
+  title: Turn a wish into testable requirements
+  competency: theory
+  minutes: 15
+  objective: Write functional and non-functional requirements that can be tested
+  setup: No installation. Use a text editor and the fictional online shop.
+  instructions:
+  - Start with the wish "Customers should be able to change their address."
+  - List three open questions that a builder would have to guess.
+  - Write two functional requirements with When or If.
+  - Write one quality target with number, condition and measurement.
+  success_criteria:
+  - Each requirement names a trigger or a condition, the system and a result.
+  - One requirement covers an unwanted case.
+  - The quality target can fail a test.
+  hints:
+  - What happens if the order is already shipped?
+  solution_path: solutions/exercise.md

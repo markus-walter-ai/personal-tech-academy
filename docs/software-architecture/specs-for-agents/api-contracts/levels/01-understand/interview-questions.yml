@@ -1,0 +1,18 @@
+- id: api-contracts-l1-interview
+  topic_id: api-contracts
+  level: 1
+  type: interview
+  competency: theory
+  question: What is an API contract, and how does it help independent teams?
+  expected_concepts:
+  - concept: Machine-readable agreement
+    points: 1
+  - concept: Checks, documentation and mock servers
+    points: 1
+  - concept: Parallel work
+    points: 1
+  - concept: Breaking and safe changes
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

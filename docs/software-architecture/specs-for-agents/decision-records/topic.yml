@@ -1,0 +1,13 @@
+id: decision-records
+title: Architecture Decision Records
+parent: specs-for-agents
+type: practice
+available_levels:
+- 1
+prerequisites: []
+relations:
+- type: related
+  topic_id: architecture-documentation
+tags:
+- architecture
+- documentation

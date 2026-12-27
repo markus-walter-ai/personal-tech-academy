@@ -1,0 +1,22 @@
+- id: specs-for-agents-l3-exercise
+  topic_id: specs-for-agents
+  level: 3
+  title: Write a decision record for your repository structure
+  competency: architecture
+  minutes: 25
+  objective: Choose a structure for shared and local knowledge and justify it
+  setup: 'No installation. Scenario: three teams own five existing repositories. Releases are separate. Product
+    rules are copied into each repository and already differ. One repository has restricted access.'
+  instructions:
+  - Answer the five questions of this level for the scenario.
+  - Draw the folders for the shared part and for one component.
+  - Write a decision record with context, options, decision and consequences.
+  - Name one automatic check for the pipeline.
+  success_criteria:
+  - The structure respects separate releases and restricted access.
+  - Product rules have one home and are linked by ID.
+  - The record names at least one disadvantage.
+  - The check can fail without a person noticing first.
+  hints:
+  - Which of the facts forbids a single repository?
+  solution_path: solutions/exercise.md

@@ -1,0 +1,18 @@
+- id: architecture-documentation-l1-interview
+  topic_id: architecture-documentation
+  level: 1
+  type: interview
+  competency: theory
+  question: How do you document the architecture of a system with little effort?
+  expected_concepts:
+  - concept: arc42 as an adaptable outline
+    points: 1
+  - concept: C4 levels 1 and 2
+    points: 1
+  - concept: Diagrams as text in the repository
+    points: 1
+  - concept: Document slow facts only
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

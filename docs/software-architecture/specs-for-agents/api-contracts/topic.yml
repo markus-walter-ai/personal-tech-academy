@@ -1,0 +1,13 @@
+id: api-contracts
+title: 'API Contracts: OpenAPI and AsyncAPI'
+parent: specs-for-agents
+type: standard
+available_levels:
+- 1
+prerequisites: []
+relations:
+- type: related
+  topic_id: event-driven-architecture
+tags:
+- api
+- integration

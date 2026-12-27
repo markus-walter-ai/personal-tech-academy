@@ -1,0 +1,32 @@
+- id: specs-for-agents-l1-kinds
+  topic_id: specs-for-agents
+  level: 1
+  type: quiz
+  competency: theory
+  question: Name the four kinds of knowledge and the question each one answers.
+  expected_concepts:
+  - concept: 'Specification: what to build'
+    points: 1
+  - concept: 'Contract: how parts talk'
+    points: 1
+  - concept: 'Architecture document: how it is built'
+    points: 1
+  - concept: 'Decision record: why'
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: specs-for-agents-l1-entry-file
+  topic_id: specs-for-agents
+  level: 1
+  type: quiz
+  competency: theory
+  question: Why should AGENTS.md link to requirements instead of copying them?
+  expected_concepts:
+  - concept: The agent reads it in every task, so it must be short
+    points: 1
+  - concept: Copies become outdated
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

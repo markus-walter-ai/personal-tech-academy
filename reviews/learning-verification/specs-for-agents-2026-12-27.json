@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/index.md": "2c334dce8449628df870365ad941c7d17e12df4d",
+    "docs/software-architecture/index.md": "597c7fba94181bda200f87094004156bb881a935",
+    "docs/software-architecture/specs-for-agents/api-contracts/index.md": "cd733eebf6c901c180c63989d0b2dfcf641ca08d",
+    "docs/software-architecture/specs-for-agents/api-contracts/levels/01-understand/assessment.yml": "2bb2fe14530dc2325f95981c0d389a0c3ca3ae5a",
+    "docs/software-architecture/specs-for-agents/api-contracts/levels/01-understand/exercises.yml": "daaaeaef105efd34c3b2af142ac26c4cad1cd1f9",
+    "docs/software-architecture/specs-for-agents/api-contracts/levels/01-understand/index.md": "c33e0b7b4bacf83761954f2ce0f2f68398cfcae2",
+    "docs/software-architecture/specs-for-agents/api-contracts/levels/01-understand/interview-questions.yml": "c14d5fe18ff5fde6166177c0098e19ef26748677",
+    "docs/software-architecture/specs-for-agents/api-contracts/levels/01-understand/solutions/exercise.md": "009a69d08e572f56c25d46a6b8f72f8f1589cc68",
+    "docs/software-architecture/specs-for-agents/api-contracts/levels/01-understand/solutions/interview.md": "658dbc9561b3f724871ac266ce4bf66bc82ec7a5",
+    "docs/software-architecture/specs-for-agents/api-contracts/levels/01-understand/solutions/quiz.md": "02655691b9d4c8ccf1abcec8e4e513a3af35e440",
+    "docs/software-architecture/specs-for-agents/api-contracts/topic.yml": "8d445653df0a4ba3b18efe36c49fd0a913f34b25",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/index.md": "408979646e63ff04dbd8a1d765236348640b28ca",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/levels/01-understand/assessment.yml": "c6da91a478192a4394d5854660205222face94b9",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/levels/01-understand/exercises.yml": "3b72121034b949705e503aca33e164d26dcbb2f3",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/levels/01-understand/index.md": "5e156beaab2e38bf4ce784608c38902cc0bd913a",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/levels/01-understand/interview-questions.yml": "b878cd3aaa3e0f2f80a96ee7ea6cba8d8f4e7109",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/levels/01-understand/solutions/exercise.md": "b25d86f5942a4913d0ae2e6cd04ef693db657eab",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/levels/01-understand/solutions/interview.md": "3b3bb6304ad5a2e7cdf866d1d2bf6c41bd840011",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/levels/01-understand/solutions/quiz.md": "129aa44922427b1162b5cab3a616d47787db9258",
+    "docs/software-architecture/specs-for-agents/architecture-documentation/topic.yml": "4921d40cb2c164278dd5cd2522ea1c2502da9b3a",
+    "docs/software-architecture/specs-for-agents/decision-records/index.md": "1cf435c1d7c46a36f4cacd943c8af864640269de",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/assessment.yml": "1b092a078f1cfb902cc6b18311f15a9a0839bb3e",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/exercises.yml": "c818db55972ed3b649de5252baea3aa3c20551e2",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/index.md": "61cd87f9797df86f9a7061cd836c3e7eba55ab32",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/interview-questions.yml": "3a5356070d9a05c1fecf99f90b3a95af7ba95f79",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/solutions/exercise.md": "412bfdbd707b53219f0fe62fe10a9e0db1c89060",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/solutions/interview.md": "f582ceb88959ed41799b43f7f4148134ab8d8a2a",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/solutions/quiz.md": "31342dd5d2afdde07271d9a19254d26bba26a658",
+    "docs/software-architecture/specs-for-agents/decision-records/topic.yml": "4959f717996bb5029c257a742f311ebadccdae1a",
+    "docs/software-architecture/specs-for-agents/index.md": "0bfa287388984c242c91af2560b2d8f4a2088adf",
+    "docs/software-architecture/specs-for-agents/levels/01-understand/assessment.yml": "e06dec2c96feb0128bdf179f3fb1a6f38a30b7d9",
+    "docs/software-architecture/specs-for-agents/levels/01-understand/exercises.yml": "947dccc817b38e0a0f346352d3f4a39141b92fff",
+    "docs/software-architecture/specs-for-agents/levels/01-understand/index.md": "a04f05fd76248440c0b30d433cbb5b6daaeafa95",
+    "docs/software-architecture/specs-for-agents/levels/01-understand/interview-questions.yml": "2b4688114d902cc6e5798816e0fcebf132cd83f7",
+    "docs/software-architecture/specs-for-agents/levels/01-understand/solutions/exercise.md": "73e4cb28b6ca09c19dff31c217310e2c3d610161",
+    "docs/software-architecture/specs-for-agents/levels/01-understand/solutions/interview.md": "84bbbc66a94f3260881e6358519efff27b9e9386",
+    "docs/software-architecture/specs-for-agents/levels/01-understand/solutions/quiz.md": "bc66802b9f98942cc8723703e99c95293247452f",
+    "docs/software-architecture/specs-for-agents/levels/03-decide/assessment.yml": "62597080f1ae2bdb56d561828c10d2bea3ef1eb5",
+    "docs/software-architecture/specs-for-agents/levels/03-decide/exercises.yml": "335ee75ad61bfab88224d1daf974565f6b79aaa1",
+    "docs/software-architecture/specs-for-agents/levels/03-decide/index.md": "dd0308908d919dc520bfe1ed88c0cff01398fce2",
+    "docs/software-architecture/specs-for-agents/levels/03-decide/interview-questions.yml": "ba7eae8b5a4190f12d96b530ea476a433097bc83",
+    "docs/software-architecture/specs-for-agents/levels/03-decide/solutions/exercise.md": "cc1da4c5cd397f32cc3c07eb907fcd1389d942f7",
+    "docs/software-architecture/specs-for-agents/levels/03-decide/solutions/interview.md": "32b81c6b4bd4190bf40d08e5ec21264f38cc3643",
+    "docs/software-architecture/specs-for-agents/levels/03-decide/solutions/quiz.md": "51ee31921683d03acdeef957220ad5598ad8920f",
+    "docs/software-architecture/specs-for-agents/spec-driven-development/index.md": "f2230f41a8f2978efa7248769c8be516382517fc",
+    "docs/software-architecture/specs-for-agents/spec-driven-development/levels/01-understand/assessment.yml": "95a4bded7cb46bd53f0e7468c375cc66802db0bd",
+    "docs/software-architecture/specs-for-agents/spec-driven-development/levels/01-understand/exercises.yml": "b008b29dce68c4c21401f4af0c271990fa162913",
+    "docs/software-architecture/specs-for-agents/spec-driven-development/levels/01-understand/index.md": "b85b6abf6069216fb972b48c256bf4a80463c976",
+    "docs/software-architecture/specs-for-agents/spec-driven-development/levels/01-understand/interview-questions.yml": "66aa8755d782a73a3a27daad99b5c556d536a827",
+    "docs/software-architecture/specs-for-agents/spec-driven-development/levels/01-understand/solutions/exercise.md": "7c721d5d79a1c8afb494bd85655c9b809aea3eb2",
+    "docs/software-architecture/specs-for-agents/spec-driven-development/levels/01-understand/solutions/interview.md": "89ecf1e6ba1a911946898c2d1f19503d2946ec5d",
+    "docs/software-architecture/specs-for-agents/spec-driven-development/levels/01-understand/solutions/quiz.md": "ca3d6e276e402c834d4387df727cb6ef5d35025d",
+    "docs/software-architecture/specs-for-agents/spec-driven-development/topic.yml": "0bebddb40afb7d2eca2bac312e37c581c9aa0c5b",
+    "docs/software-architecture/specs-for-agents/topic.yml": "5bdf80ed4325e9f5c105b293762747fd4e4e5b97"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Cold start: every topic and Level 1 page opens with What it is, a key idea and an Overview map with numbered path; Level 3 opens with What you will decide and a five-question map. Teach-back of the overview: code shows behavior, not targets or reasons; four kinds of knowledge; AGENTS.md is an index; IDs link product and component."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "specs-for-agents L1: MAX_ITEMS without reason, AGENTS.md, PROD-042 to ORD-007. L3: folder layout, executed ID check with output, ADR 0012. SDD: ORD-011/012, NFR-012, LIM-003. Contracts: OpenAPI and AsyncAPI files, executed validation of one valid and one invalid order. Architecture: Mermaid source with its picture, folder of a small arc42 document. Decision records: 0007 and its replacement 0015."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "All diagrams rendered with Mermaid 12 at 390 and 1100 px without errors. Round 1 found left-to-right flows with 4 nodes and sequences with 4 participants too small at 390 px. They were changed to top-down flows and at most 3 participants."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "check_lesson_limits passes: 3 to 5 steps, 522 to 756 core words, 1 to 5 terms, 6 final questions per page. Essentials per page are its steps. Recognition only: Kiro, Backstage, arc42 chapters outside the starting five. Deferred: Level 2 and above of the four subtopics."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "English, sentences at most 20 words (checker), terms defined in boxes before use. One sentence with 22 words was split in round 1."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Checked against c4model.com, arc42.org, OpenAPI Initiative, asyncapi.com, adr.github.io, MADR 4.0.0, Nygard 2011, EARS, agents.md, OpenSpec, Spec Kit, Kiro and AWS API Gateway documentation. AWS note: HTTP APIs take OpenAPI 3.0 and ignore request validation."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Each page has a transfer and a spot-the-mistake question that can be answered from the page. Exercises use changed scenarios: refunds, address change, fractional quantity, restricted repository."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Same Order Service and Mail Service in all pages. Overview Level 3 lists the four subtopics at Level 1 as prerequisites, because no Level 2 exists; LEARNING_DESIGN.md section 7 expects Level 2. DID-26: AWS example only for API contracts; the documentation formats have no meaningful AWS mapping. Existing content only gained two links."
+    }
+  },
+  "revisions": [
+    "Split a long sentence.",
+    "Changed diagrams for phone readability.",
+    "AsyncAPI version raised from 3.0.0 to 3.1.0 after parser advice.",
+    "Headings inside a Markdown example changed to level 3, because the limits checker reads headings inside code blocks."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Primary pages read on 2026-12-27, some as stored copies. The C4-PlantUML repository link was not opened."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "Both Python examples executed with the shown output. OpenAPI file validated with openapi-spec-validator, AsyncAPI file with @asyncapi/parser."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Chromium at 390 and 1100 px, screenshots at 390 px inspected. Long code lines scroll sideways. PlantUML not rendered. No tablet, dark mode or keyboard review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "Unit tests (54), widget tests (4), lesson limits, knowledge engine, diagram check, site build and site check pass locally."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has read the lessons yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author, no independent reviewer.",
+    "PlantUML example not rendered.",
+    "Tool comparison is a judgment, not a measurement."
+  ]
+}
