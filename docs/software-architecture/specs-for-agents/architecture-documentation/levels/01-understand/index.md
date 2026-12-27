@@ -32,7 +32,7 @@ flowchart TD
 1. How do you draw a system without chaos? (6 min)
 2. Which chapters does your document need? (5 min)
 3. How do you store diagrams as text? (5 min)
-4. Where does the system run? (5 min)
+4. What does a C4 deployment diagram show? (5 min)
 5. How do you keep the document small and true? (4 min)
 
 You need nothing beyond general software development.
@@ -90,7 +90,7 @@ Start with five chapters. They answer the first questions of every new reader.
 
 *Where does a picture belong?* Context goes to chapter 3, containers to chapter 5.
 
-Add chapter 7 when the place where the system runs matters. [Step 4](#step-4-where-does-the-system-run) shows its picture. Add chapter 11 when you know risks.
+Add chapter 7 when the place where the system runs matters. [Step 4](#step-4-what-does-a-c4-deployment-diagram-show) shows its picture. Add chapter 11 when you know risks.
 
 ??? question "Quick check: Where do you describe the steps from order to mail?"
 
@@ -150,7 +150,9 @@ Rel(o, m, "orders.created")
 
     The reviewer sees exactly which line changed. A PNG shows only a new picture.
 
-## Step 4: Where does the system run?
+<a id="step-4-where-does-the-system-run"></a>
+
+## Step 4: What does a C4 deployment diagram show?
 
 !!! tip "Key idea"
 

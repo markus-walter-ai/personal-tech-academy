@@ -29,6 +29,39 @@ flowchart TD
 
 The [overview topic](../index.md) shows how this fits with specs, contracts and decisions.
 
+## C4 pictures at a glance
+
+| Picture | Question |
+|---|---|
+| System context | Who uses the system, and which systems are its neighbors? |
+| Container | Which applications and data stores exist? |
+| Component | Which parts are inside one application? |
+| [Deployment](#c4-deployment-diagram-where-does-it-run) | On which servers or cloud services does it all run? |
+
+## C4 deployment diagram: where does it run?
+
+A container picture says: "There is an Order Service and a database." A **deployment diagram** adds: "In production, two copies of the Order Service run in a cluster. The database runs once, on its own server."
+
+```mermaid
+flowchart TD
+    subgraph C[Container cluster]
+        O1[Order Service<br/>copy 1]
+        O2[Order Service<br/>copy 2]
+    end
+    subgraph S[Database server]
+        D[(Order database)]
+    end
+    C -->|stores orders| S
+    class O1,O2,D service
+    classDef service fill:#eaf2ff,stroke:#2864b7,color:#172b46
+```
+
+*What runs where in production?* The large boxes are the places. C4 calls them deployment nodes. The small boxes are the running applications and data stores.
+
+You use this picture to find weak points. If one copy of the Order Service fails, the other one continues. If the database fails, all orders stop. Draw one picture per environment, for example production and test.
+
+[Read the full explanation](levels/01-understand/index.md#step-4-what-does-a-c4-deployment-diagram-show) with the load balancer, a comparison of three environments and an AWS example.
+
 ## Quick reference: the twelve arc42 chapters
 
 | Chapter | Content | Useful picture or file |
@@ -39,7 +72,7 @@ The [overview topic](../index.md) shows how this fits with specs, contracts and 
 | 4 Solution strategy | the main ideas | |
 | 5 Building block view | the parts | C4 container, component |
 | 6 Runtime view | important flows | sequence diagram |
-| 7 Deployment view | where it runs | [C4 deployment diagram](levels/01-understand/index.md#step-4-where-does-the-system-run) |
+| 7 Deployment view | where it runs | [C4 deployment diagram](#c4-deployment-diagram-where-does-it-run) |
 | 8 Crosscutting concepts | rules for all parts | |
 | 9 Architectural decisions | why | [decision records](../decision-records/index.md) |
 | 10 Quality requirements | measurable targets | [specs](../spec-driven-development/index.md) |
