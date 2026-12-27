@@ -3,6 +3,8 @@ name: adaptive-assessment
 description: adaptive assessment for Personal Tech Academy.
 ---
 # adaptive-assessment
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md, architecture, requirements and applicable schemas/templates first.
 1. Read authorized progress and learner target; if absent explicitly diagnose rather than infer competence.
 2. Choose one question at a time from studied levels, weak dimensions, due reviews and role relevance within session budget.

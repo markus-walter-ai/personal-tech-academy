@@ -33,7 +33,7 @@ flowchart TD
 4. Which spec tool fits? (7 min)
 5. How do you keep the knowledge true? (7 min)
 
-**Before this level** read [Level 1](../01-understand/index.md) and Level 1 of the four subtopics.
+**Before this level** read [Level 1](../01-understand/index.md) and the four subtopics.
 
 **Example used in this lesson:** the fictional online shop with an *Order Service* and a *Mail Service*.
 

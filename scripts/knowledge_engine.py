@@ -95,6 +95,11 @@ class Topic:
     def page(self):
         return self.directory / "index.md"
 
+    @property
+    def free_form(self):
+        """A teaching topic without levels (CONTENT_RULES.md); its content is learning node 0."""
+        return bool(self.data.get("reader_question")) and not self.data["available_levels"]
+
     def level_dir(self, level):
         return self.directory / "levels" / f"{level:02d}-{LEVELS[level].lower()}"
 
@@ -157,6 +162,8 @@ def scan(docs, schemas):
             require_file(folder / "index.md")
             for filename, kind in ASSETS.items():
                 source = folder / filename
+                if not source.exists():  # quiz, exercise and interview are optional
+                    continue
                 require_file(source)
                 items = read_yaml(source)
                 if not isinstance(items, list) or not items:
@@ -195,6 +202,8 @@ def build_graph(topics):
         graph.add_node(tid)
         hierarchy.add_node(tid)
         parents = level_parents(topic.data)
+        if topic.free_form:
+            learning.add_node((tid, 0))
         for level in LEVELS:
             learning.add_node((tid, level))
             if parents.get(level) is not None:
@@ -218,8 +227,11 @@ def build_graph(topics):
             hierarchy.add_edge(parent, tid)
         for prereq in d["prerequisites"]:
             target = prereq["topic_id"]
-            minimum = prereq["min_level"]
-            start = prereq.get("for_level", 1)
+            minimum = prereq.get("min_level", 0)
+            start = 0 if topic.free_form else prereq.get("for_level", 1)
+            if target in topics and topics[target].free_form != (minimum == 0):
+                raise KnowledgeError(f"{tid}: prerequisite {target}: omit min_level for a free-form "
+                                     "topic and set it for a topic with levels")
             edge(tid, target, "prerequisite", min_level=minimum, for_level=start)
             learning.add_edge((target, minimum), (tid, start))
         for relation in d["relations"]:
@@ -261,19 +273,20 @@ def breadcrumb(k, topic, source):
 def level_links(topic, source):
     return [
         f"- {link(source, topic.level_dir(n) / 'index.md', label_level(topic, n))} (Content available)"
-        if n in topic.data["available_levels"]
-        else f"- {label_level(topic, n)} – planned"
-        for n in LEVELS if n in level_parents(topic.data)
+        for n in LEVELS if n in topic.data["available_levels"]
     ]
 
 
 def prerequisites(k, topic, source, level=None):
     rows = []
-    for p in sorted(topic.data["prerequisites"], key=lambda p: (p.get("for_level", 1), p["topic_id"], p["min_level"])):
-        start, minimum = p.get("for_level", 1), p["min_level"]
+    for p in sorted(topic.data["prerequisites"], key=lambda p: (p.get("for_level", 1), p["topic_id"], p.get("min_level", 0))):
+        start, minimum = p.get("for_level", 1), p.get("min_level", 0)
         if level is not None and start > level:
             continue
         target = k.topics[p["topic_id"]]
+        if target.free_form:
+            rows.append(f"- {link(source, target.page, target.title)}")
+            continue
         present = minimum in target.data["available_levels"]
         page = target.level_dir(minimum) / "index.md" if present else target.page
         status = "" if present else " (Target level is planned)"
@@ -320,7 +333,7 @@ def glossary(k, stage):
     terms = {}
     for tid in k.sorted_ids(k.topics):
         topic = k.topics[tid]
-        pages = [(topic.page, topic.data["title"])] + [
+        pages = [(p, topic.data["title"]) for p in content_pages(topic, stage)] + [
             (topic.level_dir(n) / "index.md", f"{topic.data['title']}, {label_level(topic, n)}")
             for n in sorted(topic.data["available_levels"])]
         for source, label in pages:
@@ -339,6 +352,25 @@ def glossary(k, stage):
 QUESTION_BLOCK = re.compile(r'^\?\?\? question "([^"\n]+)"\n((?:\n|    [^\n]*\n)+)', re.M)
 
 
+def content_pages(topic, stage):
+    """The topic page, plus the extra Markdown pages of a free-form topic."""
+    extra = []
+    if topic.free_form:
+        extra = sorted(p.relative_to(stage) for p in (stage / topic.directory).glob("*.md")
+                       if p.name not in ("index.md", "questions.md", "review.md"))
+    return [topic.page, *extra]
+
+
+def page_title(path):
+    match = re.search(r"^# (.+)$", path.read_text(encoding="utf-8"), re.M)
+    return match.group(1).strip() if match else path.stem
+
+
+def has_question_page(topic, stage):
+    return bool(topic.data["available_levels"]) or (topic.free_form and any(
+        QUESTION_BLOCK.search((stage / p).read_text(encoding="utf-8")) for p in content_pages(topic, stage)))
+
+
 def question_page(topic):
     return topic.directory / "questions.md"
 
@@ -350,6 +382,9 @@ def question_bank(k, topic, stage):
              "Every check question and practice task of this topic in one place. "
              "Answer first, then open the answer.", "",
              link(page, topic.page, "Back to the topic overview"), ""]
+    for source in content_pages(topic, stage) if topic.free_form else []:
+        for title, body in QUESTION_BLOCK.findall((stage / source).read_text(encoding="utf-8")):
+            lines += [f'??? question "{title}"', "", body.strip("\n"), ""]
     for level in sorted(topic.data["available_levels"]):
         folder = topic.level_dir(level)
         lines += [f"## {link(page, folder / 'index.md', label_level(topic, level))}", ""]
@@ -361,7 +396,8 @@ def question_bank(k, topic, stage):
                 lines += [f'??? question "{title}"', "", body.strip("\n"), ""]
         recorded = []
         for filename in ("assessment.yml", "interview-questions.yml"):
-            recorded += read_yaml(stage / folder / filename)
+            if (stage / folder / filename).exists():
+                recorded += read_yaml(stage / folder / filename)
         if recorded:
             lines += ["### Quiz and interview", ""]
             for record in recorded:
@@ -370,7 +406,8 @@ def question_bank(k, topic, stage):
                 lines += [f'??? question "{question}"', "", "    An answer should cover:", ""]
                 lines += [f"    - {md(c['concept'])}" for c in record["expected_concepts"]]
                 lines += ["", f"    {solution}", ""]
-        for record in read_yaml(stage / folder / "exercises.yml"):
+        exercises = stage / folder / "exercises.yml"
+        for record in read_yaml(exercises) if exercises.exists() else []:
             lines += [f"### Exercise: {md(record['title'])} ({record['minutes']} min)", "",
                       md(record["objective"]).rstrip(".") + ".", ""]
             lines += [f"{n}. {md(step)}" for n, step in enumerate(record["instructions"], 1)]
@@ -380,12 +417,14 @@ def question_bank(k, topic, stage):
     return lines
 
 
-def topic_overview(k, topic):
+def topic_overview(k, topic, stage):
     page = topic.page
-    lines = ["## Navigation and related knowledge", "", breadcrumb(k, topic, page),
-             "", "### Learning levels", "", *level_links(topic, page),
-             "", f"- {link(page, question_page(topic), 'All questions of this topic')}",
-             "", "### Prerequisites", "", *prerequisites(k, topic, page),
+    lines = ["## Navigation and related knowledge", "", breadcrumb(k, topic, page), ""]
+    if topic.data["available_levels"]:
+        lines += ["### Learning levels", "", *level_links(topic, page), ""]
+    if has_question_page(topic, stage):
+        lines += [f"- {link(page, question_page(topic), 'All questions of this topic')}", ""]
+    lines += ["### Prerequisites", "", *prerequisites(k, topic, page),
              "", "### Subtopics", ""]
     lines += [f"- {link(page, k.topics[x].page, k.topics[x].title)}"
               for x in k.children(topic.id)] or ["- No subtopics listed."]
@@ -440,7 +479,10 @@ def build_navigation(k, stage):
             page = topic.level_dir(level) / "index.md"
             included.add(page)
             items.append({label_level(topic, level): page.as_posix()})
-        if topic.data["available_levels"]:
+        for page in content_pages(topic, stage)[1:]:
+            included.add(page)
+            items.append({page_title(stage / page): page.as_posix()})
+        if has_question_page(topic, stage):
             included.add(question_page(topic))
             items.append({"All questions": question_page(topic).as_posix()})
         items.extend(section(child) for child in k.children(tid))
@@ -489,15 +531,19 @@ def generate(root, k):
     generated.mkdir()
     for tid in k.sorted_ids(k.topics):
         topic = k.topics[tid]
-        append_page(stage, topic.page, topic_overview(k, topic))
+        questions = has_question_page(topic, stage)
+        if questions and (stage / question_page(topic)).exists():
+            raise KnowledgeError(f"{topic.id}: questions.md is generated; remove the source file")
+        if questions:
+            bank = "\n".join(question_bank(k, topic, stage)) + "\n"
+        for page in content_pages(topic, stage) if topic.free_form else []:
+            insert_summary(stage / page)
+        append_page(stage, topic.page, topic_overview(k, topic, stage))
         for level in sorted(topic.data["available_levels"]):
             insert_summary(stage / topic.level_dir(level) / "index.md")
             append_page(stage, topic.level_dir(level) / "index.md", level_overview(k, topic, level))
-        if topic.data["available_levels"]:
-            target = stage / question_page(topic)
-            if target.exists():
-                raise KnowledgeError(f"{topic.id}: questions.md is generated; remove the source file")
-            target.write_text("\n".join(question_bank(k, topic, stage)) + "\n", encoding="utf-8")
+        if questions:
+            (stage / question_page(topic)).write_text(bank, encoding="utf-8")
     home = Path("index.md")
     lines = ["## Topic map", ""]
     for tid in k.roots():
@@ -508,7 +554,7 @@ def generate(root, k):
     page = Path("_academy/dependencies.md")
     lines = ["# Dependency Explorer", "",
              "Topic relationships and learning prerequisites from the metadata. "
-             "Planned levels remain visible. This does not show personal progress.", ""]
+             "Prerequisites that have no content yet are marked. This does not show personal progress.", ""]
     for tid in k.sorted_ids(k.topics):
         topic = k.topics[tid]
         lines += [f"## {link(page, topic.page, topic.title)}", "",
@@ -518,10 +564,13 @@ def generate(root, k):
               "A level with missing prerequisites is not ready to study.", ""]
     for tid, level in nx.lexicographical_topological_sort(k.learning):
         topic = k.topics[tid]
+        if level == 0:
+            lines.append(f"- {link(page, topic.page, topic.title)}")
+            continue
         if level not in topic.data["available_levels"]:
             continue
         missing = [(t, n) for t, n in nx.ancestors(k.learning, (tid, level))
-                   if n not in k.topics[t].data["available_levels"]]
+                   if n and n not in k.topics[t].data["available_levels"]]
         status = " – missing content: " + ", ".join(
             f"{md(k.topics[t].title)} L{n}" for t, n in sorted(missing)) if missing else ""
         lines.append(f"- {link(page, topic.level_dir(level) / 'index.md', topic.title + ' L' + str(level))}{status}")

@@ -4,7 +4,9 @@ description: Establish the big picture and reader orientation before examples or
 ---
 # Orient the learner
 
-Read LEARNING_DESIGN.md v2.8, WRITING_STANDARD.md and templates/unit/learning-entry.md.
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
+
+Read LEARNING_DESIGN.md, WRITING_STANDARD.md and templates/unit/learning-entry.md.
 
 1. Answer the topic in one or two plain sentences. Explain the problem in general terms and where the topic is used.
 2. Give a small conceptual map of the main families, parts or dimensions. Use familiar words. Distinguish concepts that overlap rather than treating them as competing choices. Mark recognition-only names.

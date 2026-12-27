@@ -1,3 +1,5 @@
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
@@ -55,6 +57,19 @@ class LessonLimitTests(unittest.TestCase):
         self.assertTrue([p for p in problems if "without title" in p])
         _, problems, _ = limits.check_text("# T\n\n## What it is\n\n" + titled, 1)
         self.assertFalse([p for p in problems if "without title" in p])
+
+    def test_headings_inside_code_are_not_sections(self):
+        text = '# T\n\n## What it is\n\n```markdown title="File"\n## Context\n```\n\n## Overview\n'
+        self.assertEqual([name for name, _ in limits.sections(text)], ["What it is", "Overview"])
+
+    def test_hints_block_only_in_strict_mode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "levels/01-understand/index.md"
+            path.parent.mkdir(parents=True)
+            path.write_text("# T\n", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(limits.main([str(path)]), 0)
+                self.assertEqual(limits.main(["--strict", str(path)]), 1)
 
     def test_class_lines_are_not_nodes(self):
         lr = ("```mermaid\nflowchart LR\n    A[a] --> B[b]\n    class A caller\n"

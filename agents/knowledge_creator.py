@@ -37,7 +37,7 @@ EXTRA = re.compile(
     r"levels/01-understand/(?:solutions/[a-z0-9-]+\.md|units/[a-z0-9-]+\.md|diagrams/[a-z0-9-]+\.svg)\Z"
 )
 RULES = (
-    "README.md", "AGENTS.md", "REQUIREMENTS.md", "ARCHITECTURE.md", "ROADMAP.md",
+    "README.md", "AGENTS.md", "CONTENT_RULES.md", "REQUIREMENTS.md", "ARCHITECTURE.md", "ROADMAP.md",
     "LEARNING_DESIGN.md", "WRITING_STANDARD.md", "VISUAL_DESIGN.md",
     "LEARNING_VERIFICATION.md", "AUTO_MERGE.md",
 )

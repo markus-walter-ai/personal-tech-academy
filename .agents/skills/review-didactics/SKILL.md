@@ -3,6 +3,8 @@ name: review-didactics
 description: review didactics for Personal Tech Academy.
 ---
 # review-didactics
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md and LEARNING_DESIGN.md first.
 1. Apply DID-01–15 against each changed unit and level; record evidence, failures and concrete revisions.
 2. Check concept order, question coverage, diagram interpretation, objective/check match, example continuity and navigation.

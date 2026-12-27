@@ -3,6 +3,8 @@ name: explain-concept
 description: explain concept for Personal Tech Academy.
 ---
 # explain-concept
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md and LEARNING_DESIGN.md first.
 1. Answer the general question first: what is it, why is it needed, and what are the main approaches or parts? Then label the Order Service example and introduce each actor.
 2. Trace cause, action, effect with actual values; compare nearby concepts and state what the abstraction does not guarantee.

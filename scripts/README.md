@@ -10,7 +10,9 @@ docs/ (kanonisch) → Scanner/JSON Schema → NetworkX MultiDiGraph → Hierarch
 - Verwandte Beziehungen und gegenseitige Querverweise dürfen zyklisch sein; Eltern und Lernvoraussetzungen nicht.
 - prerequisite: topic_id und min_level; optional for_level (Default 1). Eine Voraussetzung gilt ab diesem Level und transitiv über alle höheren Levels. Alle fünf Levels werden graphisch modelliert, auch wenn Inhalte erst geplant sind.
 - Unbekannte IDs sind Fehler, vorhandene Topics mit fehlendem Mindestlevel werden als fehlende Inhalte angezeigt.
-- Pro verfügbarem Level: index.md, exercises.yml, interview-questions.yml, assessment.yml und Lösungen; IDs und Follow-ups werden validiert. Verfügbare Levels sind kumulativ; fachliche Freigabe ist davon getrennt.
+- Zwei Formate (CONTENT_RULES.md): freie Themen mit `reader_question` und ohne Levels, oder Levels. Pro Level ist nur index.md Pflicht; exercises.yml, interview-questions.yml und assessment.yml sind optional und werden geprüft, wenn sie vorhanden sind. Eine Voraussetzung auf ein freies Thema lässt min_level weg.
+- Weitere Markdown-Seiten eines freien Themas erscheinen automatisch in der Navigation.
+- check_content_rules.py prüft Quellen, Prüfdatum, relative Links und Schlüsselmuster; check_lesson_limits.py gibt nur Hinweise.
 - Themenübersicht, Breadcrumbs, Kinder, Level-Navigation, Voraussetzungen und Backlinks werden nur in die Build-Kopie geschrieben.
 - Dependency Explorer zeigt eine mögliche topologische Lernreihenfolge, noch keine individuelle Priorisierung.
 - JSON-Export unter _academy/graph.json für spätere interaktive Visualisierung. Kein persönliches Profil oder Lernfortschritt wird eingelesen.

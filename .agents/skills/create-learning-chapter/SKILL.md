@@ -3,6 +3,8 @@ name: create-learning-chapter
 description: create learning chapter for Personal Tech Academy.
 ---
 # create-learning-chapter
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md, architecture, requirements and applicable schemas/templates first.
 1. Use templates/topic and templates/level, preserve existing content and IDs.
 2. Write simple English explanations using official technical terms; progressive depth from overview to production and expertise. Include diagrams, examples, trade-offs and appropriate failures.

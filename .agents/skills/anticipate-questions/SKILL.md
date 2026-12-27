@@ -3,6 +3,8 @@ name: anticipate-questions
 description: anticipate questions for Personal Tech Academy.
 ---
 # anticipate-questions
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md and LEARNING_DESIGN.md first.
 1. Read as a novice to the topic; list likely why/how/what-if questions and ambiguous terms.
 2. Answer the questions in context, distinguish conceptual model from implementation details.

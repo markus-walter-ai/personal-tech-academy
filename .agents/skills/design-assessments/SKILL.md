@@ -3,6 +3,8 @@ name: design-assessments
 description: design assessments for Personal Tech Academy.
 ---
 # design-assessments
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md, architecture, requirements and applicable schemas/templates first.
 1. Every published level gets exercises, interview questions and quiz questions with stable IDs and measurable objectives.
 2. Use schema records, points per concept, follow-ups, hints and separate solutions; L1 explain, L2 trace and predict, L3 decide with justification, L4 code, L5 debug.

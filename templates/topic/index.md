@@ -1,3 +1,4 @@
+<!-- Optional help, not a fixed form. Derive the chapters from the reader question in the topic plan (CONTENT_RULES.md). -->
 # {{title}}
 
 Use English and WRITING_STANDARD.md. Insert visible definition boxes with templates/unit/definition.md when new technical terms first matter. Keep all explanations needed for the learning goal on this page.

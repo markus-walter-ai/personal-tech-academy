@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 1,
+  "files": {
+    "docs/software-architecture/specs-for-agents/decision-records/index.md": "0a77420f1ae40b34321639db457673fdfd060562",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/assessment.yml": "deleted",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/exercises.yml": "deleted",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/index.md": "deleted",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/interview-questions.yml": "deleted",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/solutions/exercise.md": "deleted",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/solutions/interview.md": "deleted",
+    "docs/software-architecture/specs-for-agents/decision-records/levels/01-understand/solutions/quiz.md": "deleted",
+    "docs/software-architecture/specs-for-agents/decision-records/topic.yml": "e2d61d5a216ac4eff0d00166a34e1eee95899aa9",
+    "docs/software-architecture/specs-for-agents/index.md": "42a6a560c7f2d8b556c30cabcc0cbf877527fdde",
+    "docs/software-architecture/specs-for-agents/levels/03-decide/index.md": "5952281f2c0974521456c5096115d24c42b34f38",
+    "docs/software-architecture/specs-for-agents/topic.yml": "f1703423483154a789ad8f881c7d2e155df4d5ba"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "decision-records opens with its reader question. The page answers it: record reason, disadvantages and the fact that would change the decision; replace records instead of rewriting them."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Complete record 0007, rule with and without a reason, and a template to copy."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "One state flow from 0007 to 0015, rendered at 390 px and readable. Long code lines scroll sideways."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Free form: one page with chapters derived from the reader question. No levels, quiz files or exercise files."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Short sentences, one definition box before use."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Statuses and superseding follow Nygard 2011. Template parts compared with MADR 4.0.0. The page says that 'Review when' is its own addition."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Three questions with hidden answers, including the replaced warehouse system."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Overview and Decide page now refer to the topic without a level. Seven level files of the former version removed; their content is on the new page in shorter form."
+    }
+  },
+  "revisions": [
+    "Clarified that the reader copies the template below."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Primary pages read on 2026-12-27, partly as stored copies."
+    },
+    "runtime": {
+      "status": "not_applicable",
+      "evidence": "No runnable example on this page."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Chromium at 390 px. No tablet, dark mode or keyboard review."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "65 unit tests, content rules, knowledge engine, diagram checks and site build pass locally."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has read the page yet."
+    }
+  },
+  "limitations": [
+    "Self-review by the author."
+  ]
+}

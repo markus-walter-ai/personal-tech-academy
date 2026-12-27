@@ -76,3 +76,17 @@ Keep the existing topic graph, level paths and renderer. Within the reading expe
 ## ADR — Essential technology scope and evidence
 
 Keep the existing recursive topic graph and cumulative levels. Use independent canonical topic nodes for reusable essential technologies and links from broader surveys. A recognition catalogue is supplementary, not a list of mandatory deep dives. The pilot planning request returns a bounded essential/recognition/deferred scope plan. The final review returns one evidence record per essential objective with the actual core section and mechanism/example/limit evidence. The worker checks exact scope and section presence; the reviewer judges meaning. Store coverage in existing receipt structure evidence and audit plan. No receipt-schema migration, additional model call, expanded generation scope or deployment change. See DID-32–35.
+
+## ADR 14 – Must, Should and Free instead of one fixed lesson form
+
+Status: accepted by the owner, 2026-12-27. Supersedes the obligation to use fixed levels and the lesson recipe (ADR 03, ADR 09 and the orientation and scope ADRs). These texts remain as optional guidance.
+
+**Context:** The rules had grown to 88 requirements and about 19,000 words. Every level needed seven files. Small topics such as decision records showed four empty levels as "planned". A strict check accepted diagrams that were unreadable on a phone.
+
+**Options:** (a) keep the fixed form, (b) remove all rules, (c) separate a few Must rules from recommendations and leave the structure free per topic.
+
+**Decision:** (c). CONTENT_RULES.md is the only source of obligations for content. Each Must rule has a reason and a check. Free form is the default format. Levels stay available for large topics. Existing topics are not converted.
+
+**Consequences:** Topics fit their question better and need fewer files. Pages look less uniform. Quality depends more on the topic plan and the reading pass. The opt-in pilot keeps the strict recipe, because nobody guides it.
+
+**Review this decision** when new topics repeatedly miss something that a former rule prevented.

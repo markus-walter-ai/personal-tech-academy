@@ -1,9 +1,12 @@
-"""Measure a level page against the hard limits in LEARNING_DESIGN.md v3, section 3.
+"""Print readability hints for level pages (LEARNING_DESIGN.md, optional level format).
+
+CONTENT_RULES.md has priority: the hints are recommendations and do not fail the build.
+Use --strict to get exit code 1; the automated Knowledge Creator pilot is always strict.
 
 Usage: python scripts/check_lesson_limits.py docs/.../levels/01-understand/index.md [...]
 
 The script counts structure, words, sentence length, terms and boxes. It cannot judge
-whether the text is understandable. Exit code 1 means at least one limit is broken.
+whether the text is understandable.
 """
 import re
 import sys
@@ -29,7 +32,19 @@ def level_of(path):
 
 
 def sections(text):
-    parts = re.split(r"^## (.+)$", text, flags=re.M)
+    """Split at level-two headings; a heading inside a code block is not a section."""
+    parts, name, body, fenced = [""], None, [], False
+    for line in text.splitlines(keepends=True):
+        if line.startswith("```"):
+            fenced = not fenced
+        match = None if fenced else re.match(r"## (.+)$", line)
+        if match:
+            parts += [name, "".join(body)] if name is not None else []
+            name, body = match.group(1), []
+        else:
+            body.append(line)
+    if name is not None:
+        parts += [name, "".join(body)]
     return [(parts[i].strip(), parts[i + 1]) for i in range(1, len(parts), 2)]
 
 
@@ -137,6 +152,8 @@ def check_text(text, level, label="lesson"):
         head = block.lstrip().split("\n", 1)[0].strip()
         if head.startswith("sequenceDiagram"):
             messages = len(re.findall(r"^\s*\w+\s*-[-.]?[>x)]{1,2}[+-]?\s*\w+\s*:", block, flags=re.M))
+            if len(nodes) == MAX_PARTICIPANTS:
+                notes.append("sequence with 4 participants is hard to read on a phone (prefer 3)")
             if len(nodes) > MAX_PARTICIPANTS:
                 problems.append(f"sequence with {len(nodes)} participants (max {MAX_PARTICIPANTS})")
             if messages > MAX_MESSAGES:
@@ -174,7 +191,9 @@ def check_text(text, level, label="lesson"):
     return summary, problems, notes
 
 
-def main(paths):
+def main(args):
+    strict = "--strict" in args
+    paths = [a for a in args if a != "--strict"]
     failed = False
     for path in paths:
         summary, problems, notes = check(path)
@@ -182,9 +201,9 @@ def main(paths):
         for note in notes:
             print("  note:", note)
         for problem in problems:
-            print("  FAIL:", problem)
+            print("  FAIL:" if strict else "  hint:", problem)
         failed = failed or bool(problems)
-    return 1 if failed else 0
+    return 1 if failed and strict else 0
 
 
 if __name__ == "__main__":

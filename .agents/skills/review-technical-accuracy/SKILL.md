@@ -3,6 +3,8 @@ name: review-technical-accuracy
 description: review technical accuracy for Personal Tech Academy.
 ---
 # review-technical-accuracy
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md and LEARNING_DESIGN.md first.
 1. Check claims against primary sources and version scope, particularly failure modes and guarantees.
 2. Validate example consistency, syntax and commands; mark untested labs and uncertain details.

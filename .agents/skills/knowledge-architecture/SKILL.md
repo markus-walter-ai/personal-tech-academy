@@ -3,6 +3,8 @@ name: knowledge-architecture
 description: knowledge architecture for Personal Tech Academy.
 ---
 # knowledge-architecture
+
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
 Read AGENTS.md, architecture, requirements and applicable schemas/templates first.
 1. Locate canonical node by ID, title and synonyms; inspect parents and related topics before adding anything.
 2. Choose one parent, stable ID, typed cross-links and minimum prerequisite levels. Derive children from parent.

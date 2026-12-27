@@ -4,6 +4,8 @@ description: Introduce clear, visible definitions for new technical terms.
 ---
 # Define technical terms
 
+CONTENT_RULES.md has priority. This skill gives help, not extra obligations.
+
 Read WRITING_STANDARD.md and templates/unit/definition.md.
 1. List terms that the target reader may not know. Use official English names.
 2. Place an open definition box at or before first substantial use. Define the term in short sentences.
