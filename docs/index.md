@@ -44,6 +44,12 @@ Understand container orchestration from the first Pod to an enterprise platform.
 
     [Open the topic](ai-engineering/agent-frameworks/index.md)
 
+- **Specs and Knowledge for AI Agents**
+
+    Write specs, API contracts, architecture documents and decision records that people and coding agents can use.
+
+    [Open the topic](software-architecture/specs-for-agents/index.md)
+
 - **Security and IAM**
 
     Explore identity, access management and the OAuth 2.0 foundation.

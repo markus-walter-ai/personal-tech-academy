@@ -1,0 +1,21 @@
+- id: specs-for-agents-l1-exercise
+  topic_id: specs-for-agents
+  level: 1
+  title: Sort knowledge and write an AGENTS.md
+  competency: theory
+  minutes: 15
+  objective: Place facts in the right kind of file and make them easy to find
+  setup: No installation. Use a text editor and the fictional online shop.
+  instructions:
+  - Read five facts. (a) Refunds take at most 14 days. (b) POST /refunds needs an orderId. (c) The Refund Service
+    sends events to the Mail Service. (d) We chose a queue because the bank is slow. (e) Tests run with make test.
+  - Name the right place for each fact.
+  - Write PROD-050 for fact (a) and one requirement of the Refund Service that fulfills it.
+  - Write an AGENTS.md with at most eight lines.
+  success_criteria:
+  - Each fact has exactly one home.
+  - The component requirement names PROD-050 and adds its own part.
+  - AGENTS.md contains the test command and links, not the facts themselves.
+  hints:
+  - Ask whether the fact says what, how the parts talk, how it is built, or why.
+  solution_path: solutions/exercise.md

@@ -1,0 +1,28 @@
+id: specs-for-agents
+title: Specs and Knowledge for AI Agents
+parent: software-architecture
+type: concept
+available_levels:
+- 1
+- 3
+prerequisites:
+- topic_id: spec-driven-development
+  min_level: 1
+  for_level: 3
+- topic_id: api-contracts
+  min_level: 1
+  for_level: 3
+- topic_id: architecture-documentation
+  min_level: 1
+  for_level: 3
+- topic_id: decision-records
+  min_level: 1
+  for_level: 3
+relations:
+- type: related
+  topic_id: context-engineering
+tags:
+- architecture
+- documentation
+- agents
+level_model: overview

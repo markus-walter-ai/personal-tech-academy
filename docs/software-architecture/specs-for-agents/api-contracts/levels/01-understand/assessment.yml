@@ -1,0 +1,26 @@
+- id: api-contracts-l1-formats
+  topic_id: api-contracts
+  level: 1
+  type: quiz
+  competency: theory
+  question: Which standard describes HTTP requests, and which describes messages on channels?
+  expected_concepts:
+  - concept: OpenAPI for HTTP
+    points: 1
+  - concept: AsyncAPI for messages
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: api-contracts-l1-limits
+  topic_id: api-contracts
+  level: 1
+  type: quiz
+  competency: theory
+  question: A message is valid against the schema. What can still be wrong?
+  expected_concepts:
+  - concept: Business rules, for example an unknown product
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

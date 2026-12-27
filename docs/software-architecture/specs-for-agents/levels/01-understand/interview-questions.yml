@@ -1,0 +1,18 @@
+- id: specs-for-agents-l1-interview
+  topic_id: specs-for-agents
+  level: 1
+  type: interview
+  competency: theory
+  question: How do you give a coding agent the knowledge it needs about your system?
+  expected_concepts:
+  - concept: Code does not show targets and reasons
+    points: 1
+  - concept: Specs, contracts, architecture documents and decision records in the repository
+    points: 1
+  - concept: A short entry file with links
+    points: 1
+  - concept: IDs connect product and component requirements
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

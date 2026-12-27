@@ -1,0 +1,18 @@
+- id: specs-for-agents-l3-interview
+  topic_id: specs-for-agents
+  level: 3
+  type: interview
+  competency: architecture
+  question: How would you decide between a monorepo and a central spec repository?
+  expected_concepts:
+  - concept: Start from team, release and access boundaries
+    points: 1
+  - concept: Monorepo for few teams and joint changes
+    points: 1
+  - concept: Central spec repository for independent teams
+    points: 1
+  - concept: Link by ID and check in the pipeline
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

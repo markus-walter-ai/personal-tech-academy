@@ -1,0 +1,18 @@
+- id: spec-driven-development-l1-interview
+  topic_id: spec-driven-development
+  level: 1
+  type: interview
+  competency: theory
+  question: What is spec-driven development, and why does it help when AI agents write code?
+  expected_concepts:
+  - concept: Reviewed specification before code
+    points: 1
+  - concept: Agents fill gaps with guesses
+    points: 1
+  - concept: Testable requirements with IDs
+    points: 1
+  - concept: Tests are still necessary
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

@@ -1,0 +1,21 @@
+- id: api-contracts-l1-exercise
+  topic_id: api-contracts
+  level: 1
+  title: Read and change a contract
+  competency: theory
+  minutes: 15
+  objective: Use a contract to judge messages and changes
+  setup: No installation. Use the OpenAPI and AsyncAPI files from the lesson.
+  instructions:
+  - 'Decide whether {"productId": "p-1", "quantity": 1.5} is valid.'
+  - Add an optional field note to NewOrder.
+  - 'Decide for each change whether it breaks consumers: add note, make note required, rename quantity to amount.'
+  - Say what the AsyncAPI file of the Mail Service would contain as action.
+  success_criteria:
+  - The order is invalid, because quantity must be an integer.
+  - note appears in properties but not in required.
+  - Only the added optional field is safe.
+  - The Mail Service uses the action receive.
+  hints:
+  - Does yesterday's request still work today?
+  solution_path: solutions/exercise.md

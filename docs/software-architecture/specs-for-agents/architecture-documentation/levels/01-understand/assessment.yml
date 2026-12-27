@@ -1,0 +1,30 @@
+- id: architecture-documentation-l1-c4-levels
+  topic_id: architecture-documentation
+  level: 1
+  type: quiz
+  competency: theory
+  question: Name the four C4 zoom levels. Which two do most teams need?
+  expected_concepts:
+  - concept: System context, container, component, code
+    points: 1
+  - concept: System context and container
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: architecture-documentation-l1-arc42-place
+  topic_id: architecture-documentation
+  level: 1
+  type: quiz
+  competency: theory
+  question: Which arc42 chapters hold the neighbors, the parts and the key flows?
+  expected_concepts:
+  - concept: 3 Context and scope
+    points: 1
+  - concept: 5 Building block view
+    points: 1
+  - concept: 6 Runtime view
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

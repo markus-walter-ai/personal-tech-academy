@@ -1,0 +1,28 @@
+- id: specs-for-agents-l3-central-local
+  topic_id: specs-for-agents
+  level: 3
+  type: quiz
+  competency: architecture
+  question: When is a requirement central, and when is it local?
+  expected_concepts:
+  - concept: 'Central: it affects more than one component'
+    points: 1
+  - concept: 'Local: only one team must react to a change'
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md
+- id: specs-for-agents-l3-monorepo
+  topic_id: specs-for-agents
+  level: 3
+  type: quiz
+  competency: architecture
+  question: Name one reason for a monorepo and one reason against it.
+  expected_concepts:
+  - concept: 'For: spec and code change in one review'
+    points: 1
+  - concept: 'Against: separate releases or access rights'
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 3
+  solution_path: solutions/quiz.md

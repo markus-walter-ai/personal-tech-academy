@@ -1,0 +1,13 @@
+id: architecture-documentation
+title: 'Architecture Documentation: arc42 and C4'
+parent: specs-for-agents
+type: practice
+available_levels:
+- 1
+prerequisites: []
+relations:
+- type: related
+  topic_id: architecture-design-principles
+tags:
+- architecture
+- documentation

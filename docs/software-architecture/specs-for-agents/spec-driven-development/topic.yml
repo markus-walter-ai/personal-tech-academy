@@ -1,0 +1,13 @@
+id: spec-driven-development
+title: Spec-Driven Development
+parent: specs-for-agents
+type: practice
+available_levels:
+- 1
+prerequisites: []
+relations:
+- type: related
+  topic_id: agent-patterns
+tags:
+- requirements
+- agents

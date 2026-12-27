@@ -1,0 +1,18 @@
+- id: decision-records-l1-interview
+  topic_id: decision-records
+  level: 1
+  type: interview
+  competency: theory
+  question: What is an ADR, and when would you write one?
+  expected_concepts:
+  - concept: One decision with context, options and consequences
+    points: 1
+  - concept: Hard to reverse or wide effect
+    points: 1
+  - concept: Disadvantages included
+    points: 1
+  - concept: Superseded, not rewritten
+    points: 1
+  follow_up_questions: []
+  estimated_minutes: 5
+  solution_path: solutions/interview.md

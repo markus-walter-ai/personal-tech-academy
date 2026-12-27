@@ -1,0 +1,22 @@
+- id: architecture-documentation-l1-exercise
+  topic_id: architecture-documentation
+  level: 1
+  title: Draw two zoom levels as text
+  competency: theory
+  minutes: 20
+  objective: Draw a system at C4 levels 1 and 2 and place the pictures in arc42
+  setup: 'A text editor. Optional: an editor that shows Mermaid.'
+  instructions:
+  - Take a system you know, without confidential details, or use the online shop.
+  - Write the system context as a Mermaid flowchart with users and neighbors.
+  - Write the container picture with applications and data stores.
+  - Name the arc42 chapter for each picture.
+  - Name one detail that you leave out, and say why.
+  success_criteria:
+  - Each picture shows only one zoom level.
+  - Each arrow says what flows.
+  - Context is in chapter 3 and containers are in chapter 5.
+  - The omitted detail changes often or is visible in the code.
+  hints:
+  - If a box is a class, it is on the wrong level.
+  solution_path: solutions/exercise.md
