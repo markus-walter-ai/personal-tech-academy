@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/agent-security/index.md": "abb1621d4d44f806df17b52114d569c18f559ab0",
+    "docs/ai-engineering/agent-security/lab-concept.md": "36e62ef9ff39415ab4b4f003fd29b995ba8e1cdb",
+    "docs/security/iam/authorization/oauth2/token-exchange.md": "43cc980b48d183c713ae8756939a078c3a53b799"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "lab-concept.md: opening says that the reader builds the lab himself and asks what to build, in which order and which attack proves a protection."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Five small pods, three orders and a fake model; order 44 carries the attack text; policy.yaml is a short sample."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "One flowchart shows who holds which token; viewed at 390 px. The experiment table scrolls sideways."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Parts, Windows tools, eight build stages with a finish criterion, Keycloak settings, eleven experiments, rules, extensions."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Short active sentences; terms are explained on the linked pages."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Exchange, audience and hostname statements compared with Keycloak docs, image loading with kind docs. Network policy support in kind is marked as uncertain."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Reader predicts each experiment; three hidden-answer questions and a priority decision."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Token exchange, guard, MCP server and token check are linked, not copied; agent-security index and token exchange page link to the concept."
+    }
+  },
+  "revisions": [
+    "Added the missing audience mapper step with a link to the existing Keycloak lab."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Keycloak Kubernetes, token exchange and hostname pages and the kind quick start read through a fetch tool on 2026-12-29."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "Concept page: neither the cluster nor Keycloak was started, as stated in a warning at the top."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local build viewed in Chrome at 390 px; web fonts not loaded."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "Unit tests, content rules, knowledge engine and reading site checks passed."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "The owner will build the lab from this page."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "Lab not executed; winget package names for kubectl and Python were not tested."
+  ]
+}

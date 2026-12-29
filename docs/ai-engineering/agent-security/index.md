@@ -21,6 +21,8 @@ Agent security protects the people, data and systems that an AI agent can reach.
 
 **Map of all risks:** [Attack vectors of a production agent](attack-vectors.md) lists the ten OWASP risks for agents and the Rule of Two. Use it to check a design (15 min).
 
+**Practice:** [Lab concept: secure agent on local Kubernetes](lab-concept.md) is a build plan with login, MCP servers, token exchange and eleven security experiments. You build it yourself.
+
 Before this topic, read [The Agent Loop, Level 1](../agent-loop/levels/01-understand/index.md).
 
 ## Quick reference
