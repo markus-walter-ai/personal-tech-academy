@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 1,
+  "files": {
+    "docs/security/iam/authorization/oauth2/token-exchange.md": "6d660ae045fe184dc843b5debc27f3a87026c32a",
+    "docs/security/iam/m2m-auth/index.md": "88d6a95cb2810e6033295c7e52de0155387117d8"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "Both sentences say what the linked page adds: own identity of a service versus acting for a user."
+    },
+    "minimal_examples": {
+      "status": "not_applicable",
+      "evidence": "Only cross-links and three connecting sentences changed; the content was reviewed in token-exchange-2026-12-29.json."
+    },
+    "visuals": {
+      "status": "not_applicable",
+      "evidence": "Only cross-links and three connecting sentences changed; the content was reviewed in token-exchange-2026-12-29.json."
+    },
+    "structure": {
+      "status": "not_applicable",
+      "evidence": "Only cross-links and three connecting sentences changed; the content was reviewed in token-exchange-2026-12-29.json."
+    },
+    "language": {
+      "status": "not_applicable",
+      "evidence": "Only cross-links and three connecting sentences changed; the content was reviewed in token-exchange-2026-12-29.json."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "The client authentication of the exchanging service is machine authentication; the subject token carries the user (RFC 8693, section 2.1)."
+    },
+    "transfer": {
+      "status": "not_applicable",
+      "evidence": "Only cross-links and three connecting sentences changed; the content was reviewed in token-exchange-2026-12-29.json."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "M2M overview and token exchange page now link to each other; no explanation was copied."
+    }
+  },
+  "revisions": [],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "not_run",
+      "evidence": "No new sources; RFC 8693 was read on the same day for the page."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "No authorization server was available; requests and tokens are examples, as stated on the page."
+    },
+    "rendering": {
+      "status": "not_run",
+      "evidence": "Text links only; not viewed in a browser."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "Unit tests, content rules and link check passed."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has tested the page."
+    }
+  },
+  "limitations": [
+    "Self-review by the author."
+  ]
+}
