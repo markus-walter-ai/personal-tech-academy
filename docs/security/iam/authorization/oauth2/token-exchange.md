@@ -128,7 +128,7 @@ sequenceDiagram
 
 ## How does the MCP server prove its identity?
 
-For the exchange, the MCP server is a confidential client. It is registered at the authorization server and has its own credential.
+For the exchange, the MCP server is a confidential client. It is registered at the authorization server and has its own credential. This part is [machine-to-machine authentication](../../m2m-auth/index.md): one program proves its identity to another. Token A adds the user.
 
 | Method | What the MCP server sends | When to use it |
 |---|---|---|

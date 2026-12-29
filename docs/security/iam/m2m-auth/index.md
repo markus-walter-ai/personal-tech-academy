@@ -4,7 +4,7 @@
 
 Machine-to-machine authentication lets one program prove to another program who it is, without a person signing in. Backend services, scheduled jobs and deployment pipelines use it whenever they call a protected API. The receiver must know **who** is calling and **what** that caller may do.
 
-M2M Auth gives a service its own identity. It does not forward the identity of a user. If you need both, start with the [IAM identity contexts](../index.md).
+M2M Auth gives a service its own identity. It does not forward the identity of a user. If you need both, start with the [IAM identity contexts](../index.md). [Token exchange](../authorization/oauth2/token-exchange.md) shows a case with both: a service proves its own identity and acts for a user.
 
 !!! tip "Key idea"
 
