@@ -17,6 +17,8 @@ Access token validation is how a protected API decides whether to trust a token.
 | [4 Build](levels/04-build/index.md) | How do I implement the checks in Python, up to a real issuer? | 50 min |
 | [5 Operate](levels/05-operate/index.md) | How do I rotate, survive outages and diagnose 401 waves? | 40 min |
 
+**In depth:** [JWT signature verification and its RFCs](signature-verification.md) shows how the signature check works, what it does not prove, and which RFC to read (15 min).
+
 *Which levels exist?* Understand and Trace for everyone; Build and Operate for the hands-on path. To compare tokens with other approaches, use [M2M Authentication, Decide](../levels/03-decide/index.md).
 
 ## Quick reference

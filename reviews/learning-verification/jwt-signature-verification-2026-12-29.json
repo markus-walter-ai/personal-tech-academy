@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/security/iam/m2m-auth/access-token-validation/index.md": "19c0bbb7122ce570bb8c6d51c092a9ab89e64b01",
+    "docs/security/iam/m2m-auth/access-token-validation/levels/02-trace/index.md": "a3443c1808891b3c182100a6625345da88f9b792",
+    "docs/security/iam/m2m-auth/access-token-validation/signature-verification.md": "546e399a777908ef49c02ba9c837b2169746bfaf"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "signature-verification.md: opening asks how the signature is verified, what it proves and which RFC defines it. Teach-back: hash of received text, public key check, limits, RFC map."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Alice's orders.read token and the attacker's orders.write change run through one script; second example is an account blocked at 20:00."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "One flowchart for keys and result, viewed at 390 px; tables and code scroll sideways where needed."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "What is signed, run, key choice and attacks, what is not proven, RFC map. Order of checks and rotation stay in Level 2 and are linked."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Short active sentences; base64url and JWT/JWS have definition boxes."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Signing input and validation compared with RFC 7515 sections 2 and 5; attacks with RFC 8725; API checks with RFC 9068 section 4; introspection with RFC 7662; RS256 with RFC 7518 section 3.3."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Five hidden-answer questions, including a blocked account and a changed scope."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Topic index and Level 2 link to the page; available levels unchanged."
+    }
+  },
+  "revisions": [
+    "RFC 7518 section reference made precise after reading it."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "RFC 7515, 7518, 8725, 9068 and 7662 read through a fetch tool on 2026-12-29; RFC 7517 and 7519 not reopened."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "The published script was extracted from the page and run: original True, changed scope False. PyJWT 2.15.0 accepted the original token."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local build viewed in Chrome at 390 px; web fonts not loaded."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "Unit tests, content rules, knowledge engine and reading site checks passed."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has tested the page."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "The attacks in the table were not executed, except the changed scope."
+  ]
+}
