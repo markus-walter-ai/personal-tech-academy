@@ -24,3 +24,11 @@ M3 pilot code supports one new Awareness-level topic per owner-approved issue. T
 All Kubernetes levels (1 to 5), the M2M Auth overview and its technology topics follow Learning Design v3. Next content milestone: **architecture principles** (P0 backend architecture). The curriculum is in `docs/software-architecture/design-principles/coverage-plan.md`, the task plan in `learning/plans/architecture-principles-plan.yml`. Order: Level 1 of modularity, resilience, data consistency, scalability and evolvability; then their Level 2; then the overview's Level 3 Decide (including backend versus embedded); then Build and Operate labs. One PR per level, each with verifier receipt and green CI. M4 Planning (scoring, board) is still open; the plan file is the interim status source.
 
 AI agents (P1): the framework overview (Level 1 and 3) exists. The deep-dive curriculum (agent loop, tools and MCP, context engineering, patterns, security, evaluation, operations, then LangGraph and Claude Agent SDK labs) is in `docs/ai-engineering/coverage-plan.md`, the task plan in `learning/plans/ai-agents-plan.yml`. It follows the architecture principles milestone unless the owner reprioritizes.
+
+## Open topic requests
+
+Requested by the owner, not started. Remove an entry when its page is merged.
+
+| Topic | Reader question | Scope to cover | Requested |
+|---|---|---|---|
+| Policy engines: Open Policy Agent (OPA) and Cedar | How do I connect a policy engine to an agent and its tools? | where the engine runs (library, sidecar, service, gateway); what the request and the answer contain; rules in Rego and Cedar for the same support agent; tests and versioning of rules; what happens when the engine is down; when a config file with a small check is enough. Build on [Agent Security, Build](docs/ai-engineering/agent-security/levels/04-build/index.md). | 2026-12-29 |
