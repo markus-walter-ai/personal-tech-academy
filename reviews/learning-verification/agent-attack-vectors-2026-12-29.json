@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/agent-security/attack-vectors.md": "6a8bbfce4e251450e0510df99f103396636606e5",
+    "docs/ai-engineering/agent-security/index.md": "02c85f7ab3e953a051ce58d16aaaf78f08abdd26",
+    "docs/ai-engineering/coverage-plan.md": "f5322dbba65909ae4c8dacb6347f11f174048c96"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "attack-vectors.md: opening states the question (ways to attack an agent, control per way); teach-back: ten risks, Rule of Two, memory example, build order."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Support agent introduced in Overview; each of the ten rows and three sessions uses it; memory example gives input, metadata and guard decision."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "One flowchart with three inputs, agent and code check; viewed at 390 px. The ten-risk table scrolls sideways at that width."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Map first, then Rule of Two, filters, memory, build order. Existing levels are linked, not copied."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Short active sentences; attack vector and Agents Rule of Two have definition boxes."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Rule of Two compared with the Meta post; 12 defenses and 90% with the arXiv 2510.09023 abstract; CaMeL with its abstract; ASI titles with the Aikido summary."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Four hidden-answer questions, including an internal-documents case and a vendor filter claim."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "One home for the new content; index.md and coverage-plan.md link to it; available levels unchanged."
+    }
+  },
+  "revisions": [
+    "Rule of Two table reduced from five to three columns for phone width; second session example corrected to properties B and C."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "Meta post, arXiv abstracts 2510.09023 and 2503.18813, arXiv 2506.08837v3 and Aikido summary read through a fetch tool on 2026-12-29. OWASP page failed to open."
+    },
+    "runtime": {
+      "status": "pass",
+      "evidence": "guard.py run with read_memory without and with untrusted=True after get_order: send_email gave ask, then deny (lethal trifecta)."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local build viewed in Chrome at 390 px with Mermaid from npm; web fonts were not loaded."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "65 unit tests passed; content rules, diagrams, knowledge engine and reading site checks passed."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has tested the page."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "OWASP primary page not opened; titles rely on a secondary summary, as stated on the page.",
+    "The build reports one existing broken link in generated m2m-auth questions.md, also present on main."
+  ]
+}
