@@ -103,7 +103,7 @@ sequenceDiagram
 
 *Who needs which key?* The issuer signs with its private key; the API verifies with the public key from the JWKS.
 
-The API takes the algorithm list and the key source from its own configuration, never from the token. It also rejects other token types, for example an ID token.
+The API takes the algorithm list and the key source from its own configuration, never from the token. [JWT signature verification](../../signature-verification.md) explains the check itself and the related RFCs. It also rejects other token types, for example an ID token.
 
 | Request | Fails at | Result |
 |---|---|---|
