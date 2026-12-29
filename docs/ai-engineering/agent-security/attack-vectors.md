@@ -47,6 +47,8 @@ OWASP published the Top 10 for Agentic Applications 2026 in December 2025. It co
 | ASI09 Human-Agent Trust Exploitation | a person approves a convincing but false summary | show the real arguments |
 | ASI10 Rogue Agents | a compromised agent keeps leaking data | monitoring and a kill switch |
 
+For ASI03, [Token exchange and downscoping](../../security/iam/authorization/oauth2/token-exchange.md) shows how the user's rights travel from the agent through an MCP server to an API.
+
 *How do you use the table?* Go through it once per agent. Write down which control you have for each row, and which rows do not apply.
 
 The examples and the choice of first control are ours. OWASP lists more controls for each risk.

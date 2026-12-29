@@ -143,7 +143,7 @@ The lab shows the last row. In the Python SDK, a planned error must be raised as
 
 !!! warning "Rules for HTTP servers"
 
-    The specification requires validating the `Origin` header, to stop DNS rebinding attacks. A local server should bind to 127.0.0.1 only. Every connection should be authenticated.
+    The specification requires validating the `Origin` header, to stop DNS rebinding attacks. A local server should bind to 127.0.0.1 only. Every connection should be authenticated. [Token exchange and downscoping](../../../../security/iam/authorization/oauth2/token-exchange.md) shows how a server then calls another API for the user.
 
 ??? question "Quick check: Ten agents in your company should use the same order tools. Which transport?"
 

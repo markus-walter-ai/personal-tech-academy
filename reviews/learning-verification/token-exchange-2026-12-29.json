@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "decision": "ready",
+  "reviewer_mode": "self_review",
+  "rounds": 2,
+  "files": {
+    "docs/ai-engineering/agent-security/attack-vectors.md": "05c03eb1b8d37e07661f52f9f7f1a70c770e2442",
+    "docs/ai-engineering/agent-security/levels/04-build/index.md": "8ca4fc19182d20d3cc58e3edeb619517abd728ee",
+    "docs/ai-engineering/tool-design-mcp/levels/02-trace/index.md": "63b13582328574b9ae7f519a09892899d2ad8655",
+    "docs/security/iam/authorization/oauth2/index.md": "92038e2928fa5629519b3013d9ef30cce52cabae",
+    "docs/security/iam/authorization/oauth2/levels/02-trace/index.md": "22a982467bf94d42e209e23461164a60e32788a8",
+    "docs/security/iam/authorization/oauth2/token-exchange.md": "3e5750eb3bf6260c807ffa89e499aaf1c72c933b"
+  },
+  "checks": {
+    "comprehension": {
+      "status": "pass",
+      "evidence": "token-exchange.md: opening states the question (suitable token for the next API, why not forward). Teach-back: 12 numbered steps, two proofs, downscoping, when no exchange is needed."
+    },
+    "minimal_examples": {
+      "status": "pass",
+      "evidence": "Alice, support agent, MCP server and Order Service are introduced in a role table; one get_order(42) request is followed with HTTP requests and a decoded Token B."
+    },
+    "visuals": {
+      "status": "pass",
+      "evidence": "Two flowcharts and three sequence diagrams with at most three participants, viewed at 390 px; readable. Some tables and code blocks scroll sideways."
+    },
+    "structure": {
+      "status": "pass",
+      "evidence": "Overview, flow in three parts, client proof, downscoping, tool limit objection, decision table, products, errors. Short form stays in Level 2 and links here."
+    },
+    "language": {
+      "status": "pass",
+      "evidence": "Short active sentences; token downscoping has a definition box; client assertion links to its existing definition."
+    },
+    "technical_accuracy": {
+      "status": "pass",
+      "evidence": "Exchange fields, client authentication and error codes compared with RFC 8693; header, audience and passthrough rules with the MCP specification; scope and audience behavior with Keycloak docs; OBO fields with Microsoft docs."
+    },
+    "transfer": {
+      "status": "pass",
+      "evidence": "Five hidden-answer questions, including theft of Token A, an order of another user and an MCP server with its own database."
+    },
+    "consistency": {
+      "status": "pass",
+      "evidence": "Pages in agent-security, tool-design-mcp and oauth2 link to one home; available levels unchanged."
+    }
+  },
+  "revisions": [
+    "Error table: invalid subject token now maps to invalid_request as in RFC 8693.",
+    "Added that RFC 8693 leaves the client authentication requirement to the authorization server."
+  ],
+  "blocking_findings": [],
+  "tests": {
+    "sources": {
+      "status": "pass",
+      "evidence": "RFC 8693, MCP authorization specification and security best practices, Keycloak and Microsoft pages read through a fetch tool on 2026-12-29. RFC 9396 and OpenID Connect Core were not reopened."
+    },
+    "runtime": {
+      "status": "not_run",
+      "evidence": "No authorization server was available; requests and tokens are examples, as stated on the page."
+    },
+    "rendering": {
+      "status": "pass",
+      "evidence": "Local build viewed in Chrome at 390 px up to the tool limit section; web fonts not loaded."
+    },
+    "automated": {
+      "status": "pass",
+      "evidence": "Unit tests, content rules, diagrams, knowledge engine and reading site checks passed."
+    },
+    "human_learner": {
+      "status": "not_run",
+      "evidence": "No learner has tested the page."
+    }
+  },
+  "limitations": [
+    "Self-review by the author.",
+    "Exchange not run against a real Keycloak or Entra tenant.",
+    "One existing broken link in generated m2m-auth questions.md is also present on main."
+  ]
+}
