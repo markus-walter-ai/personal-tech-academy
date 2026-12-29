@@ -179,7 +179,7 @@ if decision.action in ("allow", "ask"):
 
 *Why check rights again in the Order Service?* OWASP calls this complete mediation: the downstream system decides, not the model.
 
-See [M2M Authentication](../../../../security/iam/m2m-auth/index.md) for workload identity and short-lived tokens.
+See [M2M Authentication](../../../../security/iam/m2m-auth/index.md) for workload identity and short-lived tokens. [Token exchange and downscoping](../../../../security/iam/authorization/oauth2/token-exchange.md) shows which token the agent, the MCP server and the API use.
 
 ??? question "Quick check: A tool server holds a token that can also delete orders. No tool deletes. What do you change?"
 

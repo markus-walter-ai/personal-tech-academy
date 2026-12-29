@@ -191,6 +191,8 @@ scope=invoices.read
 
 Billing verifies the token and then checks that Alice owns the invoice. The same token gives no access to invoice 99. Not every provider supports token exchange; Microsoft Entra offers a similar, provider-specific On-Behalf-Of flow.
 
+For the full flow with an agent, an MCP server and downscoping, read [Token exchange and downscoping](../../token-exchange.md).
+
 ??? question "Quick check: Can Customer Backend use its own Client Credentials token to read any invoice for Alice?"
 
     No. That token carries only the service's own access. Billing cannot see Alice, and a broad service token invites the confused deputy problem.
