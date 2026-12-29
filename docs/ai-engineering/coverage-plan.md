@@ -109,6 +109,7 @@ Essential items are taught in a lesson step with key idea, visual, example and c
 | Credentials for agents (workload identity, short-lived tokens) | Essential | Level 4, links to M2M Auth |
 | Monitoring and incident handling for agents | Essential | Level 5 |
 | Other OWASP LLM risks (supply chain, poisoning, misinformation) | Recognition | Level 2 |
+| OWASP agentic risks ASI01 to ASI10, Rule of Two, memory poisoning | Recognition | [Attack vectors](agent-security/attack-vectors.md) |
 
 ### Agent evaluation
 

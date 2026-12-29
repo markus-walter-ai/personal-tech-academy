@@ -19,6 +19,8 @@ Agent security protects the people, data and systems that an AI agent can reach.
 
 *Which levels exist?* Understand, Trace, Build and Operate. Level 4 contains a lab with tests that were run.
 
+**Map of all risks:** [Attack vectors of a production agent](attack-vectors.md) lists the ten OWASP risks for agents and the Rule of Two. Use it to check a design (15 min).
+
 Before this topic, read [The Agent Loop, Level 1](../agent-loop/levels/01-understand/index.md).
 
 ## Quick reference
