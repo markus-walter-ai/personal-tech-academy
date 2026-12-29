@@ -260,6 +260,7 @@ The MCP specification forbids an MCP server to accept tokens that were made for 
 
 ## Next steps
 
+- [Lab concept](../../../../ai-engineering/agent-security/lab-concept.md): build this flow yourself with Keycloak on local Kubernetes.
 - [Token validation, Trace](../../m2m-auth/access-token-validation/levels/02-trace/index.md): how an API checks a token.
 - [Agent security, Build](../../../../ai-engineering/agent-security/levels/04-build/index.md): the policy that checks a tool call before Token A is used.
 - [Identity contexts](../../index.md): user access, machine access and delegated access.
